@@ -328,19 +328,19 @@
 @keyframes s2s-arrow {
   0%,
   12% {
-    transform: translate(-6px, -50%);
+    transform: translateX(-6px);
     opacity: 0;
   }
   20% {
     opacity: 1;
   }
   58% {
-    transform: translate(calc(2.25rem - 18px), -50%);
+    transform: translateX(calc(2.25rem - 18px));
     opacity: 1;
   }
   66%,
   100% {
-    transform: translate(calc(2.25rem - 14px), -50%);
+    transform: translateX(calc(2.25rem - 14px));
     opacity: 0;
   }
 }
