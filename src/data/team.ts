@@ -49,17 +49,17 @@ export const leadership: Leader[] = [
 ];
 
 export const ciylotrons: Ciylotron[] = [
-  { slug: "hassan-ijaz", name: "Hassan Ijaz", role: "Embedded Systems Engineer", discipline: "Hardware", honours: ["Performer of the Month · Sep"] },
+  { slug: "hassan-ijaz", name: "Hassan Ijaz", role: "Embedded Systems Engineer", discipline: "Hardware", honours: ["Performer of the Month · Sep 2026"] },
   { slug: "suleman-zafar", name: "Suleman Zafar", role: "Hardware & PCB Engineer", discipline: "Hardware", image: "suleman-zafar-v2" },
   { slug: "taimoor-hassan", name: "Taimoor Hassan", role: "Hardware Design Engineer", discipline: "Hardware" },
   { slug: "muhammad-kaif", name: "Muhammad Kaif", role: "Embedded Systems Engineer", discipline: "Hardware", image: "muhammad-kaif-portrait-v2" },
-  { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Nov 2026", "Performer of the Month · Aug"] },
-  { slug: "muhammad-faizan", name: "Muhammad Faizan", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Aug"] },
+  { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Nov 2026", "Performer of the Month · Aug 2026"] },
+  { slug: "muhammad-faizan", name: "Muhammad Faizan", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Aug 2026"] },
   { slug: "asad-khalid", name: "Asad Khalid", role: "AI Developer", discipline: "AI", honours: ["Performer of the Month · Jun 2026"] },
   { slug: "hamza-tanveer", name: "Hamza Tanveer", role: "Software Team Lead", discipline: "Software", image: "hamza-tanveer-cutout" },
-  { slug: "muhammad-abdullah", name: "Muhammad Abdullah", role: "Full Stack Developer", discipline: "Software", honours: ["Performer of the Month · Oct", "Employee of the Month · Mar 2025"] },
-  { slug: "huzaifa", name: "Huzaifa", role: "React Native Developer", discipline: "Software", honours: ["Performer of the Month · Jul", "Employee of the Month · Oct 2025"] },
-  { slug: "ashir-mehmood", name: "Ashir Mehmood", role: "Web Developer", discipline: "Software", honours: ["Performer of the Month · Sep", "Employee of the Month · Feb 2025"] },
+  { slug: "muhammad-abdullah", name: "Muhammad Abdullah", role: "Full Stack Developer", discipline: "Software", honours: ["Performer of the Month · Oct 2026", "Employee of the Month · Mar 2025"] },
+  { slug: "huzaifa", name: "Huzaifa", role: "React Native Developer", discipline: "Software", honours: ["Performer of the Month · Jul 2026", "Employee of the Month · Oct 2025"] },
+  { slug: "ashir-mehmood", name: "Ashir Mehmood", role: "Web Developer", discipline: "Software", honours: ["Performer of the Month · Sep 2026", "Employee of the Month · Feb 2025"] },
   { slug: "zaid-tahir", name: "Zaid Tahir", role: "MERN Stack Developer", discipline: "Software", honours: ["Employee of the Month · Dec 2025"] },
   { slug: "mohsin-khan", name: "Mohsin Khan", role: "Software Engineer", discipline: "Software", honours: ["Employee of the Month · Jan 2026"] },
   { slug: "muhammad-ahmad", name: "Muhammad Ahmad", role: "MERN Stack Developer", discipline: "Software" },
