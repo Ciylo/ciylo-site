@@ -50,10 +50,10 @@ export const leadership: Leader[] = [
 
 export const ciylotrons: Ciylotron[] = [
   { slug: "hassan-ijaz", name: "Hassan Ijaz", role: "Embedded Systems Engineer", discipline: "Hardware", honours: ["Performer of the Month · Sep"] },
-  { slug: "suleman-zafar", name: "Suleman Zafar", role: "PCB Engineer", discipline: "Hardware" },
+  { slug: "suleman-zafar", name: "Suleman Zafar", role: "Hardware & PCB Engineer", discipline: "Hardware", image: "suleman-zafar-v2" },
   { slug: "taimoor-hassan", name: "Taimoor Hassan", role: "Hardware Design Engineer", discipline: "Hardware" },
   { slug: "muhammad-kaif", name: "Muhammad Kaif", role: "Embedded Systems Engineer", discipline: "Hardware", image: "muhammad-kaif-portrait-v2" },
-  { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Aug"] },
+  { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Nov 2026", "Performer of the Month · Aug"] },
   { slug: "muhammad-faizan", name: "Muhammad Faizan", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Aug"] },
   { slug: "asad-khalid", name: "Asad Khalid", role: "AI Developer", discipline: "AI", honours: ["Performer of the Month · Jun 2026"] },
   { slug: "hamza-tanveer", name: "Hamza Tanveer", role: "Software Team Lead", discipline: "Software", image: "hamza-tanveer-cutout" },
@@ -67,7 +67,7 @@ export const ciylotrons: Ciylotron[] = [
   { slug: "raheel-niaz", name: "Raheel Niaz", role: "QA Software Engineer", discipline: "Software", honours: ["Performer of the Month · Apr 2025"] },
   { slug: "ahsan-ghurki", name: "Ahsan Ghurki", role: "UI/UX Designer", discipline: "Design" },
   { slug: "mubeen-nadeem", name: "Mubeen Nadeem", role: "UI/UX Designer", discipline: "Design" },
-  { slug: "abuzar", name: "Abuzar", role: "Project Manager", discipline: "Growth" },
+  { slug: "abuzar", name: "Abuzar", role: "Business Developer", discipline: "Growth" },
   { slug: "danish", name: "Danish", role: "Business Developer", discipline: "Growth" },
   { slug: "ahmad-shakeel", name: "Ahmad Shakeel", role: "Senior SEO & GEO Specialist", discipline: "Growth" },
 ];

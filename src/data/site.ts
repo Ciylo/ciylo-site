@@ -20,6 +20,7 @@ export const site = {
   email: "noraiz@ciylo.com",
   phone: "+92 301 6475925",
   phoneHref: "tel:+923016475925",
+  whatsappHref: "https://wa.me/923016475925",
   address: {
     street: "9-A, Aitchison Society",
     city: "Lahore",

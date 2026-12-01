@@ -18,6 +18,9 @@ import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 
+const officeDirections =
+  "https://www.google.com/maps/dir//9-A,+Aitchison+Society+Lahore,+53700/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x391901efc313a94d:0x773181845d905047";
+
 export const metadata: Metadata = {
   title: "About · The CiyloCore",
   description:
@@ -235,6 +238,28 @@ export default function AboutPage() {
             </Button>
           </div>
           <Studio />
+          <div className="flex flex-col gap-4">
+            <div className="overflow-hidden rounded-[22px] ring-1 ring-ink-100">
+              <iframe
+                title={`Map: Ciylo studio, ${site.address.street}, ${site.address.city}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(
+                  `Ciylo Pvt. Ltd., ${site.address.street}, ${site.address.city} ${site.address.postalCode}`,
+                )}&z=16&output=embed`}
+                className="block h-[360px] w-full border-0 sm:h-[420px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <a
+              href={officeDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start text-base font-semibold text-teal-700 hover:underline"
+            >
+              Get directions on Google Maps ↗
+            </a>
+          </div>
         </div>
       </section>
 

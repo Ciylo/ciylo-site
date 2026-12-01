@@ -107,7 +107,6 @@ export function Hero({ video }: { video?: string }) {
               <span className="sr-only">to</span>
               {/* Arrow travels silicon → screen; each word glows as it leaves / lands */}
               <span aria-hidden className="s2s-track relative inline-block h-3 w-9">
-                <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-ink-500/60" />
                 <span className="s2s-arrow absolute top-1/2 left-0 flex -translate-y-1/2 items-center">
                   <span className="h-0.5 w-3.5 rounded-full bg-gradient-to-r from-transparent to-teal-400" />
                   <svg viewBox="0 0 8 10" className="-ml-px h-2.5 w-2 text-teal-400" fill="currentColor">

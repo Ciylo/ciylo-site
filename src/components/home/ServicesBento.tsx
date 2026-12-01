@@ -83,8 +83,9 @@ export function ServicesBento() {
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {list.map((s) => {
-              const n = services.indexOf(s) + 1;
+            {list.map((s, i) => {
+              // "All" shows a featured subset, so number by position there
+              const n = filter === "All" ? i + 1 : services.indexOf(s) + 1;
               const dark = s.group === "Hardware";
               const hero = s.id === "product-development";
               return (

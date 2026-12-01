@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <WhatsAppButton />
         </MotionProvider>
         <JsonLd data={siteGraph()} />
       </body>
