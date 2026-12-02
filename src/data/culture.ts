@@ -38,8 +38,8 @@ export const studio = [
 export const labShots = [
   { src: o("hassan-desk"), caption: "Embedded workstation" },
   { src: lab("embedded-desk"), caption: "Firmware meets hardware" },
-  { src: lab("pcb-bench-scope"), caption: "Probing a fresh board" },
-  { src: lab("microscope-soldering"), caption: "Soldering under the microscope" },
+  { src: lab("pcb-probe"), caption: "Probing a fresh board" },
+  { src: lab("soldering"), caption: "PCB rework on the ESD bench" },
   { src: o("kaif-desk"), caption: "Simulation and layout" },
 ];
 
