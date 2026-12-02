@@ -54,7 +54,7 @@ export const industryPages: IndustryPage[] = [
     focus: ["Site telemetry & remote monitoring", "Solar and battery monitoring", "Smart metering", "Predictive maintenance analytics"],
     services: ["iot", "embedded", "edge-ai", "data", "cloud", "cybersecurity"],
     work: [],
-    image: "/images/lab/bench-wide.webp",
+    image: "/images/lab/engineer-at-bench.webp",
     diagram: "energy",
   },
   {
@@ -67,7 +67,7 @@ export const industryPages: IndustryPage[] = [
     focus: ["Remote asset monitoring", "Safety and environmental sensing", "Distribution and logistics tracking", "Modbus and SCADA integration"],
     services: ["iot", "embedded", "data", "robotics", "cybersecurity", "certification"],
     work: [],
-    image: "/images/lab/pcb-probe.webp",
+    image: "/images/lab/pcb-bench-scope.webp",
     diagram: "oil-and-gas",
   },
   {
@@ -80,7 +80,7 @@ export const industryPages: IndustryPage[] = [
     focus: ["Industry 4.0 retrofits", "PLC/SCADA and OPC-UA integration", "Operator HMIs", "Production test jigs", "Robotics and motion control"],
     services: ["iot", "robotics", "manufacturing", "mechanical", "data", "erp-crm"],
     work: [],
-    image: "/images/lab/soldering.webp",
+    image: "/images/lab/microscope-soldering.webp",
     diagram: "manufacturing",
   },
   {

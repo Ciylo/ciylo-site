@@ -21,7 +21,7 @@ type SmallMenuId = "solutions" | "about" | "careers";
 type Promo = { kicker: string; title: string; cta: string; href: string; image: string };
 
 const promos: Record<SmallMenuId, Promo> = {
-  solutions: { kicker: "READY TO DEPLOY", title: "Hardware, firmware, app and cloud in one package.", cta: "All solutions", href: "/solutions", image: "/images/lab/bench-2.webp" },
+  solutions: { kicker: "READY TO DEPLOY", title: "Hardware, firmware, app and cloud in one package.", cta: "All solutions", href: "/solutions", image: "/images/lab/engineer-at-bench.webp" },
   about: { kicker: "THE CIYLOCORE", title: "One team for the device, the data and the app.", cta: "Our story", href: "/about", image: "/images/life/skardu-desert.webp" },
   careers: { kicker: "WE ARE HIRING", title: "Open roles across hardware, software and growth.", cta: "See roles", href: "/careers#roles", image: "/images/life/funday-pool.webp" },
 };
@@ -29,10 +29,10 @@ const promos: Record<SmallMenuId, Promo> = {
 /** Background photo for each service in the Services menu preview panel. */
 const serviceImages: Record<string, string> = {
   embedded: "/images/lab/embedded-desk.webp",
-  wearables: "/images/lab/bench-3.webp",
-  hardware: "/images/lab/bench-2.webp",
-  "edge-ai": "/images/lab/pcb-probe.webp",
-  iot: "/images/lab/bench-wide.webp",
+  wearables: "/images/lab/microscope-rework.webp",
+  hardware: "/images/lab/microscope-soldering.webp",
+  "edge-ai": "/images/lab/pcb-bench-scope.webp",
+  iot: "/images/lab/engineer-at-bench.webp",
   mechanical: "/images/lab/soldering.webp",
   robotics: "/images/office/hassan-desk.webp",
   kiosks: "/images/office/glass-room.webp",

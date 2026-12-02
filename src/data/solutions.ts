@@ -40,7 +40,7 @@ export const solutions: Solution[] = [
     ],
     industries: ["telecom", "energy", "oil-and-gas", "agriculture"],
     services: ["iot", "embedded", "cloud", "data"],
-    image: "/images/lab/bench-2.webp",
+    image: "/images/lab/engineer-at-bench.webp",
   },
   {
     slug: "wearable-health-monitoring",
@@ -64,7 +64,7 @@ export const solutions: Solution[] = [
     ],
     industries: ["healthcare"],
     services: ["wearables", "embedded", "edge-ai", "software", "cloud", "certification"],
-    image: "/images/lab/embedded-desk.webp",
+    image: "/images/lab/microscope-rework.webp",
   },
   {
     slug: "kiosk-platform",

@@ -38,7 +38,7 @@ const divisions = [
     desc: "The lab designs schematics and PCBs, writes embedded firmware, builds enclosures, kiosks and robotics, and brings connected devices from the ESD bench to production, with certification readiness along the way.",
     groups: ["Hardware"] as const,
     disciplines: ["Hardware"],
-    images: ["/images/lab/bench-2.webp", "/images/lab/pcb-probe.webp"],
+    images: ["/images/lab/engineer-at-bench.webp", "/images/lab/pcb-bench-scope.webp"],
     dark: true,
   },
 ];

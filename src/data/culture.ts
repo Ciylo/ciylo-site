@@ -26,20 +26,20 @@ export const moments: Moment[] = [
 ];
 
 export const studio = [
-  { src: o("studio"), caption: "The new Ciylo studio, Lahore", wide: true },
+  { src: o("dev-floor"), caption: "The dev floor, Lahore studio", wide: true },
   { src: o("glass-room"), caption: "Glass pods for deep work" },
   { src: o("meeting"), caption: "Where kickoffs happen" },
   { src: o("ideas-wall"), caption: "Ideas without limits" },
   { src: o("beanbag"), caption: "Work from wherever thinking is easiest" },
-  { src: o("corridor"), caption: "Opening week, balloons included", wide: true },
+  { src: o("team-lounge"), caption: "The game lounge, for breaks between builds", wide: true },
 ];
 
 /** Lab grid: one photo per person (columns take items 0,2,4 and 1,3). */
 export const labShots = [
   { src: o("hassan-desk"), caption: "Embedded workstation" },
   { src: lab("embedded-desk"), caption: "Firmware meets hardware" },
-  { src: lab("pcb-probe"), caption: "Probing a fresh board" },
-  { src: lab("soldering"), caption: "PCB rework on the ESD bench" },
+  { src: lab("pcb-bench-scope"), caption: "Probing a fresh board" },
+  { src: lab("microscope-soldering"), caption: "Soldering under the microscope" },
   { src: o("kaif-desk"), caption: "Simulation and layout" },
 ];
 
