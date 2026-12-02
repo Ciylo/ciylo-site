@@ -52,6 +52,12 @@ Also useful:
   6. _(Optional)_ **Spam protection:** a hidden honeypot field and rate limiting need nothing from you. For stronger protection, create a free Cloudflare Turnstile widget for ciylo.com and send the site key. The secret key goes in Vercel as `TURNSTILE_SECRET_KEY`.
 
   Once 1–4 are done, we'll switch the forms to send on the server, show a "sent" confirmation, and keep the mailto link as a fallback if sending fails.
+- [ ] **Review every contact option** (after the email setup is live): go through each way to reach Ciylo on the site and decide what stays, what changes and where each one sends. That covers:
+  - the contact form on the home page and /contact
+  - the email links on /contact, the home page, the footer, /careers, /privacy and /terms, plus the leadership cards on /about
+  - the phone number and the WhatsApp button
+  - the "Book a visit" button and the Google Map on /about
+- [ ] **Cookie tracking** (later): pick the tracking tools (e.g. GA4, Meta Pixel, LinkedIn Insight). We'll then add a cookie consent banner that loads trackers only after the visitor accepts, and update /privacy with a cookie section. Decide together with Analytics below.
 - [ ] **Domain switch**: when ready to replace theciylo.com, give access to the domain's DNS (or the current Vercel project) so we can move it.
 - [ ] **Analytics**: say whether you want Vercel Web Analytics, GA4 or neither. The privacy page needs updating if analytics are added.
 - [ ] **Email to show publicly**: confirm whether a general inbox (for example hello@ciylo.com) should replace noraiz@ciylo.com on the site.
