@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local assets copied from the Windows laptop (not for git)
+/Ciylo Branding/
+/Website video 1.2.mp4
+/ciylo.com-audit/
+/vids/
