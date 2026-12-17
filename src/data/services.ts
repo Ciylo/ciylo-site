@@ -1,3 +1,5 @@
+import hardwareCases from "./hardware.json";
+
 export type ServiceGroup = "Hardware" | "Software" | "Consulting" | "Advisory";
 
 export type Service = {
@@ -432,6 +434,13 @@ export const services: Service[] = [
     work: [],
   },
 ];
+
+// Hardware case studies (generated from port/ briefs) link themselves to the services they used
+for (const h of hardwareCases as { slug: string; services: string[] }[])
+  for (const id of h.services) {
+    const svc = services.find((x) => x.id === id);
+    if (svc && !svc.work.includes(h.slug)) svc.work.push(h.slug);
+  }
 
 /** The MVP pipeline shown with the Product Development offer. */
 export const mvpPipeline = [

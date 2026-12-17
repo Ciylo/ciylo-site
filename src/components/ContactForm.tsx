@@ -59,6 +59,8 @@ function FormInner({ defaults }: { defaults: Defaults }) {
       `Email: ${f.get("email")}`,
       `Phone: ${parsed.formatInternational()} (${selected.name})`,
       f.get("company") ? `Company: ${f.get("company")}` : null,
+      f.get("stage") ? `Project stage: ${f.get("stage")}` : null,
+      f.get("nda") ? "NDA: please send your mutual NDA before we share details" : null,
       "",
       String(f.get("message") ?? ""),
     ]
@@ -75,7 +77,7 @@ function FormInner({ defaults }: { defaults: Defaults }) {
     <form
       onSubmit={onSubmit}
       aria-label="Contact Ciylo"
-      className="relative flex flex-col gap-5 rounded-[28px] bg-white p-6 shadow-teal sm:p-8"
+      className="relative flex flex-col gap-5 rounded-[28px] bg-white p-6 shadow-pop sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
@@ -200,6 +202,26 @@ function FormInner({ defaults }: { defaults: Defaults }) {
           }
         />
       </label>
+
+      {inquiry !== "careers" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Project stage
+            <select name="stage" defaultValue="" className={input}>
+              <option value="">Select a stage</option>
+              <option>Idea or napkin sketch</option>
+              <option>Proof of concept / dev kit</option>
+              <option>Working prototype, needs redesign</option>
+              <option>Pre-production (EVT / DVT)</option>
+              <option>In production, needs improvement</option>
+            </select>
+          </label>
+          <label className="flex items-center gap-3 self-end rounded-xl border border-ink-200 bg-white px-3.5 py-3 text-[14px] font-medium">
+            <input type="checkbox" name="nda" className="size-4 accent-ink-900" />
+            Send me an NDA before I share details
+          </label>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-4">
         <button

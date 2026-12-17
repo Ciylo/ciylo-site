@@ -1,13 +1,17 @@
-import { work } from "@/data/work";
+import { work, getWork } from "@/data/work";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { TextLink } from "@/components/ui/Button";
 
 export function SelectedWork() {
-  const featured = work.filter((c) => c.featured);
-  const [lead, ...side] = featured;
-  const more = work.filter((c) => !c.featured).slice(0, 3);
+  // Hardware and software side by side: lead + two beside it + three below
+  const pick = ["ultra-slim-health-band", "callcom", "smart-hotel-room-automation", "rfid-pallet-tracker", "fireside-pharmacy", "lorawan-fire-risk-monitoring"]
+    .map(getWork)
+    .filter((c) => c !== undefined);
+  const [lead, ...rest] = pick;
+  const side = rest.slice(0, 2);
+  const more = rest.slice(2, 5);
 
   return (
     <section id="work" className="bg-white py-24">
@@ -16,8 +20,8 @@ export function SelectedWork() {
           <div className="flex flex-col gap-3">
             <p className="kicker text-teal-700">Selected work</p>
             <SplitHeading
-              text="Products in the hands of real users."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              text="Devices and platforms in real use."
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
           <TextLink href="/work">All {work.length} case studies</TextLink>

@@ -34,13 +34,6 @@ export function WorkCard({
             dark ? "bg-ink-850" : "bg-ink-100",
           )}
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 opacity-70 transition-opacity duration-700 group-hover:opacity-100"
-            style={{
-              background: `radial-gradient(70% 60% at 50% 60%, ${c.accent}${dark ? "40" : "26"}, transparent 70%)`,
-            }}
-          />
           <ViewTransition name={`cover-${c.slug}`} share="morph" default="none">
           <Img
             src={c.cover}
@@ -53,13 +46,16 @@ export function WorkCard({
             className={cn(
               "absolute inset-0 h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]",
               c.coverFit === "cover"
-                ? "object-cover object-top"
+                ? c.kind === "hardware" ? "object-cover" : "object-cover object-top"
                 : "object-contain p-4",
             )}
           />
           </ViewTransition>
-          <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 font-semibold text-[11px] text-ink-900 backdrop-blur">
-            {c.industry}
+          <span className="absolute top-4 left-4 flex gap-1.5">
+            <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-ink-900 backdrop-blur">{c.industry}</span>
+            <span className="rounded-full bg-ink-900/80 px-2.5 py-1 font-mono text-[10px] tracking-wide text-white uppercase backdrop-blur">
+              {c.kind === "hardware" ? "Hardware" : "Software"}
+            </span>
           </span>
           <span
             aria-hidden
@@ -77,7 +73,7 @@ export function WorkCard({
           <p className="kicker text-teal-700">{c.platforms.join(" · ")}</p>
           <h3
             className={cn(
-              "font-extrabold tracking-[-0.02em]",
+              "font-semibold tracking-[-0.015em]",
               size === "lg" ? "text-[26px]" : "text-[21px]",
             )}
           >
@@ -87,6 +83,12 @@ export function WorkCard({
           <p className="text-[15px] leading-relaxed text-ink-600">
             {c.summary}
           </p>
+          {c.highlights?.[0] && (
+            <p className="mt-auto flex items-baseline gap-2 border-t border-ink-150 pt-3 text-[13px] text-ink-500">
+              <strong className="font-mono text-[15px] font-medium text-ink-900">{c.highlights[0].value}</strong>
+              <span className="line-clamp-1">{c.highlights[0].label}</span>
+            </p>
+          )}
         </div>
       </Link>
     </Tilt>

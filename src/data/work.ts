@@ -1,8 +1,11 @@
 /**
- * Case studies. Copy is taken from Ciylo's Figma case-study decks and the
- * previous site. Do not add metrics that the client has not confirmed.
+ * Case studies. Software copy is taken from Ciylo's Figma case-study decks and the
+ * previous site. Hardware case studies come from src/data/hardware.ts.
  * Images live in /public/images/work/<slug>/ (cover.webp + 01..NN.webp).
  */
+import type { HardwareDetail } from "./hardware";
+import { hardwareWork } from "./hardware";
+
 export type Industry =
   | "Healthcare"
   | "Pharmacy"
@@ -11,7 +14,15 @@ export type Industry =
   | "Field Service"
   | "AI & Automation"
   | "Sales & Communication"
-  | "Marketplaces";
+  | "Marketplaces"
+  | "Safety & Security"
+  | "Smart Home & Hospitality"
+  | "Wearables & Health"
+  | "Energy & Power"
+  | "Automation & Robotics"
+  | "Logistics & RFID"
+  | "Consumer Electronics"
+  | "Industrial & Outdoor";
 
 export type CaseStudy = {
   slug: string;
@@ -37,11 +48,14 @@ export type CaseStudy = {
   stage: "dark" | "light";
   logo?: string;
   featured?: boolean;
+  /** Software platform or physical product (hardware case studies carry `hw`) */
+  kind?: "software" | "hardware";
+  hw?: HardwareDetail;
 };
 
 const w = (slug: string, file: string) => `/images/work/${slug}/${file}.webp`;
 
-export const work: CaseStudy[] = [
+const software: CaseStudy[] = [
   {
     slug: "callcom",
     name: "Callcom",
@@ -422,6 +436,23 @@ export const work: CaseStudy[] = [
     stage: "light",
   },
 ];
+
+/**
+ * All case studies. Hardware and software alternate so the grid reads as one
+ * engineering company, not two lists glued together.
+ */
+const sw = software.map((c) => ({ ...c, kind: "software" as const }));
+export const work: CaseStudy[] = (() => {
+  const out: CaseStudy[] = [];
+  const hw = [...hardwareWork];
+  const s2 = [...sw];
+  while (hw.length || s2.length) {
+    if (hw.length) out.push(hw.shift()!);
+    if (hw.length) out.push(hw.shift()!);
+    if (s2.length) out.push(s2.shift()!);
+  }
+  return out;
+})();
 
 export const getWork = (slug: string) => work.find((c) => c.slug === slug);
 export const industries = Array.from(new Set(work.map((c) => c.industry)));
