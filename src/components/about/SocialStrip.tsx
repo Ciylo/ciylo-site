@@ -18,7 +18,7 @@ export function SocialStrip() {
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full items-start gap-4 rounded-[20px] border border-ink-150 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-[0_20px_40px_-25px_rgb(0_90_75/0.4)]"
+            className="group flex h-full items-start gap-4 rounded-[20px] border border-ink-150 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-[0_20px_40px_-25px_rgb(17_16_19/0.3)]"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-900 text-white transition-colors group-hover:bg-teal-500 group-hover:text-ink-900">
               <SocialIcon name={s.label} className="size-[18px]" />

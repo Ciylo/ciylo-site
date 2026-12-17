@@ -12,7 +12,7 @@ export function Industries() {
           <p className="kicker text-teal-700">Industries we power</p>
           <SplitHeading
             text="Deep domain knowledge, wherever you operate."
-            className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+            className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
           />
           <p className="text-base leading-relaxed text-ink-500">
             From healthcare to manufacturing, agriculture to telecom, we bring technical depth and industry knowledge to every

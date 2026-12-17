@@ -117,14 +117,6 @@ export function Globe({ className }: { className?: string }) {
       const R = S * 0.4;
       ctx.clearRect(0, 0, S, S);
 
-      // Atmosphere
-      const glow = ctx.createRadialGradient(c, c, R * 0.9, c, c, R * 1.25);
-      glow.addColorStop(0, "rgba(0,201,167,0.16)");
-      glow.addColorStop(1, "rgba(0,201,167,0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(c, c, R * 1.25, 0, Math.PI * 2);
-      ctx.fill();
       // Sphere body
       const body = ctx.createRadialGradient(
         c - R * 0.35,

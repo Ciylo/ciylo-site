@@ -19,7 +19,7 @@ export function CiylotronsTeaser() {
             text="Meet the Ciylotrons: engineers who don't stay in their lane."
             accent={["Ciylotrons"]}
             accentClassName="text-teal-700"
-            className="max-w-[720px] text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+            className="max-w-[720px] text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
           />
         </div>
         <Reveal className="flex flex-col gap-5">

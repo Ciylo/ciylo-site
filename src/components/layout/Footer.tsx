@@ -37,6 +37,7 @@ const columns = [
     title: "Explore",
     links: [
       { label: "Case Studies", href: "/work" },
+      { label: "Client Reviews", href: "/reviews" },
       { label: "Careers", href: "/careers" },
       { label: "Life at Ciylo", href: "/careers#life" },
       { label: "Contact", href: "/contact" },

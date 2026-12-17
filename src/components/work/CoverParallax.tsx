@@ -32,13 +32,6 @@ export function CoverParallax({ c }: { c: CaseStudy }) {
           dark ? "bg-ink-850" : "bg-ink-75",
         )}
       >
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background: `radial-gradient(60% 60% at 50% 55%, ${c.accent}${dark ? "55" : "33"}, transparent 70%)`,
-          }}
-        />
         <motion.div style={{ y }} className="absolute inset-0">
           <ViewTransition name={`cover-${c.slug}`} share="morph" default="none">
             <Img
@@ -50,7 +43,7 @@ export function CoverParallax({ c }: { c: CaseStudy }) {
               className={cn(
                 "h-full w-full",
                 c.coverFit === "cover"
-                  ? "object-cover object-top"
+                  ? c.kind === "hardware" ? "object-cover" : "object-cover object-top"
                   : "object-contain p-6 sm:p-10",
               )}
             />

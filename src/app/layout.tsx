@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -11,9 +11,18 @@ import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
 
-const sans = Mona_Sans({
+// Neo-grotesk sans (Univers / Graphik family, as on teenage.engineering and particle.io)
+// plus a mono for spec labels, the sans + mono pairing those sites use
+const sans = Archivo({
   variable: "--font-sans-face",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -60,7 +69,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="bg-ink-900">
         <a
           href="#main"

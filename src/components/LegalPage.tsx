@@ -7,7 +7,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
       <section className="bg-ink-900 pt-40 pb-16 text-white">
         <div className="wrap flex flex-col gap-3">
           <p className="kicker text-teal-500">Legal</p>
-          <h1 className="text-[clamp(36px,5vw,56px)] font-extrabold tracking-[-0.035em]">{title}</h1>
+          <h1 className="text-[clamp(36px,5vw,56px)] font-semibold tracking-[-0.02em]">{title}</h1>
           <p className="text-sm text-ink-300">Last updated: {updated}</p>
         </div>
       </section>

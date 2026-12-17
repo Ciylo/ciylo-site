@@ -48,7 +48,7 @@ export default function AboutPage() {
             <p className="kicker text-teal-700">Our story</p>
             <SplitHeading
               text="Seven years of turning ambitious ideas into products."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <Reveal className="flex flex-col gap-4 text-base leading-relaxed text-ink-600">
               <p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             <RevealGroup className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
               {site.stats.map((s) => (
                 <RevealItem key={s.label} className="rounded-[18px] bg-ink-50 p-4">
-                  <CountUp to={s.value} suffix={s.suffix} className="block text-[30px] font-extrabold tracking-[-0.02em] text-teal-700" />
+                  <CountUp to={s.value} suffix={s.suffix} className="block text-[30px] font-semibold tracking-[-0.02em] text-teal-700" />
                   <span className="text-[13px] text-ink-500">{s.label}</span>
                 </RevealItem>
               ))}
@@ -99,7 +99,7 @@ export default function AboutPage() {
             <p className="kicker text-teal-700">Leading the CiyloCore</p>
             <SplitHeading
               text="Fortune 10 discipline, startup speed."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <p className="text-base leading-relaxed text-ink-500">
               Our leadership pairs deep engineering and healthcare execution with enterprise product strategy, so every
@@ -118,7 +118,6 @@ export default function AboutPage() {
 
       {/* What makes a Ciylotron */}
       <section className="relative isolate overflow-hidden bg-ink-900 py-24 text-white">
-        <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-70" />
         <div className="wrap flex flex-col gap-10">
           <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end">
             <div className="flex flex-col gap-3">
@@ -126,7 +125,7 @@ export default function AboutPage() {
               <SplitHeading
                 text="Not just an engineer. A builder, a leader, a difference-maker."
                 accent={["difference-maker."]}
-                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
               />
             </div>
             <Reveal>
@@ -150,7 +149,7 @@ export default function AboutPage() {
                 text="Meet the Ciylotrons."
                 accent={["Ciylotrons."]}
                 accentClassName="text-teal-700"
-                className="text-[clamp(34px,4.6vw,54px)] leading-[1.04] font-extrabold tracking-[-0.035em]"
+                className="text-[clamp(34px,4.6vw,54px)] leading-[1.04] font-semibold tracking-[-0.02em]"
               />
               <p className="text-base leading-relaxed text-ink-500">
                 Hardware, software, AI, design and growth: meet {ciylotrons.length} of our {site.teamSize} Ciylotrons. A ★ marks a Performer or Employee of the Month.
@@ -171,7 +170,7 @@ export default function AboutPage() {
             <p className="kicker text-teal-800">Recognition & rituals</p>
             <SplitHeading
               text="Great work gets seen here."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <RevealGroup className="flex flex-col gap-4">
               {recognitions.map((r) => (
@@ -206,7 +205,7 @@ export default function AboutPage() {
               <p className="kicker text-teal-500">Life at Ciylo</p>
               <SplitHeading
                 text="Beyond work. Beyond ordinary."
-                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
               />
               <p className="text-base leading-relaxed text-ink-200">
                 Fun days, cricket rivalries, birthday cakes and an annual tour to the mountains. We work hard, and we make
@@ -226,7 +225,7 @@ export default function AboutPage() {
               <p className="kicker text-teal-700">The studio</p>
               <SplitHeading
                 text="New studio. New ideas."
-                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
               <p className="text-base leading-relaxed text-ink-500">
                 Our Lahore studio puts the electronics bench, the dev floor and the meeting pods under one roof, so a firmware
@@ -270,7 +269,7 @@ export default function AboutPage() {
             <p className="kicker text-teal-700">Follow the CiyloCore</p>
             <SplitHeading
               text="See what we're up to."
-              className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
           </div>
           <SocialStrip />

@@ -40,10 +40,6 @@ export default function IndustriesPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-ink-850">
                     {i.diagram ? (
                       <div className="absolute inset-0 px-6 pt-5 pb-14">
-                        <div
-                          aria-hidden
-                          className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_40%,#000_30%,transparent_80%)]"
-                        />
                         <DiagramThumb
                           diagram={diagrams[i.diagram]}
                           className="relative transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
@@ -58,7 +54,7 @@ export default function IndustriesPage() {
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 to-transparent" />
-                    <span className="absolute bottom-4 left-5 text-2xl font-extrabold tracking-[-0.02em] text-white">
+                    <span className="absolute bottom-4 left-5 text-2xl font-semibold tracking-[-0.02em] text-white">
                       {i.name}
                     </span>
                     {i.work.length > 0 && (

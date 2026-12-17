@@ -51,7 +51,7 @@ export function RolesBoard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex flex-col gap-4 rounded-[22px] border border-ink-150 bg-white p-6 transition-[border-color,box-shadow] hover:border-teal-500 hover:shadow-[0_24px_50px_-30px_rgb(0_90_75/0.45)]"
+              className="group flex flex-col gap-4 rounded-[22px] border border-ink-150 bg-white p-6 transition-[border-color,box-shadow] hover:border-teal-500 hover:shadow-[0_24px_50px_-30px_rgb(17_16_19/0.3)]"
             >
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full bg-ink-900 px-2.5 py-1 font-semibold text-[11px] text-teal-400">{r.team}</span>

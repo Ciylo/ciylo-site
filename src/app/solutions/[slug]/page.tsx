@@ -107,7 +107,7 @@ export default async function SolutionPage({
             <p className="kicker text-teal-700">What&apos;s included</p>
             <SplitHeading
               text="Four layers, one accountable team."
-              className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
           <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -146,7 +146,7 @@ export default async function SolutionPage({
             <p className="kicker text-teal-700">Deployment timeline</p>
             <SplitHeading
               text="From first conversation to a fleet in the field."
-              className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
           <RevealGroup className="relative grid gap-4 lg:grid-cols-4">
@@ -181,7 +181,7 @@ export default async function SolutionPage({
         <div className="wrap flex flex-col gap-8">
           <SplitHeading
             text="Services behind it"
-            className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+            className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
           />
           <ServiceCards
             ids={s.services}
@@ -209,7 +209,7 @@ export default async function SolutionPage({
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-ink-900 p-8 text-white sm:p-10">
             <div className="flex flex-col gap-2">
-              <p className="text-[clamp(24px,3vw,30px)] font-extrabold tracking-[-0.02em]">
+              <p className="text-[clamp(24px,3vw,30px)] font-semibold tracking-[-0.02em]">
                 Ready to deploy {s.name.toLowerCase()}?
               </p>
               <p className="text-base text-ink-200">

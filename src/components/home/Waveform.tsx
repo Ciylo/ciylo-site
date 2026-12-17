@@ -49,15 +49,6 @@ export function Waveform({ kind, delay = 0 }: { kind: WaveKind; delay?: number }
         animate={{ x: ["0%", `-${100 / 3}%`] }}
         transition={{ duration: kind === "growth" ? 9 : 5, ease: "linear", repeat: Infinity }}
       >
-        <defs>
-          <filter id={`glow-${kind}`} x="-20%" y="-50%" width="140%" height="200%">
-            <feGaussianBlur stdDeviation="2.2" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
         <motion.path
           d={d}
           fill="none"
@@ -66,7 +57,6 @@ export function Waveform({ kind, delay = 0 }: { kind: WaveKind; delay?: number }
           vectorEffect="non-scaling-stroke"
           strokeLinejoin="round"
           strokeLinecap="round"
-          filter={`url(#glow-${kind})`}
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}

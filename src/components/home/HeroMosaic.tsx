@@ -121,11 +121,7 @@ export function HeroMosaic() {
               sizes="100vw"
               quality={60}
               loading="lazy"
-              className={cn(
-                "object-cover",
-                // Only the visible and outgoing frames animate; hidden layers stay idle
-                !reduce && (i === index || i === (index - 1 + list.length) % list.length) && (i % 2 === 0 ? "animate-kenburns" : "animate-kenburns-rev"),
-              )}
+              className="object-cover"
               style={{ objectPosition: f.pos }}
             />
           )}

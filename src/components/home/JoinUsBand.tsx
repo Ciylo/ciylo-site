@@ -12,7 +12,7 @@ export function JoinUsBand() {
           <div className="group relative isolate grid overflow-hidden rounded-[28px] bg-ink-900 text-white md:grid-cols-[7fr_5fr]">
             <div className="flex flex-col gap-4 p-8 sm:p-10">
               <p className="kicker text-teal-500">Join us</p>
-              <p className="text-[clamp(26px,3.2vw,38px)] leading-[1.1] font-extrabold tracking-[-0.03em]">
+              <p className="text-[clamp(26px,3.2vw,38px)] leading-[1.1] font-semibold tracking-[-0.02em]">
                 Become one of {site.teamSize} Ciylotrons building what&apos;s next.
               </p>
               <p className="max-w-[520px] text-[15px] leading-relaxed text-ink-200">

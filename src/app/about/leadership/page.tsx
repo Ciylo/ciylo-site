@@ -42,7 +42,7 @@ export default function LeadershipPage() {
               <p className="kicker text-teal-700">How we lead</p>
               <SplitHeading
                 text="Leaders from every seat."
-                className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(28px,3.6vw,42px)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
               <p className="text-base leading-relaxed text-ink-500">
                 Leadership at Ciylo isn&apos;t a title. These are the qualities we look for, and grow, in every Ciylotron.

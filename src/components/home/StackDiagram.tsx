@@ -12,7 +12,7 @@ export function StackDiagram() {
           <p className="kicker text-teal-700">The CiyloCore</p>
           <SplitHeading
             text="Every layer of your product, under one roof."
-            className="text-[clamp(30px,4vw,48px)] leading-[1.06] font-extrabold tracking-[-0.035em]"
+            className="text-[clamp(30px,4vw,48px)] leading-[1.06] font-semibold tracking-[-0.02em]"
           />
           <p className="text-[17px] leading-relaxed text-ink-500">
             Most products need three or four vendors. Ciylotrons design, build and connect every layer themselves, so nothing gets

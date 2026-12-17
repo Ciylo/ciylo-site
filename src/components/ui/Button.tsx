@@ -7,17 +7,17 @@ type Variant = "primary" | "dark" | "ghost-dark" | "outline" | "light";
 
 const styles: Record<Variant, string> = {
   primary:
-    "btn-shine overflow-hidden bg-teal-500 text-ink-900 hover:bg-teal-400 font-bold shadow-[0_10px_30px_-10px_rgb(0_201_167/0.6)] hover:shadow-[0_14px_40px_-10px_rgb(0_201_167/0.8)]",
-  dark: "bg-ink-900 text-white hover:bg-ink-750 font-semibold",
-  "ghost-dark": "bg-ink-750 text-white hover:bg-ink-700 font-semibold",
+    "bg-teal-500 text-ink-900 hover:bg-teal-400 font-medium",
+  dark: "bg-ink-900 text-white hover:bg-ink-750 font-medium",
+  "ghost-dark": "bg-ink-750 text-white hover:bg-ink-700 font-medium",
   outline:
-    "bg-white text-ink-900 border border-ink-200 hover:border-ink-900 font-semibold",
-  light: "bg-white text-ink-900 hover:bg-teal-50 font-semibold",
+    "bg-white text-ink-900 border border-ink-200 hover:border-ink-900 font-medium",
+  light: "bg-white text-ink-900 hover:bg-ink-100 font-medium",
 };
 
 /** Flood variant: the button keeps its base colour; the growing dot repaints it */
 const floodStyles: Partial<Record<Variant, string>> = {
-  primary: "isolate overflow-hidden !bg-teal-500 [&::after]:hidden hover:text-white focus-visible:text-white delay-75",
+  primary: "isolate overflow-hidden !bg-teal-500 hover:text-white focus-visible:text-white delay-75",
   "ghost-dark": "isolate overflow-hidden !bg-ink-750 hover:text-ink-900 focus-visible:text-ink-900 delay-75",
   dark: "isolate overflow-hidden !bg-ink-900 hover:text-ink-900 focus-visible:text-ink-900 delay-75",
 };
@@ -55,7 +55,7 @@ export function Button({
     <Link
       {...rest}
       className={cn(
-        "group relative inline-flex items-center justify-center gap-2.5 rounded-full transition-[color,background-color,border-color,box-shadow] duration-300",
+        "group relative inline-flex items-center justify-center gap-2.5 rounded-full transition-[color,background-color,border-color] duration-200",
         size === "lg" ? "px-7 py-4 text-base" : "px-5 py-3 text-[15px]",
         styles[variant],
         flood && floodStyles[variant],
@@ -72,7 +72,7 @@ export function Button({
           />
           <span
             className={cn(
-              "absolute inset-0 animate-pulse-dot rounded-full transition-colors duration-300",
+              "absolute inset-0 rounded-full transition-colors duration-300",
               floodDot[variant],
               floodDotHover[variant],
             )}
@@ -81,7 +81,7 @@ export function Button({
       )}
       {dot && (
         <span
-          className="size-2 animate-pulse-dot rounded-full bg-teal-500"
+          className="size-2 rounded-full bg-teal-500"
           aria-hidden
         />
       )}

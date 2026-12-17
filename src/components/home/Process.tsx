@@ -21,14 +21,13 @@ function Step({ i, progress, title, desc }: { i: number; progress: MotionValue<n
   const active = useTransform(progress, [Math.max(0, at - 0.12), at], [0, 1]);
   const bg = useTransform(active, [0, 1], ["#ffffff", "#111013"]);
   const border = useTransform(active, [0, 1], ["#c9c9d1", "#111013"]);
-  const scale = useTransform(active, [0, 0.6, 1], [1, 1.15, 1]);
   const textOpacity = useTransform(active, [0, 1], [0.45, 1]);
   const last = i === steps.length - 1;
 
   return (
     <li className="relative flex gap-5 lg:flex-col lg:gap-4">
       <motion.span
-        style={{ backgroundColor: last ? undefined : bg, borderColor: border, scale }}
+        style={{ backgroundColor: last ? undefined : bg, borderColor: border }}
         className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border-2 font-semibold tabular-nums text-[13px] ${
           last ? "bg-teal-500 text-ink-900" : "text-teal-500"
         }`}
@@ -58,7 +57,7 @@ export function Process() {
           <p className="kicker text-teal-700">How a build moves</p>
           <SplitHeading
             text="Six stages. One team. Zero hand-offs."
-            className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+            className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
           />
           <p className="text-base leading-relaxed text-ink-500">
             Hardware and software Ciylotrons move through the same six stages together, so nothing waits on a hand-off.
@@ -87,10 +86,9 @@ export function Process() {
         </div>
 
         <Reveal>
-          <div className="grid-bg relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-ink-900 p-8 text-white sm:p-10">
-            <div aria-hidden className="absolute -top-24 -right-16 size-72 rounded-full bg-teal-500/20 blur-3xl" />
+          <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-ink-900 p-8 text-white sm:p-10">
             <div className="relative flex max-w-[620px] flex-col gap-2">
-              <p className="text-[clamp(22px,2.6vw,28px)] font-extrabold tracking-[-0.02em]">Sensor to cloud, in a single contract.</p>
+              <p className="text-[clamp(22px,2.6vw,28px)] font-semibold tracking-[-0.02em]">Sensor to cloud, in a single contract.</p>
               <p className="text-[15px] text-ink-200">
                 Prototype to production with the same Ciylotrons, one roadmap and one point of contact.
               </p>

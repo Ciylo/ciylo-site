@@ -1,10 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
 import { Img } from "@/components/ui/Img";
 import { moments, type Moment } from "@/data/culture";
-import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
 
 function Tile({ m }: { m: Moment }) {
@@ -28,29 +25,22 @@ function Tile({ m }: { m: Moment }) {
   );
 }
 
-/** Three-column masonry of culture moments; columns drift at different speeds. */
+/** Three-column masonry of culture moments. */
 export function Moments({ limit }: { limit?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotionSafe();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const a = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, -60]);
-  const b = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-30, 50]);
-  const c = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -40]);
   const items = limit ? moments.slice(0, limit) : moments;
   const cols = [0, 1, 2].map((k) => items.filter((_, i) => i % 3 === k));
 
   return (
-    <div ref={ref} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cols.map((col, k) => (
-        <motion.div
+        <div
           key={k}
-          style={{ y: [a, b, c][k] }}
           className={cn("flex flex-col gap-4", k === 2 && "sm:hidden lg:flex")}
         >
           {col.map((m) => (
             <Tile key={m.src} m={m} />
           ))}
-        </motion.div>
+        </div>
       ))}
     </div>
   );

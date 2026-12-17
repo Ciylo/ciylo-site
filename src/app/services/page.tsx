@@ -33,7 +33,7 @@ export default function ServicesPage() {
           <div className="grid min-w-[300px] grid-cols-2 gap-2.5">
             {site.stats.map((s) => (
               <div key={s.label} className="rounded-[18px] border border-ink-700 bg-ink-800 p-[18px]">
-                <CountUp to={s.value} suffix={s.suffix} className="block text-[28px] font-extrabold text-teal-500" />
+                <CountUp to={s.value} suffix={s.suffix} className="block text-[28px] font-semibold text-teal-500" />
                 <span className="text-[13px] text-ink-200">{s.label}</span>
               </div>
             ))}
@@ -43,7 +43,6 @@ export default function ServicesPage() {
 
       {/* MVP pipeline: complete ownership band */}
       <section className="relative overflow-hidden bg-teal-500 py-20 text-ink-900">
-        <div aria-hidden className="grid-bg-light absolute inset-0 opacity-60" />
         <div className="wrap relative flex flex-col gap-10">
           <div className="grid gap-6 lg:grid-cols-[6fr_5fr] lg:items-end">
             <div className="flex flex-col gap-3">
@@ -51,7 +50,7 @@ export default function ServicesPage() {
               <SplitHeading
                 text="Complete ownership, from UI/UX to cloud to the circuit board."
                 accentClassName=""
-                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
               />
             </div>
             <Reveal>
@@ -63,15 +62,13 @@ export default function ServicesPage() {
             </Reveal>
           </div>
           <div className="relative">
-          {/* Pipeline track with a travelling pulse (lg+) */}
-          <div aria-hidden className="pointer-events-none absolute top-[30px] right-[8%] left-[8%] z-10 hidden h-0.5 overflow-hidden rounded-full bg-ink-900/25 lg:block">
-            <span className="pipeline-pulse absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-white to-transparent" />
-          </div>
+          {/* Pipeline track (lg+) */}
+          <div aria-hidden className="pointer-events-none absolute top-[30px] right-[8%] left-[8%] z-10 hidden h-0.5 overflow-hidden rounded-full bg-ink-900/25 lg:block" />
           <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             {mvpPipeline.map((p, i) => (
               <RevealItem
                 key={p.step}
-                className="group relative flex flex-col gap-3 rounded-[20px] bg-ink-900 p-5 text-white transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgb(0_61_51/0.7)]"
+                className="group relative flex flex-col gap-3 rounded-[20px] bg-ink-900 p-5 text-white transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgb(17_16_19/0.3)]"
               >
                 <span className="flex items-center justify-between font-semibold text-xs text-teal-400">
                   <span className="relative z-20 grid size-7 place-items-center rounded-full bg-teal-500 font-semibold tabular-nums text-[11px] text-ink-900 ring-4 ring-ink-900 transition-transform duration-300 group-hover:scale-110">
@@ -104,7 +101,7 @@ export default function ServicesPage() {
               <p className="kicker text-teal-700">Advisory</p>
               <SplitHeading
                 text="Clear answers before big decisions."
-                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
             </div>
             <p className="text-base leading-relaxed text-ink-600">
@@ -122,7 +119,7 @@ export default function ServicesPage() {
             <p className="kicker text-teal-700">All services</p>
             <SplitHeading
               text={`${services.length} disciplines, one roadmap.`}
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <p className="text-base leading-relaxed text-ink-500">
               Open any service to see what&apos;s included and the case studies where we&apos;ve done it.
@@ -137,7 +134,7 @@ export default function ServicesPage() {
           <div className="flex max-w-[640px] flex-col gap-3">
             <SplitHeading
               text="Three ways to work with us"
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <p className="text-base text-ink-500">
               Start small and move up as the product grows. The same Ciylotrons stay with you.
@@ -202,9 +199,8 @@ export default function ServicesPage() {
         <div className="wrap">
           <Reveal>
             <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-ink-900 p-8 text-white sm:p-10">
-              <div aria-hidden className="absolute -bottom-24 -left-10 size-72 rounded-full bg-teal-500/25 blur-3xl" />
               <div className="relative flex flex-col gap-2">
-                <p className="text-[clamp(24px,3vw,30px)] font-extrabold tracking-[-0.02em]">Not sure which layer you need?</p>
+                <p className="text-[clamp(24px,3vw,30px)] font-semibold tracking-[-0.02em]">Not sure which layer you need?</p>
                 <p className="text-base text-ink-200">Book a short call and we&apos;ll map your idea from sensor to screen.</p>
               </div>
               <Button href="/contact" arrow className="relative">

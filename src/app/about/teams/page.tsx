@@ -39,7 +39,7 @@ export default function TeamsPage() {
           {disciplines.map((d) => (
             <RevealItem key={d} className="rounded-[20px] bg-ink-50 p-5">
               <p className="kicker text-teal-700">{d}</p>
-              <p className="mt-2 text-3xl font-extrabold tracking-[-0.02em]">{ciylotrons.filter((p) => p.discipline === d).length}</p>
+              <p className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{ciylotrons.filter((p) => p.discipline === d).length}</p>
               <p className="mt-1 text-[13px] leading-snug text-ink-500">{blurbs[d]}</p>
             </RevealItem>
           ))}
@@ -56,7 +56,7 @@ export default function TeamsPage() {
       <section className="overflow-hidden bg-ink-900 py-24 text-white">
         <div className="wrap flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SplitHeading text="Off the clock" className="text-[clamp(28px,3.6vw,42px)] font-extrabold tracking-[-0.03em]" />
+            <SplitHeading text="Off the clock" className="text-[clamp(28px,3.6vw,42px)] font-semibold tracking-[-0.02em]" />
             <Button href="/careers" arrow size="md">
               Join the team
             </Button>

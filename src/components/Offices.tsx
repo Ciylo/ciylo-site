@@ -49,7 +49,7 @@ export function Offices() {
                 </span>
               )}
             </div>
-            <h3 className={cn("text-2xl font-extrabold tracking-[-0.02em]", !placeholder && "text-ink-900")}>
+            <h3 className={cn("text-2xl font-semibold tracking-[-0.02em]", !placeholder && "text-ink-900")}>
               {o.city}
               <span className="font-semibold text-ink-400">, {o.country}</span>
             </h3>

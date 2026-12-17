@@ -62,7 +62,7 @@ export default function CareersPage() {
             <p className="kicker text-teal-700">Life at Ciylo</p>
             <SplitHeading
               text="Ideas without limits."
-              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
             <Reveal className="flex flex-col gap-4 text-base leading-relaxed text-ink-600">
               <p>
@@ -84,7 +84,7 @@ export default function CareersPage() {
             <p className="kicker text-teal-700">What we look for</p>
             <SplitHeading
               text="What makes a Ciylotron."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
           <Traits />
@@ -93,13 +93,12 @@ export default function CareersPage() {
 
       {/* Growth */}
       <section id="growth" className="scroll-mt-24 relative isolate overflow-hidden bg-ink-900 py-24 text-white">
-        <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-70" />
         <div className="wrap flex flex-col gap-10">
           <div className="flex max-w-[680px] flex-col gap-3">
             <p className="kicker text-teal-500">Growth</p>
             <SplitHeading
               text="Grow faster than your job description."
-              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
           </div>
           <RevealGroup className="grid gap-px overflow-hidden rounded-[24px] border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,7 +121,7 @@ export default function CareersPage() {
               <p className="kicker text-teal-700">Open roles</p>
               <SplitHeading
                 text="Find your seat at the bench."
-                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
               <p className="text-base leading-relaxed text-ink-500">
                 Don&apos;t see your role? We always want to hear from exceptional people. Send your CV and a note about what
@@ -150,7 +149,7 @@ export default function CareersPage() {
             <p className="kicker text-teal-500">Moments that outlast the journey</p>
             <SplitHeading
               text="Work hard. Celebrate harder."
-              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,46px)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
           </div>
           <Moments limit={9} />

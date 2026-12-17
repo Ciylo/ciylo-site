@@ -43,38 +43,17 @@
   --color-ink-50: #f7f7f9; /* alt surface */
 
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-card: 22px;
   --radius-panel: 28px;
 
   --shadow-header: 0 6px 24px rgb(17 16 19 / 0.1);
   --shadow-pop: 0 24px 60px rgb(17 16 19 / 0.18);
-  --shadow-teal: 0 20px 50px rgb(0 90 75 / 0.12);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
-  --animate-scan: scan 6s var(--ease-out-expo) infinite;
-  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
-  --animate-kenburns: kenburns 22s ease-in-out infinite alternate;
-  --animate-kenburns-rev: kenburns-rev 26s ease-in-out infinite alternate;
-
-  @keyframes kenburns {
-    from {
-      transform: scale(1.02) translate3d(0, 0, 0);
-    }
-    to {
-      transform: scale(1.12) translate3d(-2%, -1.5%, 0);
-    }
-  }
-  @keyframes kenburns-rev {
-    from {
-      transform: scale(1.12) translate3d(1.5%, 1%, 0);
-    }
-    to {
-      transform: scale(1.02) translate3d(0, 0, 0);
-    }
-  }
 
   @keyframes marquee {
     from {
@@ -82,28 +61,6 @@
     }
     to {
       transform: translateX(-50%);
-    }
-  }
-  @keyframes scan {
-    0% {
-      transform: translateY(-100%);
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(100vh);
-      opacity: 0;
-    }
-  }
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgb(0 201 167 / 0.55);
-    }
-    50% {
-      box-shadow: 0 0 0 6px rgb(0 201 167 / 0);
     }
   }
 }
@@ -147,27 +104,20 @@
     }
   }
 
-  /* Eyebrow label: sans, semibold, tracked caps (Apple / NVIDIA style) */
+  /* Eyebrow label: mono, regular, tracked caps (teenage.engineering / particle.io spec labels) */
   .kicker {
-    font-family: var(--font-sans);
-    font-size: 12.5px;
-    font-weight: 650;
-    letter-spacing: 0.09em;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  /* Faint engineering grid used on dark bands */
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
+  /* Former engineering-grid backgrounds: kept as no-ops so the do-not-touch
+     work/diagram files that still use the class names render plain */
+  .grid-bg,
   .grid-bg-light {
-    background-image:
-      linear-gradient(to right, rgb(17 16 19 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(17 16 19 / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
+    background-image: none;
   }
 
   /* Client logos: uniform light monochrome on dark backgrounds */
@@ -206,10 +156,10 @@
 .reveal,
 .reveal-item {
   opacity: 0;
-  transform: translateY(var(--rv-y, 24px));
+  transform: translateY(var(--rv-y, 12px));
   transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
 }
 .reveal {
   transition-delay: var(--rv-delay, 0s);
@@ -268,98 +218,16 @@
   transition-delay: calc(var(--rv-stagger, 0.08s) * 15);
 }
 
-/* Split headings: words slide up out of a mask */
+/* Split headings: a plain fade of the whole line, no per-word slide */
 .split-word {
   display: inline-block;
-  transform: translateY(110%);
-  transition: transform 0.9s var(--ease-out-expo);
-  transition-delay: calc(var(--sp-delay, 0s) + var(--i) * 60ms);
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  transition-delay: var(--sp-delay, 0s);
 }
-[data-shown] > span > .split-word {
-  transform: none;
-}
-/* Hero (LCP) headings start partly visible so the browser can paint and count
-   them on the first frame; the mask still gives the slide-up reveal */
+[data-shown] > span > .split-word,
 .split-now .split-word {
-  animation: split-up 0.9s var(--ease-out-expo) both;
-  animation-delay: calc(var(--sp-delay, 0s) + var(--i) * 45ms);
-}
-@keyframes split-up {
-  from {
-    transform: translateY(55%);
-    opacity: 0.35;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-/* Hero pill: arrow from "Silicon" to "screen" */
-.s2s-from,
-.s2s-to {
-  transition: color 0.3s;
-}
-.s2s-from {
-  animation: s2s-from 3s ease-in-out infinite;
-}
-.s2s-to {
-  animation: s2s-to 3s ease-in-out infinite;
-}
-.s2s-arrow {
-  animation: s2s-arrow 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes s2s-from {
-  0%,
-  100% {
-    color: inherit;
-    text-shadow: none;
-  }
-  8%,
-  22% {
-    color: #57d9bf;
-    text-shadow: 0 0 10px rgb(0 201 167 / 0.85), 0 0 22px rgb(0 201 167 / 0.45);
-  }
-  40% {
-    color: inherit;
-    text-shadow: none;
-  }
-}
-@keyframes s2s-arrow {
-  0%,
-  12% {
-    transform: translateX(-6px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  58% {
-    transform: translateX(calc(2.25rem - 18px));
-    opacity: 1;
-  }
-  66%,
-  100% {
-    transform: translateX(calc(2.25rem - 14px));
-    opacity: 0;
-  }
-}
-@keyframes s2s-to {
-  0%,
-  54% {
-    color: inherit;
-    text-shadow: none;
-  }
-  62%,
-  80% {
-    color: #57d9bf;
-    text-shadow: 0 0 10px rgb(0 201 167 / 0.85), 0 0 22px rgb(0 201 167 / 0.45);
-  }
-  96%,
-  100% {
-    color: inherit;
-    text-shadow: none;
-  }
+  opacity: 1;
 }
 
 /* Hero entrance (CSS only, so the LCP text paints before JS) */
@@ -403,91 +271,6 @@
   }
 }
 
-/* Animated gradient text for hero accents */
-.text-shimmer {
-  background: linear-gradient(100deg, #00c9a7 0%, #57d9bf 30%, #a5f31e 50%, #00abbc 70%, #00c9a7 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-text 7s ease-in-out infinite alternate;
-}
-@keyframes shimmer-text {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
-}
-
-/* Primary button light sweep */
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  pointer-events: none;
-}
-.btn-shine:hover::after {
-  transition: background-position 0.9s var(--ease-out-expo);
-  background-position: -30% 0;
-}
-
-/* 3D tilt cards (components/ui/Tilt) */
-.tilt {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.6s var(--ease-out-expo);
-}
-.tilt:hover {
-  will-change: transform;
-}
-.tilt[data-tilting="true"] {
-  transition: transform 0.12s linear;
-}
-.tilt .tilt-pop {
-  transform: translateZ(36px);
-}
-.tilt-glare {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(600px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.16), transparent 45%);
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  transition: opacity 0.4s;
-  z-index: 5;
-}
-.tilt[data-tilting="true"] .tilt-glare {
-  opacity: 1;
-}
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .tilt {
-    transform: none !important;
-  }
-  .tilt-glare {
-    display: none;
-  }
-}
-
-/* Services: MVP pipeline pulse */
-.pipeline-pulse {
-  animation: pipeline-pulse 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes pipeline-pulse {
-  from {
-    left: -25%;
-  }
-  to {
-    left: 100%;
-  }
-}
-
 /* Diagram link flow (thumbnails) */
 .thumb-flow {
   animation: thumb-flow 1.6s linear infinite;
@@ -509,25 +292,15 @@
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
-::view-transition-image-pair(.morph) {
-  animation-name: vt-via-blur;
-}
 @keyframes vt-out {
   to {
     opacity: 0;
-    filter: blur(4px);
   }
 }
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(4px);
-  }
-}
-@keyframes vt-via-blur {
-  30% {
-    filter: blur(3px);
+    transform: translateY(8px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -8,12 +8,11 @@ const steps = ["A short call to understand the idea", "A written scope with opti
 export function ContactSection({ id = "contact", heading = "Tell us what you're building." }: { id?: string; heading?: string }) {
   return (
     <section id={id} className="relative overflow-hidden bg-teal-50 py-24">
-      <div aria-hidden className="grid-bg-light absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
       <div className="wrap relative grid gap-12 lg:grid-cols-[5fr_7fr]">
         <div className="flex flex-col gap-6">
           <SplitHeading
             text={heading}
-            className="text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-extrabold tracking-[-0.035em]"
+            className="text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-semibold tracking-[-0.02em]"
           />
           <p className="text-base leading-relaxed text-ink-600">
             A board, a band, an app or all three. We reply within {site.replyTime}.

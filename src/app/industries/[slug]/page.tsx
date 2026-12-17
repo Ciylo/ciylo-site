@@ -74,7 +74,7 @@ export default async function IndustryPage({
             </p>
             <SplitHeading
               text="Where we help most"
-              className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
             <RevealGroup
               role="list"
@@ -120,7 +120,7 @@ export default async function IndustryPage({
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SplitHeading
               text="Relevant services"
-              className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
             <Link
               href="/services"
@@ -141,7 +141,7 @@ export default async function IndustryPage({
           <div className="wrap flex flex-col gap-8">
             <SplitHeading
               text="Ready-to-deploy solutions"
-              className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
             <RevealGroup className="grid gap-4 md:grid-cols-3">
               {sols.map((s) => (
@@ -170,7 +170,7 @@ export default async function IndustryPage({
         <div className="wrap flex flex-col gap-8">
           <SplitHeading
             text="Related case studies"
-            className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]"
+            className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
           />
           {cases.length > 0 ? (
             <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,7 +198,7 @@ export default async function IndustryPage({
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-teal-500 p-8 text-ink-900 sm:p-10">
             <div className="flex flex-col gap-2">
-              <p className="text-[clamp(24px,3vw,30px)] font-extrabold tracking-[-0.02em]">
+              <p className="text-[clamp(24px,3vw,30px)] font-semibold tracking-[-0.02em]">
                 Building for {i.name.toLowerCase()}?
               </p>
               <p className="text-base text-ink-900/80">

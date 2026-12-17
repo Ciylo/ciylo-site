@@ -238,14 +238,6 @@ export function FlowDiagram({
         className,
       )}
     >
-      <div
-        aria-hidden
-        className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_50%_40%,#000_35%,transparent_80%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute -top-40 left-1/2 -z-10 h-80 w-[70%] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl"
-      />
       <div className="flex flex-col gap-2 px-5 pt-6 sm:px-8 sm:pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="kicker text-teal-400">Interactive diagram</p>

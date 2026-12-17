@@ -16,7 +16,7 @@ export function LeaderCard({ l }: { l: Leader }) {
       </div>
       <div className="flex flex-col gap-4 p-7">
         <p className="kicker text-teal-700">{l.role}</p>
-        <h3 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em]">{l.name}</h3>
+        <h3 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{l.name}</h3>
         <p className="text-[15px] leading-relaxed text-ink-600">{l.bio}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-2">
           {l.linkedin && (

@@ -38,7 +38,7 @@ export function ServicesBento() {
             <p className="kicker text-teal-700">What we build</p>
             <SplitHeading
               text="Pick one layer, or hand us the whole stack."
-              className="max-w-[640px] text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="max-w-[640px] text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
           <LayoutGroup id="bento-filter">
@@ -86,7 +86,6 @@ export function ServicesBento() {
             {list.map((s, i) => {
               // "All" shows a featured subset, so number by position there
               const n = filter === "All" ? i + 1 : services.indexOf(s) + 1;
-              const dark = s.group === "Hardware";
               const hero = s.id === "product-development";
               return (
                 <motion.div
@@ -101,20 +100,11 @@ export function ServicesBento() {
                   <Tilt className="h-full rounded-[22px]" max={hero ? 2.5 : 6}>
                     <Spotlight
                       className={cn(
-                        "h-full rounded-[22px] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(0_90_75/0.35)]",
+                        "h-full rounded-[22px] transition-colors duration-300",
                         hero
-                          ? "bg-teal-500 text-ink-900"
-                          : dark
-                            ? "bg-teal-50 text-ink-900 ring-1 ring-teal-100"
-                            : "bg-ink-75 text-ink-900",
+                          ? "bg-ink-900 text-white hover:bg-ink-850"
+                          : "bg-ink-75 text-ink-900 hover:bg-ink-100",
                       )}
-                      color={
-                        hero
-                          ? "rgb(255 255 255 / 0.35)"
-                          : dark
-                            ? "rgb(0 201 167 / 0.2)"
-                            : "rgb(0 201 167 / 0.16)"
-                      }
                     >
                       <Link
                         href={`/services#${s.id}`}
@@ -127,11 +117,7 @@ export function ServicesBento() {
                           <span
                             className={cn(
                               "kicker",
-                              hero
-                                ? "text-ink-900/70"
-                                : dark
-                                  ? "text-teal-800"
-                                  : "text-teal-700",
+                              hero ? "text-teal-400" : "text-teal-700",
                             )}
                           >
                             {hero ? "End-to-end" : s.group} ·{" "}
@@ -141,10 +127,8 @@ export function ServicesBento() {
                             className={cn(
                               "grid size-[34px] place-items-center rounded-full transition-transform duration-300 group-hover/spot:rotate-45",
                               hero
-                                ? "bg-ink-900 text-teal-500"
-                                : dark
-                                  ? "bg-teal-500 text-ink-900"
-                                  : "bg-ink-900 text-white",
+                                ? "bg-teal-500 text-ink-900"
+                                : "bg-ink-900 text-white",
                             )}
                             aria-hidden
                           >
@@ -153,7 +137,7 @@ export function ServicesBento() {
                         </span>
                         <span
                           className={cn(
-                            "font-bold tracking-[-0.02em]",
+                            "font-semibold tracking-[-0.02em]",
                             hero ? "text-[28px] leading-tight" : "text-[22px]",
                           )}
                         >
@@ -163,10 +147,8 @@ export function ServicesBento() {
                           className={cn(
                             "text-sm leading-relaxed",
                             hero
-                              ? "max-w-[520px] text-ink-900/80"
-                              : dark
-                                ? "text-ink-600"
-                                : "text-ink-600",
+                              ? "max-w-[520px] text-ink-200"
+                              : "text-ink-600",
                           )}
                         >
                           {s.short}
@@ -174,12 +156,8 @@ export function ServicesBento() {
                         <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
                           <span
                             className={cn(
-                              "font-semibold text-xs",
-                              hero
-                                ? "text-ink-900/70"
-                                : dark
-                                  ? "text-ink-500"
-                                  : "text-ink-500",
+                              "font-mono text-xs",
+                              hero ? "text-ink-300" : "text-ink-500",
                             )}
                           >
                             {s.tags.join(" · ")}
@@ -189,10 +167,8 @@ export function ServicesBento() {
                               className={cn(
                                 "rounded-full px-2.5 py-1 text-[11px] font-semibold",
                                 hero
-                                  ? "bg-ink-900 text-teal-400"
-                                  : dark
-                                    ? "bg-white text-teal-800"
-                                    : "bg-white text-teal-800",
+                                  ? "bg-ink-750 text-white"
+                                  : "bg-white text-ink-900",
                               )}
                             >
                               {s.work.length} case{" "}
@@ -236,7 +212,7 @@ export function ServicesBento() {
                       "/services" +
                       (filter === "All" ? "" : "#" + filter.toLowerCase())
                     }
-                    className="group grid-bg-light flex h-full min-h-[140px] flex-wrap items-center justify-between gap-4 rounded-[22px] border-2 border-dashed border-ink-150 p-[26px] transition-colors hover:border-teal-500 hover:bg-teal-50"
+                    className="group flex h-full min-h-[140px] flex-wrap items-center justify-between gap-4 rounded-[22px] border-2 border-dashed border-ink-150 p-[26px] transition-colors hover:border-ink-900"
                   >
                     <span className="flex flex-col gap-1">
                       <span className="kicker text-teal-700">

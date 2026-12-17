@@ -21,9 +21,6 @@ export default async function Image() {
           justifyContent: "space-between",
           padding: 72,
           background: "#111013",
-          backgroundImage:
-            "radial-gradient(circle at 80% 10%, rgba(0,201,167,0.35), transparent 45%), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 56px 56px, 56px 56px",
           color: "white",
           fontFamily: "sans-serif",
         }}

@@ -23,7 +23,7 @@ export function WhyCiylo() {
             <p className="kicker text-teal-500">Why Ciylo</p>
             <SplitHeading
               text="Partners invested in your product, not just vendors."
-              className="text-[clamp(32px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.035em]"
+              className="text-[clamp(32px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <Reveal className="group relative overflow-hidden rounded-[24px]">
               <Img
@@ -52,7 +52,7 @@ export function WhyCiylo() {
                       placeholder ? "border border-dashed border-ink-600" : "bg-ink-800",
                     )}
                   >
-                    <span className={cn("text-2xl font-extrabold tracking-[-0.02em]", placeholder ? "text-ink-500" : "text-teal-500")}>
+                    <span className={cn("text-2xl font-semibold tracking-[-0.02em]", placeholder ? "text-ink-500" : "text-teal-500")}>
                       {p.value}
                     </span>
                     <span className={cn("text-[13px] leading-snug", placeholder ? "text-ink-400" : "text-ink-200")}>{p.label}</span>
@@ -87,7 +87,7 @@ export function WhyCiylo() {
             <SplitHeading
               text="Built in Lahore. Trusted in 8 countries."
               accent={["8"]}
-              className="text-[clamp(28px,3.4vw,40px)] leading-[1.1] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(28px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em]"
             />
             <p className="text-[15px] leading-relaxed text-ink-200">
               From startups in the US and UK to enterprises in the Gulf, Ciylotrons work across time zones with clients in

@@ -54,7 +54,7 @@ export default function ContactPage() {
             <p className="kicker text-teal-700">Visit the studio</p>
             <SplitHeading
               text="Come and see the lab."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
+              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="text-base text-teal-700 hover:underline">
               {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country} · Open in Maps ↗
@@ -65,7 +65,7 @@ export default function ContactPage() {
       </section>
       <section className="bg-ink-50 py-20">
         <div className="wrap flex flex-col gap-8">
-          <SplitHeading text="Or say hi on social." className="text-[clamp(28px,3.6vw,40px)] font-extrabold tracking-[-0.03em]" />
+          <SplitHeading text="Or say hi on social." className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]" />
           <SocialStrip />
         </div>
       </section>

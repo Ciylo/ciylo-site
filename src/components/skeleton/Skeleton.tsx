@@ -10,8 +10,6 @@ export function PageSkeleton({ cards = 6 }: { cards?: number }) {
   return (
     <div role="status" aria-live="polite" aria-label="Loading page">
       <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-20 sm:pt-44">
-        <div aria-hidden className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_30%_0%,#000_30%,transparent_75%)]" />
-        <div aria-hidden className="absolute -top-40 left-1/4 -z-10 size-[520px] rounded-full bg-teal-500/15 blur-[120px]" />
         <div className="wrap flex max-w-[1188px] flex-col gap-5">
           <Skeleton tone="dark" className="h-3.5 w-40" />
           <Skeleton tone="dark" className="h-[clamp(38px,6vw,64px)] w-full max-w-[720px]" />

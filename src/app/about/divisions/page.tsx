@@ -68,7 +68,7 @@ export default function DivisionsPage() {
               </div>
               <div className="flex flex-col gap-5">
                 <p className={cn("kicker", d.dark ? "text-teal-500" : "text-teal-700")}>{d.kicker}</p>
-                <SplitHeading text={d.name} className="text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-extrabold tracking-[-0.035em]" />
+                <SplitHeading text={d.name} className="text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.02em]" />
                 <p className={cn("text-xl font-semibold", d.dark ? "text-teal-400" : "text-teal-700")}>{d.tagline}</p>
                 <Reveal>
                   <p className={cn("text-base leading-relaxed", d.dark ? "text-ink-200" : "text-ink-600")}>{d.desc}</p>
@@ -102,7 +102,7 @@ export default function DivisionsPage() {
       })}
       <section className="bg-teal-50 py-20">
         <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <p className="max-w-[640px] text-[clamp(22px,2.6vw,30px)] leading-snug font-extrabold tracking-[-0.02em]">
+          <p className="max-w-[640px] text-[clamp(22px,2.6vw,30px)] leading-snug font-semibold tracking-[-0.02em]">
             Need both? That&apos;s the point. Our Product &amp; MVP pipeline runs both divisions as one team.
           </p>
           <Button href="/services#product-development" variant="dark" arrow>

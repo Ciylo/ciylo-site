@@ -3,15 +3,7 @@ import { cn } from "@/lib/cn";
 import { Tilt } from "@/components/ui/Tilt";
 import type { Ciylotron } from "@/data/team";
 
-const tint: Record<Ciylotron["discipline"], string> = {
-  Hardware: "from-teal-200 to-teal-50",
-  Software: "from-[#cfe3ff] to-[#f1f6ff]",
-  AI: "from-[#ddd6fe] to-[#f5f3ff]",
-  Design: "from-[#fde2cf] to-[#fff6ef]",
-  Growth: "from-[#d9f99d] to-[#f7fee7]",
-};
-
-/** Portrait card: background-removed cutout on a soft discipline gradient. */
+/** Portrait card: background-removed cutout on a flat neutral studio grey. */
 export function CiylotronCard({
   p,
   className,
@@ -26,20 +18,9 @@ export function CiylotronCard({
       <figure className="group relative h-full overflow-hidden rounded-[22px] bg-ink-75 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(17_16_19/0.4)]">
         <div
           className={cn(
-            "relative aspect-[4/5] overflow-hidden bg-gradient-to-b",
-            tint[p.discipline],
+            "relative aspect-[4/5] overflow-hidden bg-ink-100",
           )}
         >
-          <div
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-1/2 opacity-40"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgb(17 16 19 / 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgb(17 16 19 / 0.08) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-              maskImage: "linear-gradient(to top, #000, transparent)",
-            }}
-          />
           <Img
             src={`/images/team/${p.image ?? p.slug}.webp`}
             alt={`${p.name}, ${p.role} at Ciylo`}

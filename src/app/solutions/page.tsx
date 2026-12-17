@@ -34,20 +34,12 @@ export default function SolutionsPage() {
               <Tilt className="h-full rounded-3xl" max={5}>
                 <Link
                   href={`/solutions/${s.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl bg-ink-900 text-white shadow-[0_30px_60px_-40px_rgb(17_16_19/0.6)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-30px_rgb(0_90_75/0.55)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl bg-ink-900 text-white shadow-[0_30px_60px_-40px_rgb(17_16_19/0.6)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-30px_rgb(17_16_19/0.3)]"
                 >
                   <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-ink-700/70 px-5 pt-10 pb-4">
-                    <div
-                      aria-hidden
-                      className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_50%,#000_30%,transparent_80%)]"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute inset-x-10 top-1/2 h-24 -translate-y-1/2 rounded-full bg-teal-500/10 blur-2xl transition-opacity duration-700 group-hover:opacity-100 opacity-40"
-                    />
                     <DiagramThumb
                       diagram={diagrams[s.slug]}
-                      className="relative transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
+                      className="relative"
                     />
                     <span className="absolute top-4 left-4 rounded-full bg-teal-500 px-3 py-1 font-semibold text-[11px] text-ink-900">
                       0{idx + 1}

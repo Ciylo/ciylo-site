@@ -60,7 +60,7 @@ function PanelBackdrop({ src, active = true }: { src: string; active?: boolean }
     <div aria-hidden className={cn("absolute inset-0", active ? "opacity-100" : "opacity-0")}>
       <Image src={src} alt="" fill sizes="340px" quality={60} loading="eager" className="object-cover" />
       <div className="absolute inset-0 bg-ink-900/75" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-teal-900/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink-900 to-transparent" />
     </div>
   );
 }
@@ -165,7 +165,7 @@ export function Header() {
             {/* The teal dot grows to flood the button on hover */}
             <span className="relative size-2" aria-hidden>
               <span className="absolute inset-0 -z-10 rounded-full bg-teal-500 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[32] group-focus-visible:scale-[32]" />
-              <span className="absolute inset-0 animate-pulse-dot rounded-full bg-teal-500 transition-colors duration-300 group-hover:bg-ink-900 group-focus-visible:bg-ink-900" />
+              <span className="absolute inset-0 rounded-full bg-teal-500 transition-colors duration-300 group-hover:bg-ink-900 group-focus-visible:bg-ink-900" />
             </span>
             Let&apos;s talk
           </Link>

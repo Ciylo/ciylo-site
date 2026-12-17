@@ -20,8 +20,6 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-20 text-white sm:pt-44">
-      <div aria-hidden className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_30%_0%,#000_30%,transparent_75%)]" />
-      <div aria-hidden className="absolute -top-40 left-1/4 -z-10 size-[520px] rounded-full bg-teal-500/15 blur-[120px]" />
       <div className="wrap flex flex-wrap items-end justify-between gap-10">
         <div className="flex max-w-[760px] flex-col gap-5">
           <Reveal>
@@ -32,7 +30,7 @@ export function PageHero({
             immediate
             text={title}
             accent={accent}
-            className="text-[clamp(38px,6vw,64px)] leading-[1.03] font-extrabold tracking-[-0.035em]"
+            className="text-[clamp(38px,6vw,64px)] leading-[1.06] font-medium tracking-[-0.02em]"
           />
           {lead && (
             <Reveal delay={0.3}>
