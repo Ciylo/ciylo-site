@@ -162,19 +162,6 @@ export function ServicesBento() {
                           >
                             {s.tags.join(" · ")}
                           </span>
-                          {s.work.length > 0 && (
-                            <span
-                              className={cn(
-                                "rounded-full px-2.5 py-1 text-[11px] font-semibold",
-                                hero
-                                  ? "bg-ink-750 text-white"
-                                  : "bg-white text-ink-900",
-                              )}
-                            >
-                              {s.work.length} case{" "}
-                              {s.work.length === 1 ? "study" : "studies"}
-                            </span>
-                          )}
                         </span>
                       </Link>
                     </Spotlight>

@@ -13,7 +13,7 @@ import { breadcrumbs } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Case Studies: Custom Electronics, IoT Hardware, AI & SaaS",
   description:
-    "28 hardware case studies (PCB design, embedded firmware, BLE, LoRaWAN, LTE-M, RFID, wearables, enclosures) plus AI and SaaS platforms built by Ciylo.",
+    "Hardware case studies (PCB design, embedded firmware, BLE, LoRaWAN, LTE-M, RFID, wearables, enclosures) plus AI and SaaS platforms built by Ciylo.",
   alternates: { canonical: "/work" },
 };
 
@@ -32,10 +32,10 @@ export default function WorkPage() {
     <>
       <JsonLd data={breadcrumbs([["Work", "/work"]])} />
       <PageHero
-        kicker={`Case studies · ${work.length} projects`}
+        kicker="Case studies"
         title="Devices, firmware and platforms in real use."
         accent={["real", "use."]}
-        lead="Circuit boards, firmware, enclosures, apps and AI systems Ciylotrons have designed and shipped for clients across the US, UK, Europe and the Middle East. Filter by industry, silicon or radio to find work like yours."
+        lead="Circuit boards, firmware, enclosures, apps and AI systems Ciylotrons have designed and shipped for clients across the US, UK, Europe and the Middle East. A selection of what we can show publicly."
       />
       <section className="bg-white py-20">
         <div className="wrap">

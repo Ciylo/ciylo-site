@@ -323,11 +323,6 @@ function ServicesMenu() {
               <p className="kicker text-teal-500">{g.label}</p>
               <p className="text-xl leading-snug font-bold">{preview.name}</p>
               <p className="text-sm leading-relaxed text-ink-200">{preview.short}</p>
-              {preview.work.length > 0 && (
-                <p className="font-semibold text-xs text-teal-400">
-                  {preview.work.length} case {preview.work.length === 1 ? "study" : "studies"}
-                </p>
-              )}
               <Link
                 href={`/services#${preview.id}`}
                 className="mt-auto self-start rounded-full bg-teal-500 px-4 py-2 text-sm font-semibold text-ink-900 hover:bg-teal-400"

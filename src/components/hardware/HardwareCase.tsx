@@ -81,13 +81,9 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
             </div>
             <Reveal delay={0.35} className="flex max-w-[420px] flex-wrap gap-2">
               {hw.tech.map((t) => (
-                <Link
-                  key={t}
-                  href={`/work?type=hardware&tech=${encodeURIComponent(t)}`}
-                  className="rounded-full border border-ink-600 px-3 py-1 font-mono text-[12px] text-ink-200 transition-colors hover:border-teal-500 hover:text-teal-400"
-                >
+                <span key={t} className="rounded-full border border-ink-600 px-3 py-1 font-mono text-[12px] text-ink-200">
                   {t}
-                </Link>
+                </span>
               ))}
             </Reveal>
           </div>

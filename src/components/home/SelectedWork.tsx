@@ -1,4 +1,4 @@
-import { work, getWork } from "@/data/work";
+import { getWork } from "@/data/work";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -24,7 +24,7 @@ export function SelectedWork() {
               className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>
-          <TextLink href="/work">All {work.length} case studies</TextLink>
+          <TextLink href="/work">More case studies</TextLink>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[7fr_5fr]">

@@ -14,13 +14,6 @@ const KINDS: { id: Kind; label: string }[] = [
   { id: "software", label: "Software" },
 ];
 
-/** Technology filters, grouped like the vendor/technology facets on top engineering portfolios. */
-const TECH_GROUPS: { label: string; items: string[] }[] = [
-  { label: "Silicon", items: ["ESP32", "STM32", "Nordic nRF", "AVR / ATmega"] },
-  { label: "Connectivity", items: ["BLE", "Wi-Fi", "LoRa", "Zigbee", "Cellular LTE-M", "GNSS", "RFID"] },
-  { label: "Power & motion", items: ["Battery & BMS", "Wireless charging", "Motor control"] },
-];
-
 export function WorkGrid() {
   const params = useSearchParams();
   const router = useRouter();
@@ -28,7 +21,6 @@ export function WorkGrid() {
   const kind = (params.get("type") as Kind) || "all";
   const industry = params.get("industry") ?? "All";
   const service = params.get("service") ?? "All";
-  const tech = params.get("tech") ?? "All";
 
   const set = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params.toString());
@@ -43,13 +35,11 @@ export function WorkGrid() {
   const ofKind = work.filter((c) => kind === "all" || c.kind === kind);
   const industries = Array.from(new Set(ofKind.map((c) => c.industry)));
   const serviceFilters = services.filter((s) => ofKind.some((c) => c.services.includes(s.id)));
-  const techCount = (t: string) => ofKind.filter((c) => c.hw?.tech.includes(t)).length;
 
   const list = ofKind.filter(
     (c) =>
       (industry === "All" || c.industry === industry) &&
-      (service === "All" || c.services.includes(service)) &&
-      (tech === "All" || c.hw?.tech.includes(tech)),
+      (service === "All" || c.services.includes(service)),
   );
 
   return (
@@ -60,14 +50,12 @@ export function WorkGrid() {
             {KINDS.map((k) => (
               <button
                 key={k.id}
-                onClick={() => set({ type: k.id, industry: "All", tech: k.id === "software" ? "All" : tech })}
+                onClick={() => set({ type: k.id, industry: "All" })}
                 aria-pressed={kind === k.id}
                 className={cn("relative rounded-full px-5 py-2 text-sm font-medium transition-colors", kind === k.id ? "text-white" : "text-ink-600 hover:text-ink-900")}
               >
                 {kind === k.id && <motion.span layoutId="kind-pill" className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                <span className="relative">
-                  {k.label} <span className="font-mono text-[11px] opacity-60">{k.id === "all" ? work.length : work.filter((c) => c.kind === k.id).length}</span>
-                </span>
+                <span className="relative">{k.label}</span>
               </button>
             ))}
           </div>
@@ -89,31 +77,6 @@ export function WorkGrid() {
           ))}
         </div>
 
-        {kind !== "software" && (
-          <div className="flex flex-col gap-2.5 rounded-[16px] border border-ink-150 bg-ink-50 p-4">
-            {TECH_GROUPS.map((g) => (
-              <div key={g.label} className="flex flex-wrap items-center gap-2">
-                <span className="w-[120px] shrink-0 font-mono text-[11px] tracking-wide text-ink-500 uppercase">{g.label}</span>
-                {g.items
-                  .filter((t) => techCount(t) > 0)
-                  .map((t) => (
-                    <button
-                      key={t}
-                      onClick={() => set({ tech: tech === t ? "All" : t, type: kind === "all" ? "hardware" : kind })}
-                      aria-pressed={tech === t}
-                      className={cn(
-                        "rounded-md border px-2.5 py-1 font-mono text-[12px] transition-colors",
-                        tech === t ? "border-ink-900 bg-ink-900 text-white" : "border-ink-150 bg-white text-ink-700 hover:border-ink-900",
-                      )}
-                    >
-                      {t} <span className="opacity-50">{techCount(t)}</span>
-                    </button>
-                  ))}
-              </div>
-            ))}
-          </div>
-        )}
-
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="svc" className="text-sm text-ink-500">
             Service
@@ -126,9 +89,6 @@ export function WorkGrid() {
               </option>
             ))}
           </select>
-          <span className="text-sm text-ink-500" aria-live="polite">
-            {list.length} {list.length === 1 ? "project" : "projects"}
-          </span>
         </div>
       </div>
 
