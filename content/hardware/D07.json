@@ -19,10 +19,10 @@
     "product-development"
   ],
   "summary": "A sealed device for electrical boxes that monitors ground integrity on circuits up to 240 VAC with isolated sensing and opens a 10 A relay within 42 ms of a fault.",
-  "intro": "The ground monitor interrupter is a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and the coated board held a 2.5 kV hipot pre-test for the full minute.",
+  "intro": "The ground monitor interrupter is a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and at a partner safety lab the coated board held a 2.5 kV hipot pre-test for the full minute.",
   "challenge": "A broken or high-resistance ground is invisible until someone touches a metal case that has become live. This device measures directly on live AC lines while keeping its own logic safe, because the client did not want the measurement side isolated from mains. Ground faults, brownouts and miswiring must be told apart from voltage and impedance readings between line, neutral and ground. The response needs to land well under a tenth of a second, the unit runs for years with nobody touching it, and creepage, clearance and coating must already be right when it reaches the certification lab.",
-  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with an ISO1540 bidirectional I2C isolator separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. Interrupt-driven firmware opens a 10 A, 240 VAC relay without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
-  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. The coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived thermal cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
+  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with a TI ISO1640 I2C isolator (5000 VRMS reinforced, SOIC-16) separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. A Mean Well IRM-05-12 module (85 to 264 VAC in, 12 V at 0.42 A out) powers the relay coil, and a TPS54202 buck steps 12 V down to 5 V. Interrupt-driven firmware opens an Omron G5Q-1A4-EU relay (10 A at 250 VAC) without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
+  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. At a partner safety lab, the coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived chamber cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
   "highlights": [
     {
       "value": "42 ms",
@@ -38,13 +38,13 @@
     },
     {
       "value": "2.5 kV",
-      "label": "hipot pre-test held for 1 minute"
+      "label": "partner-lab hipot pre-test, held 1 minute"
     }
   ],
   "features": [
     {
       "title": "Measuring on the live side, safely",
-      "desc": "Instead of isolating the whole board, isolation sits exactly where it matters: a reinforced AMC1301 on ground-neutral voltage and an I2C isolator between HV sensing and logic."
+      "desc": "Instead of isolating the whole board, isolation sits exactly where it matters: a reinforced AMC1301 on ground-neutral voltage and a reinforced ISO1640 I2C isolator between HV sensing and logic."
     },
     {
       "title": "Active plus passive detection",
@@ -93,16 +93,20 @@
       "value": "TI INA219, 12-bit, I2C"
     },
     {
+      "label": "Logic isolation",
+      "value": "TI ISO1640 I2C isolator, 5000 VRMS reinforced, SOIC-16"
+    },
+    {
       "label": "Active test signal",
       "value": "XR-2206, 10 Hz to 1 kHz injection"
     },
     {
       "label": "Cutoff relay",
-      "value": "10 A, 240 VAC"
+      "value": "Omron G5Q-1A4-EU, 10 A at 250 VAC, 12 V coil"
     },
     {
       "label": "Protection",
-      "value": "250 VAC slow-blow fuse and 1.5KE440CA TVS on AC; MF-R050 PPTC on 5 V"
+      "value": "250 VAC slow-blow fuse and 1.5KE440CA TVS (376 V standoff) on AC; MF-R050 PPTC on 5 V"
     },
     {
       "label": "PCB",
@@ -148,7 +152,7 @@
     {
       "phase": "Safety pre-tests & handoff",
       "when": "Week 10",
-      "desc": "Hipot, ground-bond and thermal cycling, then firmware v1.0 and manufacturing files."
+      "desc": "Partner-lab hipot, ground-bond and thermal cycling, then firmware v1.0 and manufacturing files."
     }
   ],
   "deliverables": [
@@ -167,7 +171,7 @@
     },
     {
       "q": "Will our product be ready for UL testing?",
-      "a": "We design for it from the first schematic: creepage and clearance, recognized components, coating and hipot test points. This board cleared its 2.5 kV hipot and 30 A ground-bond pre-tests before the lab visit."
+      "a": "We design for it from the first schematic: creepage and clearance, recognized components, coating and hipot test points. This board cleared 2.5 kV hipot and 30 A ground-bond pre-tests at a partner safety lab before the formal UL submission."
     },
     {
       "q": "Can you deliver the enclosure as well as the electronics?",
@@ -224,7 +228,7 @@
       {
         "id": "buck",
         "label": "AC/DC + 5 V buck",
-        "sub": "Logic supply",
+        "sub": "IRM-05-12 · TPS54202",
         "icon": "flame",
         "layer": "Hardware",
         "detail": [
@@ -290,7 +294,7 @@
         "detail": [
           "Ground-neutral voltage",
           "5000 VRMS barrier",
-          "ISO1540 I2C isolator"
+          "ISO1640 I2C isolator"
         ],
         "d": [
           3,
@@ -344,7 +348,7 @@
       {
         "id": "relay",
         "label": "Cutoff relay",
-        "sub": "10 A · 240 VAC",
+        "sub": "G5Q-1A4 · 10 A at 250 VAC",
         "icon": "bell",
         "layer": "Hardware",
         "detail": [
@@ -492,7 +496,7 @@
     "parts": [
       {
         "type": "relay",
-        "label": "10A 240VAC",
+        "label": "G5Q-1A4",
         "count": 1
       },
       {
@@ -507,7 +511,7 @@
       },
       {
         "type": "transformer",
-        "label": "AC/DC",
+        "label": "IRM-05-12",
         "count": 1
       },
       {
@@ -517,7 +521,7 @@
       },
       {
         "type": "soic",
-        "label": "ISOLATOR",
+        "label": "ISO1640",
         "count": 1
       },
       {

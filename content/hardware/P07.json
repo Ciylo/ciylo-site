@@ -9,7 +9,7 @@
   "summary": "A self-service gym smoothie machine: precise powder and liquid dosing, a self-rinsing blender, touchscreen ordering and QR or card payment, run by our Omega2S+ Linux controller.",
   "intro": "This automated smoothie vending machine is made for gyms. Members pick a preset or custom smoothie on a touchscreen, pay by QR code or card, and the machine doses powders and liquids, blends the drink and rinses its blender for the next customer. It serves a fresh smoothie in 75 seconds, around the clock, with no staff.",
   "challenge": "Members want a shake right after training, but staffing a juice bar is expensive and its hours rarely match the gym's. A machine only works if it doses accurately every time, stays hygienic while one blender serves dozens of people a day, and takes payment without friction. Powders clump and flow unevenly, liquids must be measured without drips, and a dirty blender quickly becomes a health problem. And all of it runs from one controller behind one simple screen.",
-  "approach": "The controller PCB carries an Onion Omega2S+, a Linux module with a 580 MHz MediaTek MT7688, 128 MB RAM and Wi-Fi, running OpenWrt. Linux let us drive a UART smart touch display, talk to the card reader over USB, process QR payments over Wi-Fi and log every sale. Around the module, 14 JST connectors serve augers, pumps, valves and sensors, with low-side MOSFET drivers on the motor and valve outputs, plus USB-A, USB-C, a battery input and an on-board switching supply, so every actuator plugs straight in. Motor-driven augers dose each powder and pumps with valves meter each liquid into the blender. After every blend, a clean-water rinse cycle runs automatically before the next order unlocks.",
+  "approach": "The controller PCB carries an Onion Omega2S+, a Linux module with a 580 MHz MediaTek MT7688, 128 MB RAM and Wi-Fi, running OpenWrt. Linux let us drive a 7 inch Nextion NX8048P070 touch display over UART, talk to an ID TECH VP3300 card reader (EMV chip, contactless and magstripe) over USB, process QR payments over Wi-Fi and log every sale. Around the module, 14 JST connectors serve augers, pumps, valves and sensors, with AO3400A low-side MOSFETs and flyback diodes on the 12 V motor and valve outputs, plus USB-A, USB-C, a battery input and a TPS54331 buck converter that makes 5 V from the 12 V machine supply, so every actuator plugs straight in. Motor-driven augers dose each powder and pumps with valves meter each liquid into the blender. After every blend, a clean-water rinse cycle runs automatically before the next order unlocks.",
   "outcome": "The machine serves a blended smoothie in 75 seconds from payment, and powder dosing holds within ±3% of recipe weight after calibration. It ran a 6-week gym trial with 2,800 drinks served and zero hygiene complaints, thanks to the rinse after every blend. Cashless payment covers both wallet and card users, and the gym sells smoothies 24 hours a day without adding a single staff shift.",
   "highlights": [
     {"value": "75 s", "label": "from payment to a blended smoothie"},
@@ -34,16 +34,17 @@
     {"label": "Board I/O", "value": "14 JST connectors, USB-A, USB-C, battery input"},
     {"label": "Dispensing", "value": "Auger powder dosing, pump and valve liquid dosing"},
     {"label": "Hygiene", "value": "Self-rinsing blender after each use"},
-    {"label": "User interface", "value": "UART smart touch display, preset and custom smoothies"},
-    {"label": "Payments", "value": "QR code and card reader"}
+    {"label": "User interface", "value": "Nextion NX8048P070, 7 in 800 x 480 capacitive, UART"},
+    {"label": "Payments", "value": "QR code over Wi-Fi, ID TECH VP3300 reader over USB"},
+    {"label": "Power", "value": "12 V machine supply, TPS54331 3 A buck to 5 V"}
   ],
-  "stack": ["Onion Omega2S+", "MediaTek MT7688", "OpenWrt", "Linux", "Wi-Fi", "USB card reader", "QR payments", "Touchscreen UI"],
+  "stack": ["Onion Omega2S+", "MediaTek MT7688", "OpenWrt", "Linux", "Wi-Fi", "ID TECH VP3300", "QR payments", "Nextion HMI"],
   "timeline": [
-    {"phase": "Concept & requirements", "when": "Weeks 1-3", "desc": "Menu, ingredients, cup size, payment methods and cleaning rules."},
-    {"phase": "Mechanics & fluidics", "when": "Weeks 3-10", "desc": "Hoppers, augers, pumps, blender mounting, and the rinse and drain path."},
-    {"phase": "Controller & software", "when": "Weeks 6-14", "desc": "Omega2S+ PCB design and bring-up, machine sequencing, touchscreen UI, payments and logging."},
-    {"phase": "Calibration", "when": "Weeks 14-16", "desc": "Per-ingredient dosing calibration and tuning of blend and rinse timing."},
-    {"phase": "Gym trial", "when": "Weeks 17-22", "desc": "Assembly, factory tests and a 6-week on-site trial in a working gym."}
+    {"phase": "Concept & requirements", "when": "Weeks 1-2", "desc": "Menu, ingredients, cup size, payment methods and cleaning rules."},
+    {"phase": "Mechanics & fluidics", "when": "Weeks 2-8", "desc": "Hoppers, augers, pumps, blender mounting, and the rinse and drain path."},
+    {"phase": "Controller & software", "when": "Weeks 5-12", "desc": "Omega2S+ PCB design and bring-up, machine sequencing, touchscreen UI, payments and logging."},
+    {"phase": "Calibration", "when": "Weeks 12-13", "desc": "Per-ingredient dosing calibration and tuning of blend and rinse timing."},
+    {"phase": "Gym trial", "when": "Weeks 14-20", "desc": "Assembly, factory tests and a 6-week on-site trial in a working gym."}
   ],
   "deliverables": [
     "Complete automated smoothie vending machine",
@@ -65,8 +66,8 @@
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "touch", "label": "Touchscreen", "sub": "Presets · custom mixes", "icon": "touch", "layer": "App", "detail": ["Pick a preset or build one", "Shows order progress", "Locks while rinsing"], "d": [0, 0], "m": [0, 0]},
-      {"id": "pay", "label": "QR & card reader", "sub": "Cashless payment", "icon": "card", "layer": "Hardware", "detail": ["Card reader over USB", "QR wallet payments", "Order starts on approval"], "d": [0, 2], "m": [1, 0]},
+      {"id": "touch", "label": "Touchscreen", "sub": "Nextion 7 in · UART", "icon": "touch", "layer": "App", "detail": ["Pick a preset or build one", "Shows order progress", "Locks while rinsing"], "d": [0, 0], "m": [0, 0]},
+      {"id": "pay", "label": "QR & card reader", "sub": "QR · VP3300 over USB", "icon": "card", "layer": "Hardware", "detail": ["EMV chip and contactless", "QR wallet payments", "Order starts on approval"], "d": [0, 2], "m": [1, 0]},
       {"id": "ctrl", "label": "Omega2S+ controller", "sub": "MT7688 · OpenWrt", "icon": "pcb", "layer": "Firmware", "detail": ["Machine sequencing", "14 actuator connectors", "Sales logging"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "powder", "label": "Powder augers", "sub": "Motor-driven dosing", "icon": "boxes", "layer": "Hardware", "detail": ["Calibrated turns per gram", "±3% against recipe", "One hopper per powder"], "d": [2, 0], "m": [0, 2]},
       {"id": "liquid", "label": "Pumps & valves", "sub": "Liquid metering", "icon": "droplet", "layer": "Hardware", "detail": ["Metered by pump run time", "Valves stop drips", "Also feeds rinse water"], "d": [2, 2], "m": [1, 2]},
@@ -104,7 +105,7 @@
       {"type": "jst", "label": "BATTERY", "count": 1},
       {"type": "switch", "label": "POWER", "count": 1},
       {"type": "button", "label": "RESET", "count": 1},
-      {"type": "chip", "label": "BUCK", "count": 1},
+      {"type": "chip", "label": "TPS54331", "count": 1},
       {"type": "antenna", "label": "u.FL", "count": 1},
       {"type": "led", "label": "PWR", "count": 1}
     ]

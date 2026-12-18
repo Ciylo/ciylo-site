@@ -9,7 +9,7 @@
   "summary": "An autonomous line-following robot for a university competition: ESP32-S3 control, TB6612 motor drive, custom 2-layer PCB and a 3D-printed chassis, 480 g and under the BOM cap.",
   "intro": "This fully autonomous line-following robot was made for a university Senior Design Day competition. It finds the course, follows it with no human input, and times its own run to the hundredth of a second. The finished robot weighed 480 g, ran 38 minutes per charge and came in $13 under its BOM cap.",
   "challenge": "The rules set a hard envelope: 15 x 15 x 15 cm, under 600 g, 20 to 40 minutes of battery run time, and a $125 + PCB BOM limit. The robot needed a start button with a 5-second countdown and an onboard timer with hundredths-of-a-second resolution. Fast line following needs a tight control loop and reliable sensing under unknown venue lighting. Motor switching current is a classic source of false sensor readings. And on competition day there is one run, so a lost robot needed to stop safely instead of driving off the course.",
-  "approach": "The platform is two-wheel drive with a caster, an IR reflective sensor array at the bottom front and two N20 geared DC motors driven by a TB6612FNG dual H-bridge straight from the battery. An ESP32-S3-WROOM-1 module runs the sensor sampling, a PID control loop, the run timer and the top-mounted display. Power comes from a 1S 1000 mAh Li-ion pack charged over USB-C by a TI BQ25601, with a 5 V boost rail for the sensors and display and a 3.3 V buck-boost rail for the ESP32. The 2-layer PCB keeps analog sensor inputs away from the motor power section, uses a solid bottom ground plane and sizes motor traces for 2 A per channel. Firmware is a state machine with countdown, running, finish and a defined Line Lost error state, plus sensor calibration and motor characterization routines. We proved everything on a breadboard first, then fabricated the PCB at JLCPCB and assembled it in-house alongside a PLA chassis printed to the competition envelope.",
+  "approach": "The platform is two-wheel drive with a caster, eight QRE1113 IR reflective sensors at the bottom front and two N20 geared DC motors driven by a TB6612FNG dual H-bridge. The TB6612's motor supply is specified from 4.5 V and gives its full 1.0 A per channel only from 5 V, so it runs from the 5 V rail rather than the bare 3.0 to 4.2 V cell. An ESP32-S3-WROOM-1 module samples the sensors on its 10-channel ADC1 and runs a PID control loop, the run timer and a top-mounted 0.96 in SSD1306 OLED. Power comes from a 1S 1000 mAh Li-ion pack charged over USB-C by a TI BQ25601. A TPS61023 boost (3.7 A switch limit) makes the 5 V rail for the motors and sensors, and an AP2112K-3.3 LDO on that rail feeds the ESP32 and display. The 2-layer PCB keeps analog sensor inputs away from the motor power section, uses a solid bottom ground plane and sizes motor traces for 2 A per channel. Firmware is a state machine with countdown, running, finish and a defined Line Lost error state, plus sensor calibration and motor characterization routines. We proved everything on a breadboard first, then fabricated the PCB at JLCPCB and assembled it in-house alongside a PLA chassis printed to the competition envelope.",
   "outcome": "Scrutineering signed it off at 480 g against a 600 g limit, with a final BOM of $112. Battery tests showed 38 minutes of continuous line following per charge, about 790 mAh at a 1.25 A average draw. After calibration it held the line on 96% of test laps across four lighting setups, and the full robot shipped in 7 weeks with a single PCB revision.",
   "highlights": [
     {"value": "480 g", "label": "total weight, 20% under the 600 g competition limit"},
@@ -27,18 +27,18 @@
   ],
   "specs": [
     {"label": "MCU", "value": "ESP32-S3-WROOM-1, dual-core Xtensa LX7 up to 240 MHz"},
-    {"label": "Motor driver", "value": "TB6612FNG dual H-bridge, 1.2 A avg / 3.2 A peak per channel"},
+    {"label": "Motor driver", "value": "TB6612FNG dual H-bridge, VM 5 V, 1.0 A per channel, 3.2 A peak"},
     {"label": "Drive", "value": "2 x N20 geared DC motors (3-6 V) + caster"},
-    {"label": "Line sensing", "value": "IR reflective sensor array, bottom front"},
+    {"label": "Line sensing", "value": "8 x QRE1113 IR reflective sensors on ESP32-S3 ADC1, bottom front"},
     {"label": "Charger", "value": "TI BQ25601, 1-cell 3 A I2C buck charger"},
-    {"label": "Power rails", "value": "1S Li-ion; 5 V boost, 3.3 V buck-boost"},
+    {"label": "Power rails", "value": "1S Li-ion; TPS61023 5 V boost, AP2112K-3.3 LDO"},
     {"label": "PCB", "value": "2-layer, solid bottom ground plane, 2 A motor traces"},
     {"label": "Envelope", "value": "Within 15 x 15 x 15 cm, 150 x 100 mm chassis plate"},
     {"label": "Weight", "value": "480 g (limit 600 g)"},
-    {"label": "Run timer", "value": "Hundredths-of-a-second resolution, on-board display"},
+    {"label": "Run timer", "value": "Hundredths-of-a-second resolution on a 0.96 in SSD1306 OLED"},
     {"label": "Battery", "value": "1S 1000 mAh Li-ion, 38 min continuous run"}
   ],
-  "stack": ["ESP32-S3", "TB6612FNG", "BQ25601", "PID control", "FreeRTOS", "KiCad", "SolidWorks", "JLCPCB", "PLA 3D printing"],
+  "stack": ["ESP32-S3", "TB6612FNG", "BQ25601", "QRE1113", "PID control", "FreeRTOS", "KiCad", "SolidWorks", "JLCPCB", "PLA 3D printing"],
   "timeline": [
     {"phase": "Kick-off & hardware selection", "when": "Week 1", "desc": "We locked the rules into requirements and chose the MCU, driver, sensors and battery."},
     {"phase": "Breadboard prototype", "when": "Weeks 1-3", "desc": "We proved line detection, calibrated movement, the countdown and the timer on a development platform."},
@@ -67,12 +67,12 @@
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "ir", "label": "IR line sensors", "sub": "Reflective array, front", "icon": "sensor", "layer": "Hardware", "detail": ["Mounted in fixed brackets at the bottom front", "RC filtering on the PCB", "Thresholds calibrated on start-up"], "d": [0, 0], "m": [0, 0]},
+      {"id": "ir", "label": "IR line sensors", "sub": "8 x QRE1113, front", "icon": "sensor", "layer": "Hardware", "detail": ["Mounted in fixed brackets at the bottom front", "RC filtering on the PCB", "Thresholds calibrated on start-up"], "d": [0, 0], "m": [0, 0]},
       {"id": "btn", "label": "Start button & LEDs", "sub": "5 s countdown", "icon": "touch", "layer": "Hardware", "detail": ["Top-mounted for judges and operator", "LED blink on each countdown second", "Also opens the test and debug mode"], "d": [0, 1], "m": [1, 0]},
       {"id": "batt", "label": "Li-ion battery", "sub": "1S 1000 mAh, removable lid", "icon": "battery", "layer": "Hardware", "detail": ["Central bay for balanced weight", "1S 1000 mAh, 38 min per charge", "Recharged on the robot"], "d": [0, 2], "m": [0, 1]},
       {"id": "chg", "label": "BQ25601 charger", "sub": "1-cell, USB-C input", "icon": "plug", "layer": "Hardware", "detail": ["I2C-controlled buck charger", "Powers the 5 V and 3.3 V regulators", "Charge status read by the MCU"], "d": [1, 2], "m": [1, 1]},
       {"id": "mcu", "label": "ESP32-S3-WROOM-1", "sub": "Dual-core LX7 · 240 MHz", "icon": "chip", "layer": "Firmware", "detail": ["PID line-following loop", "State machine: countdown, run, finish, error", "Run timer to 0.01 s"], "d": [2, 1], "m": [0.5, 2]},
-      {"id": "disp", "label": "Top display", "sub": "Countdown, time, errors", "icon": "dashboard", "layer": "Hardware", "detail": ["Shows the 5 s countdown", "Shows the final run time", "Shows Line Lost on a fault"], "d": [2, 0], "m": [0, 3]},
+      {"id": "disp", "label": "SSD1306 OLED", "sub": "Countdown, time, errors", "icon": "dashboard", "layer": "Hardware", "detail": ["Shows the 5 s countdown", "Shows the final run time", "Shows Line Lost on a fault"], "d": [2, 0], "m": [0, 3]},
       {"id": "drv", "label": "TB6612FNG driver", "sub": "Dual H-bridge, PWM", "icon": "gauge", "layer": "Hardware", "detail": ["1.2 A avg / 3.2 A peak per channel", "2 A traces with thermal vias", "Isolated from the sensor section"], "d": [3, 1], "m": [1, 3]},
       {"id": "ml", "label": "Left motor", "sub": "N20 geared DC", "icon": "wrench", "layer": "Hardware", "detail": ["Per-motor speed characterization", "Rigid printed bracket", "Large-tread drive wheel"], "d": [4, 0], "m": [0, 4]},
       {"id": "mr", "label": "Right motor", "sub": "N20 geared DC", "icon": "wrench", "layer": "Hardware", "detail": ["Matched to the left motor in firmware", "Rigid printed bracket", "Caster balances the chassis"], "d": [4, 2], "m": [1, 4]}
@@ -101,7 +101,7 @@
     "h": 70,
     "parts": [
       {"type": "module", "label": "ESP32-S3-WROOM-1", "count": 1},
-      {"type": "oled", "label": "DISPLAY", "count": 1},
+      {"type": "oled", "label": "SSD1306", "count": 1},
       {"type": "chip", "label": "TB6612FNG", "count": 1},
       {"type": "chip", "label": "BQ25601", "count": 1},
       {"type": "inductor", "label": "1.0uH", "count": 2},

@@ -56,14 +56,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-28 text-white sm:pt-44 sm:pb-32">
         <div className="wrap flex flex-col gap-6">
-          <Reveal>
+          <Reveal immediate>
             <Link href="/work" className="kicker inline-flex items-center gap-2 text-ink-300 hover:text-teal-400">
               ← All work
             </Link>
           </Reveal>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="flex max-w-[780px] flex-col gap-4">
-              <Reveal delay={0.05}>
+              <Reveal immediate delay={0.05}>
                 <p className="kicker text-teal-500">
                   {c.industry} · {c.platforms.join(" · ")}
                 </p>
@@ -74,11 +74,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 text={c.name}
                 className="text-[clamp(44px,8vw,96px)] leading-[0.95] font-semibold tracking-[-0.02em]"
               />
-              <Reveal delay={0.25}>
+              <Reveal immediate delay={0.25}>
                 <p className="text-[clamp(20px,2.4vw,28px)] leading-snug font-semibold text-ink-200">{c.tagline}</p>
               </Reveal>
             </div>
-            <Reveal delay={0.35} className="flex flex-wrap gap-2">
+            <Reveal immediate delay={0.35} className="flex flex-wrap gap-2">
               {c.services.map((id) => {
                 const s = getService(id);
                 return s ? (

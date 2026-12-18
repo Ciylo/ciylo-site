@@ -13,7 +13,7 @@ import { breadcrumbs } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Packaged, ready-to-deploy offerings from Ciylo: remote site monitoring, wearable health monitoring and a self-service kiosk platform.",
+    "Packaged offerings from Ciylo, built on hardware and software we've engineered before: remote site monitoring, wearable health monitoring and a self-service kiosk platform.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -22,7 +22,7 @@ export default function SolutionsPage() {
     <>
       <JsonLd data={breadcrumbs([["Solutions", "/solutions"]])} />
       <PageHero
-        kicker="Solutions · Ready to deploy"
+        kicker="Solutions · Packaged"
         title="Proven building blocks, shipped as one package."
         accent={["one", "package."]}
         lead="Each solution bundles the hardware, firmware, app and cloud we've engineered before, so you start from a working base and tailor it to your operation."

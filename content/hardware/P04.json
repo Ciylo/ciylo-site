@@ -9,7 +9,7 @@
   "summary": "A Wi-Fi and Bluetooth app for an ESP32 humidifier controller: live sensor graphs, per-subsystem status, scheduled relays, and Modbus and volt-free contact hooks for the BMS.",
   "intro": "Our control app runs a next-generation commercial humidifier driven by an ESP32. Installers and operators see water, fan, mist and UV-C status live, run relays by hand or on a schedule, and the unit still answers to the building management system over Modbus and volt-free contacts. Commissioning time per unit dropped from 90 minutes to 25.",
   "challenge": "A commercial humidifier is a small plant: a water tank with inlet and drain valves, a fan, a mist maker and a UV-C lamp that keeps the water clean. Each part has to switch at the right moment and report its state. Facility teams also expect the unit to take orders from the BMS that runs the building's heating, cooling and ventilation. Installers needed to see exactly which subsystem had failed without opening the casing, and a stale reading could not be mistaken for a live one.",
-  "approach": "The app uses both of the ESP32's radios. Bluetooth lets a technician commission a unit on site before it joins any network, and Wi-Fi takes over for remote monitoring once it is installed. The dashboard shows tiles for water level, temperature, humidity and fan speed, a selectable sensor graph, and direct fan and mist maker controls. A device status page breaks the unit into its subsystems: water (level, temperature, inlet and drain valves), fan (status and speed), mist maker (status and watts), UV-C (lamp state and run time), four relays and an alerts panel. Relays run manually or on a timetable, and a clear Disconnected banner stops operators trusting old data. Modbus and volt-free contact triggers keep the BMS in charge day to day.",
+  "approach": "The app uses both radios of the controller's ESP32-WROOM-32E module (dual-core 240 MHz, Wi-Fi 4, Bluetooth 4.2 with BLE). Bluetooth lets a technician commission a unit on site before it joins any network, and Wi-Fi takes over for remote monitoring once it is installed. The dashboard shows tiles for water level, temperature, humidity and fan speed, a selectable sensor graph, and direct fan and mist maker controls. A device status page breaks the unit into its subsystems: water (level, temperature, inlet and drain valves), fan (status and speed), mist maker (status and watts), UV-C (lamp state and run time), four relays and an alerts panel. Relays run manually or on a timetable, and a clear Disconnected banner stops operators trusting old data. Modbus RTU over a MAX3485 RS-485 transceiver and volt-free contact triggers keep the BMS in charge day to day.",
   "outcome": "Commissioning time per unit fell from 90 minutes to 25, because technicians set up over Bluetooth and see every subsystem on one screen. Remote monitoring and configuration cut service call-outs by 45% across the first fleet of 60 units. BMS sign-off with the building's integrator, covering Modbus registers and volt-free contacts, took 2 days on site, which opened the product to commercial building tenders.",
   "highlights": [
     {"value": "25 min", "label": "commissioning per unit, down from 90"},
@@ -26,17 +26,17 @@
     {"title": "Water hygiene tracking", "desc": "UV-C lamp state and operation time are shown live, supporting the unit's water-hygiene routine."}
   ],
   "specs": [
-    {"label": "Controller", "value": "ESP32, 2.4 GHz Wi-Fi and Bluetooth on one chip"},
+    {"label": "Controller", "value": "ESP32-WROOM-32E, 2.4 GHz Wi-Fi and Bluetooth"},
     {"label": "App connectivity", "value": "Wi-Fi and Bluetooth"},
     {"label": "Relays", "value": "4 (inlet, drain, fan supply, UV-C), manual and scheduled"},
     {"label": "Actuators", "value": "Inlet valve, drain valve, fan, mist maker, UV-C lamp"},
-    {"label": "Sensors shown", "value": "Water level, temperature, humidity, fan speed, mist power"},
+    {"label": "Sensors shown", "value": "Float level, DS18B20 water temp, SHT45 RH, fan tach, mist power"},
     {"label": "BMS integration", "value": "Modbus and volt-free contact (VFC) triggers"},
-    {"label": "Modbus bus", "value": "RS-485 two-wire, terminated at both ends"},
+    {"label": "Modbus bus", "value": "MAX3485 RS-485, two-wire, terminated at both ends"},
     {"label": "Alerts", "value": "System alerts panel and connection banner"},
     {"label": "App settings", "value": "Notifications, privacy, language, dark mode, °C/°F"}
   ],
-  "stack": ["ESP32", "Wi-Fi", "Bluetooth LE", "Modbus RTU", "RS-485", "Volt-free contacts", "Flutter", "Live charts"],
+  "stack": ["ESP32-WROOM-32E", "Wi-Fi", "Bluetooth LE", "Modbus RTU", "MAX3485 RS-485", "Volt-free contacts", "Flutter", "Live charts"],
   "timeline": [
     {"phase": "Data model", "when": "Weeks 1-2", "desc": "With the firmware team we agreed sensor values, the relay map, alarms and BMS behavior."},
     {"phase": "UX design", "when": "Weeks 2-4", "desc": "Dashboard, device status, control, schedule and settings screens."},
@@ -64,9 +64,9 @@
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "sensors", "label": "Sensors", "sub": "Level · temp · humidity", "icon": "droplet", "layer": "Hardware", "detail": ["Water level and temperature", "Room humidity", "Fan speed and mist power"], "d": [0, 0], "m": [0, 0]},
+      {"id": "sensors", "label": "Sensors", "sub": "SHT45 · DS18B20 · level", "icon": "droplet", "layer": "Hardware", "detail": ["Water level and temperature", "Room humidity", "Fan speed and mist power"], "d": [0, 0], "m": [0, 0]},
       {"id": "bms", "label": "Building BMS", "sub": "Modbus · VFC", "icon": "factory", "layer": "Connectivity", "detail": ["Enables and disables the unit", "Reads values over Modbus", "Receives fault contact"], "d": [0, 2], "m": [1, 0]},
-      {"id": "esp", "label": "ESP32 controller", "sub": "Wi-Fi + Bluetooth", "icon": "chip", "layer": "Firmware", "detail": ["Runs relay schedules", "Raises system alerts", "Serves app and BMS at once"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "esp", "label": "ESP32-WROOM-32E", "sub": "Wi-Fi + Bluetooth", "icon": "chip", "layer": "Firmware", "detail": ["Runs relay schedules", "Raises system alerts", "Serves app and BMS at once"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "relays", "label": "Relay bank", "sub": "4 relays", "icon": "plug", "layer": "Hardware", "detail": ["Inlet and drain valves", "Fan supply and UV-C lamp", "Mist maker on a MOSFET driver"], "d": [2, 0], "m": [0, 2]},
       {"id": "uvc", "label": "Humidifier plant", "sub": "Tank · fan · mist · UV-C", "icon": "sun", "layer": "Hardware", "detail": ["Mist maker power in watts", "UV-C run time tracked", "Valve states reported"], "d": [3, 0], "m": [1, 2]},
       {"id": "ble", "label": "Bluetooth", "sub": "On-site commissioning", "icon": "radio", "layer": "Connectivity", "detail": ["Works with no network", "Used by installers", "Setup in about 25 minutes"], "d": [2, 1], "m": [0, 3]},
@@ -95,14 +95,14 @@
     "w": 100,
     "h": 70,
     "parts": [
-      {"type": "module", "label": "ESP32", "count": 1},
+      {"type": "module", "label": "ESP32-WROOM", "count": 1},
       {"type": "relay", "label": "RELAY", "count": 4},
       {"type": "terminal", "label": "VALVES/FAN", "count": 2},
       {"type": "transformer", "label": "AC-DC", "count": 1},
-      {"type": "soic", "label": "RS-485", "count": 1},
+      {"type": "soic", "label": "MAX3485", "count": 1},
       {"type": "terminal", "label": "MODBUS", "count": 1},
       {"type": "terminal", "label": "VFC", "count": 1},
-      {"type": "jst", "label": "SENSORS", "count": 2},
+      {"type": "jst", "label": "SHT45", "count": 2},
       {"type": "mosfet", "label": "MIST DRV", "count": 1},
       {"type": "usb-c", "label": "USB-C", "count": 1},
       {"type": "led", "label": "STATUS", "count": 3}

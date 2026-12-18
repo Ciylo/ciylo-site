@@ -24,7 +24,7 @@ export default function LeadershipPage() {
         kicker="About · Leadership"
         title="Leading the CiyloCore."
         accent={["CiyloCore."]}
-        lead="Deep engineering and healthcare execution, paired with enterprise product strategy, so every solution is secure, compliant and built for real-world scale."
+        lead="Deep engineering and healthcare execution, paired with enterprise product strategy, so every solution is secure and built for real-world scale."
       />
       <section className="bg-ink-50 py-20">
         <div className="wrap grid gap-5 lg:grid-cols-2">

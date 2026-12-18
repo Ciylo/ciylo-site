@@ -18,7 +18,7 @@
   "summary": "A compact MPPT charger that steps a 48V solar panel down to charge 12V lead-acid banks, harvesting 31% more daily energy than the PWM setup it replaced.",
   "intro": "This solar charge controller board serves off-grid lead-acid storage. It takes a 48V panel, tracks its maximum power point and charges a 12V battery through a staged, protected profile. In field trials it delivered 31% more energy per day into the battery than the PWM controller and 12V-class panel of the same wattage it replaced.",
   "challenge": "A solar panel is not a fixed power supply. Its best operating voltage moves with sunlight, temperature and shading, so a charger that just connects panel to battery throws away a large share of the energy. Lead-acid batteries punish mistakes: overcharging causes gassing and water loss, and deep discharge cuts their life short. The board needed a large step-down from a 48V panel to a 14.2V absorption voltage. It also needed to stay cool in unattended enclosures and fit on a single small PCB.",
-  "approach": "A synchronous buck stage turns surplus panel voltage into charge current instead of heat. A perturb-and-observe MPPT loop nudges the operating point, measures harvested power, and keeps moving toward the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mV current-sense resistor. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. The high-current loop is laid out tight, the power inductors are sized to keep ripple well under the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
+  "approach": "An Analog Devices LTC4013 synchronous buck charge controller (4.5V to 60V input, external N-channel MOSFETs) turns surplus panel voltage into charge current instead of heat. Its MPPT circuit samples the panel's open-circuit voltage and regulates the input at a resistor-set fraction of it, about 80%, so the operating point follows the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mΩ sense resistor: the LTC4013 regulates 50 mV across it. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. The high-current loop is laid out tight, the 33 uH power inductor keeps the stage in continuous conduction at the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
   "outcome": "The buck stage measured 93.6% peak efficiency at full charge current. Side-by-side trials over 30 days showed 31% more daily energy into the battery than a PWM controller on a 12V-class panel of the same wattage. Batteries on the new charger held 97% of rated capacity after a six-month field run, and no protection-related failures were logged across 120 deployed units. The design went from first schematic to production files in 9 weeks.",
   "highlights": [
     {
@@ -40,12 +40,12 @@
   ],
   "features": [
     {
-      "title": "Perturb-and-observe MPPT",
-      "desc": "The controller nudges the panel's operating point, checks whether power rose, and keeps climbing toward the peak. It recovers the energy a fixed-voltage charger leaves on the panel on cold mornings and hot afternoons."
+      "title": "Open-circuit-voltage MPPT",
+      "desc": "The LTC4013 samples the panel's open-circuit voltage and holds the input at a set fraction of it, close to the maximum power point. It recovers the energy a fixed-voltage charger leaves on the panel on cold mornings and hot afternoons."
     },
     {
       "title": "Large step-down buck stage",
-      "desc": "A switch-mode buck converter takes 48V panel voltage down to 14.2V absorption. Extra panel voltage becomes extra charge current instead of heat."
+      "desc": "The LTC4013 drives a synchronous buck stage that takes 48V panel voltage down to 14.2V absorption. Extra panel voltage becomes extra charge current instead of heat."
     },
     {
       "title": "Three-stage lead-acid charging",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Thermal monitoring",
-      "desc": "Temperature sensing keeps the power stage and the battery inside safe limits. The charger derates current automatically when the enclosure runs hot."
+      "desc": "An NTC thermistor on the LTC4013 temperature-compensates the charge voltage and pauses charging outside safe limits. The power stage stays cool in a sealed enclosure."
     },
     {
       "title": "Setpoints on the silkscreen",
@@ -67,7 +67,7 @@
   "specs": [
     {
       "label": "Solar input",
-      "value": "48V panel, screw-terminal DCIN"
+      "value": "48V panel, Voc under the LTC4013 60V limit, screw-terminal DCIN"
     },
     {
       "label": "Battery output",
@@ -75,11 +75,11 @@
     },
     {
       "label": "Charging method",
-      "value": "MPPT, perturb and observe"
+      "value": "MPPT, fractional open-circuit voltage (LTC4013)"
     },
     {
       "label": "Power stage",
-      "value": "Synchronous buck, 48V in to 14.2V out"
+      "value": "LTC4013 synchronous buck controller, 48V in to 14.2V out"
     },
     {
       "label": "Absorption voltage",
@@ -87,7 +87,7 @@
     },
     {
       "label": "Max charge current",
-      "value": "1A, set by 50 mV across sense resistor"
+      "value": "1A, 50 mV across a 50 mΩ sense resistor"
     },
     {
       "label": "Charge profile",
@@ -109,7 +109,7 @@
   "stack": [
     "MPPT",
     "Buck converter",
-    "Perturb & observe",
+    "LTC4013",
     "Current-sense resistor",
     "NTC thermal sensing",
     "KiCad",
@@ -213,10 +213,10 @@
       },
       {
         "id": "mppt",
-        "label": "MPPT controller",
-        "sub": "Perturb and observe",
+        "label": "LTC4013 MPPT",
+        "sub": "Fractional Voc tracking",
         "icon": "chip",
-        "layer": "Firmware",
+        "layer": "Hardware",
         "detail": [
           "Tracks panel peak power",
           "Follows clouds and heat",
@@ -259,7 +259,7 @@
         "layer": "Hardware",
         "detail": [
           "Watches power stage",
-          "Derates when hot",
+          "Pauses charge when hot",
           "Protects the battery"
         ],
         "d": [
@@ -365,7 +365,7 @@
   },
   "firmware": {
     "title": "Charge control flow",
-    "caption": "Each control cycle measures the panel and battery, climbs toward peak power and picks the right charge stage.",
+    "caption": "Each control cycle measures the panel and battery, holds the panel near peak power and picks the right charge stage.",
     "steps": [
       {
         "id": "boot",
@@ -399,8 +399,8 @@
       {
         "id": "mppt",
         "kind": "step",
-        "label": "Perturb & observe step",
-        "note": "Keep moving if power rose"
+        "label": "Hold input at MPP fraction",
+        "note": "Resampled panel Voc"
       },
       {
         "id": "stage",
@@ -461,7 +461,7 @@
       },
       {
         "type": "chip",
-        "label": "MPPT CTRL",
+        "label": "LTC4013",
         "count": 1
       },
       {

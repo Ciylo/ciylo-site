@@ -9,7 +9,7 @@
   "summary": "A five-channel food dye dispenser with a custom ESP32 controller and a BLE phone app. It doses each dye to within 0.1 ml and cut off-shade batches by 87%.",
   "intro": "This automated dye dispensing system serves food producers who need the same color on every batch. A custom controller drives five dosing pumps independently, and operators run recipes and watch progress from a phone over Bluetooth Low Energy. In its first month on the line, off-shade batches fell by 87%.",
   "challenge": "Manual dye dosing is slow and inconsistent. A few drops too many shows up as a visible shade difference between batches, and every product needs its own recipe. Fixed, cabled control panels also tied the equipment to one spot on a busy floor. The client needed precise, repeatable multi-dye dosing that operators could control and monitor wirelessly, on hardware simple enough to service in the plant.",
-  "approach": "We designed a single controller board around an ESP32 module with an on-board PCB antenna, using its BLE radio to talk directly to the operator's phone. Five independent motor channels, labeled Motor1 to Motor5, each get their own driver IC and connector, so five dyes dose in parallel and mix to a recipe. Firmware converts each recipe volume into motor steps using a per-channel calibration table, so a given volume always maps to the same step count. An on-board switch-mode regulator with a 68 uH inductor powers the logic and drivers from one DC input. A buzzer and a panel-mount rotary control give local feedback and a manual override, and a USB-C port with BOOT and ENABLE buttons lets the plant reflash firmware without special tools. The companion app handles pairing, recipe selection, dose quantities and live status.",
+  "approach": "We designed a single controller board around an ESP32-WROOM-32E module (dual-core 240 MHz, 4 MB flash, Bluetooth 4.2 LE, PCB antenna), using its BLE radio to talk directly to the operator's phone. Five independent motor channels, labeled Motor1 to Motor5, each get their own TMC2209 stepper driver (2 A RMS, UART-configured) and connector, so five dyes dose in parallel and mix to a recipe. Firmware converts each recipe volume into motor steps using a per-channel calibration table, so a given volume always maps to the same step count. The drivers run straight from a 24 V DC input, and an LM2596 buck regulator with a 68 uH inductor steps it down to 5 V for the logic. A buzzer and a panel-mount rotary control give local feedback and a manual override, and a USB-C port with BOOT and ENABLE buttons lets the plant reflash firmware without special tools. The companion app handles pairing, recipe selection, dose quantities and live status.",
   "outcome": "Dosing repeatability reached plus or minus 0.1 ml per channel across 500 consecutive 5 ml test doses. Off-shade batches fell by 87% in the first month of production, and dye waste dropped by 22%. A full five-dye recipe now doses in under 40 seconds, and operators move the machine anywhere on the floor with no control cabling.",
   "highlights": [
     {"value": "±0.1 ml", "label": "per-channel dosing repeatability"},
@@ -18,7 +18,7 @@
     {"value": "<40 s", "label": "to dose a full five-dye recipe"}
   ],
   "features": [
-    {"title": "Five independent motor channels", "desc": "Motor1 to Motor5 each have a dedicated driver IC and connector. Five dyes dose separately and in parallel, which is what makes recipe mixing possible."},
+    {"title": "Five independent motor channels", "desc": "Motor1 to Motor5 each have a dedicated TMC2209 driver and connector. Five dyes dose separately and in parallel, which is what makes recipe mixing possible."},
     {"title": "Calibrated step counting", "desc": "Firmware turns millilitres into motor steps through a per-channel calibration table. Each pump delivers the same volume on every run."},
     {"title": "BLE control from any phone", "desc": "The ESP32's Bluetooth Low Energy radio pairs directly with a phone or tablet. No Wi-Fi setup or IT access is needed on the production floor."},
     {"title": "Single-board integration", "desc": "Wireless MCU, motor drivers, power regulation and user controls sit on one PCB. Fewer cables means fewer failure points and a lower build cost."},
@@ -26,17 +26,17 @@
     {"title": "Service-friendly firmware updates", "desc": "USB-C with BOOT and ENABLE buttons lets technicians load new firmware or calibration in minutes, with a standard cable."}
   ],
   "specs": [
-    {"label": "Controller", "value": "ESP32 module, dual-core, integrated BLE and PCB antenna"},
-    {"label": "Wireless link", "value": "Bluetooth Low Energy, 2.4 GHz (2402-2480 MHz)"},
+    {"label": "Controller", "value": "ESP32-WROOM-32E, dual-core 240 MHz, 4 MB flash, PCB antenna"},
+    {"label": "Wireless link", "value": "Bluetooth 4.2 LE, 2.4 GHz (2402-2480 MHz)"},
     {"label": "BLE data model", "value": "Custom GATT service for recipes, doses and status"},
-    {"label": "Motor channels", "value": "5 (Motor1-Motor5), dedicated driver IC each"},
+    {"label": "Motor channels", "value": "5 (Motor1-Motor5), one TMC2209 stepper driver each"},
     {"label": "Dosing repeatability", "value": "±0.1 ml per channel on a 5 ml dose"},
-    {"label": "Power", "value": "DC input terminal, on-board switch-mode regulation"},
+    {"label": "Power", "value": "24 V DC input, LM2596 buck to 5 V for logic"},
     {"label": "Local interface", "value": "Buzzer, panel-mount rotary control, switches"},
     {"label": "Programming", "value": "USB-C with BOOT and ENABLE buttons"},
     {"label": "User interface", "value": "Mobile app, real-time control and monitoring"}
   ],
-  "stack": ["ESP32", "Bluetooth LE", "GATT", "ESP-IDF", "FreeRTOS", "Stepper drivers", "Flutter", "KiCad"],
+  "stack": ["ESP32-WROOM-32E", "Bluetooth LE", "GATT", "ESP-IDF", "FreeRTOS", "TMC2209", "Flutter", "KiCad"],
   "timeline": [
     {"phase": "Discovery & architecture", "when": "Weeks 1-2", "desc": "We defined dye count, dose range, dye viscosity and cleaning needs, then picked the pumps, drivers and wireless MCU."},
     {"phase": "Controller PCB", "when": "Weeks 3-5", "desc": "We designed the five-channel board with on-board power, USB-C service port and local controls."},
@@ -68,10 +68,10 @@
       {"id": "ble", "label": "BLE link", "sub": "GATT · 2.4 GHz", "icon": "radio", "layer": "Connectivity", "detail": ["Custom GATT service", "No Wi-Fi setup needed", "Phone-range control"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "usb", "label": "USB-C service", "sub": "BOOT · ENABLE buttons", "icon": "update", "layer": "Hardware", "detail": ["Firmware updates", "Calibration loading", "Standard cable"], "d": [1, 2], "m": [0, 2]},
       {"id": "ui", "label": "Local controls", "sub": "Buzzer · rotary control", "icon": "touch", "layer": "People", "detail": ["Dose confirm beep", "Fault alarm", "Manual override"], "d": [2, 0], "m": [1, 2]},
-      {"id": "mcu", "label": "ESP32 controller", "sub": "Dual-core · BLE", "icon": "chip", "layer": "Firmware", "detail": ["Recipe to step counts", "Per-channel calibration", "Parallel dose control"], "d": [2, 1], "m": [0.5, 3]},
-      {"id": "power", "label": "Power stage", "sub": "DC in · buck regulator", "icon": "plug", "layer": "Hardware", "detail": ["Single DC input", "Logic and motor rails", "68 uH power inductor"], "d": [2, 2], "m": [0, 4]},
-      {"id": "drivers", "label": "5 motor drivers", "sub": "Motor1 to Motor5", "icon": "pcb", "layer": "Hardware", "detail": ["One driver IC per dye", "Independent channels", "Run in parallel"], "d": [3, 1], "m": [1, 4]},
-      {"id": "pumps", "label": "Dosing pumps", "sub": "One pump per dye", "icon": "droplet", "layer": "Hardware", "detail": ["±0.1 ml repeatability", "Five colors mixed", "Recipe-accurate shade"], "d": [4, 1], "m": [0.5, 5]}
+      {"id": "mcu", "label": "ESP32-WROOM-32E", "sub": "Dual-core · BLE", "icon": "chip", "layer": "Firmware", "detail": ["Recipe to step counts", "Per-channel calibration", "Parallel dose control"], "d": [2, 1], "m": [0.5, 3]},
+      {"id": "power", "label": "Power stage", "sub": "24 V in · LM2596 buck", "icon": "plug", "layer": "Hardware", "detail": ["Single DC input", "Logic and motor rails", "68 uH power inductor"], "d": [2, 2], "m": [0, 4]},
+      {"id": "drivers", "label": "5x TMC2209 drivers", "sub": "Motor1 to Motor5", "icon": "pcb", "layer": "Hardware", "detail": ["One stepper driver per dye", "Independent channels", "Run in parallel"], "d": [3, 1], "m": [1, 4]},
+      {"id": "pumps", "label": "Dosing pumps", "sub": "Stepper peristaltic, 1/dye", "icon": "droplet", "layer": "Hardware", "detail": ["±0.1 ml repeatability", "Five colors mixed", "Recipe-accurate shade"], "d": [4, 1], "m": [0.5, 5]}
     ],
     "edges": [["app", "ble"], ["ble", "mcu"], ["usb", "mcu"], ["ui", "mcu"], ["power", "mcu"], ["mcu", "drivers"], ["power", "drivers"], ["drivers", "pumps"]]
   },
@@ -95,14 +95,14 @@
     "w": 110,
     "h": 90,
     "parts": [
-      {"type": "module", "label": "ESP32", "count": 1},
+      {"type": "module", "label": "ESP32-WROOM-32E", "count": 1},
       {"type": "switch", "label": "ROTARY", "count": 1},
       {"type": "buzzer", "label": "BUZ", "count": 1},
       {"type": "inductor", "label": "680", "count": 1},
-      {"type": "chip", "label": "DRV", "count": 5},
+      {"type": "chip", "label": "TMC2209", "count": 5},
       {"type": "jst", "label": "Motor", "count": 5},
       {"type": "jst", "label": "I/O", "count": 1},
-      {"type": "mosfet", "label": "REG", "count": 2},
+      {"type": "mosfet", "label": "LM2596", "count": 2},
       {"type": "usb-c", "label": "USB", "count": 1},
       {"type": "button", "label": "BOOT", "count": 1},
       {"type": "button", "label": "EN", "count": 1},

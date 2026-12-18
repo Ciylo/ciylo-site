@@ -17,10 +17,18 @@ export function Reveal({
   className,
   style,
   children,
+  immediate,
   ...rest
-}: DivProps & { delay?: number; y?: number; amount?: number }) {
+}: DivProps & { delay?: number; y?: number; amount?: number; immediate?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const shown = useInViewOnce(ref, amount);
+  // Above the fold: animate in CSS on first paint instead of waiting for JS (keeps LCP fast)
+  if (immediate)
+    return (
+      <div className={cn("hero-in", className)} style={{ ...style, "--hd": `${delay}s` } as CSSProperties} {...rest}>
+        {children}
+      </div>
+    );
   return (
     <div
       ref={ref}

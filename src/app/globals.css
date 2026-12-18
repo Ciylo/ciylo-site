@@ -251,6 +251,40 @@
   }
 }
 
+/* Footer wordmark: lifted letters bob gently */
+.wordmark-bob {
+  animation: wordmark-bob 4.4s ease-in-out infinite alternate;
+}
+@keyframes wordmark-bob {
+  to {
+    transform: translateY(-0.025em) rotate(1.2deg);
+  }
+}
+
+/* Typed text caret: a solid block that blinks only while idle */
+.type-caret {
+  position: absolute;
+  left: 0.06em;
+  bottom: -0.16em;
+  width: 0.07em;
+  height: 1em;
+  background: currentColor;
+}
+.type-caret[data-idle] {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-bob,
+  .type-caret {
+    animation: none !important;
+  }
+}
+
 /* Skeleton loaders */
 .skeleton {
   background-size: 300% 100%;

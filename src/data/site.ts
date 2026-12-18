@@ -83,8 +83,8 @@ export const offices = [
 /** Proof points shown in Why Ciylo. */
 export const proofPoints = [
   { value: "HW + SW", label: "Hardware + software under one roof" },
-  { value: "35", label: "Person team of Ciylotrons" },
-  { value: "8", label: "Countries with Ciylo clients" },
+  { value: `${site.teamSize}`, label: "Person team of Ciylotrons" },
+  { value: `${clientCountries.length}`, label: "Countries with Ciylo clients" },
   { value: "2", label: "US partner companies for technical support" },
 ] as const;
 

@@ -10,12 +10,12 @@
   "decisions": [
     { "title": "Short recordings per section", "desc": "Nurses record one section at a time (vitals, assessment, care plan) instead of one long dictation. Short clips transcribe faster, extract more accurately and are easy to redo." },
     { "title": "Schema-bound extraction", "desc": "The language model fills a fixed schema per section, and units and ranges are validated in code. A blood pressure of 1200/80 is flagged for the nurse, never saved." },
-    { "title": "Offline first", "desc": "Visits happen in homes with weak signal, so forms and recordings save on the device and sync on reconnect. A dropped connection never costs a nurse a visit." },
+    { "title": "Offline first", "desc": "Visits happen in homes with weak signal, so forms and recordings save to an encrypted SQLite store on the device and sync on reconnect. A dropped connection never costs a nurse a visit." },
     { "title": "QA rules on device and server", "desc": "Checks for required fields, signatures and visit frequency run in the app and again on the server. Errors surface while the nurse is still with the patient." },
     { "title": "One adapter per EMR", "desc": "Each EMR gets its own adapter behind a single internal format, so a new EMR never touches the nurse app. Sync runs through a retrying queue with a full audit trail." },
-    { "title": "Minimal PHI footprint", "desc": "Audio is deleted once the nurse approves the extracted values, and all data is encrypted in transit and at rest. Access is role-based and every record view is logged." }
+    { "title": "Minimal PHI footprint", "desc": "Audio is deleted once the nurse approves the extracted values, and transcription and extraction run under a BAA with zero data retention. Access is role-based and every record view is logged. All data is encrypted in transit and at rest." }
   ],
-  "stack": ["Flutter", "Node.js", "PostgreSQL", "SQLite", "Whisper", "OpenAI", "Redis", "HL7 FHIR", "AWS"],
+  "stack": ["Flutter", "Node.js", "PostgreSQL", "SQLCipher", "Whisper API", "OpenAI API", "Redis", "HL7 FHIR R4", "AWS"],
   "timeline": [
     { "phase": "Field shadowing and form mapping", "when": "Weeks 1-2", "desc": "Rode along on visits and mapped every hospice form field to a data model." },
     { "phase": "Voice capture and extraction", "when": "Weeks 3-6", "desc": "Built per-section recording, transcription and validated extraction for vitals first." },
@@ -32,7 +32,7 @@
     "IDG care plan and scheduling module"
   ],
   "faqs": [
-    { "q": "Which EMRs does I-Hospice sync with?", "a": "It syncs through adapters, using FHIR wherever the EMR supports it and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app." },
+    { "q": "Which EMRs does I-Hospice sync with?", "a": "It syncs through adapters, using FHIR R4 wherever the EMR supports writes and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app." },
     { "q": "What if the AI gets a value wrong?", "a": "Every extracted value appears on screen for the nurse to confirm or edit before submission. Out-of-range values are flagged automatically, so mistakes are caught at the bedside." },
     { "q": "Does it work without signal?", "a": "Yes. Forms and recordings save on the device, and extraction runs as soon as the phone reconnects, usually within a minute. The nurse keeps documenting the whole time." }
   ],
@@ -60,7 +60,7 @@
       { "id": "db", "label": "Patient records", "sub": "Encrypted, audited", "icon": "database", "layer": "Cloud",
         "detail": ["Encounter history", "Care plan versions", "Access logging"], "d": [3, 2], "m": [0, 3] },
       { "id": "emr", "label": "Agency EMR", "sub": "Adapter per vendor", "icon": "update", "layer": "Cloud",
-        "detail": ["FHIR where supported", "Retrying sync queue", "Full audit trail"], "d": [4, 2], "m": [0.5, 4] }
+        "detail": ["FHIR R4 where supported", "Retrying sync queue", "Full audit trail"], "d": [4, 2], "m": [0.5, 4] }
     ],
     "edges": [["app", "local"], ["local", "api"], ["referral", "api"], ["api", "stt"], ["stt", "llm"], ["llm", "qa"], ["api", "db"], ["qa", "emr"]]
   },

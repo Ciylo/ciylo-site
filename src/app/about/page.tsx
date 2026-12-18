@@ -103,7 +103,7 @@ export default function AboutPage() {
             />
             <p className="text-base leading-relaxed text-ink-500">
               Our leadership pairs deep engineering and healthcare execution with enterprise product strategy, so every
-              solution is secure, compliant and built for real-world scale.
+              solution is secure and built for real-world scale.
             </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">

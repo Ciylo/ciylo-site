@@ -9,8 +9,8 @@
   "summary": "A smart home platform that bridges BLE Mesh, Zigbee and LoRa behind one gateway, reaching garden and outbuilding devices with multi-year endpoint battery life.",
   "intro": "This smart home platform combines BLE Mesh, Zigbee and LoRa behind a single gateway, so one app controls devices in the house, across the garden and out to remote outbuildings. Ciylo delivered the 6-layer gateway, a family of low-power endpoints and the layered firmware that routes every command over the best radio. Commands now land with a 99.6% confirmed delivery rate, and LoRa endpoints answer from 650 m away.",
   "challenge": "No single wireless technology covers a whole property well. BLE Mesh is low power and phone friendly but short range, Zigbee is the home-automation standard on a crowded 2.4 GHz band, and LoRa reaches far on sub-GHz bands at low data rates. Three radios on one gateway needed to coexist without desensing each other. Battery endpoints needed to be small and draw almost nothing in sleep. And the whole design was expected to go straight into FCC and CE testing and for Bluetooth SIG, Zigbee and LoRa Alliance compliance.",
-  "approach": "The gateway is centred on a Cortex-M7 application processor with external DRAM and flash, dedicated radio co-processors for BLE Mesh (Nordic nRF52832) and Zigbee, and a discrete sub-GHz LoRa transceiver. Each radio has its own RF path, matching network and shield can, routed on a 6-layer board with 50-ohm single-ended and 100-ohm differential controlled impedance. Ethernet with PoE gives a stable backbone, and a PMIC derives the 3.3 V, 1.8 V and 1.2 V rails from 12 V or PoE. Endpoints use an ultra-low-power Cortex-M0+/M4 MCU, a BLE/Zigbee SoC or LoRa IC, a buck-boost or ultra-low-dropout regulator and a 32.768 kHz crystal for sleep timekeeping. Firmware runs in three layers: a hardware abstraction layer, a protocol layer per radio stack, and an application layer that picks the path, waits for confirmation and retries on an alternate route.",
-  "outcome": "CE and FCC pre-compliance scans came back with margin at every limit line, with all three radios transmitting at once. BLE Mesh commands complete in 180 ms on average inside the home, and LoRa nodes respond from 650 m across open garden and two walls. Endpoints measured 6.8 uA in deep sleep and about 55 uA averaged with sensor reads and radio traffic, which projects to just over 4 years on two AA cells after derating for cold and self-discharge. The platform went from kick-off to validated hardware in 10 weeks.",
+  "approach": "The gateway is centred on an STM32H743ZI (Cortex-M7 at 480 MHz, 2 MB flash, 1 MB RAM) with 32 MB of IS42S16160J SDRAM on the FMC bus and a W25Q128JV QSPI flash. Radio co-processors sit on UARTs: a Nordic nRF52832 for BLE Mesh, a Silicon Labs EFR32MG21 (Cortex-M33, +20 dBm) running the Zigbee stack as a network co-processor, and a Semtech SX1262 LoRa transceiver (+22 dBm) on SPI. Each radio has its own RF path, matching network and shield can, routed on a 6-layer board with 50-ohm single-ended and 100-ohm differential controlled impedance. Ethernet through a LAN8742A PHY gives a stable backbone, a TPS23753A takes 802.3af PoE down to 12 V, and a TPS65263 triple buck derives the 3.3 V, 1.8 V and 1.2 V rails from 12 V. Endpoints use one SoC per radio: nRF52832 for BLE, EFR32MG21 for Zigbee and an STM32WLE5 (Cortex-M4 with an integrated LoRa radio, 1.07 uA in Stop2 with RTC) for the garden. A TPS63900 buck-boost (75 nA quiescent) runs them from two AA cells, with a 32.768 kHz crystal for sleep timekeeping. Firmware runs in three layers: a hardware abstraction layer, a protocol layer per radio stack, and an application layer that picks the path, waits for confirmation and retries on an alternate route.",
+  "outcome": "A CE and FCC pre-compliance scan at a partner lab came back with margin at every limit line, with all three radios transmitting at once. BLE Mesh commands complete in 180 ms on average inside the home, and LoRa nodes respond from 650 m across open garden and two walls. Endpoints measured 6.8 uA in deep sleep and about 55 uA averaged with sensor reads and radio traffic, which projects to just over 4 years on two AA cells: about 2,500 mAh / 0.055 mA = 5.2 years, less 20% for cold and self-discharge. The platform went from kick-off to validated hardware in 10 weeks.",
   "highlights": [
     {"value": "99.6%", "label": "of commands confirmed on first or retry path"},
     {"value": "650 m", "label": "LoRa link to garden and outbuilding nodes"},
@@ -27,18 +27,17 @@
   ],
   "specs": [
     {"label": "Protocols", "value": "BLE Mesh, Zigbee (IEEE 802.15.4), LoRa"},
-    {"label": "Gateway processor", "value": "Arm Cortex-M7 with external DRAM and flash"},
+    {"label": "Gateway processor", "value": "STM32H743ZI, Cortex-M7 @ 480 MHz, 2 MB flash, 1 MB RAM"}, {"label": "Gateway memory", "value": "32 MB IS42S16160J SDRAM, 16 MB W25Q128JV QSPI flash"}, {"label": "Zigbee radio", "value": "Silicon Labs EFR32MG21, Cortex-M33 @ 80 MHz, +20 dBm, NCP over UART"},
     {"label": "BLE Mesh radio", "value": "Nordic nRF52832, Cortex-M4F @ 64 MHz"},
-    {"label": "LoRa band", "value": "Sub-GHz ISM, 868 MHz (EU) / 915 MHz (US)"},
-    {"label": "Gateway PCB", "value": "6-layer, controlled impedance"},
-    {"label": "RF routing", "value": "50-ohm single-ended, 100-ohm differential"},
-    {"label": "Gateway power", "value": "12 V or PoE in, 3.3 / 1.8 / 1.2 V rails"},
-    {"label": "Endpoint MCU", "value": "Arm Cortex-M0+/M4, ultra-low power"},
-    {"label": "Endpoint PCB", "value": "4-layer or advanced 2-layer"},
+    {"label": "LoRa radio", "value": "Semtech SX1262, +22 dBm, 868 MHz (EU) / 915 MHz (US)"},
+    {"label": "Gateway PCB", "value": "6-layer, 50-ohm single-ended and 100-ohm differential"},
+    {"label": "Gateway power", "value": "12 V or 802.3af PoE (TPS23753A), TPS65263 to 3.3 / 1.8 / 1.2 V"},
+    {"label": "Endpoint SoCs", "value": "nRF52832 (BLE), EFR32MG21 (Zigbee), STM32WLE5 (LoRa)"},
+    {"label": "Endpoint PCB", "value": "4-layer, pogo-pin test pads"},
     {"label": "Sleep timekeeping", "value": "32.768 kHz crystal"},
     {"label": "Endpoint current", "value": "6.8 uA deep sleep, ~55 uA average"}
   ],
-  "stack": ["nRF52832", "Bluetooth Mesh", "Zigbee 3.0", "LoRa", "Cortex-M7", "PoE", "Zephyr RTOS", "Altium Designer", "MQTT"],
+  "stack": ["nRF52832", "Bluetooth Mesh", "Zigbee 3.0", "LoRa", "STM32H743", "EFR32MG21", "SX1262", "Zephyr RTOS", "Altium Designer", "MQTT"],
   "timeline": [
     {"phase": "Radio validation", "when": "Weeks 1-2", "desc": "We proved each protocol on its own using development kits and breadboards."},
     {"phase": "Bridging prototype", "when": "Weeks 3-4", "desc": "We integrated the three stacks on vero board and got commands crossing between them."},
@@ -56,8 +55,8 @@
   ],
   "faqs": [
     {"q": "Why not use Wi-Fi for every device?", "a": "Wi-Fi draws too much power for battery sensors and struggles outdoors. BLE Mesh and Zigbee keep endpoints running for years, and LoRa's sub-GHz signal reaches gardens and outbuildings that 2.4 GHz cannot."},
-    {"q": "Will several radios on one board interfere with each other?", "a": "Not if the board is designed for it. We gave each radio its own RF path, matching network and shield can, then tested all three transmitting together before the pre-compliance scans."},
-    {"q": "Can you take our wireless product through FCC and CE?", "a": "RF gets measured from the earliest prototype and run pre-compliance EMC scans in-house, so the accredited lab run is a confirmation rather than a surprise."}
+    {"q": "Will several radios on one board interfere with each other?", "a": "Not if the board is designed for it. We gave each radio its own RF path, matching network and shield can, then tested all three transmitting together before the partner-lab pre-compliance scan."},
+    {"q": "Can you take our wireless product through FCC and CE?", "a": "Antenna matching and near-field probe checks start on the bench with the first prototype. A pre-compliance scan at a partner lab follows, so the accredited lab run is a confirmation rather than a surprise."}
   ],
   "architecture": {
     "title": "How the Hybrid Wireless Smart Home fits together",
@@ -68,13 +67,13 @@
     "nodes": [
       {"id": "app", "label": "Smartphone app", "sub": "Commands and status", "icon": "phone", "layer": "App", "detail": ["One app for the whole property", "Shows confirmed state per device", "Reports unreachable devices clearly"], "d": [0, 1], "m": [0, 0]},
       {"id": "cloud", "label": "Cloud service", "sub": "Routes to user gateway", "icon": "cloud", "layer": "Cloud", "detail": ["Forwards commands to the right gateway", "Relays success or failure back", "Keeps device state in sync"], "d": [1, 1], "m": [1, 0]},
-      {"id": "gw", "label": "Gateway", "sub": "Cortex-M7 · PoE", "icon": "chip", "layer": "Firmware", "detail": ["Chooses BLE Mesh, Zigbee or LoRa", "Waits for ACK, retries alternate path", "12 V or PoE, 3.3 / 1.8 / 1.2 V rails"], "d": [2, 1], "m": [0.5, 1]},
+      {"id": "gw", "label": "Gateway", "sub": "STM32H743 · PoE", "icon": "chip", "layer": "Firmware", "detail": ["Chooses BLE Mesh, Zigbee or LoRa", "Waits for ACK, retries alternate path", "12 V or PoE, 3.3 / 1.8 / 1.2 V rails"], "d": [2, 1], "m": [0.5, 1]},
       {"id": "ble", "label": "BLE Mesh radio", "sub": "nRF52832 · 2.4 GHz", "icon": "radio", "layer": "Connectivity", "detail": ["Own RF path and shield can", "Reaches devices inside the home", "180 ms average round trip"], "d": [3, 0], "m": [0, 2]},
-      {"id": "zig", "label": "Zigbee radio", "sub": "IEEE 802.15.4 SoC", "icon": "radio", "layer": "Connectivity", "detail": ["Isolated from the BLE section", "Joins standard Zigbee devices", "Self-healing mesh"], "d": [3, 1], "m": [1, 2]},
-      {"id": "lora", "label": "LoRa transceiver", "sub": "868 / 915 MHz", "icon": "radio", "layer": "Connectivity", "detail": ["Sub-GHz for long reach", "Covers garden and outbuildings", "650 m tested link"], "d": [3, 2], "m": [0.5, 4]},
+      {"id": "zig", "label": "Zigbee radio", "sub": "EFR32MG21 · 802.15.4", "icon": "radio", "layer": "Connectivity", "detail": ["Isolated from the BLE section", "Joins standard Zigbee devices", "Self-healing mesh"], "d": [3, 1], "m": [1, 2]},
+      {"id": "lora", "label": "LoRa transceiver", "sub": "SX1262 · 868 / 915 MHz", "icon": "radio", "layer": "Connectivity", "detail": ["Sub-GHz for long reach", "Covers garden and outbuildings", "650 m tested link"], "d": [3, 2], "m": [0.5, 4]},
       {"id": "relay", "label": "BLE relay nodes", "sub": "Battery, configurable", "icon": "update", "layer": "Hardware", "detail": ["Extend the mesh room by room", "Battery powered, no wiring", "Configurable from the app"], "d": [4, 0], "m": [0, 3]},
       {"id": "sensors", "label": "Home sensors", "sub": "Leak, door, smoke, motion", "icon": "sensor", "layer": "Hardware", "detail": ["Capacitive water-leak detection", "Photoelectric smoke, 85 dB alarm", "Door and motion on battery"], "d": [5, 1], "m": [1, 3]},
-      {"id": "garden", "label": "Garden endpoints", "sub": "Lights, outbuildings", "icon": "leaf", "layer": "Hardware", "detail": ["Cortex-M0+ with LoRa IC", "6.8 uA sleep, ~55 uA average", "4+ years on two AA cells"], "d": [4, 2], "m": [0.5, 5]}
+      {"id": "garden", "label": "Garden endpoints", "sub": "Lights, outbuildings", "icon": "leaf", "layer": "Hardware", "detail": ["STM32WLE5 LoRa SoC", "6.8 uA sleep, ~55 uA average", "4+ years on two AA cells"], "d": [4, 2], "m": [0.5, 5]}
     ],
     "edges": [["app", "cloud"], ["cloud", "gw"], ["gw", "ble"], ["gw", "zig"], ["gw", "lora"], ["ble", "relay"], ["relay", "sensors"], ["zig", "sensors"], ["lora", "garden"]]
   },
@@ -99,14 +98,14 @@
     "w": 100,
     "h": 80,
     "parts": [
-      {"type": "mcu", "label": "CORTEX-M7", "count": 1},
-      {"type": "chip", "label": "DRAM", "count": 1},
+      {"type": "mcu", "label": "STM32H743ZI", "count": 1},
+      {"type": "chip", "label": "IS42S16160J", "count": 1},
       {"type": "module", "label": "nRF52832", "count": 1},
-      {"type": "module", "label": "ZIGBEE 802.15.4", "count": 1},
-      {"type": "module", "label": "LoRa 868/915", "count": 1},
+      {"type": "module", "label": "EFR32MG21", "count": 1},
+      {"type": "module", "label": "SX1262", "count": 1},
       {"type": "transformer", "label": "ETH PoE", "count": 1},
-      {"type": "chip", "label": "PMIC", "count": 1},
-      {"type": "soic", "label": "QSPI FLASH", "count": 1},
+      {"type": "chip", "label": "TPS65263", "count": 1},
+      {"type": "soic", "label": "W25Q128JV", "count": 1},
       {"type": "sma", "label": "LoRa ANT", "count": 1},
       {"type": "antenna", "label": "2.4G", "count": 2},
       {"type": "terminal", "label": "12V IN", "count": 1},

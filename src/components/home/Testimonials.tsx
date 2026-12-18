@@ -23,7 +23,7 @@ export function Testimonials({ limit }: { limit?: number }) {
       <div className="wrap flex flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[680px] flex-col gap-3">
-            <p className="kicker text-teal-700">Verified client reviews</p>
+            <p className="kicker text-teal-700">Client reviews</p>
             <SplitHeading text="What clients say after the build." className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]" />
           </div>
           <dl className="flex gap-8">

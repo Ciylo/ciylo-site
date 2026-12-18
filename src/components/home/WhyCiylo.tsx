@@ -1,13 +1,13 @@
 import { Img } from "@/components/ui/Img";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { proofPoints } from "@/data/site";
+import { proofPoints, clientCountries } from "@/data/site";
 import { ClientsMap } from "./ClientsMap";
 import { cn } from "@/lib/cn";
 
 const reasons = [
   { title: "Hardware and software in one room", desc: "PCB, firmware, cloud and app Ciylotrons agree the interfaces before anyone writes code." },
-  { title: "Healthcare-grade by default", desc: "Secure, compliance-minded systems shaped by years of building clinical and pharmacy platforms." },
+  { title: "Built for sensitive data", desc: "Secure, compliance-minded systems shaped by years of building clinical and pharmacy platforms." },
   { title: "Edge-first AI", desc: "Models run on the device where it matters: faster, offline-capable and private." },
   { title: "A transparent process", desc: "Six clear stages and progress you can check any time. No surprises." },
   { title: "Clean, maintainable code", desc: "Documented firmware and software your team can extend and certify later." },
@@ -85,13 +85,13 @@ export function WhyCiylo() {
           <div className="flex flex-col gap-4">
             <p className="kicker text-teal-500">Where our clients are</p>
             <SplitHeading
-              text="Built in Lahore. Trusted in 8 countries."
-              accent={["8"]}
+              text={`Built in Lahore. Trusted in ${clientCountries.length} countries.`}
+              accent={[`${clientCountries.length}`]}
               className="text-[clamp(28px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em]"
             />
             <p className="text-[15px] leading-relaxed text-ink-200">
-              From startups in the US and UK to enterprises in the Gulf, Ciylotrons work across time zones with clients in
-              Europe, Africa and the Middle East.
+              From startups in the US and UK to clients in Europe, Nigeria and the Gulf, Ciylotrons work across time zones
+              from one studio in Lahore.
             </p>
           </div>
           <Reveal>

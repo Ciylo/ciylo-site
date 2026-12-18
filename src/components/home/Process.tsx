@@ -21,15 +21,17 @@ function Step({ i, progress, title, desc }: { i: number; progress: MotionValue<n
   const active = useTransform(progress, [Math.max(0, at - 0.12), at], [0, 1]);
   const bg = useTransform(active, [0, 1], ["#ffffff", "#111013"]);
   const border = useTransform(active, [0, 1], ["#c9c9d1", "#111013"]);
-  const textOpacity = useTransform(active, [0, 1], [0.45, 1]);
+  // dimmed state stays above 4.5:1 contrast (WCAG AA)
+  const textOpacity = useTransform(active, [0, 1], [0.85, 1]);
+  const numColor = useTransform(active, [0, 1], ["#007d69", "#00c9a7"]);
   const last = i === steps.length - 1;
 
   return (
     <li className="relative flex gap-5 lg:flex-col lg:gap-4">
       <motion.span
-        style={{ backgroundColor: last ? undefined : bg, borderColor: border }}
+        style={{ backgroundColor: last ? undefined : bg, borderColor: border, color: last ? undefined : numColor }}
         className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border-2 font-semibold tabular-nums text-[13px] ${
-          last ? "bg-teal-500 text-ink-900" : "text-teal-500"
+          last ? "bg-teal-500 text-ink-900" : ""
         }`}
       >
         {String(i + 1).padStart(2, "0")}

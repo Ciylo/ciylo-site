@@ -9,8 +9,8 @@
   "summary": "A 5.5 mm thick health band on the Nordic nRF52840 with biometric sensors, gesture control, haptic alerts and OTA updates. It runs 60 hours per charge.",
   "intro": "This ultra-slim smart health band serves fitness, wellness and remote patient monitoring. It is 5.5 mm thick, senses vital signs, responds to gestures, buzzes for discreet alerts and syncs to a phone and the cloud over Bluetooth 5.0. It runs 60 hours per charge and updates its firmware over the air.",
   "challenge": "A health band only produces useful data if people wear it day and night, so thickness, weight and comfort matter as much as the electronics. A thinner band leaves less room for the battery, sensors and antenna, while more features and frequent syncing drain that battery faster. Devices used for remote patient care also have to be fixable in the field, because nobody wants to recall bands from patients to patch a bug.",
-  "approach": "The band runs on a Nordic nRF52840, which puts a 64 MHz Cortex-M4F, 1 MB flash, 256 KB RAM and a Bluetooth 5.0 radio on one chip, so sensing, gesture logic, sync and OTA run without a separate host processor. The narrow PCB carries the shielded radio module, sensor front end and a connector, with a coin-style vibration motor wired off-board for haptic alerts. We split the enclosure into two curved pods that follow the wrist, spreading the battery and electronics side by side instead of stacking them. Not stacking is what gets the band down to 5.5 mm. Gestures replace buttons, so the housing has no openings to seal. Firmware keeps the radio and sensors asleep most of the time, samples vitals in short bursts and syncs in batches. A signed, dual-bank OTA bootloader lets us ship new features to bands already on wrists.",
-  "outcome": "The finished band is 5.5 mm thick and runs 60 hours on a 60 mAh cell: a 15-second heart-rate burst every minute plus hourly sync averages about 1 mA. Sleep current between bursts dropped to 38 uA, 3x lower than the first prototype. OTA updates complete in under 90 seconds with zero bricked units across 1,200 update cycles in testing. A 40-person wear trial reported the band comfortable for overnight use.",
+  "approach": "The band runs on a Nordic nRF52840, which puts a 64 MHz Cortex-M4F, 1 MB flash, 256 KB RAM and a Bluetooth 5.0 radio on one chip, so sensing, gesture logic, sync and OTA run without a separate host processor. The narrow PCB carries the shielded nRF52840 module, a MAX30101 optical heart-rate and SpO2 sensor, a Bosch BMA400 accelerometer for gestures, a Nordic nPM1100 PMIC that charges the cell at 60 mA and bucks it to 3.0 V, and a connector, with a coin-style vibration motor wired off-board for haptic alerts. We split the enclosure into two curved pods that follow the wrist, spreading the battery and electronics side by side instead of stacking them. Not stacking is what gets the band down to 5.5 mm. Gestures replace buttons, so the housing has no openings to seal. Firmware keeps the radio and sensors asleep most of the time, samples vitals in short bursts and syncs in batches. A signed, dual-bank OTA bootloader lets us ship new features to bands already on wrists.",
+  "outcome": "The finished band is 5.5 mm thick and runs 60 hours on a 60 mAh cell: a 15-second heart-rate burst every minute (about 3.5 mA with the MAX30101 LEDs on) plus hourly sync averages about 1 mA. Sleep current between bursts dropped to 38 uA, 3x lower than the first prototype. OTA updates complete in under 90 seconds with zero bricked units across 1,200 update cycles in testing. A 40-person wear trial reported the band comfortable for overnight use.",
   "highlights": [
     {"value": "5.5 mm", "label": "total band thickness for all-day wear"},
     {"value": "60 h", "label": "battery life per charge with hourly sync"},
@@ -20,8 +20,8 @@
   "features": [
     {"title": "One chip for compute and radio", "desc": "The nRF52840 runs sensor processing, gesture detection, BLE and OTA on a single SoC. That saves board area and the power cost of a second processor."},
     {"title": "5.5 mm two-pod enclosure", "desc": "Two curved pods spread the battery and electronics side by side and follow the wrist. Board shape and housing were designed together in-house."},
-    {"title": "Precision biometric sensing", "desc": "Biometric sensors sample vital signs in short, scheduled bursts. The firmware filters and timestamps each reading before sync."},
-    {"title": "Touchless gesture control", "desc": "Wrist gestures replace buttons, so the housing stays sealed and there is nothing to snag. The IMU wakes the SoC only when a gesture starts."},
+    {"title": "Precision biometric sensing", "desc": "A MAX30101 optical sensor samples heart rate and SpO2 in short, scheduled bursts. The firmware filters and timestamps each reading before sync."},
+    {"title": "Touchless gesture control", "desc": "Wrist gestures replace buttons, so the housing stays sealed and there is nothing to snag. The BMA400 accelerometer wakes the SoC only when a gesture starts."},
     {"title": "Discreet haptic alerts", "desc": "A coin vibration motor notifies the wearer without sound or a screen. Alerts fire on out-of-range vitals or phone notifications."},
     {"title": "Safe over-the-air updates", "desc": "A signed, dual-bank bootloader verifies each image before it swaps in. A failed download leaves the old firmware running."}
   ],
@@ -30,15 +30,16 @@
     {"label": "Memory", "value": "1 MB flash, 256 KB RAM"},
     {"label": "Wireless", "value": "Bluetooth 5.0 LE, smartphone and cloud sync"},
     {"label": "Thickness", "value": "5.5 mm"},
-    {"label": "Sensing", "value": "Precision biometric sensors for vital monitoring"},
-    {"label": "Controls", "value": "Gesture detection, no buttons"},
+    {"label": "Sensing", "value": "MAX30101 optical HR and SpO2, 0.7 uA shutdown"},
+    {"label": "Controls", "value": "Gesture detection on a Bosch BMA400, no buttons"},
+    {"label": "Power", "value": "Nordic nPM1100 PMIC, 60 mA charge, 3.0 V buck"},
     {"label": "Alerts", "value": "Coin vibration motor, haptic feedback"},
     {"label": "Battery life", "value": "60 hours on 60 mAh (about 1 mA average)"},
     {"label": "Sleep current", "value": "38 uA between sensing bursts"},
     {"label": "Firmware updates", "value": "OTA over BLE, signed dual-bank bootloader"},
     {"label": "SoC supply range", "value": "1.7 V to 5.5 V"}
   ],
-  "stack": ["nRF52840", "Bluetooth 5.0", "Zephyr RTOS", "MCUboot", "Nordic DFU", "KiCad", "SolidWorks", "Flutter"],
+  "stack": ["nRF52840", "Bluetooth 5.0", "Zephyr RTOS", "MCUboot", "Nordic DFU", "MAX30101", "BMA400", "nPM1100", "KiCad", "SolidWorks"],
   "timeline": [
     {"phase": "Requirements & architecture", "when": "Weeks 1-2", "desc": "We fixed the vital signs to measure, the 5.5 mm thickness target, battery goal and phone-to-cloud data path."},
     {"phase": "PCB & enclosure co-design", "when": "Weeks 3-6", "desc": "We laid out the narrow nRF52840 board and modelled the two-pod housing around it, with printed fit checks."},
@@ -66,9 +67,9 @@
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "bio", "label": "Biometric sensors", "sub": "Vital-sign front end", "icon": "heart", "layer": "Hardware", "detail": ["Burst sampling", "Filtered on-device", "Timestamped readings"], "d": [0, 0], "m": [0, 0]},
-      {"id": "imu", "label": "Motion sensor", "sub": "Gesture detection", "icon": "touch", "layer": "Hardware", "detail": ["Touchless control", "Wakes the SoC", "No buttons to seal"], "d": [0, 1], "m": [1, 0]},
-      {"id": "battery", "label": "LiPo battery", "sub": "60 h per charge", "icon": "battery", "layer": "Hardware", "detail": ["Sits in its own pod", "60 mAh, 1 mA average", "Charge protection"], "d": [0, 2], "m": [0, 2]},
+      {"id": "bio", "label": "MAX30101 PPG", "sub": "Heart rate · SpO2", "icon": "heart", "layer": "Hardware", "detail": ["Burst sampling", "Filtered on-device", "Timestamped readings"], "d": [0, 0], "m": [0, 0]},
+      {"id": "imu", "label": "BMA400 accel", "sub": "Gesture detection", "icon": "touch", "layer": "Hardware", "detail": ["Touchless control", "Wakes the SoC", "No buttons to seal"], "d": [0, 1], "m": [1, 0]},
+      {"id": "battery", "label": "LiPo battery", "sub": "60 mAh · nPM1100 PMIC", "icon": "battery", "layer": "Hardware", "detail": ["Sits in its own pod", "60 mAh, 1 mA average", "Charge protection"], "d": [0, 2], "m": [0, 2]},
       {"id": "mcu", "label": "nRF52840 SoC", "sub": "Cortex-M4F · BLE 5.0", "icon": "chip", "layer": "Firmware", "detail": ["Sensor processing", "Gesture logic", "Signed OTA bootloader"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "haptic", "label": "Haptic motor", "sub": "Coin vibration motor", "icon": "bell", "layer": "Hardware", "detail": ["Discreet alerts", "Out-of-range vitals", "Phone notifications"], "d": [2, 2], "m": [1, 2]},
       {"id": "ble", "label": "BLE 5.0 link", "sub": "Batched burst sync", "icon": "radio", "layer": "Connectivity", "detail": ["Radio off between syncs", "Hourly batches", "OTA images inbound"], "d": [2, 1], "m": [0.5, 3]},
@@ -102,9 +103,9 @@
       {"type": "motor", "label": "VIB", "count": 1},
       {"type": "battery", "label": "LiPo", "count": 1},
       {"type": "jst", "label": "CONN", "count": 1},
-      {"type": "sensor", "label": "PPG", "count": 1},
-      {"type": "sensor", "label": "IMU", "count": 1},
-      {"type": "chip", "label": "CHG", "count": 1},
+      {"type": "sensor", "label": "MAX30101", "count": 1},
+      {"type": "sensor", "label": "BMA400", "count": 1},
+      {"type": "chip", "label": "nPM1100", "count": 1},
       {"type": "mosfet", "label": "Q1", "count": 1},
       {"type": "led", "label": "LED", "count": 1}
     ]

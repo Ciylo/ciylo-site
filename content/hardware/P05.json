@@ -9,8 +9,8 @@
   "summary": "An nRF52840 wristband with color-coded status LEDs that light only when another band is near, plus a companion app with a live user map, profiles, chat, nudges and sensor charts.",
   "intro": "A consumer startup came to us for a smart social wristband and its companion app. The band runs on the Nordic nRF52840 and shows the wearer's status with colored LEDs, green for single and red for taken, which switch on only when another band is nearby. The startup used it to close its seed round after 14 investor demos without a single dropped connection.",
   "challenge": "At events and in communities you cannot tell who is open to a conversation. The band needed to be small, light and comfortable, last for days on a 100 mAh cell, and sync status changes to the phone instantly. Broadcasting personal status to everyone all the time was not acceptable, so privacy belonged in the hardware, not just the app. The product was heading into investor meetings, where a Bluetooth drop in front of an investor ends the story.",
-  "approach": "We laid out a narrow, rounded PCB around a shielded nRF52840 module, which runs BLE, the status logic and nearby-band detection on one 64 MHz Cortex-M4. Each band advertises a short identifier and scans for others, and the LEDs and vibration motor react only when another band is in range, without needing the phone in the loop. Tactile buttons change status on the band, and the app changes it remotely with real-time sync. We modeled a slim pod enclosure in two strap styles, woven and cord. The app adds a GPS user map with status and location filters, location statistics, private profiles with icebreakers, chat and nudges, plus live heart-rate and temperature charts and hidden connectivity and debug tools for demo day.",
-  "outcome": "The band and app ran 14 live investor demos with zero dropped connections, and the startup closed its seed round on the back of them. Keeping the LEDs dark until another band is near stretched battery life from 2 days to 5 on the same 100 mAh cell, with average current down from about 2 mA to 0.8 mA. Status changes sync from band to app in under 300 ms. The client's team now uses the debug tools to validate each new hardware revision in an afternoon.",
+  "approach": "We laid out a narrow, rounded PCB around a Raytac MDBT50Q-1MV2 module (shielded nRF52840 with chip antenna), which runs BLE, the status logic and nearby-band detection on one 64 MHz Cortex-M4. Each band advertises a short identifier and scans for others, and the LEDs and vibration motor react only when another band is in range, without needing the phone in the loop. An MCP73831 linear charger tops up the cell at 50 mA, and a TI DRV2605L drives the vibration motor. Tactile buttons change status on the band, and the app changes it remotely with real-time sync. We modeled a slim pod enclosure in two strap styles, woven and cord. The app adds a GPS user map with status and location filters, location statistics, private profiles with icebreakers, chat and nudges, plus live heart-rate and temperature charts and hidden connectivity and debug tools for demo day.",
+  "outcome": "The band and app ran 14 live investor demos with zero dropped connections, and the startup closed its seed round on the back of them. Keeping the LEDs dark until another band is near stretched battery life from 2 days to 5 on the same 100 mAh cell, with average current down from about 2 mA to 0.8 mA, most of it a 10% BLE scan duty at the nRF52840's 4.6 mA receive current. Status changes sync from band to app in under 300 ms. The client's team now uses the debug tools to validate each new hardware revision in an afternoon.",
   "highlights": [
     {"value": "0", "label": "dropped connections across 14 investor demos"},
     {"value": "2.5x", "label": "longer battery life from proximity-gated LEDs"},
@@ -31,9 +31,9 @@
     {"label": "Wireless", "value": "Bluetooth LE incl. 2 Mbps PHY, smartphone pairing"},
     {"label": "Status display", "value": "Color-coded LEDs, green = single, red = taken"},
     {"label": "Input", "value": "On-board tactile buttons"},
-    {"label": "Alerts", "value": "Vibration for nearby users and nudges"},
+    {"label": "Alerts", "value": "Vibration via DRV2605L, for nearby users and nudges"},
     {"label": "Privacy", "value": "LEDs off until a nearby band is detected"},
-    {"label": "Battery", "value": "100 mAh LiPo, about 0.8 mA average in event use"}, {"label": "App data", "value": "Battery (%), on-chip temperature (°C), heart-rate demo channel (BPM)"},
+    {"label": "Battery", "value": "100 mAh LiPo, MCP73831 charger, 0.8 mA average"}, {"label": "App data", "value": "Battery (%), on-chip temperature (°C), heart-rate demo channel (BPM)"},
     {"label": "App sections", "value": "Map, Chat, Nudges, Profile, Device"},
     {"label": "Enclosure", "value": "Slim rounded pod, woven and cord strap options"}
   ],
@@ -69,7 +69,7 @@
       {"id": "other", "label": "Nearby band", "sub": "BLE advertising", "icon": "radio", "layer": "Connectivity", "detail": ["Broadcasts a short identifier", "Detected by scanning", "Wakes the LEDs when in range"], "d": [0, 2], "m": [1, 0]},
       {"id": "soc", "label": "nRF52840 SoC", "sub": "BLE · Cortex-M4F", "icon": "chip", "layer": "Firmware", "detail": ["Status logic and pairing", "Band-to-band detection", "Power gating for LEDs"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "leds", "label": "Status LEDs", "sub": "Green · red · open", "icon": "sun", "layer": "Hardware", "detail": ["Dark until a band is near", "Color set by status", "Main power saving lever"], "d": [2, 0], "m": [0, 2]},
-      {"id": "vib", "label": "Vibration alert", "sub": "Nudges · matches", "icon": "bell", "layer": "Hardware", "detail": ["Silent, discreet signal", "Fires on incoming nudge", "Fires on nearby match"], "d": [2, 2], "m": [1, 2]},
+      {"id": "vib", "label": "Vibration alert", "sub": "DRV2605L · nudges", "icon": "bell", "layer": "Hardware", "detail": ["Silent, discreet signal", "Fires on incoming nudge", "Fires on nearby match"], "d": [2, 2], "m": [1, 2]},
       {"id": "app", "label": "Companion app", "sub": "Map · chat · nudges", "icon": "phone", "layer": "App", "detail": ["Real-time status sync", "Live sensor charts", "Debug and demo tools"], "d": [3, 1], "m": [0, 3]},
       {"id": "cloud", "label": "Social backend", "sub": "Profiles · locations", "icon": "cloud", "layer": "Cloud", "detail": ["Private user profiles", "Location statistics", "Chat and nudge delivery"], "d": [4, 0], "m": [1, 3]},
       {"id": "users", "label": "Other users", "sub": "Filtered by status", "icon": "users", "layer": "People", "detail": ["Found on the GPS map", "Filtered by status and place", "Icebreakers on every profile"], "d": [4, 2], "m": [0.5, 4]}
@@ -101,7 +101,7 @@
       {"type": "soic", "label": "DIP-4", "count": 1},
       {"type": "button", "label": "STATUS", "count": 3},
       {"type": "rgb-led", "label": "STATUS", "count": 2},
-      {"type": "mosfet", "label": "DRV", "count": 1},
+      {"type": "mosfet", "label": "DRV2605L", "count": 1},
       {"type": "battery", "label": "LiPo", "count": 1},
       {"type": "crystal", "label": "32.768k", "count": 1}
     ]

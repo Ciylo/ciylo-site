@@ -4,18 +4,18 @@
     { "value": "780 ms", "label": "Median agent reply time" },
     { "value": "9%", "label": "Connected calls booked" },
     { "value": "41%", "label": "Fewer missed inbound calls" },
-    { "value": "99.9%", "label": "Telephony uptime" }
+    { "value": "99.9%", "label": "Call platform uptime" }
   ],
   "outcome": "Early customers moved first-touch calling to Callcom agents within their first week. Across roughly 14,000 calls a month, agents reply in a median 780 ms and book about 9% of connected prospects into a meeting. Inbound teams report 41% fewer missed calls now that agents pick up after hours. Every booked meeting reaches the calendar and CRM with a transcript and summary, so reps walk in prepared.",
   "decisions": [
-    { "title": "Streaming speech pipeline", "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, below the gap where callers notice a machine." },
+    { "title": "Streaming speech pipeline", "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, inside the one-second window where callers stay in the conversation." },
     { "title": "Barge-in handling", "desc": "Voice activity detection listens to the caller while the agent speaks. When the caller interrupts, playback stops within 200 ms and the unfinished agent turn is dropped from context." },
     { "title": "Call state outside the media path", "desc": "Each live call is a small state machine in Redis, separate from the audio workers. A worker crash ends one call, not a campaign, and the dialer resumes from the last prospect." },
     { "title": "Rate-aware dialer queue", "desc": "Outbound jobs pass through a queue that enforces per-number call limits, local calling hours and retry windows. This protects caller ID reputation and keeps numbers off spam lists." },
     { "title": "Booking through tool calls", "desc": "The agent books meetings through structured function calls checked against live calendar slots. It cannot confirm a time the calendar has not offered, which rules out double bookings." },
     { "title": "Tenant isolation for recordings", "desc": "Every row carries a tenant ID enforced by PostgreSQL row-level security. Recordings sit in encrypted object storage with per-tenant keys and a retention period each customer sets." }
   ],
-  "stack": ["Next.js", "Node.js", "PostgreSQL", "Redis", "Twilio", "Deepgram", "OpenAI", "ElevenLabs", "AWS", "Stripe"],
+  "stack": ["Next.js", "Node.js", "PostgreSQL", "Redis", "Twilio Media Streams", "Deepgram Nova-2", "GPT-4o mini", "ElevenLabs Turbo v2.5", "AWS", "Stripe"],
   "timeline": [
     { "phase": "Discovery and voice prototype", "when": "Weeks 1-2", "desc": "Mapped sales and support call flows and proved sub-second replies on a single test number." },
     { "phase": "Real-time call engine", "when": "Weeks 3-6", "desc": "Built the streaming speech loop, interruption handling and call state service." },
@@ -27,13 +27,13 @@
     "Multi-tenant web app for agents, campaigns and prospects",
     "Real-time voice pipeline with interruption handling",
     "Outbound dialer with retry and calling-hour rules",
-    "Voice library with a cloning workflow",
+    "Voice library with a consent-verified cloning workflow",
     "CRM, calendar and CSV integrations",
     "Minute-based subscription billing",
     "Call analytics with transcripts and summaries"
   ],
   "faqs": [
-    { "q": "Can callers tell they are talking to an AI?", "a": "Agents introduce themselves as automated assistants, which keeps campaigns compliant. With replies under a second and natural handling of interruptions, most callers simply carry on the conversation." },
+    { "q": "Can callers tell they are talking to an AI?", "a": "Every agent says it is an automated assistant in its first line. Outbound campaigns only dial contacts with a recorded prior consent, since US rules treat AI voices as artificial voices under the TCPA. Replies under a second keep most callers in the conversation anyway." },
     { "q": "Which CRMs does Callcom connect to?", "a": "HubSpot, Salesforce and Pipedrive connect through OAuth, and any other source works through CSV import. Call outcomes, transcripts and booked meetings sync back to the contact record." },
     { "q": "How do you keep call quality consistent?", "a": "Each campaign has a test mode with demo calls before it goes live. Every call is transcribed and scored, so a weak prompt shows up in the dashboard within a day." }
   ],

@@ -9,6 +9,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { engagementModels, mvpPipeline, services } from "@/data/services";
 import { site } from "@/data/site";
+import { expertise } from "@/data/expertise";
 import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, serviceList } from "@/lib/schema";
@@ -126,6 +127,18 @@ export default function ServicesPage() {
             </p>
           </div>
           <ServiceAccordion />
+          <div className="flex flex-col gap-3 pt-10">
+            <p className="kicker text-teal-700">Platforms we build on</p>
+            <ul className="flex flex-wrap gap-2">
+              {expertise.map((e) => (
+                <li key={e.slug}>
+                  <Link href={`/expertise/${e.slug}`} className="inline-flex rounded-full border border-ink-150 px-4 py-2 text-sm font-medium text-ink-700 transition-colors hover:border-ink-900 hover:text-ink-900">
+                    {e.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

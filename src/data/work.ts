@@ -75,18 +75,18 @@ const software: CaseStudy[] = [
   {
     slug: "callcom",
     name: "Callcom",
-    tagline: "The #1 platform for AI voice calls",
+    tagline: "AI voice agents for inbound and outbound calls",
     industry: "Sales & Communication",
     platforms: ["Web app", "SaaS"],
     services: ["ai", "software", "erp-crm", "cloud", "product-development"],
     summary:
       "An AI calling platform whose voice agents run inbound and outbound calls, book meetings and sync every conversation to the CRM.",
     intro:
-      "Callcom is an AI-powered calling platform that automates inbound and outbound phone calls using intelligent voice agents. It enables businesses to manage campaigns, handle conversations, book meetings and integrate with CRMs, streamlining communication at scale.",
+      "Callcom is an AI-powered calling platform that automates inbound and outbound phone calls using intelligent voice agents. It enables businesses to manage campaigns, handle conversations, book meetings and sync every outcome to the CRM, so a small team can cover thousands of calls a month.",
     challenge:
       "Sales and support teams lose hours to repetitive calls, and every missed call is a missed booking. The goal was a platform where a business can spin up a voice agent, give it a goal and a voice, point it at a list of prospects and let it work, without a call centre.",
     approach:
-      "We designed and built the full SaaS: agent creation from templates, campaign configuration for the agent's message, role and language, voice selection and cloning, prospect management with CRM and CSV import, telephony number management, a meeting calendar fed by booked calls, and subscription plans based on minutes and features.",
+      "Ciylo delivered the full SaaS: agent creation from templates, campaign configuration for the agent's message, role and language, voice selection and cloning, prospect management with CRM and CSV import, telephony number management, a meeting calendar fed by booked calls, and subscription plans based on minutes and features.",
     features: [
       { title: "AI calling & conversation automation", desc: "Automated inbound and outbound calls with intelligent voice agents." },
       { title: "Campaign management", desc: "Define agent prompts, goals and conversation flows." },
@@ -124,13 +124,13 @@ const software: CaseStudy[] = [
     summary:
       "Pharmacy care in the patient's pocket: new prescriptions, refills, transfers and real-time order tracking, with AI that reads prescription photos.",
     intro:
-      "Fireside Pharmacy is a full digital solution for managing medications, allowing patients to order prescriptions, request refills, transfer prescriptions and track orders in real time. Its AI-driven prescription upload reads and converts prescription images into accurate digital data, making the process faster and error-free.",
+      "Fireside Pharmacy is a full digital solution for managing medications, allowing patients to order prescriptions, request refills, transfer prescriptions and track orders in real time. Its AI-driven prescription upload reads and converts prescription images into structured digital data, which a pharmacist then confirms field by field.",
     challenge:
       "Ordering, refilling and transferring prescriptions usually means phone calls, paper and waiting. Fireside wanted patients to handle all of it from their phone, with the pharmacy receiving clean, structured data instead of blurry photos and handwriting.",
     approach:
       "We built patient-facing mobile and web apps around a single dashboard, plus an AI pipeline that extracts patient, prescriber and medication details from an uploaded image and turns handwritten scripts into structured digital prescriptions. Checkout, refill and transfer flows were designed to take seconds.",
     features: [
-      { title: "AI prescription digitisation", desc: "Instantly reads uploaded prescription images and converts them into structured, accurate digital data." },
+      { title: "AI prescription digitisation", desc: "Reads an uploaded prescription photo in seconds and converts it into structured data for pharmacist review." },
       { title: "Refill management", desc: "Request refills on existing prescriptions in a couple of taps." },
       { title: "Order tracking", desc: "Real-time progress of each prescription order, from submission to delivery." },
       { title: "Transfer Rx", desc: "Move prescriptions from another pharmacy directly to Fireside." },
@@ -163,7 +163,7 @@ const software: CaseStudy[] = [
     challenge:
       "Patients often don't know whether a symptom needs a doctor, and doctors lose context between visits. AI Medik needed to give people a trustworthy first step and carry that context into the consultation and the follow-up.",
     approach:
-      "We designed and built AI health sessions that collect symptoms and health details and return preliminary insights, then connected them to specialist booking, virtual consultations and AI transcription that records and summarises each consultation for both patient and doctor.",
+      "The work started with AI health sessions that collect symptoms and health details and return preliminary insights, then connected them to specialist booking, virtual consultations and AI transcription that records and summarises each consultation for both patient and doctor.",
     features: [
       { title: "AI-powered symptom assessment", desc: "Users enter symptoms and health details, and AI provides preliminary insights and possible causes." },
       { title: "Appointment scheduling", desc: "Book appointments with relevant medical specialists directly." },
@@ -197,7 +197,7 @@ const software: CaseStudy[] = [
     summary:
       "An AI documentation system that lets hospice nurses record vitals, assessments and care plans by voice, checked in real time and synced to their EMR.",
     intro:
-      "I-Hospice is a comprehensive AI-powered documentation system designed to streamline hospice care operations, with modules for patient records, care plans, visit notes and team coordination.",
+      "I-Hospice is an AI documentation system for hospice agencies, with modules for patient records, care plans, visit notes and team coordination.",
     challenge:
       "Hospice nurses spend a large part of every visit typing into forms. Documentation had to get dramatically faster without losing accuracy or compliance, and it had to fit into the EMR the agency already uses.",
     approach:
@@ -249,7 +249,7 @@ const software: CaseStudy[] = [
     approach:
       "We built a central dashboard, secure in-platform messaging, an integrated booking calendar that avoids clashes, and a BrainCert integration that switches users into a live classroom with whiteboards, screen sharing, chat and recordings when a class starts.",
     features: [
-      { title: "Tutor–student matching", desc: "Connects students with suitable tutors based on subject needs and availability." },
+      { title: "Tutor and student matching", desc: "Connects students with suitable tutors based on subject needs and availability." },
       { title: "Virtual classroom", desc: "Live tutoring sessions with real-time interaction, powered by BrainCert." },
       { title: "Personalised learning", desc: "One-on-one tutoring tailored to each student's goals and level." },
       { title: "Progress & session management", desc: "Track sessions, learning activity and engagement." },
@@ -316,7 +316,7 @@ const software: CaseStudy[] = [
     summary:
       "A marketplace connecting trusted local trainers with clients, from discovery and booking to video consultations, payment and review.",
     intro:
-      "SplitMart is an all-in-one platform that connects trusted local service providers with clients, from discovery and booking to payment and review, seamlessly.",
+      "SplitMart is an all-in-one platform that connects trusted local service providers with clients, from discovery and booking to payment and review.",
     challenge:
       "Independent trainers struggle to be found and to manage bookings, while clients want to find someone nearby they can trust. Both sides needed one simple product.",
     approach:
@@ -349,7 +349,7 @@ const software: CaseStudy[] = [
     platforms: ["iOS", "Android", "Web"],
     services: ["software", "ecommerce", "erp-crm", "data"],
     summary:
-      "Web and mobile platforms for Dubai's rent-now-pay-later leader: monthly rent for tenants, cash-outs and portfolio insight for owners.",
+      "Web and mobile platforms for a rent-now-pay-later service in Dubai: monthly rent for tenants, cash-outs and portfolio insight for owners.",
     intro:
       "Keyper is the smarter way to manage and rent property in Dubai. Property owners can cash out on their tenants' outstanding rent at any time and receive it digitally. Tenants can pay monthly, whatever the landlord's terms, and agents and portfolio managers grow their business on the same platform. Ciylo built features across Keyper's web and mobile platform.",
     challenge:
@@ -424,14 +424,14 @@ const software: CaseStudy[] = [
     summary:
       "A hospital management system for doctors, patients, departments and appointments, with an AI consultant and data-driven insights.",
     intro:
-      "I-Health is a comprehensive hospital management system designed to streamline healthcare operations, with modules for doctors, appointments, patients and departments.",
+      "I-Health is a cloud hospital management system with modules for doctors, appointments, patients and departments.",
     challenge:
       "Hospitals run on disconnected schedules, paper histories and phone-based booking. I-Health needed to bring doctors, patients and departments into one secure, cloud-based system.",
     approach:
       "We built physician schedules and profiles, complete patient records and histories, department management, appointment booking with proactive scheduling that avoids conflicts, invoices and mail, an AI consultant with symptom selection and video calls, and real-time notifications.",
     features: [
-      { title: "Doctors", desc: "Streamlined management of physician schedules and profiles." },
-      { title: "Patients", desc: "Comprehensive records, history and care plans." },
+      { title: "Doctors", desc: "Physician schedules, availability and profiles in one place." },
+      { title: "Patients", desc: "Full records, history and care plans." },
       { title: "Appointments", desc: "Efficient booking, tracking and reminders with proactive scheduling." },
       { title: "AI consultant", desc: "Symptom selection and video consultation inside the system." },
       { title: "Security & compliance", desc: "Patient data encryption and ongoing monitoring." },

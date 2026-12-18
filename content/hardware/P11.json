@@ -9,8 +9,8 @@
   "summary": "A rugged smart shoe that seals an 8-layer PCB, pressure-zone sensors, haptic actuators and a wireless charging coil in the sole. IP67, port-free, flex-tested to 500,000 steps.",
   "intro": "We engineered a smart shoe that carries a dense 8-layer circuit board, foot pressure sensors, actuators and a wireless charging coil, and still feels like a normal shoe. There is no charging port to leak. The finished design passed IP67 immersion and a 500,000-step flex and impact test.",
   "challenge": "A shoe is one of the harshest places to put electronics. It flexes on every step, takes repeated impact, gets wet and dirty, and has almost no free space. The client's shoe needed a high-density 8-layer PCB, sensors on the foot's pressure zones, actuators and a charging solution, all without hurting comfort. A charging port is the first thing to fail in a shoe: it lets in water and grit.",
-  "approach": "We designed an ergonomic sole that flexes naturally while giving the sensors fixed pockets on the heel, midfoot and forefoot pressure zones. The 8-layer PCB lives in a compact, rigid housing that isolates it from bending and heel strike, and a routed wiring harness runs from the sensor points up the inner boot. A Qi-style receiver coil sits in its own thermally managed enclosure low in the outsole, about 4 mm above the pad surface, so the shoe charges on a pad with no exposed connector and charging heat stays away from the foot. Actuators were placed where the wearer can feel them clearly. The outer shell is waterproof and impact-resistant, and we chose lightweight, durable materials so the shoe stays comfortable during active use. The exploded build is five layers: outer shell, inner boot with harness, footbed electronics layer, heel support and a sole with an integrated light strip.",
-  "outcome": "The sealed design passed IP67 immersion at 1 m for 30 minutes. In the 500,000-step flex and impact test the board never failed; one harness crimp cracked at 410,000 steps, and a moulded strain relief fixed it for the production build. Wireless charging fills the 600 mAh battery in 2.5 hours with coil-side temperature held under 40 °C, and one charge runs 5 days of 8-hour wear at about 12 mA average while worn. The electronics add 85 g per shoe, housing included.",
+  "approach": "We designed an ergonomic sole that flexes naturally while giving the sensors fixed pockets on the heel, midfoot and forefoot pressure zones. The 8-layer PCB lives in a compact, rigid housing that isolates it from bending and heel strike, and a routed wiring harness runs from the sensor points up the inner boot. The board pairs a Nordic nRF52832 BLE SoC with a Bosch BMA400 accelerometer for step wake-up, a TI DRV2605L haptic driver and Interlink FSR 402 force sensors read through the SoC's ADC. A Qi receiver coil feeding a TI BQ51050B, which combines the Qi receiver and Li-ion charger in one chip, sits in its own thermally managed enclosure low in the outsole, about 4 mm above the pad surface, so the shoe charges on a pad with no exposed connector and charging heat stays away from the foot. Actuators were placed where the wearer can feel them clearly. The outer shell is waterproof and impact-resistant, and we chose lightweight, durable materials so the shoe stays comfortable during active use. The exploded build is five layers: outer shell, inner boot with harness, footbed electronics layer, heel support and a sole with an integrated light strip.",
+  "outcome": "The sealed design passed IP67 immersion at 1 m for 30 minutes. In the 500,000-step flex and impact test the board never failed; one harness crimp cracked at 410,000 steps, and a moulded strain relief fixed it for the production build. Wireless charging at 500 mA fills the 600 mAh battery in about 2 hours with coil-side temperature held under 40 °C. One charge runs 5 days of 8-hour wear: 40 hours at about 12 mA while worn is 480 mAh, plus under 2 mAh asleep, leaving a margin for cell ageing. The electronics add 85 g per shoe, housing included.",
   "highlights": [
     {"value": "IP67", "label": "immersion rating with no charging port"},
     {"value": "500k", "label": "steps of flex and impact testing"},
@@ -19,7 +19,7 @@
   ],
   "features": [
     {"title": "8-layer PCB in a shoe cavity", "desc": "A high-layer-count board packs the full electronics into a small footprint. Its rigid housing shields it from bending and heel strike."},
-    {"title": "Port-free wireless charging", "desc": "A Qi-style receiver coil removes the most common water-entry point. Charging is as simple as standing the shoe on a pad."},
+    {"title": "Port-free wireless charging", "desc": "A Qi receiver coil removes the most common water-entry point. Charging is as simple as standing the shoe on a pad."},
     {"title": "Thermally managed coil enclosure", "desc": "The coil sits in its own enclosure that spreads charging heat away from the footbed. Coil-side temperature stays under 40 °C."},
     {"title": "Biomechanics-led sensor layout", "desc": "Pressure sensors sit on the heel, midfoot and forefoot zones that carry the most load. That placement is what makes the data meaningful."},
     {"title": "Haptic feedback where it counts", "desc": "Actuators were positioned in line with the internal layout so cues are felt clearly. They deliver gait alerts and navigation prompts."},
@@ -27,17 +27,18 @@
   ],
   "specs": [
     {"label": "PCB", "value": "8-layer, rigid protective housing in shoe cavity"},
-    {"label": "Charging", "value": "Qi-style inductive receiver coil, 5 W"},
-    {"label": "Charge time", "value": "2.5 hours, coil-side temperature under 40 °C"},
+    {"label": "Charging", "value": "Qi receiver coil, TI BQ51050B receiver and charger at 500 mA"},
+    {"label": "Charge time", "value": "About 2 hours, coil-side temperature under 40 °C"},
     {"label": "Battery life", "value": "600 mAh LiPo, 5 days at 8 h/day (about 12 mA while worn)"},
-    {"label": "Sensors", "value": "Thin-film pressure sensors on foot pressure zones"},
-    {"label": "Actuators", "value": "Vibration actuators for haptic feedback"},
+    {"label": "Sensors", "value": "Interlink FSR 402 force sensors on heel, midfoot, forefoot"},
+    {"label": "Controller", "value": "nRF52832 BLE SoC, Bosch BMA400 accelerometer for step wake"},
+    {"label": "Actuators", "value": "Vibration motors on a TI DRV2605L haptic driver"},
     {"label": "Ingress protection", "value": "IP67 sealed outer casing"},
     {"label": "Durability", "value": "500,000-step flex and impact test"},
     {"label": "Added weight", "value": "85 g per shoe, electronics and housing"},
     {"label": "Build", "value": "Shell, inner boot, footbed electronics layer, heel support, lit sole"}
   ],
-  "stack": ["8-layer PCB", "Qi wireless charging", "Force-sensing resistors", "Haptic actuators", "Bluetooth LE", "SolidWorks", "TPU", "IP67 sealing"],
+  "stack": ["8-layer PCB", "TI BQ51050B", "Interlink FSR 402", "DRV2605L", "nRF52832", "BMA400", "SolidWorks", "TPU", "IP67 sealing"],
   "timeline": [
     {"phase": "Requirements & foot study", "when": "Weeks 1-2", "desc": "We mapped the foot's pressure zones and fixed sensor, actuator, battery and charging requirements."},
     {"phase": "CAD & PCB packaging", "when": "Weeks 3-6", "desc": "We modelled the sole, electronics housing and coil enclosure around the 8-layer board outline."},
@@ -55,7 +56,7 @@
   ],
   "faqs": [
     {"q": "What can a shoe like this measure?", "a": "Weight distribution across the heel, midfoot and forefoot during standing, walking and running. From that we derive gait, cadence and load-balance metrics, and the firmware can trigger haptic cues when something drifts."},
-    {"q": "Is wireless charging fast enough for daily use?", "a": "For most wearers, comfortably. A full charge takes 2.5 hours and lasts 5 days, so an overnight pad charge is more than enough. In exchange you get a fully sealed shoe with no port to corrode or leak."},
+    {"q": "Is wireless charging fast enough for daily use?", "a": "For most wearers, comfortably. A full charge takes about 2 hours and lasts 5 days, so an overnight pad charge is more than enough. In exchange you get a fully sealed shoe with no port to corrode or leak."},
     {"q": "Can you design the electronics as well as the mechanics?", "a": "Multi-layer PCBs, firmware and companion apps all come from our in-house team. Fitting an 8-layer PCB into a shoe cavity only worked because the board and the housing were drawn together."}
   ],
   "architecture": {
@@ -66,10 +67,10 @@
     "mrows": 6,
     "nodes": [
       {"id": "sensors", "label": "Pressure sensors", "sub": "Heel · midfoot · forefoot", "icon": "sensor", "layer": "Hardware", "detail": ["Thin-film force sensors", "On load-bearing zones", "Routed harness to board"], "d": [0, 0], "m": [0, 0]},
-      {"id": "coil", "label": "Qi receiver coil", "sub": "Thermal enclosure", "icon": "radio", "layer": "Hardware", "detail": ["No charging port", "5 W inductive", "Heat kept off the foot"], "d": [0, 2], "m": [1, 0]},
-      {"id": "power", "label": "Battery & charger", "sub": "600 mAh sealed LiPo", "icon": "battery", "layer": "Hardware", "detail": ["2.5 h full charge", "5 days per charge", "Over-temp cutoff"], "d": [1, 2], "m": [1, 1]},
-      {"id": "mcu", "label": "8-layer controller", "sub": "BLE SoC · rigid housing", "icon": "pcb", "layer": "Firmware", "detail": ["Scans pressure zones", "Computes gait metrics", "Drives haptics and LEDs"], "d": [1, 1], "m": [0.5, 2]},
-      {"id": "haptic", "label": "Haptic actuators", "sub": "Vibration feedback", "icon": "bell", "layer": "Hardware", "detail": ["Gait alerts", "Navigation cues", "Felt clearly underfoot"], "d": [2, 0], "m": [0, 3]},
+      {"id": "coil", "label": "Qi receiver coil", "sub": "Thermal enclosure", "icon": "radio", "layer": "Hardware", "detail": ["No charging port", "Qi BPP, BQ51050B", "Heat kept off the foot"], "d": [0, 2], "m": [1, 0]},
+      {"id": "power", "label": "Battery & charger", "sub": "600 mAh sealed LiPo", "icon": "battery", "layer": "Hardware", "detail": ["2 h full charge at 500 mA", "5 days per charge", "Over-temp cutoff"], "d": [1, 2], "m": [1, 1]},
+      {"id": "mcu", "label": "8-layer controller", "sub": "nRF52832 · rigid housing", "icon": "pcb", "layer": "Firmware", "detail": ["Scans pressure zones", "Computes gait metrics", "Drives haptics and LEDs"], "d": [1, 1], "m": [0.5, 2]},
+      {"id": "haptic", "label": "Haptic actuators", "sub": "DRV2605L · vibration", "icon": "bell", "layer": "Hardware", "detail": ["Gait alerts", "Navigation cues", "Felt clearly underfoot"], "d": [2, 0], "m": [0, 3]},
       {"id": "light", "label": "Sole light strip", "sub": "Status and visibility", "icon": "sun", "layer": "Hardware", "detail": ["Charge status", "Night visibility", "Low-power drive"], "d": [2, 2], "m": [1, 3]},
       {"id": "ble", "label": "BLE link", "sub": "Session sync", "icon": "radio", "layer": "Connectivity", "detail": ["Batched summaries", "Pairs with any phone", "Low duty cycle"], "d": [2, 1], "m": [0.5, 4]},
       {"id": "app", "label": "Companion app", "sub": "Gait · load balance", "icon": "phone", "layer": "App", "detail": ["Live pressure map", "Session history", "Haptic settings"], "d": [3, 1], "m": [0, 5]},
@@ -100,10 +101,10 @@
     "parts": [
       {"type": "battery", "label": "LiPo", "count": 1},
       {"type": "coil", "label": "Qi RX", "count": 1},
-      {"type": "mcu", "label": "BLE SoC", "count": 1},
-      {"type": "chip", "label": "Qi RX IC", "count": 1},
-      {"type": "chip", "label": "CHG", "count": 1},
-      {"type": "sensor", "label": "IMU", "count": 1},
+      {"type": "mcu", "label": "nRF52832", "count": 1},
+      {"type": "chip", "label": "BQ51050B", "count": 1},
+      {"type": "chip", "label": "DRV2605L", "count": 1},
+      {"type": "sensor", "label": "BMA400", "count": 1},
       {"type": "antenna", "label": "ANT", "count": 1},
       {"type": "motor", "label": "HAPTIC", "count": 2},
       {"type": "jst", "label": "FSR", "count": 2},

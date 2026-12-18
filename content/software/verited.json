@@ -3,19 +3,19 @@
   "highlights": [
     { "value": "3,200", "label": "Students in year one" },
     { "value": "92%", "label": "Sessions start on time" },
-    { "value": "<2 s", "label": "To join a live class" },
+    { "value": "<3 s", "label": "To join a live class" },
     { "value": "38%", "label": "More repeat bookings" }
   ],
-  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under two seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
+  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under three seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
   "decisions": [
     { "title": "Availability as time ranges", "desc": "Tutor availability is stored as recurring ranges in UTC and expanded into each viewer's time zone. Booking takes an exclusive lock on the slot, so two students can never claim the same hour." },
     { "title": "Classrooms created on demand", "desc": "A BrainCert room is created through its API a few minutes before each session and closed afterward. Join links are signed per user, so a forwarded link does not let a stranger in." },
     { "title": "Matching inside the database", "desc": "Tutor matching scores subject fit, grade level and overlapping hours in one PostgreSQL query. Results return in under 100 ms with no separate search service to run." },
     { "title": "WebSocket messaging", "desc": "Chat runs over WebSockets, and each message is saved before delivery. Offline users get a push notification instead, and filters block shared phone numbers and emails." },
-    { "title": "Payment held until the lesson", "desc": "Card payments are authorised at booking and captured after the session ends. Cancellations inside the policy window refund automatically, with no support ticket needed." },
-    { "title": "Family accounts with roles", "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for minors start with stricter privacy defaults." }
+    { "title": "Payment captured after the lesson", "desc": "The card is saved at booking, authorised 24 hours before the lesson and captured when it ends, well inside the card hold window. Because tutoring is a live one-to-one service, App Store rules allow card payment instead of in-app purchase." },
+    { "title": "Family accounts with roles", "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for children under 13 are created by a parent and start with stricter privacy defaults." }
   ],
-  "stack": ["React", "React Native", "Node.js", "PostgreSQL", "Socket.IO", "BrainCert API", "Stripe", "Firebase Cloud Messaging", "AWS"],
+  "stack": ["React", "React Native", "Node.js", "PostgreSQL", "Socket.IO", "BrainCert API", "Stripe Connect", "Firebase Cloud Messaging", "AWS"],
   "timeline": [
     { "phase": "Discovery", "when": "Weeks 1-2", "desc": "Mapped how students, parents and tutors found, booked and ran lessons across separate tools." },
     { "phase": "Accounts, matching and booking", "when": "Weeks 3-6", "desc": "Built roles, tutor profiles, matching and the clash-free booking calendar." },
@@ -57,8 +57,8 @@
         "detail": ["Exclusive slot locks", "Time zone display", "Timed reminders"], "d": [3, 1], "m": [0.5, 3] },
       { "id": "classroom", "label": "Live classroom", "sub": "BrainCert rooms", "icon": "camera", "layer": "Connectivity",
         "detail": ["Created before each class", "Signed join links", "Recordings saved"], "d": [4, 0], "m": [0, 4] },
-      { "id": "pay", "label": "Payments", "sub": "Hold, capture, refund", "icon": "card", "layer": "Cloud",
-        "detail": ["Authorised at booking", "Captured after class", "Automatic refunds"], "d": [4, 2], "m": [1, 4] }
+      { "id": "pay", "label": "Payments", "sub": "Authorise, capture, refund", "icon": "card", "layer": "Cloud",
+        "detail": ["Saved card at booking", "Captured after class", "Automatic refunds"], "d": [4, 2], "m": [1, 4] }
     ],
     "edges": [["students", "api"], ["tutors", "api"], ["api", "match"], ["api", "chat"], ["match", "booking"], ["booking", "classroom"], ["booking", "pay"]]
   },

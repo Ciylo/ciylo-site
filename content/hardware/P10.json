@@ -9,8 +9,8 @@
   "summary": "A 34 g smart eyewear frame that hides a gyro sensor, BLE radio and battery in a slim snap-fit front module, built for all-day wear and 16 hours of motion tracking.",
   "intro": "We designed a smart glasses frame that carries a gyro sensor, a Bluetooth Low Energy module and a battery while still looking and feeling like ordinary eyewear. The housing and circuit board were designed together, so the finished frame weighs 34 g and tracks head motion for 16 hours on a charge.",
   "challenge": "Smart glasses must be good glasses first, or nobody wears them past lunch. The frame carries a gyro sensor, a BLE module and a battery. It keeps them cool and safe while staying light, balanced and comfortable on the nose and ears. Electronics want volume, comfort wants none, and every millimeter between the PCB and the plastic counted. Assembly at volume needed to be quick, without a row of tiny screws.",
-  "approach": "We packed the electronics into an elongated module across the frame front and designed its PCB outline and the housing in the same CAD session, so not a millimeter was wasted. The battery sits in its own protected pocket, away from the radio and charge circuit, with ribs that stop pressure or puncture from the temples. We spread heat along the module wall so no hot spot rests on the skin during charging or streaming. Cantilever snap-fits replace screws entirely, tuned so they hold firmly without cracking the plastic after repeated service. Hinged temples fold like normal eyewear, and we specified skin-safe TR90 temples and a PC module shell chosen against ISO 10993 skin-contact criteria. Small openings in the module carry the indicator LED and control.",
-  "outcome": "The finished frame weighs 34 g, within 6 g of a standard acetate frame. Battery life reached 16 hours of motion tracking from the 110 mAh cell, about 6.5 mA average with batched BLE notifications, and surface temperature stayed under 37 °C during charging. Snap-fit assembly cut build time to 90 seconds per unit, 60% faster than the screwed concept, and fit trials across 25 wearers rated it comfortable for a full working day.",
+  "approach": "We packed the electronics into an elongated module across the frame front and designed its PCB outline and the housing in the same CAD session, so not a millimeter was wasted. The board carries a Nordic nRF52832 BLE SoC (Cortex-M4F, 64 MHz), an ST LSM6DSO 6-axis IMU for the gyro and a TI BQ25101 linear charger set to 100 mA. The battery sits in its own protected pocket, away from the radio and charge circuit, with ribs that stop pressure or puncture from the temples. We spread heat along the module wall so no hot spot rests on the skin during charging or streaming. Cantilever snap-fits replace screws entirely, tuned so they hold firmly without cracking the plastic after repeated service. Hinged temples fold like normal eyewear, and we specified skin-safe TR90 temples and a PC module shell chosen against ISO 10993 skin-contact criteria. Small openings in the module carry the indicator LED and control.",
+  "outcome": "The finished frame weighs 34 g, within 6 g of a standard acetate frame. Battery life reached 16 hours of motion tracking from the 110 mAh cell, about 6.5 mA average with the LSM6DSO at 0.55 mA, on-chip motion processing on the nRF52832 and batched BLE notifications, and surface temperature stayed under 37 °C during charging. Snap-fit assembly cut build time to 90 seconds per unit, 60% faster than the screwed concept, and fit trials across 25 wearers rated it comfortable for a full working day.",
   "highlights": [
     {"value": "34 g", "label": "total frame weight with electronics"},
     {"value": "16 h", "label": "of motion tracking per charge"},
@@ -27,8 +27,9 @@
   ],
   "specs": [
     {"label": "Product", "value": "Smart glasses frame with front electronics module"},
-    {"label": "Embedded electronics", "value": "Gyro sensor and BLE module"},
-    {"label": "Wireless", "value": "Bluetooth Low Energy, 2.4 GHz (2402-2480 MHz)"},
+    {"label": "Embedded electronics", "value": "nRF52832 BLE SoC, ST LSM6DSO 6-axis IMU"},
+    {"label": "Wireless", "value": "Bluetooth 5 LE on nRF52832, 2.4 GHz (2402-2480 MHz)"},
+    {"label": "Charging", "value": "TI BQ25101 linear charger, 100 mA, about 1.5 h full"},
     {"label": "Battery", "value": "110 mAh LiPo in protected pocket"},
     {"label": "Battery life", "value": "16 hours motion tracking (about 6.5 mA average)"},
     {"label": "Weight", "value": "34 g complete"},
@@ -37,7 +38,7 @@
     {"label": "Skin contact", "value": "Materials selected to ISO 10993 criteria"},
     {"label": "Hinges", "value": "Folding temples, standard eyewear behavior"}
   ],
-  "stack": ["Gyroscope IMU", "Bluetooth LE", "LiPo", "SolidWorks", "Snap-fit design", "TR90", "SLA 3D printing", "ISO 10993"],
+  "stack": ["nRF52832", "LSM6DSO IMU", "BQ25101", "Bluetooth LE", "LiPo", "SolidWorks", "Snap-fit design", "TR90", "SLA 3D printing", "ISO 10993"],
   "timeline": [
     {"phase": "Requirements & ergonomics", "when": "Weeks 1-2", "desc": "We set the target weight, fit range and battery size, and studied head and face dimensions."},
     {"phase": "CAD & PCB co-design", "when": "Weeks 3-5", "desc": "We modelled the frame, module and hinges alongside the PCB outline."},
@@ -60,15 +61,15 @@
   ],
   "architecture": {
     "title": "How the Smart Glasses Frame fits together",
-    "caption": "Head motion from the gyro flows through the BLE SoC in the front module to the wearer's phone.",
+    "caption": "Head motion from the gyro flows through the nRF52832 in the front module to the wearer's phone.",
     "cols": 5,
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "gyro", "label": "Gyro sensor", "sub": "3-axis rotation", "icon": "sensor", "layer": "Hardware", "detail": ["Head movement tracking", "100 Hz sampling", "FIFO batching"], "d": [1, 0], "m": [0, 0]},
-      {"id": "charge", "label": "Charge contacts", "sub": "Charger IC · protection", "icon": "plug", "layer": "Hardware", "detail": ["No open port", "Charge current limit", "Over-temp cutoff"], "d": [0, 2], "m": [1, 0]},
+      {"id": "gyro", "label": "LSM6DSO gyro", "sub": "3-axis rotation", "icon": "sensor", "layer": "Hardware", "detail": ["Head movement tracking", "100 Hz sampling", "FIFO batching"], "d": [1, 0], "m": [0, 0]},
+      {"id": "charge", "label": "Charge contacts", "sub": "BQ25101 · protection", "icon": "plug", "layer": "Hardware", "detail": ["No open port", "Charge current limit", "Over-temp cutoff"], "d": [0, 2], "m": [1, 0]},
       {"id": "battery", "label": "LiPo battery", "sub": "110 mAh · own pocket", "icon": "battery", "layer": "Hardware", "detail": ["Ribbed protective pocket", "Spaced from heat", "16 h motion tracking"], "d": [1, 2], "m": [1, 1]},
-      {"id": "mcu", "label": "BLE SoC", "sub": "Front module PCB", "icon": "chip", "layer": "Firmware", "detail": ["Reads gyro data", "Detects motion events", "Manages sleep states"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "mcu", "label": "nRF52832 SoC", "sub": "Cortex-M4F · front module", "icon": "chip", "layer": "Firmware", "detail": ["Reads gyro data", "Detects motion events", "Manages sleep states"], "d": [2, 1], "m": [0.5, 2]},
       {"id": "led", "label": "Indicator & control", "sub": "LED window · button", "icon": "touch", "layer": "People", "detail": ["Pairing status", "Charge status", "Wake and reset"], "d": [3, 0], "m": [0, 3]},
       {"id": "ble", "label": "BLE link", "sub": "2.4 GHz · GATT notify", "icon": "radio", "layer": "Connectivity", "detail": ["Low-power streaming", "Pairs with any phone", "Batched notifications"], "d": [3, 1], "m": [1, 3]},
       {"id": "app", "label": "Companion app", "sub": "Motion data · settings", "icon": "phone", "layer": "App", "detail": ["Live head motion", "Activity history", "Device settings"], "d": [4, 1], "m": [0.5, 4]}
@@ -96,10 +97,10 @@
     "h": 9,
     "parts": [
       {"type": "battery", "label": "LiPo 110mAh", "count": 1},
-      {"type": "mcu", "label": "BLE SoC", "count": 1},
-      {"type": "sensor", "label": "GYRO", "count": 1},
+      {"type": "mcu", "label": "nRF52832", "count": 1},
+      {"type": "sensor", "label": "LSM6DSO", "count": 1},
       {"type": "antenna", "label": "ANT", "count": 1},
-      {"type": "chip", "label": "CHG", "count": 1},
+      {"type": "chip", "label": "BQ25101", "count": 1},
       {"type": "crystal", "label": "32M", "count": 1},
       {"type": "button", "label": "PWR", "count": 1},
       {"type": "led", "label": "STAT", "count": 1}

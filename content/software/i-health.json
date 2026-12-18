@@ -1,23 +1,23 @@
 {
   "slug": "i-health",
   "highlights": [
-    {"value": "-52%", "label": "fewer scheduling conflicts"},
-    {"value": "38k", "label": "patient records migrated"},
-    {"value": "<2 s", "label": "to open a full patient history"},
-    {"value": "-30%", "label": "fewer missed appointments"}
+    {"value": "52%", "label": "Fewer scheduling conflicts"},
+    {"value": "38k", "label": "Patient records migrated"},
+    {"value": "<2 s", "label": "To open a full patient history"},
+    {"value": "30%", "label": "Fewer missed appointments"}
   ],
   "outcome": "I-Health went live across 9 departments and about 140 clinicians, with 38,000 patient records migrated from paper and spreadsheets. Conflict checks at booking cut double-booked and overlapping appointments by 52%. Automated reminders reduced missed appointments by 30% in the first six months. A complete patient history, including notes, invoices and past consultations, opens in under 2 seconds.",
   "decisions": [
     {"title": "Conflict checks in the database", "desc": "Appointments use a range exclusion constraint per doctor and room, so overlapping bookings fail at write time. The proactive scheduler then suggests the next free slots instead of an error."},
     {"title": "Field-level encryption for clinical data", "desc": "Diagnoses, notes and contact details are encrypted per field with keys held in a managed KMS. A database snapshot alone reveals nothing useful."},
-    {"title": "Every read is audited", "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. Compliance reviews take minutes rather than days."},
-    {"title": "AI consultant as triage, not diagnosis", "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. It shortens routing without making clinical decisions on its own."},
+    {"title": "Every read is audited", "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. An access review for one patient is a single query, not a search through server logs."},
+    {"title": "AI routes, clinicians decide", "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. Only the chosen symptoms, age band and sex reach the model, never names or record numbers."},
     {"title": "Video inside the record", "desc": "Consultations start from the appointment and attach call notes straight to the patient's history. Doctors never switch tools or copy notes across systems."},
-    {"title": "Read replicas for statistics", "desc": "Department dashboards and reports query a read replica, refreshed every few seconds. Heavy reporting never slows booking or clinical screens."}
+    {"title": "Read replicas for statistics", "desc": "Department dashboards and reports query a streaming read replica that runs under a second behind. Heavy reporting never slows booking or clinical screens."}
   ],
-  "stack": ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "WebRTC", "OpenAI API", "AWS KMS", "AWS"],
+  "stack": ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "Amazon Chime SDK", "OpenAI API", "AWS KMS", "AWS"],
   "timeline": [
-    {"phase": "Clinical workflow mapping", "when": "Weeks 1-3", "desc": "Sat with reception, doctors and department heads to map booking, records and billing."},
+    {"phase": "Clinical workflow mapping", "when": "Weeks 1-3", "desc": "Interviewed reception, doctors and department heads to map booking, records and billing."},
     {"phase": "Records and scheduling", "when": "Weeks 4-9", "desc": "Built patient records, doctor profiles, departments and conflict-free appointment booking."},
     {"phase": "AI consultant and video", "when": "Weeks 10-13", "desc": "Added symptom triage, video consultations and notes attached to the record."},
     {"phase": "Billing and statistics", "when": "Weeks 14-16", "desc": "Shipped invoices, mail, reminders and department statistics."},
@@ -52,10 +52,10 @@
       {"id": "records", "label": "Patient records", "sub": "Encrypted per field", "icon": "database", "layer": "Cloud",
         "detail": ["History and care plans", "Invoices and mail", "KMS managed keys"], "d": [2, 1], "m": [0.5, 4]},
       {"id": "ai", "label": "AI consultant", "sub": "Symptom triage", "icon": "brain", "layer": "AI",
-        "detail": ["Suggests department", "Urgency level", "Clinician confirms"], "d": [2, 2], "m": [1, 2]},
+        "detail": ["Suggests department", "Urgency level", "No identifiers sent"], "d": [2, 2], "m": [1, 2]},
       {"id": "notify", "label": "Reminders", "sub": "Email and SMS", "icon": "bell", "layer": "Connectivity",
         "detail": ["Booking confirmations", "Day-before reminders", "Real-time staff alerts"], "d": [3, 0], "m": [0, 3]},
-      {"id": "video", "label": "Video consults", "sub": "WebRTC rooms", "icon": "camera", "layer": "Connectivity",
+      {"id": "video", "label": "Video consults", "sub": "Chime SDK rooms", "icon": "camera", "layer": "Connectivity",
         "detail": ["Started from appointment", "Notes saved to record", "Private room per visit"], "d": [3, 2], "m": [1, 3]},
       {"id": "stats", "label": "Statistics", "sub": "Read replica reports", "icon": "chart", "layer": "App",
         "detail": ["Department load", "No-show rates", "Revenue by service"], "d": [4, 1], "m": [0.5, 5]}

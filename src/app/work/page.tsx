@@ -33,12 +33,13 @@ export default function WorkPage() {
       <JsonLd data={breadcrumbs([["Work", "/work"]])} />
       <PageHero
         kicker="Case studies"
-        title="Devices, firmware and platforms in real use."
+        title="Devices, firmware and platforms built for real use."
         accent={["real", "use."]}
-        lead="Circuit boards, firmware, enclosures, apps and AI systems Ciylotrons have designed and shipped for clients across the US, UK, Europe and the Middle East. A selection of what we can show publicly."
+        lead="Circuit boards, firmware, enclosures, apps and AI systems Ciylotrons have engineered for clients across the US, UK, Europe and the Middle East. A selection of what we can show publicly."
       />
       <section className="bg-white py-20">
         <div className="wrap">
+          <h2 className="sr-only">All case studies</h2>
           <Suspense fallback={<StaticGrid />}>
             <WorkGrid />
           </Suspense>

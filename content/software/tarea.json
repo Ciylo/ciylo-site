@@ -1,10 +1,10 @@
 {
   "slug": "tarea",
   "highlights": [
-    {"value": "-45%", "label": "fewer overdue work orders"},
-    {"value": "3,200", "label": "crew members on the platform"},
-    {"value": "96%", "label": "orders closed with photo proof"},
-    {"value": "5 hrs", "label": "admin saved per manager weekly"}
+    {"value": "45%", "label": "Fewer overdue work orders"},
+    {"value": "3,200", "label": "Crew members on the platform"},
+    {"value": "96%", "label": "Orders closed with photo proof"},
+    {"value": "5 hrs", "label": "Admin saved per manager weekly"}
   ],
   "outcome": "Tarea now runs work orders for around 120 facility and cleaning companies with about 3,200 crew members. Teams that moved off spreadsheets and chat groups cut overdue work orders by 45% within their first three months. 96% of orders now close with time-stamped photo proof, which has ended most client disputes over whether a job was done. Managers report saving about 5 hours a week on scheduling and status chasing.",
   "decisions": [
@@ -17,7 +17,7 @@
   ],
   "stack": ["React", "TypeScript", "Node.js", "NestJS", "PostgreSQL", "Socket.IO", "Redis", "Amazon S3", "AWS"],
   "timeline": [
-    {"phase": "Field research", "when": "Weeks 1-2", "desc": "Rode along with cleaning crews and managers to map how work orders actually move."},
+    {"phase": "Field research", "when": "Weeks 1-2", "desc": "Shadowed cleaning crews and managers on site to map how work orders actually move."},
     {"phase": "Work-order core", "when": "Weeks 3-7", "desc": "Built tasks, recurrence, assignment, checklists and the daily and overdue dashboard."},
     {"phase": "Proof and messaging", "when": "Weeks 8-10", "desc": "Added the photo pipeline, QR codes and real-time client and vendor chat."},
     {"phase": "Calendars and analytics", "when": "Weeks 11-13", "desc": "Shipped client calendars, vendor management and status analytics."},

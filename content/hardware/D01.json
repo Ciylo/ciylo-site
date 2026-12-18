@@ -18,7 +18,7 @@
   "summary": "A 30 x 30 mm ESP32-S3 camera board for an AI pendant. It captures JPEG images all day, streams them to a phone over BLE and runs 18 hours on a 500 mAh cell.",
   "intro": "We designed the electronics inside an AI-powered camera pendant: a coin-sized board that takes pictures on a schedule or on motion and hands them to a mobile app, where the AI runs. It fits a 30 x 30 mm footprint inside an existing pendant shell. The finished board runs 18 hours on a 500 mAh LiPo at 10 images per minute, about 25 mA average.",
   "challenge": "The pendant shell was already fixed, so the electronics fit the shell and not the other way round, on a board of about 30 x 30 mm. The device captures 720p and full 2 MP images at 10 to 60 per minute, send them over Bluetooth Low Energy, support secure pairing and OTA updates, and run all day from a battery small enough to wear around the neck. Cameras and radios are the two hungriest parts in any small device, and BLE is a narrow pipe for images. Every milliamp and every byte went into a budget, and a skin-worn part cannot run hot.",
-  "approach": "The platform runs on an ESP32-S3-WROOM-1-N8 module, a dual-core Xtensa LX7 at up to 240 MHz with Wi-Fi and Bluetooth LE on one module. An OV2640 camera connects over its DVP port through an FH12-6S-0.5SH flex connector, and its on-chip JPEG encoder means images leave the sensor already compressed, saving RAM, flash and airtime. Power comes from a 3.7 V 500 mAh LiPo through a TP4056 charger programmed for 400 mA, with power-path switching and a TPS63001 buck-boost converter that holds 3.3 V across the whole 3.0 to 4.2 V cell range. A plain LDO such as the AMS1117 was ruled out: its 1.1 V dropout and 5 mA quiescent current do not suit a single LiPo cell. Firmware adds coulomb counting and low-voltage alerts. A W25Q32JV 4 MB SPI flash buffers about 80 720p JPEGs, roughly 8 minutes of capture, whenever the phone is out of range. Firmware runs capture, BLE transfer and power management as separate non-blocking RTOS tasks, and streams through a dedicated GATT service with an enlarged MTU, falling back to Wi-Fi for bulk transfers. The 4-layer FR4 board has a solid ground plane, a dedicated power plane, controlled camera and SPI routing, a clear antenna keep-out and thermal vias under the hot parts.",
+  "approach": "The platform runs on an ESP32-S3-WROOM-1-N8R8 module: a dual-core Xtensa LX7 at up to 240 MHz with Wi-Fi, Bluetooth LE, 8 MB of flash and 8 MB of octal PSRAM, enough to hold full 2 MP frame buffers. An OV2640 camera connects over its DVP port through a 24-pin Hirose FH12-24S-0.5SH flex connector, and its on-chip JPEG encoder means images leave the sensor already compressed, saving RAM, flash and airtime. Power comes from a 3.7 V 500 mAh LiPo with DW01A and FS8205A cell protection, a TP4056 linear charger set to 400 mA by a 3 kΩ RPROG resistor (about 1.5 hours to full), a P-MOSFET power-path switch and a TPS63001 buck-boost converter that holds 3.3 V across the whole 3.0 to 4.2 V cell range, with up to 1.2 A in step-down mode for radio bursts. A plain LDO such as the AMS1117 was ruled out: its 1.1 V dropout and 5 mA quiescent current do not suit a single LiPo cell. A BQ27441-G1 fuel gauge counts charge through a 10 mΩ sense resistor, and firmware raises low-voltage alerts. A W25Q32JV 4 MB SPI flash buffers about 80 720p JPEGs, roughly 8 minutes of capture, whenever the phone is out of range. Firmware runs capture, BLE transfer and power management as separate non-blocking RTOS tasks, and streams through a dedicated GATT service with an enlarged MTU, falling back to Wi-Fi for bulk transfers. The 4-layer FR4 board has a solid ground plane, a dedicated power plane, controlled camera and SPI routing, a clear antenna keep-out and thermal vias under the hot parts.",
   "outcome": "The board delivered 18 hours of runtime at 10 images per minute, beating the 16-hour goal by 12%. Tuned MTU and 2M PHY lifted BLE throughput to 70 KB/s, enough to move a typical 50 KB 720p JPEG in under a second. A 72-hour bench test with repeated range drops of up to 5 minutes lost zero images thanks to flash buffering, and skin-side temperature stayed under 38 °C at full capture rate. Two firmware iterations on the 4-layer board shipped in 6 weeks.",
   "highlights": [
     {
@@ -67,7 +67,7 @@
   "specs": [
     {
       "label": "Module",
-      "value": "ESP32-S3-WROOM-1-N8"
+      "value": "ESP32-S3-WROOM-1-N8R8, 8 MB flash, 8 MB octal PSRAM"
     },
     {
       "label": "MCU core",
@@ -87,15 +87,15 @@
     },
     {
       "label": "Battery",
-      "value": "3.7 V LiPo, 500 mAh"
+      "value": "3.7 V LiPo, 500 mAh, BQ27441-G1 fuel gauge"
     },
     {
       "label": "Charger",
-      "value": "TP4056 linear, set to 400 mA, 4.2 V termination"
+      "value": "TP4056 linear, 400 mA via 3 kΩ RPROG, 4.2 V; DW01A cell protection"
     },
     {
       "label": "Regulator",
-      "value": "TPS63001 buck-boost, fixed 3.3 V"
+      "value": "TPS63001 buck-boost, fixed 3.3 V, 1.2 A in step-down mode"
     },
     {
       "label": "Storage",
@@ -122,6 +122,7 @@
     "FreeRTOS",
     "TP4056",
     "W25Q32JV",
+    "BQ27441-G1",
     "KiCad"
   ],
   "timeline": [
@@ -143,7 +144,7 @@
     {
       "phase": "Optimization (iteration 1)",
       "when": "Week 5",
-      "desc": "We tuned deep sleep, wake triggers and MTU, and released firmware v1.0."
+      "desc": "We tuned light sleep, wake triggers and MTU, and released firmware v1.0."
     },
     {
       "phase": "Validation (iteration 2)",
@@ -163,7 +164,7 @@
   "faqs": [
     {
       "q": "Can a camera really run all day on such a small battery?",
-      "a": "It can, if the firmware treats every milliamp as a budget item. Each 6-second cycle here is a short camera wake and a sub-second BLE burst, then sleep, which averages about 25 mA and gives 18 hours on 500 mAh. At 60 images per minute the radio barely sleeps and the same cell lasts about 3.5 hours."
+      "a": "It can, if every milliamp is a budget item. Each 6-second cycle is about 0.6 s of capture at 85 mA, 0.7 s of BLE transfer at about 130 mA (176 mA TX peaks), then light sleep with the link held at about 2 mA. That averages 25 mA: 500 mAh lasts 20 hours on paper and 18 hours measured to cutoff. At 60 images per minute the average climbs to about 130 mA and the same cell lasts about 3.5 hours."
     },
     {
       "q": "Isn't Bluetooth too slow for photos?",
@@ -188,7 +189,7 @@
         "icon": "camera",
         "layer": "Hardware",
         "detail": [
-          "DVP via flex connector",
+          "DVP via 24-pin FH12 FPC",
           "720p and full 2 MP",
           "Low-noise supply"
         ],
@@ -210,7 +211,7 @@
         "detail": [
           "Power-path switching",
           "TPS63001 3.3 V rail",
-          "Coulomb counting"
+          "BQ27441-G1 fuel gauge"
         ],
         "d": [
           0,
@@ -224,7 +225,7 @@
       {
         "id": "mcu",
         "label": "ESP32-S3 module",
-        "sub": "Dual-core LX7 · RTOS",
+        "sub": "Dual-core LX7 · 8 MB PSRAM",
         "icon": "chip",
         "layer": "Firmware",
         "detail": [
@@ -395,8 +396,8 @@
       {
         "id": "sleep",
         "kind": "step",
-        "label": "Deep sleep, wake armed",
-        "note": "RTC timer or motion interrupt"
+        "label": "Light sleep, BLE link held",
+        "note": "Timer, or low-res frame diff"
       },
       {
         "id": "trigger",
@@ -451,7 +452,7 @@
       {
         "id": "done",
         "kind": "end",
-        "label": "Return to deep sleep",
+        "label": "Return to light sleep",
         "to": "sleep"
       }
     ]

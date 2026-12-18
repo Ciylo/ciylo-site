@@ -9,7 +9,7 @@
   "summary": "A 2-layer ESP32-C3 board that drives 12 SK6812 RGB LEDs from a LiPo, fits a custom enclosure, and gates its LED rail to a true zero load for 18 µA standby.",
   "intro": "We designed a compact Wi-Fi LED controller board for a battery-powered consumer device, laid out around the client's existing enclosure. It drives 12 individually placed SK6812 RGB LEDs from a single LiPo and charges over USB-C. With the LED rail gated off, the whole board idles at 18 µA. Add an hourly Wi-Fi check-in and a 1,000 mAh cell still lasts about 9 months in standby.",
   "challenge": "The product had 12 addressable LEDs placed around a custom housing, Wi-Fi, and a single LiPo cell. Addressable LEDs want 5 V and draw real current even when dark, the ESP32-C3 runs at 3.3 V, and every idle microamp shortens battery life. Several parts sit on the board edge to line up with openings in the enclosure. The Wi-Fi antenna needed a clean keep-out, and the reed switch and battery-sense inputs must stay quiet next to a switching boost converter.",
-  "approach": "An ESP32-C3-WROOM-02 sits at the centre, fed by a low-quiescent 3.3 V LDO, and every part was placed from the client's enclosure STEP model, including side-mounted USB-C and status LED. The 12 SK6812 LEDs run on one daisy-chained data line from a 5 V boost converter sized for 0.75 A, enough for all twelve at full white, with a level shifter lifting the 3.3 V data signal above the LEDs' 0.7 x VDD threshold. A P-channel MOSFET switches the entire LED rail and the boost converter has its own enable, so dark LEDs draw nothing while the ESP32 sits in deep sleep. A reed switch with a 100 nF debounce wakes the board, and a resistor divider into the ADC tracks battery voltage. USB-C charging uses a protected LiPo charger and a PPTC resettable fuse, and a Tag-Connect TC2030-CTX-NL footprint handles flashing without a connector. The 2-layer layout uses a solid bottom ground plane, separated sense and LED power domains, thermal copper around the boost stage and labeled test points, all checked against JLCPCB rules.",
+  "approach": "An ESP32-C3-WROOM-02 sits at the centre, fed by an RT9080-33 LDO (600 mA, 2 µA quiescent), and every part was placed from the client's enclosure STEP model, including side-mounted USB-C and status LED. The 12 SK6812 LEDs run on one daisy-chained data line from a TPS61023 5 V boost converter (3.7 A switch limit) sized for 0.75 A, enough for all twelve at full white, with an SN74AHCT1G125 buffer on the 5 V rail lifting the 3.3 V data signal above the LEDs' 0.7 x VDD threshold. A P-channel MOSFET switches the entire LED rail and the boost converter has its own enable, so dark LEDs draw nothing while the ESP32 sits in deep sleep. A reed switch with a 100 nF debounce wakes the board, and a resistor divider into the ADC tracks battery voltage. USB-C charging uses an MCP73831 charger, DW01A and FS8205A cell protection and a PPTC resettable fuse, and a Tag-Connect TC2030-CTX-NL footprint handles flashing without a connector. The 2-layer layout uses a solid bottom ground plane, separated sense and LED power domains, thermal copper around the boost stage and labeled test points, all checked against JLCPCB rules.",
   "outcome": "First-article boards fitted the enclosure with zero mechanical rework and every side-mounted part landed in its opening. Standby current measured 18 µA with the LED rail gated, against about 12 mA for 12 idle SK6812s left powered. The LED chain ran flicker-free at full brightness across the whole battery range, and Wi-Fi range matched the module reference. The client went from kickoff to a fabrication-ready package in 3 weeks.",
   "highlights": [
     {"value": "18 µA", "label": "whole-board standby with the LED rail gated off"},
@@ -30,15 +30,16 @@
     {"label": "CPU", "value": "32-bit RISC-V single core, up to 160 MHz"},
     {"label": "Wireless", "value": "2.4 GHz Wi-Fi 802.11 b/g/n and Bluetooth 5 LE"},
     {"label": "LEDs", "value": "12 x SK6812 addressable RGB, daisy-chained"},
-    {"label": "LED data", "value": "Single-wire, up to 800 kbps, 3.3 V to 5 V level shifted"},
-    {"label": "LED power", "value": "5 V boost with enable, 0.75 A for 12 LEDs at full white, P-MOSFET rail switch"},
-    {"label": "Battery", "value": "Single LiPo, USB-C charging with overcharge and undervoltage protection"},
+    {"label": "LED data", "value": "Single-wire, 800 kbps, SN74AHCT1G125 shifts 3.3 V to 5 V"},
+    {"label": "LED power", "value": "TPS61023 5 V boost with enable, 0.75 A for 12 LEDs at full white, P-MOSFET rail switch"},
+    {"label": "Battery", "value": "Single LiPo, MCP73831 USB-C charger, DW01A + FS8205A protection"},
     {"label": "Protection", "value": "PPTC resettable fuse"},
+    {"label": "3.3 V rail", "value": "RT9080-33 LDO, 600 mA, 2 µA quiescent"},
     {"label": "Wake input", "value": "Reed switch with 100 nF debounce"},
     {"label": "Programming", "value": "Tag-Connect TC2030-CTX-NL footprint"},
     {"label": "PCB", "value": "2-layer, bottom ground plane, JLCPCB tolerances"}
   ],
-  "stack": ["ESP32-C3-WROOM-02", "SK6812", "USB-C", "LiPo charging", "5 V boost", "Tag-Connect", "KiCad", "JLCPCB"],
+  "stack": ["ESP32-C3-WROOM-02", "SK6812", "USB-C", "MCP73831", "TPS61023", "RT9080", "Tag-Connect", "KiCad", "JLCPCB"],
   "timeline": [
     {"phase": "Requirements & schematic", "when": "Week 1", "desc": "Parts locked, schematic captured and ERC clean, with power budgets for every rail."},
     {"phase": "Layout & DRC", "when": "Week 2", "desc": "Enclosure-matched placement, LED chain routing, antenna keep-out, grounding and thermal copper."},
@@ -55,7 +56,7 @@
   ],
   "faqs": [
     {"q": "Can you design a board to fit an enclosure we already have?", "a": "Send the STEP model and the board outline and edge-mounted parts are set against its openings. This board dropped into its housing with no rework."},
-    {"q": "How do you get long battery life with addressable LEDs?", "a": "In hardware first. A MOSFET cuts the LED rail and the boost converter shuts down, so the board idles at 18 µA instead of about 12 mA while the MCU deep-sleeps. An hourly Wi-Fi check-in of a few seconds then averages about 110 µA, which sets the 9-month figure."},
+    {"q": "How do you get long battery life with addressable LEDs?", "a": "In hardware first. A MOSFET cuts the LED rail and the boost converter shuts down, so the board idles at 18 µA instead of about 12 mA: ESP32-C3 deep sleep 5 µA, RT9080 2 µA, DW01A about 3 µA and the battery divider about 2 µA make up most of it. An hourly Wi-Fi check-in of about 3 s at 100 mA lifts the average to about 110 µA. 1,000 mAh / 0.11 mA is 12.5 months on paper, and self-discharge plus cutoff margin bring it to 9."},
     {"q": "Is the package ready for a contract manufacturer?", "a": "Yes. You get Gerbers, BOM, pick-and-place, assembly drawings, a STEP model and full sources, all checked against the fab's design rules."}
   ],
   "architecture": {
@@ -66,12 +67,12 @@
     "mrows": 5,
     "nodes": [
       {"id": "usb", "label": "USB-C input", "sub": "Side-mounted port", "icon": "plug", "layer": "Hardware", "detail": ["Lines up with enclosure", "5 V charge input", "PPTC resettable fuse"], "d": [0, 0], "m": [1, 0]},
-      {"id": "charger", "label": "LiPo charger", "sub": "OVP · UVP protected", "icon": "shield", "layer": "Hardware", "detail": ["Overcharge protection", "Undervoltage cut-off", "Charge status output"], "d": [1, 0], "m": [1, 1]},
+      {"id": "charger", "label": "MCP73831 charger", "sub": "DW01A cell protection", "icon": "shield", "layer": "Hardware", "detail": ["Overcharge protection", "Undervoltage cut-off", "Charge status output"], "d": [1, 0], "m": [1, 1]},
       {"id": "battery", "label": "LiPo cell", "sub": "3.7 V · ADC divider", "icon": "battery", "layer": "Hardware", "detail": ["Single cell supply", "Divider into ESP32 ADC", "Sense domain kept quiet"], "d": [2, 0], "m": [1, 2]},
-      {"id": "ledpwr", "label": "5 V boost + P-FET", "sub": "Gated LED rail", "icon": "gauge", "layer": "Hardware", "detail": ["Boost enable from ESP32", "Rail fully off in standby", "Thermal copper and vias"], "d": [3, 0], "m": [1, 3]},
+      {"id": "ledpwr", "label": "TPS61023 boost + P-FET", "sub": "Gated LED rail", "icon": "gauge", "layer": "Hardware", "detail": ["Boost enable from ESP32", "Rail fully off in standby", "Thermal copper and vias"], "d": [3, 0], "m": [1, 3]},
       {"id": "reed", "label": "Reed switch & reset", "sub": "100 nF debounce", "icon": "touch", "layer": "People", "detail": ["Magnet wakes the board", "Reset tactile switch", "Side-view status LED"], "d": [1, 1], "m": [0, 1]},
       {"id": "mcu", "label": "ESP32-C3-WROOM-02", "sub": "RISC-V · Wi-Fi · BLE 5", "icon": "chip", "layer": "Firmware", "detail": ["Deep sleep between uses", "Battery tracking via ADC", "Tag-Connect programming"], "d": [2, 1], "m": [0, 2]},
-      {"id": "shifter", "label": "Level shifter", "sub": "3.3 V to 5 V data", "icon": "pcb", "layer": "Hardware", "detail": ["Clears 0.7 x VDD threshold", "Clean 800 kbps edges", "No flicker at low battery"], "d": [3, 1], "m": [0, 4]},
+      {"id": "shifter", "label": "SN74AHCT1G125 buffer", "sub": "3.3 V to 5 V data", "icon": "pcb", "layer": "Hardware", "detail": ["Clears 0.7 x VDD threshold", "Clean 800 kbps edges", "No flicker at low battery"], "d": [3, 1], "m": [0, 4]},
       {"id": "leds", "label": "12 x SK6812 LEDs", "sub": "Daisy-chained RGB", "icon": "sun", "layer": "Hardware", "detail": ["Individually placed", "One data line", "Full-brightness current sized"], "d": [4, 1], "m": [1, 4]}
     ],
     "edges": [["usb", "charger"], ["charger", "battery"], ["battery", "ledpwr"], ["battery", "mcu"], ["reed", "mcu"], ["mcu", "ledpwr"], ["mcu", "shifter"], ["shifter", "leds"], ["ledpwr", "leds"]]
@@ -100,11 +101,11 @@
       {"type": "rgb-led", "label": "SK6812", "count": 12},
       {"type": "usb-c", "label": "USB-C", "count": 1},
       {"type": "jst", "label": "LIPO", "count": 1},
-      {"type": "chip", "label": "CHARGER", "count": 1},
-      {"type": "chip", "label": "5V BOOST", "count": 1},
-      {"type": "inductor", "label": "4.7uH", "count": 1},
+      {"type": "chip", "label": "MCP73831", "count": 1},
+      {"type": "chip", "label": "TPS61023", "count": 1},
+      {"type": "inductor", "label": "1uH", "count": 1},
       {"type": "mosfet", "label": "P-FET", "count": 1},
-      {"type": "chip", "label": "LVL SHIFT", "count": 1},
+      {"type": "chip", "label": "AHCT1G125", "count": 1},
       {"type": "fuse", "label": "PPTC", "count": 1},
       {"type": "switch", "label": "REED", "count": 1},
       {"type": "button", "label": "RESET", "count": 1},

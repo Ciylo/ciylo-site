@@ -1,16 +1,16 @@
 {
   "slug": "keyper",
   "highlights": [
-    {"value": "12", "label": "monthly instalments per lease"},
-    {"value": "48 hrs", "label": "owner cash-out turnaround"},
-    {"value": "4.7", "label": "average app store rating"},
-    {"value": "-60%", "label": "fewer rent support tickets"}
+    {"value": "12", "label": "Monthly instalments per lease"},
+    {"value": "48 hrs", "label": "Owner cash-out turnaround"},
+    {"value": "4.7", "label": "Average app store rating"},
+    {"value": "60%", "label": "Fewer rent support tickets"}
   ],
   "outcome": "The features Ciylo shipped let Keyper move tenants from one or four rent cheques to 12 card payments without changing the landlord's terms. Owners now request a cash-out in the app and see funds in about 48 hours. Payment status, receipts and reminders inside the app cut rent-related support tickets by 60%. The tenant app holds a 4.7 average rating across both stores.",
   "decisions": [
     {"title": "Double-entry instalment ledger", "desc": "Every rent plan is stored as ledger entries for the tenant, the owner and Keyper's advance. Balances are derived rather than overwritten, so finance can audit any lease down to a single payment."},
-    {"title": "Idempotent card payments", "desc": "Each instalment charge carries an idempotency key tied to the plan and month. A retried request or a duplicate webhook can never charge a tenant twice."},
-    {"title": "Tokenised cards only", "desc": "Card details go straight from the app to the payment gateway and only tokens reach our servers. That kept the platform out of full PCI scope."},
+    {"title": "Idempotent card payments", "desc": "Each instalment charge carries an idempotency key tied to the plan and month. The first charge runs with 3-D Secure, later months run as merchant-initiated charges on the stored card, and a duplicate webhook can never charge a tenant twice."},
+    {"title": "Tokenised cards only", "desc": "Card details go from the app to the gateway's SDK and only tokens reach Keyper's servers. Card data never touches the platform, which keeps its PCI DSS scope small."},
     {"title": "Cash-out as an approval workflow", "desc": "Owner cash-out requests run through risk checks, an approval step and then payout. Each stage is logged, so operations can see where any request sits."},
     {"title": "Precomputed portfolio views", "desc": "Portfolio value, occupancy and income are recalculated by a nightly job and on payment events. Owner dashboards load in under a second even with dozens of units."},
     {"title": "Shared API for web and mobile", "desc": "Tenant, owner and agent apps call the same typed API with role-based permissions. A new feature lands on web and mobile from one backend change."}

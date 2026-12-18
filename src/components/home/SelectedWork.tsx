@@ -20,7 +20,7 @@ export function SelectedWork() {
           <div className="flex flex-col gap-3">
             <p className="kicker text-teal-700">Selected work</p>
             <SplitHeading
-              text="Devices and platforms in real use."
+              text="Devices and platforms built for real use."
               className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
           </div>

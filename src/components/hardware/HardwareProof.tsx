@@ -11,16 +11,16 @@ import { Button } from "@/components/ui/Button";
 const silicon = ["Espressif ESP32", "ST STM32", "Nordic nRF52 / nRF53", "u-blox GNSS", "Semtech LoRa", "Quectel LTE-M", "Microchip AVR", "TI power"];
 
 const assurances = [
-  { k: "You own everything", v: "Schematics, PCB layout, Gerbers, BOM, STEP files and firmware source transfer to you on final payment." },
-  { k: "Compliance from day one", v: "FCC, CE and UKCA pre-compliance built into layout reviews, RoHS-clean BOMs and IPC-A-610 Class 2 assembly notes." },
+  { k: "You own everything", v: "Schematics, PCB layout, Gerbers, BOM, STEP files and firmware source transfer to you once the work is paid." },
+  { k: "Designed for certification", v: "Layouts reviewed against FCC and CE/UKCA EMC rules, RoHS-compliant BOMs and IPC-A-610 Class 2 assembly notes. An accredited lab does the formal testing." },
   { k: "NDA before details", v: "We sign your NDA, or send our mutual one, before you share a single drawing." },
-  { k: "Factory-ready output", v: "Panelised fab and assembly packs checked against JLCPCB, PCBWay and local EMS rules." },
+  { k: "Factory-ready output", v: "Gerbers, BOM, pick-and-place and STEP files, checked against your fab's design rules (JLCPCB, PCBWay or your EMS)." },
 ];
 
 const models = [
   { name: "Feasibility sprint", price: "from $1,500", time: "1–2 weeks", desc: "Architecture, part selection, block diagram, power budget and a costed plan you can take anywhere." },
-  { name: "Prototype build", price: "fixed price", time: "6–14 weeks", desc: "Schematic, PCB, firmware and enclosure to working units. 40% to start, 60% on delivery." },
-  { name: "Dedicated hardware team", price: "monthly", time: "ongoing", desc: "Electronics, firmware and mechanical engineers working as your in-house team, with weekly demos." },
+  { name: "Prototype build", price: "fixed price", time: "6–20 weeks", desc: "Schematic, PCB, firmware and enclosure to working units, quoted against a fixed scope. 40% to start, 60% on delivery." },
+  { name: "Dedicated hardware team", price: "monthly", time: "ongoing", desc: "Electronics, firmware and mechanical engineers working as your in-house team, billed monthly, with weekly demos." },
 ];
 
 export function HardwareProof({ tone = "light" }: { tone?: "light" | "dark" }) {

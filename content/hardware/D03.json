@@ -6,22 +6,22 @@
   "industry": "Energy & Power",
   "platforms": ["Battery system", "Custom PCB", "Low-power firmware", "Holder CAD"],
   "services": ["hardware", "embedded", "mechanical", "iot", "product-development"],
-  "summary": "A coin-size power module for rugged vehicle electronics: validated from -40 °C to +125 °C, swappable without tools, with a 360 nA buck and STOP-mode firmware for years of life.",
-  "intro": "We engineered a compact, user-replaceable battery module for electronics that live near engines, in vehicles and outdoors. It pairs a heat-resistant lithium cell with an ultra-low-power STM32U5 reference board and a keyed, vibration-proof holder. On a one-minute sensing cycle at 25 °C the module models out at 4.5 years on a single cell.",
+  "summary": "A coin-size power module for rugged vehicle electronics: validated from -40 °C to +125 °C, swappable without tools, with a 60 nA buck and Stop 3 firmware for years of life.",
+  "intro": "We engineered a compact, user-replaceable battery module for electronics that live near engines, in vehicles and outdoors. It pairs a heat-resistant lithium cell with an ultra-low-power STM32U575 reference board and a keyed, vibration-proof holder. On a one-minute sensing cycle at 25 °C the module models out at 4.5 years on a single cell.",
   "challenge": "The target range ran from -40 °C to +125 °C, far outside the 0 to 60 °C comfort zone of everyday batteries. It needed at least 0.35 Wh, ideally 0.70 Wh, inside a footprint of about 30 x 36 mm. Field staff needed to swap the cell without tools or soldering, in a standard holder that stays in supply for years. Cells that survive +125 °C usually come with solder tabs, the thinnest replaceable cells are often rated only to +60 °C, and deep cold cuts the current any cell can deliver. The electronics needed to sip power too, or no cell this small could last for years.",
-  "approach": "We treated it as a power system, not a battery purchase. A structured cell survey fed a clear decision path: a Tadiran high-temperature Li-SOCl2 3.6 V cell where solder tabs are acceptable, and a heat-resistant BR2477A coin cell rated -40 °C to +125 °C in a standard holder where tool-free swaps matter most. Around the cell sits a reference board: a 125 °C-grade STM32U5 runs through a TPS62743 nano-power buck converter (360 nA quiescent) stepping the 3 to 3.6 V cell down to 1.8 V. A low-leakage 100 µF reservoir capacitor carries sensor bursts that a coin cell's internal resistance cannot, especially at -40 °C. Battery voltage is read by the MCU's own ADC through a switched, low-leakage divider, so there is no fuel-gauge chip drawing current in sleep. A BME688 and an LIS2DH12 provide realistic sensing loads and motion wake-up up to their +85 °C rating, with TVS diodes on the I2C and SPI lines. We designed a snap-in holder with polarity keying and vibration-resistant retention, then printed and tested it in-house.",
-  "outcome": "The selected coin cell stores about 3 Wh, more than four times the 0.70 Wh target. Thermal-chamber runs from -40 °C to +125 °C logged stable output across 240 hours of cycling, with the +85 °C sensors swapped for an equivalent resistive load above their rating. STOP-mode sleep current measured 4.1 µA for the whole board at 25 °C. Retention tests held the cell through 500 insertion cycles with zero reverse-polarity faults. The client received a validated cell shortlist and a ready-to-integrate module in 7 weeks.",
+  "approach": "We treated it as a power system, not a battery purchase. A structured cell survey fed a clear decision path: a Tadiran TLH-5902 Li-SOCl2 cell (3.6 V, 0.9 Ah, -55 °C to +125 °C) where solder tabs are acceptable, and a heat-resistant BR2477A coin cell rated -40 °C to +125 °C in a standard holder where tool-free swaps matter most. Around the cell sits a reference board: an STM32U575 in its suffix-3 grade (-40 °C to +125 °C ambient, 130 °C junction) runs through a TPS62840 nano-power buck converter (60 nA quiescent, 125 °C junction rating) stepping the 3 to 3.6 V cell down to 1.8 V. A low-leakage 100 µF reservoir capacitor carries sensor bursts that a coin cell's internal resistance cannot, especially at -40 °C. Battery voltage is read by the MCU's own ADC through a switched, low-leakage divider, so there is no fuel-gauge chip drawing current in sleep. A BME688 and an LIS2DH12 provide realistic sensing loads and motion wake-up up to their +85 °C rating, with TVS diodes on the I2C and SPI lines. We designed a snap-in holder with polarity keying and vibration-resistant retention, then printed and tested it in-house.",
+  "outcome": "The selected coin cell stores about 3 Wh, more than four times the 0.70 Wh target. Thermal-chamber runs from -40 °C to +125 °C logged stable output across 240 hours of cycling, with the +85 °C sensors swapped for an equivalent resistive load above their rating. Stop 3 sleep current measured 4.1 µA for the whole board at the cell, at 25 °C. Retention tests held the cell through 500 insertion cycles with zero reverse-polarity faults. The client received a validated cell shortlist and a ready-to-integrate module in 7 weeks.",
   "highlights": [
     {"value": "4.5 yr", "label": "modeled life on one cell at 25 °C, one-minute sensing interval"},
-    {"value": "4.1 µA", "label": "whole-board sleep current in STOP mode at 25 °C"},
+    {"value": "4.1 µA", "label": "whole-board sleep current at the cell, Stop 3, 25 °C"},
     {"value": "165 °C", "label": "of validated temperature span, -40 °C to +125 °C"},
     {"value": "4x", "label": "the client's energy target, about 3 Wh in a coin-size cell"}
   ],
   "features": [
     {"title": "A decision tree, not a guess", "desc": "Cell choice follows explicit questions on temperature, continuous current and replaceability. The client sees exactly why each cell won and what it trades away."},
-    {"title": "Designing the load", "desc": "Battery life depends on what the cell powers. An STM32U5, a 360 nA buck and duty-cycled sensors are what make a coin-size cell last for years."},
+    {"title": "Designing the load", "desc": "Battery life depends on what the cell powers. An STM32U575 in Stop 3, a 60 nA buck and duty-cycled sensors are what make a coin-size cell last for years."},
     {"title": "No fuel-gauge chip", "desc": "The MCU's ADC reads the cell through a divider that is switched off in sleep. Near-zero standby drain and one less part to fail at temperature extremes."},
-    {"title": "Thermal-chamber proof", "desc": "Output voltage, sleep current and burst current were logged across the full range. Cold-weather current delivery is where batteries usually surprise people, so we measured it."},
+    {"title": "Thermal-chamber proof", "desc": "Output voltage, sleep current and burst current were logged across the full range. Cold-weather current delivery is where batteries usually surprise people, so we measured it. At +125 °C the MCU's Stop 3 current alone rises to about 120 µA, so the life model counts hot hours separately."},
     {"title": "Tool-free, keyed holder", "desc": "A standard snap-in holder with polarity keying and vibration-resistant retention. Anyone can swap the cell in the field, and it cannot go in backwards."},
     {"title": "Built for long supply", "desc": "Standard cell formats and holders from multiple vendors cut obsolescence risk for a product that will be serviced for a decade."}
   ],
@@ -29,21 +29,21 @@
     {"label": "Operating range", "value": "-40 °C to +125 °C"},
     {"label": "Energy", "value": "Requirement 0.35 Wh minimum, 0.70 Wh target"},
     {"label": "Replaceable cell", "value": "BR2477A heat-resistant coin cell, 3 V, -40 °C to +125 °C"},
-    {"label": "High-temp cell option", "value": "Tadiran Li-SOCl2, 3.6 V nominal"},
+    {"label": "High-temp cell option", "value": "Tadiran TLH-5902 Li-SOCl2, 3.6 V, 0.9 Ah, -55 °C to +125 °C, tabbed"},
     {"label": "Holder", "value": "Standard snap-in, polarity keyed, tool-free"},
-    {"label": "MCU", "value": "STM32U5 ultra-low-power, 1.71 V to 3.6 V supply, 125 °C ambient grade"},
-    {"label": "Buck converter", "value": "TPS62743, 360 nA quiescent, 2.15 V to 5.5 V in, 300 mA"},
+    {"label": "MCU", "value": "STM32U575, Cortex-M33, 1.71 V to 3.6 V, suffix 3: -40 °C to +125 °C ambient"},
+    {"label": "Buck converter", "value": "TPS62840, 60 nA quiescent, 1.8 V to 6.5 V in, 750 mA, 125 °C junction"},
     {"label": "Rail", "value": "3.0 to 3.6 V cell stepped down to 1.8 V"},
     {"label": "Environmental sensor", "value": "BME688 gas, humidity, pressure and temperature, -40 °C to +85 °C"},
     {"label": "Motion sensor", "value": "LIS2DH12 accelerometer with motion interrupt, -40 °C to +85 °C"},
     {"label": "PCB", "value": "2-layer, low-leakage routing, analog and digital separated"}
   ],
-  "stack": ["STM32U5", "TPS62743", "BME688", "LIS2DH12", "Li-SOCl2", "BR2477A", "STM32CubeIDE", "KiCad", "SolidWorks"],
+  "stack": ["STM32U575", "TPS62840", "BME688", "LIS2DH12", "TLH-5902", "BR2477A", "STM32CubeIDE", "KiCad", "SolidWorks"],
   "timeline": [
     {"phase": "Cell survey & selection", "when": "Weeks 1-2", "desc": "We screened commercial cells against temperature, size, energy and replaceability, and built the decision path."},
     {"phase": "Breadboard validation", "when": "Weeks 2-3", "desc": "Sleep current, burst current and output were measured at temperature before any PCB existed."},
     {"phase": "PCB & holder design", "when": "Weeks 3-5", "desc": "Schematic, battery-life calculations and a 2-layer layout ran in parallel with holder CAD and 3D-printed prototypes."},
-    {"phase": "Firmware & thermal testing", "when": "Weeks 5-7", "desc": "STOP-mode firmware, flash calibration and low-voltage shutdown were validated through 240 hours in the thermal chamber."}
+    {"phase": "Firmware & thermal testing", "when": "Weeks 5-7", "desc": "Stop 3 firmware, flash calibration and low-voltage shutdown were validated through 240 hours in the thermal chamber."}
   ],
   "deliverables": [
     "Validated shortlist of commercial cells with integration notes",
@@ -56,21 +56,21 @@
   ],
   "faqs": [
     {"q": "Can you make a small battery survive extreme heat and cold?", "a": "Yes, by choosing the right chemistry and designing the load around it. We validated this module from -40 °C to +125 °C in a thermal chamber, not just on a datasheet."},
-    {"q": "How do you estimate battery life before the product exists?", "a": "We build a reference board, measure sleep and burst current on real hardware, and model the duty cycle. Here that gave about 22 µA average at the cell, so 4.5 years from a 1000 mAh coin cell at 25 °C, after derating and self-discharge."},
+    {"q": "How do you estimate battery life before the product exists?", "a": "We build a reference board, measure sleep and burst current on real hardware, and model the duty cycle. Here 4.1 µA asleep plus one BME688 gas reading a minute (12 mA heater for 100 ms) gave about 22 µA average at the cell. 1000 mAh / 22 µA is 5.2 years; a 10% end-of-life margin and self-discharge bring that to 4.5 years at 25 °C."},
     {"q": "Can field staff replace the battery safely?", "a": "We design the holder for it: polarity keying, contact alignment and vibration-resistant retention, tested over 500 insertions. No tools, no soldering, no reversed cells."}
   ],
   "architecture": {
     "title": "How the Wide-Temp Battery Module fits together",
-    "caption": "A keyed cell feeds a nano-power buck and an STM32U5 that duty-cycles its sensors and watches the cell voltage itself.",
+    "caption": "A keyed cell feeds a nano-power buck and an STM32U575 that duty-cycles its sensors and watches the cell voltage itself.",
     "cols": 5,
     "rows": 3,
     "mrows": 6,
     "nodes": [
       {"id": "holder", "label": "Snap-in holder", "sub": "Keyed · tool-free", "icon": "wrench", "layer": "Hardware", "detail": ["Polarity enforcement", "Vibration-resistant retention", "Standard long-supply part"], "d": [0, 0], "m": [0, 0]},
       {"id": "cell", "label": "Lithium primary cell", "sub": "BR2477A · -40 to 125 °C", "icon": "battery", "layer": "Hardware", "detail": ["About 3 Wh stored", "Li-SOCl2 option for tabs", "Chosen by decision tree"], "d": [0, 1], "m": [1, 0]},
-      {"id": "buck", "label": "TPS62743 buck", "sub": "Cell to 1.8 V · 360 nA", "icon": "plug", "layer": "Hardware", "detail": ["Nano-power quiescent draw", "Up to 300 mA bursts", "Selectable 1.2-3.3 V out"], "d": [1, 1], "m": [0, 1]},
+      {"id": "buck", "label": "TPS62840 buck", "sub": "Cell to 1.8 V · 60 nA", "icon": "plug", "layer": "Hardware", "detail": ["Nano-power quiescent draw", "Up to 750 mA bursts", "1.8 V set by VSET resistor"], "d": [1, 1], "m": [0, 1]},
       {"id": "monitor", "label": "Switched divider", "sub": "VBAT to MCU ADC", "icon": "gauge", "layer": "Hardware", "detail": ["Low-leakage resistors", "Disconnected in sleep", "Replaces a fuel-gauge chip"], "d": [1, 2], "m": [1, 1]},
-      {"id": "mcu", "label": "STM32U5 MCU", "sub": "STOP mode · 1.8 V", "icon": "chip", "layer": "Firmware", "detail": ["Sensor duty-cycling", "Low-voltage shutdown", "RTC and motion wake-up"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "mcu", "label": "STM32U575 MCU", "sub": "Stop 3 · 1.8 V", "icon": "chip", "layer": "Firmware", "detail": ["Sensor duty-cycling", "Low-voltage shutdown", "RTC and motion wake-up"], "d": [2, 1], "m": [0.5, 2]},
       {"id": "flash", "label": "Calibration store", "sub": "Internal flash", "icon": "database", "layer": "Firmware", "detail": ["Sensor offsets", "Power profiles", "Survives cell swaps"], "d": [2, 0], "m": [0, 3]},
       {"id": "logger", "label": "Thermal test logger", "sub": "Chamber data capture", "icon": "chart", "layer": "App", "detail": ["Output vs temperature", "Sleep and burst current", "240 h of cycling logged"], "d": [2, 2], "m": [1, 3]},
       {"id": "tvs", "label": "TVS protection", "sub": "I2C and SPI lines", "icon": "shield", "layer": "Hardware", "detail": ["Clamps transients", "Guards sensor buses", "Low leakage in sleep"], "d": [3, 1], "m": [0.5, 4]},
@@ -81,16 +81,16 @@
   },
   "firmware": {
     "title": "Firmware flow",
-    "caption": "The board spends almost all its life in STOP mode and wakes only to check the cell, sample and log.",
+    "caption": "The board spends almost all its life in Stop 3 and wakes only to check the cell, sample and log.",
     "steps": [
       {"id": "boot", "kind": "start", "label": "Power on, load calibration", "note": "Sensor offsets read from flash"},
-      {"id": "sleep", "kind": "step", "label": "STOP mode, RTC + motion IRQ", "note": "4.1 µA whole-board draw"},
+      {"id": "sleep", "kind": "step", "label": "Stop 3, RTC + motion wake pin", "note": "4.1 µA whole board, at the cell"},
       {"id": "wake", "kind": "step", "label": "Wake on RTC or motion"},
       {"id": "vbat", "kind": "step", "label": "Switch divider, read VBAT", "note": "Divider off again within 1 ms"},
       {"id": "low", "kind": "decision", "label": "VBAT above cutoff?", "no": {"label": "Safe low-voltage shutdown"}},
       {"id": "sense", "kind": "step", "label": "Burst-sample BME688, LIS2DH12"},
       {"id": "store", "kind": "step", "label": "Log reading with timestamp"},
-      {"id": "done", "kind": "end", "label": "Sensors off, back to STOP", "to": "sleep"}
+      {"id": "done", "kind": "end", "label": "Sensors off, back to Stop 3", "to": "sleep"}
     ]
   },
   "board": {
@@ -99,8 +99,8 @@
     "h": 30,
     "parts": [
       {"type": "coin-cell", "label": "BR2477A", "count": 1},
-      {"type": "mcu", "label": "STM32U5", "count": 1},
-      {"type": "chip", "label": "TPS62743", "count": 1},
+      {"type": "mcu", "label": "STM32U575", "count": 1},
+      {"type": "chip", "label": "TPS62840", "count": 1},
       {"type": "sensor", "label": "BME688", "count": 1},
       {"type": "sensor", "label": "LIS2DH12", "count": 1},
       {"type": "inductor", "label": "2.2uH", "count": 1},

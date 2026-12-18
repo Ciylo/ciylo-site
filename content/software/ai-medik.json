@@ -11,11 +11,11 @@
     { "title": "Triage, not diagnosis", "desc": "The model returns a care level and possible causes, never a prescription. A rules layer screens for red-flag symptoms first and escalates to urgent care whatever the model says." },
     { "title": "Structured symptom intake", "desc": "Follow-up questions come from a clinical template (onset, severity, duration, history) rather than open chat. Structured answers made outputs reproducible and easy for doctors to audit." },
     { "title": "Health profile as context", "desc": "Lifestyle, lab and radiology details from the personal health profile reach the model as compact structured fields. Session quality rose without sending whole documents on every turn." },
-    { "title": "Transcription after the call", "desc": "Consultation audio is transcribed and summarised in a background job once the call ends. The live video stays light, and the summary arrives in about 90 seconds." },
+    { "title": "Transcription after the call", "desc": "Consultation audio is transcribed and summarised in a background job once the call ends, through OpenAI's API under a BAA with zero data retention. The live video stays light, and the summary arrives in about 90 seconds." },
     { "title": "Doctor-approved summaries", "desc": "Summaries land as drafts in the doctor's inbox and reach the patient only after approval. No generated text enters a patient record unreviewed." },
-    { "title": "Video through a managed SFU", "desc": "Remote consultations run on a managed WebRTC service instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent." }
+    { "title": "Video through a managed SFU", "desc": "Remote consultations run on Twilio Video, a managed WebRTC service covered by Twilio's BAA, instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent." }
   ],
-  "stack": ["React", "React Native", "Node.js", "PostgreSQL", "Redis", "OpenAI", "Whisper", "Twilio Video", "AWS"],
+  "stack": ["React", "React Native", "Node.js", "PostgreSQL", "Redis", "OpenAI API", "Whisper API", "Twilio Video", "AWS"],
   "timeline": [
     { "phase": "Clinical scoping", "when": "Weeks 1-3", "desc": "Defined care levels, red-flag rules and the symptom templates with clinical advisors." },
     { "phase": "AI session engine", "when": "Weeks 4-8", "desc": "Built guided symptom sessions, the rules layer and the personal health profile." },
@@ -32,7 +32,7 @@
     "Personal health information profile"
   ],
   "faqs": [
-    { "q": "Does AI Medik replace a doctor?", "a": "No. It gives a first assessment and a suggested care level, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice." },
+    { "q": "Does AI Medik replace a doctor?", "a": "No. It gives a first assessment and a suggested care level, framed as guidance rather than a diagnosis, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice." },
     { "q": "How accurate is the symptom assessment?", "a": "In a clinician review of 600 sessions, the suggested care level matched the doctor's judgement 86% of the time. When the two disagreed, the AI leaned toward more care, not less." },
     { "q": "Can doctors manage their own schedule?", "a": "Yes. Doctors set availability in the portal and patients book open slots directly. Calendar sync keeps outside commitments from creating clashes." }
   ],

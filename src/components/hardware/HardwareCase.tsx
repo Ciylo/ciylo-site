@@ -54,7 +54,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
     { k: "Industry", v: c.industry },
     { k: "Core silicon", v: mcu ?? hw.stack[0] },
     { k: "Scope", v: c.platforms.join(" · ") },
-    { k: "Delivery", v: weeks ? `${weeks} weeks, concept to pilot units` : "Concept to pilot units" },
+    { k: "Delivery", v: weeks ? `${weeks} weeks, kickoff to hand-off` : "Kickoff to hand-off" },
   ];
 
   return (
@@ -62,24 +62,24 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-28 text-white sm:pt-44 sm:pb-32">
         <div className="wrap flex flex-col gap-6">
-          <Reveal>
+          <Reveal immediate>
             <Link href="/work?type=hardware" className="kicker inline-flex items-center gap-2 text-ink-300 hover:text-teal-400">
               ← Hardware work
             </Link>
           </Reveal>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="flex max-w-[820px] flex-col gap-4">
-              <Reveal delay={0.05}>
+              <Reveal immediate delay={0.05}>
                 <p className="kicker text-teal-500">
                   {c.industry} · Hardware
                 </p>
               </Reveal>
               <SplitHeading as="h1" immediate text={c.name} className="text-[clamp(42px,7vw,84px)] leading-[0.98] font-semibold tracking-[-0.02em]" />
-              <Reveal delay={0.25}>
+              <Reveal immediate delay={0.25}>
                 <p className="text-[clamp(19px,2.2vw,26px)] leading-snug text-ink-200">{c.tagline}</p>
               </Reveal>
             </div>
-            <Reveal delay={0.35} className="flex max-w-[420px] flex-wrap gap-2">
+            <Reveal immediate delay={0.35} className="flex max-w-[420px] flex-wrap gap-2">
               {hw.tech.map((t) => (
                 <span key={t} className="rounded-full border border-ink-600 px-3 py-1 font-mono text-[12px] text-ink-200">
                   {t}
@@ -155,7 +155,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
               </span>
             </div>
             <Board3D spec={hw.board} code={hw.code} poster={hw.explodedView} name={c.name} />
-            <p className="text-sm text-ink-500">Interactive model of the enclosure and main PCB, generated from the layout&apos;s part list. Switch between the assembled product, the exploded stack and the bare board.</p>
+            <p className="text-sm text-ink-500">Illustrative 3D model of the enclosure and main PCB, built from the project&apos;s key parts. Switch between the assembled product, the exploded stack and the bare board.</p>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-4">
             <p className="kicker text-teal-700">Key specifications</p>
@@ -196,7 +196,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {[
-              { src: hw.productView, title: "Assembled product", desc: "Enclosure with the board inside, as it ships." },
+              { src: hw.productView, title: "Assembled product", desc: "Enclosure with the board inside." },
               { src: hw.explodedView, title: "Exploded view", desc: "Lid, main PCB and base tray, pulled apart." },
             ].map((g) => (
               <Reveal key={g.src}>
@@ -218,7 +218,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
                 </div>
                 <figcaption className="flex flex-col gap-1 px-1">
                   <strong className="text-[15px]">Assembled board, close-up</strong>
-                  <span className="text-sm text-ink-500">Component placement and routing on the production layout.</span>
+                  <span className="text-sm text-ink-500">Rendered close-up of the main components.</span>
                 </figcaption>
               </figure>
             </Reveal>

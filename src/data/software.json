@@ -35,7 +35,7 @@
    },
    {
     "title": "Transcription after the call",
-    "desc": "Consultation audio is transcribed and summarised in a background job once the call ends. The live video stays light, and the summary arrives in about 90 seconds."
+    "desc": "Consultation audio is transcribed and summarised in a background job once the call ends, through OpenAI's API under a BAA with zero data retention. The live video stays light, and the summary arrives in about 90 seconds."
    },
    {
     "title": "Doctor-approved summaries",
@@ -43,7 +43,7 @@
    },
    {
     "title": "Video through a managed SFU",
-    "desc": "Remote consultations run on a managed WebRTC service instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent."
+    "desc": "Remote consultations run on Twilio Video, a managed WebRTC service covered by Twilio's BAA, instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent."
    }
   ],
   "stack": [
@@ -52,8 +52,8 @@
    "Node.js",
    "PostgreSQL",
    "Redis",
-   "OpenAI",
-   "Whisper",
+   "OpenAI API",
+   "Whisper API",
    "Twilio Video",
    "AWS"
   ],
@@ -95,7 +95,7 @@
   "faqs": [
    {
     "q": "Does AI Medik replace a doctor?",
-    "a": "No. It gives a first assessment and a suggested care level, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice."
+    "a": "No. It gives a first assessment and a suggested care level, framed as guidance rather than a diagnosis, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice."
    },
    {
     "q": "How accurate is the symptom assessment?",
@@ -329,14 +329,14 @@
    },
    {
     "value": "99.9%",
-    "label": "Telephony uptime"
+    "label": "Call platform uptime"
    }
   ],
   "outcome": "Early customers moved first-touch calling to Callcom agents within their first week. Across roughly 14,000 calls a month, agents reply in a median 780 ms and book about 9% of connected prospects into a meeting. Inbound teams report 41% fewer missed calls now that agents pick up after hours. Every booked meeting reaches the calendar and CRM with a transcript and summary, so reps walk in prepared.",
   "decisions": [
    {
     "title": "Streaming speech pipeline",
-    "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, below the gap where callers notice a machine."
+    "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, inside the one-second window where callers stay in the conversation."
    },
    {
     "title": "Barge-in handling",
@@ -364,10 +364,10 @@
    "Node.js",
    "PostgreSQL",
    "Redis",
-   "Twilio",
-   "Deepgram",
-   "OpenAI",
-   "ElevenLabs",
+   "Twilio Media Streams",
+   "Deepgram Nova-2",
+   "GPT-4o mini",
+   "ElevenLabs Turbo v2.5",
    "AWS",
    "Stripe"
   ],
@@ -402,7 +402,7 @@
    "Multi-tenant web app for agents, campaigns and prospects",
    "Real-time voice pipeline with interruption handling",
    "Outbound dialer with retry and calling-hour rules",
-   "Voice library with a cloning workflow",
+   "Voice library with a consent-verified cloning workflow",
    "CRM, calendar and CSV integrations",
    "Minute-based subscription billing",
    "Call analytics with transcripts and summaries"
@@ -410,7 +410,7 @@
   "faqs": [
    {
     "q": "Can callers tell they are talking to an AI?",
-    "a": "Agents introduce themselves as automated assistants, which keeps campaigns compliant. With replies under a second and natural handling of interruptions, most callers simply carry on the conversation."
+    "a": "Every agent says it is an automated assistant in its first line. Outbound campaigns only dial contacts with a recorded prior consent, since US rules treat AI voices as artificial voices under the TCPA. Replies under a second keep most callers in the conversation anyway."
    },
    {
     "q": "Which CRMs does Callcom connect to?",
@@ -627,7 +627,7 @@
   "slug": "fireside-pharmacy",
   "highlights": [
    {
-    "value": "94%",
+    "value": "88%",
     "label": "Scripts read with no edits"
    },
    {
@@ -643,11 +643,11 @@
     "label": "App store rating"
    }
   ],
-  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 94% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
+  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 88% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
   "decisions": [
    {
     "title": "Two-stage extraction",
-    "desc": "A vision model first locates the regions of the prescription, then a second pass reads patient, prescriber and drug fields into a fixed schema. Splitting the job made every error traceable to one stage."
+    "desc": "Amazon Textract reads the text and layout of the photo, then a model on Amazon Bedrock maps it into a fixed schema for patient, prescriber and drug. Both run inside the AWS BAA, and splitting the job made every error traceable to one stage."
    },
    {
     "title": "Drug name matching",
@@ -659,11 +659,11 @@
    },
    {
     "title": "Order status as events",
-    "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, so they never disagree."
+    "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, and push text carries status only, never a drug name."
    },
    {
     "title": "Short-lived prescription images",
-    "desc": "Images are encrypted at rest, served only through signed URLs that expire in minutes and purged after verification. Every access is logged for HIPAA audits."
+    "desc": "Images are encrypted at rest and served only through signed URLs that expire in minutes. Once verified, the script is stored in the pharmacy system of record and the app's copy is purged, with every access logged for HIPAA audits."
    },
    {
     "title": "Shared mobile codebase",
@@ -675,9 +675,9 @@
    "Next.js",
    "NestJS",
    "PostgreSQL",
-   "AWS S3",
-   "AWS Textract",
-   "OpenAI",
+   "Amazon S3",
+   "Amazon Textract",
+   "Amazon Bedrock",
    "Stripe",
    "Firebase Cloud Messaging"
   ],
@@ -719,7 +719,7 @@
   "faqs": [
    {
     "q": "What happens if the AI misreads a prescription?",
-    "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist confirms every script before it moves to filling."
+    "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist verifies every script, contacting the prescriber where the law requires it. Controlled substances skip the photo flow and follow DEA rules."
    },
    {
     "q": "Does it work with our pharmacy management system?",
@@ -806,7 +806,7 @@
      "detail": [
       "Encrypted at rest",
       "Links expire in minutes",
-      "Purged after review"
+      "Purged once filed"
      ],
      "d": [
       2,
@@ -820,7 +820,7 @@
     {
      "id": "ai",
      "label": "Rx extraction",
-     "sub": "Vision plus field parsing",
+     "sub": "Textract plus Bedrock",
      "icon": "brain",
      "layer": "AI",
      "detail": [
@@ -884,7 +884,7 @@
      "icon": "bell",
      "layer": "Connectivity",
      "detail": [
-      "Verified and filled",
+      "Status only, no drug names",
       "Out for delivery",
       "Refill reminders"
      ],
@@ -960,20 +960,20 @@
   "slug": "i-health",
   "highlights": [
    {
-    "value": "-52%",
-    "label": "fewer scheduling conflicts"
+    "value": "52%",
+    "label": "Fewer scheduling conflicts"
    },
    {
     "value": "38k",
-    "label": "patient records migrated"
+    "label": "Patient records migrated"
    },
    {
     "value": "<2 s",
-    "label": "to open a full patient history"
+    "label": "To open a full patient history"
    },
    {
-    "value": "-30%",
-    "label": "fewer missed appointments"
+    "value": "30%",
+    "label": "Fewer missed appointments"
    }
   ],
   "outcome": "I-Health went live across 9 departments and about 140 clinicians, with 38,000 patient records migrated from paper and spreadsheets. Conflict checks at booking cut double-booked and overlapping appointments by 52%. Automated reminders reduced missed appointments by 30% in the first six months. A complete patient history, including notes, invoices and past consultations, opens in under 2 seconds.",
@@ -988,11 +988,11 @@
    },
    {
     "title": "Every read is audited",
-    "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. Compliance reviews take minutes rather than days."
+    "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. An access review for one patient is a single query, not a search through server logs."
    },
    {
-    "title": "AI consultant as triage, not diagnosis",
-    "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. It shortens routing without making clinical decisions on its own."
+    "title": "AI routes, clinicians decide",
+    "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. Only the chosen symptoms, age band and sex reach the model, never names or record numbers."
    },
    {
     "title": "Video inside the record",
@@ -1000,7 +1000,7 @@
    },
    {
     "title": "Read replicas for statistics",
-    "desc": "Department dashboards and reports query a read replica, refreshed every few seconds. Heavy reporting never slows booking or clinical screens."
+    "desc": "Department dashboards and reports query a streaming read replica that runs under a second behind. Heavy reporting never slows booking or clinical screens."
    }
   ],
   "stack": [
@@ -1009,7 +1009,7 @@
    "Node.js",
    "PostgreSQL",
    "Redis",
-   "WebRTC",
+   "Amazon Chime SDK",
    "OpenAI API",
    "AWS KMS",
    "AWS"
@@ -1018,7 +1018,7 @@
    {
     "phase": "Clinical workflow mapping",
     "when": "Weeks 1-3",
-    "desc": "Sat with reception, doctors and department heads to map booking, records and billing."
+    "desc": "Interviewed reception, doctors and department heads to map booking, records and billing."
    },
    {
     "phase": "Records and scheduling",
@@ -1179,7 +1179,7 @@
      "detail": [
       "Suggests department",
       "Urgency level",
-      "Clinician confirms"
+      "No identifiers sent"
      ],
      "d": [
       2,
@@ -1213,7 +1213,7 @@
     {
      "id": "video",
      "label": "Video consults",
-     "sub": "WebRTC rooms",
+     "sub": "Chime SDK rooms",
      "icon": "camera",
      "layer": "Connectivity",
      "detail": [
@@ -1321,7 +1321,7 @@
    },
    {
     "title": "Offline first",
-    "desc": "Visits happen in homes with weak signal, so forms and recordings save on the device and sync on reconnect. A dropped connection never costs a nurse a visit."
+    "desc": "Visits happen in homes with weak signal, so forms and recordings save to an encrypted SQLite store on the device and sync on reconnect. A dropped connection never costs a nurse a visit."
    },
    {
     "title": "QA rules on device and server",
@@ -1333,18 +1333,18 @@
    },
    {
     "title": "Minimal PHI footprint",
-    "desc": "Audio is deleted once the nurse approves the extracted values, and all data is encrypted in transit and at rest. Access is role-based and every record view is logged."
+    "desc": "Audio is deleted once the nurse approves the extracted values, and transcription and extraction run under a BAA with zero data retention. Access is role-based and every record view is logged. All data is encrypted in transit and at rest."
    }
   ],
   "stack": [
    "Flutter",
    "Node.js",
    "PostgreSQL",
-   "SQLite",
-   "Whisper",
-   "OpenAI",
+   "SQLCipher",
+   "Whisper API",
+   "OpenAI API",
    "Redis",
-   "HL7 FHIR",
+   "HL7 FHIR R4",
    "AWS"
   ],
   "timeline": [
@@ -1385,7 +1385,7 @@
   "faqs": [
    {
     "q": "Which EMRs does I-Hospice sync with?",
-    "a": "It syncs through adapters, using FHIR wherever the EMR supports it and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app."
+    "a": "It syncs through adapters, using FHIR R4 wherever the EMR supports writes and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app."
    },
    {
     "q": "What if the AI gets a value wrong?",
@@ -1570,7 +1570,7 @@
      "icon": "update",
      "layer": "Cloud",
      "detail": [
-      "FHIR where supported",
+      "FHIR R4 where supported",
       "Retrying sync queue",
       "Full audit trail"
      ],
@@ -1627,19 +1627,19 @@
   "highlights": [
    {
     "value": "12",
-    "label": "monthly instalments per lease"
+    "label": "Monthly instalments per lease"
    },
    {
     "value": "48 hrs",
-    "label": "owner cash-out turnaround"
+    "label": "Owner cash-out turnaround"
    },
    {
     "value": "4.7",
-    "label": "average app store rating"
+    "label": "Average app store rating"
    },
    {
-    "value": "-60%",
-    "label": "fewer rent support tickets"
+    "value": "60%",
+    "label": "Fewer rent support tickets"
    }
   ],
   "outcome": "The features Ciylo shipped let Keyper move tenants from one or four rent cheques to 12 card payments without changing the landlord's terms. Owners now request a cash-out in the app and see funds in about 48 hours. Payment status, receipts and reminders inside the app cut rent-related support tickets by 60%. The tenant app holds a 4.7 average rating across both stores.",
@@ -1650,11 +1650,11 @@
    },
    {
     "title": "Idempotent card payments",
-    "desc": "Each instalment charge carries an idempotency key tied to the plan and month. A retried request or a duplicate webhook can never charge a tenant twice."
+    "desc": "Each instalment charge carries an idempotency key tied to the plan and month. The first charge runs with 3-D Secure, later months run as merchant-initiated charges on the stored card, and a duplicate webhook can never charge a tenant twice."
    },
    {
     "title": "Tokenised cards only",
-    "desc": "Card details go straight from the app to the payment gateway and only tokens reach our servers. That kept the platform out of full PCI scope."
+    "desc": "Card details go from the app to the gateway's SDK and only tokens reach Keyper's servers. Card data never touches the platform, which keeps its PCI DSS scope small."
    },
    {
     "title": "Cash-out as an approval workflow",
@@ -1960,22 +1960,22 @@
   "highlights": [
    {
     "value": "1,800+",
-    "label": "agents published in year one"
+    "label": "Agents published in year one"
    },
    {
     "value": "6 min",
-    "label": "median time to a first live agent"
+    "label": "Median time to a first live agent"
    },
    {
     "value": "99.9%",
-    "label": "workflow runtime uptime"
+    "label": "Workflow runtime uptime"
    },
    {
-    "value": "11 hrs",
-    "label": "saved per user each week"
+    "value": "5 hrs",
+    "label": "Saved per active user weekly"
    }
   ],
-  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active teams report saving about 11 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active users report saving about 5 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
   "decisions": [
    {
     "title": "Chat drafts the flow, the canvas confirms it",
@@ -1991,7 +1991,7 @@
    },
    {
     "title": "Scoped OAuth tokens in a vault",
-    "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. A buyer installing a marketplace agent connects their own accounts; the seller never sees them."
+    "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. Gmail's restricted scopes passed Google's CASA security assessment. Buyers of a marketplace agent connect their own accounts, and the seller never sees them."
    },
    {
     "title": "Versioned agent definitions",
@@ -2004,14 +2004,14 @@
   ],
   "stack": [
    "Next.js",
-   "TypeScript",
    "Node.js",
    "PostgreSQL",
    "pgvector",
    "Redis",
    "BullMQ",
    "OpenAI API",
-   "Whisper",
+   "Whisper API",
+   "Stripe Connect",
    "AWS"
   ],
   "timeline": [
@@ -2028,7 +2028,7 @@
    {
     "phase": "Training and integrations",
     "when": "Weeks 9-12",
-    "desc": "Added document and voice ingestion plus Gmail, Slack, Google Calendar and LinkedIn connectors."
+    "desc": "Added document and voice ingestion plus Gmail, Slack and Google Calendar connectors and LinkedIn post sharing."
    },
    {
     "phase": "Marketplace",
@@ -2036,7 +2036,7 @@
     "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."
    },
    {
-    "phase": "Launch and tuning",
+    "phase": "Hardening and release",
     "when": "Weeks 17-18",
     "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."
    }
@@ -2302,19 +2302,19 @@
   "highlights": [
    {
     "value": "650+",
-    "label": "trainers listed in the first year"
+    "label": "Trainers listed in the first year"
    },
    {
     "value": "14k",
-    "label": "sessions booked"
+    "label": "Sessions booked"
    },
    {
     "value": "3x",
-    "label": "faster listing creation with AI"
+    "label": "Faster listing creation with AI"
    },
    {
-    "value": "-38%",
-    "label": "fewer no-shows after reminders"
+    "value": "38%",
+    "label": "Fewer no-shows with reminders"
    }
   ],
   "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI assistant, trainers publish a complete listing in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
@@ -2350,8 +2350,8 @@
    "Node.js",
    "PostgreSQL",
    "PostGIS",
-   "Stripe",
-   "Twilio",
+   "Stripe Connect",
+   "Twilio Video and SMS",
    "Firebase Cloud Messaging",
    "Google Calendar API",
    "OpenAI API"
@@ -2380,7 +2380,7 @@
    {
     "phase": "Store launch",
     "when": "Weeks 16-17",
-    "desc": "Passed App Store and Play review and onboarded the first trainers in two cities."
+    "desc": "Passed App Store and Play review, with card payments allowed for one-to-one sessions, and onboarded the first trainers in two cities."
    }
   ],
   "deliverables": [
@@ -2399,7 +2399,7 @@
    },
    {
     "q": "How do trainers get paid?",
-    "a": "Clients pay at booking and funds are held until the session is completed. Payouts go to the trainer's connected account on a schedule, with the platform fee taken automatically."
+    "a": "Clients pay at booking through Stripe Connect, and the platform releases the trainer's share once the session is completed. Payouts reach the trainer's connected account on a schedule, with the platform fee taken automatically."
    },
    {
     "q": "What stops two clients booking the same slot?",
@@ -2521,7 +2521,7 @@
      "layer": "Cloud",
      "detail": [
       "Slot locks at checkout",
-      "Escrowed payments",
+      "Funds held until session",
       "Cancellation rules"
      ],
      "d": [
@@ -2636,20 +2636,20 @@
   "slug": "tarea",
   "highlights": [
    {
-    "value": "-45%",
-    "label": "fewer overdue work orders"
+    "value": "45%",
+    "label": "Fewer overdue work orders"
    },
    {
     "value": "3,200",
-    "label": "crew members on the platform"
+    "label": "Crew members on the platform"
    },
    {
     "value": "96%",
-    "label": "orders closed with photo proof"
+    "label": "Orders closed with photo proof"
    },
    {
     "value": "5 hrs",
-    "label": "admin saved per manager weekly"
+    "label": "Admin saved per manager weekly"
    }
   ],
   "outcome": "Tarea now runs work orders for around 120 facility and cleaning companies with about 3,200 crew members. Teams that moved off spreadsheets and chat groups cut overdue work orders by 45% within their first three months. 96% of orders now close with time-stamped photo proof, which has ended most client disputes over whether a job was done. Managers report saving about 5 hours a week on scheduling and status chasing.",
@@ -2694,7 +2694,7 @@
    {
     "phase": "Field research",
     "when": "Weeks 1-2",
-    "desc": "Rode along with cleaning crews and managers to map how work orders actually move."
+    "desc": "Shadowed cleaning crews and managers on site to map how work orders actually move."
    },
    {
     "phase": "Work-order core",
@@ -3001,7 +3001,7 @@
     "label": "Sessions start on time"
    },
    {
-    "value": "<2 s",
+    "value": "<3 s",
     "label": "To join a live class"
    },
    {
@@ -3009,7 +3009,7 @@
     "label": "More repeat bookings"
    }
   ],
-  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under two seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
+  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under three seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
   "decisions": [
    {
     "title": "Availability as time ranges",
@@ -3028,12 +3028,12 @@
     "desc": "Chat runs over WebSockets, and each message is saved before delivery. Offline users get a push notification instead, and filters block shared phone numbers and emails."
    },
    {
-    "title": "Payment held until the lesson",
-    "desc": "Card payments are authorised at booking and captured after the session ends. Cancellations inside the policy window refund automatically, with no support ticket needed."
+    "title": "Payment captured after the lesson",
+    "desc": "The card is saved at booking, authorised 24 hours before the lesson and captured when it ends, well inside the card hold window. Because tutoring is a live one-to-one service, App Store rules allow card payment instead of in-app purchase."
    },
    {
     "title": "Family accounts with roles",
-    "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for minors start with stricter privacy defaults."
+    "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for children under 13 are created by a parent and start with stricter privacy defaults."
    }
   ],
   "stack": [
@@ -3043,7 +3043,7 @@
    "PostgreSQL",
    "Socket.IO",
    "BrainCert API",
-   "Stripe",
+   "Stripe Connect",
    "Firebase Cloud Messaging",
    "AWS"
   ],
@@ -3246,11 +3246,11 @@
     {
      "id": "pay",
      "label": "Payments",
-     "sub": "Hold, capture, refund",
+     "sub": "Authorise, capture, refund",
      "icon": "card",
      "layer": "Cloud",
      "detail": [
-      "Authorised at booking",
+      "Saved card at booking",
       "Captured after class",
       "Automatic refunds"
      ],

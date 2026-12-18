@@ -140,7 +140,7 @@ export default async function IndustryPage({
         <section className="bg-ink-900 py-20 text-white">
           <div className="wrap flex flex-col gap-8">
             <SplitHeading
-              text="Ready-to-deploy solutions"
+              text="Packaged solutions"
               className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
             <RevealGroup className="grid gap-4 md:grid-cols-3">

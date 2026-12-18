@@ -1,27 +1,27 @@
 {
   "slug": "mirra",
   "highlights": [
-    {"value": "1,800+", "label": "agents published in year one"},
-    {"value": "6 min", "label": "median time to a first live agent"},
-    {"value": "99.9%", "label": "workflow runtime uptime"},
-    {"value": "11 hrs", "label": "saved per user each week"}
+    {"value": "1,800+", "label": "Agents published in year one"},
+    {"value": "6 min", "label": "Median time to a first live agent"},
+    {"value": "99.9%", "label": "Workflow runtime uptime"},
+    {"value": "5 hrs", "label": "Saved per active user weekly"}
   ],
-  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active teams report saving about 11 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active users report saving about 5 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
   "decisions": [
     {"title": "Chat drafts the flow, the canvas confirms it", "desc": "The assistant turns a plain request into a typed workflow graph, then shows it on the flow editor for review. Users never start from a blank canvas, and nothing runs until they press Test or Publish."},
     {"title": "Durable step execution", "desc": "Each workflow step runs as a queued job with its input and output stored. A failed Gmail or Slack call retries with backoff from that step instead of replaying the whole agent."},
     {"title": "Retrieval per agent, not per account", "desc": "Uploaded PDFs, text and transcribed voice notes are chunked, embedded and stored under the agent's own namespace. Agents sold on the marketplace carry their knowledge without leaking the seller's other data."},
-    {"title": "Scoped OAuth tokens in a vault", "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. A buyer installing a marketplace agent connects their own accounts; the seller never sees them."},
+    {"title": "Scoped OAuth tokens in a vault", "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. Gmail's restricted scopes passed Google's CASA security assessment. Buyers of a marketplace agent connect their own accounts, and the seller never sees them."},
     {"title": "Versioned agent definitions", "desc": "Every publish creates an immutable version, so a marketplace update never silently changes an agent a buyer depends on. Buyers opt into new versions and can roll back."},
     {"title": "Model routing by task", "desc": "Short classification and extraction steps run on a small, fast model, while drafting replies uses a larger one. That cut per-run model cost by about 60% without a visible drop in quality."}
   ],
-  "stack": ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "pgvector", "Redis", "BullMQ", "OpenAI API", "Whisper", "AWS"],
+  "stack": ["Next.js", "Node.js", "PostgreSQL", "pgvector", "Redis", "BullMQ", "OpenAI API", "Whisper API", "Stripe Connect", "AWS"],
   "timeline": [
     {"phase": "Discovery and agent model", "when": "Weeks 1-2", "desc": "Defined the trigger, action and condition schema that every agent and integration would share."},
     {"phase": "Builder and runtime", "when": "Weeks 3-8", "desc": "Shipped the flow editor, chat assistant and the queued step runtime with retries and logs."},
-    {"phase": "Training and integrations", "when": "Weeks 9-12", "desc": "Added document and voice ingestion plus Gmail, Slack, Google Calendar and LinkedIn connectors."},
+    {"phase": "Training and integrations", "when": "Weeks 9-12", "desc": "Added document and voice ingestion plus Gmail, Slack and Google Calendar connectors and LinkedIn post sharing."},
     {"phase": "Marketplace", "when": "Weeks 13-16", "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."},
-    {"phase": "Launch and tuning", "when": "Weeks 17-18", "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."}
+    {"phase": "Hardening and release", "when": "Weeks 17-18", "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."}
   ],
   "deliverables": [
     "Web app with chat-led agent builder and visual flow editor",
