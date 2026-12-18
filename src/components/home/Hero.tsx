@@ -34,8 +34,10 @@ export function Hero({ video }: { video?: string }) {
         ) : (
           <HeroMosaic />
         )}
-        <div className="absolute inset-0 bg-ink-900/[0.8]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink-900" />
+        {/* Light base tint; extra shade only behind the text block; short fade at the bottom for the logos */}
+        <div className="absolute inset-0 bg-ink-900/45" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgb(17_16_19/0.72),rgb(17_16_19/0.3)_70%,transparent)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-ink-900/80" />
       </div>
 
       <div className="wrap">
@@ -50,7 +52,7 @@ export function Hero({ video }: { video?: string }) {
 
           <p
             style={{ "--hd": "0.45s" } as CSSProperties}
-            className="hero-in max-w-[640px] text-lg leading-relaxed text-pretty text-ink-200"
+            className="hero-in max-w-[640px] text-lg leading-relaxed text-pretty text-ink-100 [text-shadow:0_1px_12px_rgb(17_16_19/0.9)]"
           >
             Ciylo turns ambitious ideas into products people can hold and use:
             circuit boards, firmware, AI models and the software on top, shipped

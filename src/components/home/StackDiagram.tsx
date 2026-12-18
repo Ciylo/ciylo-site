@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 /** Homepage: the CiyloCore stack as an explorable diagram. */
 export function StackDiagram() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-white pt-12 pb-24">
       <div className="wrap flex flex-col gap-10">
         <div className="flex flex-col gap-3 md:max-w-[720px]">
           <p className="kicker text-teal-700">The CiyloCore</p>

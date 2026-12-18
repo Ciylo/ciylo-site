@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { services, serviceGroups, type ServiceGroup } from "@/data/services";
 import { getWork } from "@/data/work";
 import { Img } from "@/components/ui/Img";
+import { AutoScrollRow } from "@/components/ui/AutoScrollRow";
 import { cn } from "@/lib/cn";
 import { contactHref } from "@/lib/contact";
 
@@ -176,7 +177,7 @@ export function ServiceAccordion() {
                             <div className="flex flex-col gap-3 border-t border-ink-100 pt-5">
                               <p className="kicker text-ink-500">Related case studies</p>
                               {related.length > 0 ? (
-                                <div className="flex gap-3 overflow-x-auto pb-1" data-lenis-prevent>
+                                <AutoScrollRow className="flex gap-3 overflow-x-auto pb-1" data-lenis-prevent>
                                   {related.map((c) => (
                                     <Link
                                       key={c.slug}
@@ -195,7 +196,7 @@ export function ServiceAccordion() {
                                       </span>
                                     </Link>
                                   ))}
-                                </div>
+                                </AutoScrollRow>
                               ) : (
                                 <p className="text-sm text-ink-500">
                                   Case studies coming soon. Ask us for a walkthrough of our work in this area.

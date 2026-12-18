@@ -31,7 +31,7 @@ export function ServicesBento() {
     );
 
   return (
-    <section id="services" className="bg-white pt-16 pb-24">
+    <section id="services" className="bg-white pt-16 pb-12">
       <div className="wrap flex flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-3">

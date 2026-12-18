@@ -22,7 +22,7 @@ const sans = Archivo({
 const mono = IBM_Plex_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

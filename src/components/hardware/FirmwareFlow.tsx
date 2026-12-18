@@ -20,13 +20,9 @@ export function FirmwareFlow({ steps, accent }: { steps: FlowStep[]; accent: str
                 className={cn(
                   "relative z-10 grid size-14 shrink-0 place-items-center font-mono text-[12px] font-medium",
                   s.kind === "decision" ? "rotate-45 rounded-[10px] border" : "rounded-full border",
-                  s.kind === "start" || s.kind === "end" ? "text-ink-900" : "bg-ink-850 text-ink-200",
+                  "bg-ink-850 text-ink-200",
                 )}
-                style={
-                  s.kind === "start" || s.kind === "end"
-                    ? { background: accent, borderColor: accent }
-                    : { borderColor: s.kind === "decision" ? accent : "var(--color-ink-600)" }
-                }
+                style={{ borderColor: s.kind === "decision" ? accent : "var(--color-ink-600)" }}
               >
                 <span className={s.kind === "decision" ? "-rotate-45" : ""}>{s.kind === "decision" ? "?" : String(i + 1).padStart(2, "0")}</span>
               </span>

@@ -30,7 +30,7 @@ export function HardwareProof({ tone = "light" }: { tone?: "light" | "dark" }) {
       <div className="wrap flex flex-col gap-14">
         <div className="flex flex-col gap-5">
           <p className={dark ? "kicker text-ink-300" : "kicker text-teal-700"}>Silicon we design with</p>
-          <ul className={`flex flex-wrap gap-x-8 gap-y-3 border-y py-5 font-mono text-[14px] ${dark ? "border-ink-700 text-ink-200" : "border-ink-150 text-ink-700"}`}>
+          <ul className={`flex flex-wrap gap-x-8 gap-y-3 border-y py-5 font-mono text-[14px] font-semibold ${dark ? "border-ink-700 text-ink-200" : "border-ink-150 text-ink-900"}`}>
             {silicon.map((s) => (
               <li key={s}>{s}</li>
             ))}
