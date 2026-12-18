@@ -9,7 +9,7 @@
   "summary": "A premium family of smart speakers and environmental sensor nodes with LED lighting, a cross-platform app and cloud sync: electronics, firmware, enclosures and app from one team.",
   "intro": "Ciylo engineered a connected ecosystem for a new premium lifestyle brand: smart speakers and sensor nodes that combine sound, ambient light and environmental sensing, all run from one iOS and Android app. We delivered the multi-layer electronics, firmware, two injection-mold-ready enclosure designs and the app. Setup takes 48 seconds on average, and 97% of test users connected without a retry.",
   "challenge": "The brand wanted luxury looks, integrated light and metallic or textured finishes, yet every part still needed to suit high-volume manufacturing. A premium speaker packs audio, microphones, Wi-Fi, Bluetooth, LED drivers and switching supplies into a small shell, and each disturbs the others. LED PWM and power switching show up as audible hiss, metal finishes and dense layouts weaken the antenna, and speaker vibration makes slim enclosures buzz. Hardware, firmware, app and cloud needed to feel like one product from the very first setup.",
-  "approach": "Every device runs on an Espressif ESP32-S3-WROOM-1 module (dual-core 240 MHz, Wi-Fi 4, Bluetooth LE 5): Bluetooth for setup and pairing, Wi-Fi for the cloud. Speakers carry a TI TLV320AIC3204 codec feeding a TI TPA3116D2 class-D amplifier, TDK ICS-43434 I2S MEMS microphones and WS2812B addressable LEDs. A CH224K sink requests 12 V over USB-C PD for the amplifier, with a buck for logic and a TI TPS7A20 low-noise LDO for the codec and mics. Sensor nodes put a Sensirion SHT40, Bosch BMP390 and TI OPT3001 on a shared I2C bus, plus presence: a Panasonic EKMB PIR on battery nodes, a 24 GHz mmWave sensor on USB-powered ones. Battery nodes charge a 2000 mAh Li-ion cell through a TI BQ25601 and track it with a MAX17048 fuel gauge. The 4 to 6 layer speaker board splits RF, audio, LED and power into islands over solid ground, with the antenna at the board edge and a clear keep-out. Two enclosures came out of the mechanical work: a tapered Tower with a glowing base ring and a fabric-wrapped Round speaker, both for injection-molded ABS or PC with ribs that set the acoustic volume, gasketed driver mounts, light pipes and brass inserts. The Flutter app handles Bluetooth provisioning, device control, lighting scenes, alarms, push notifications and subscriptions.",
+  "approach": "Every device runs on an Espressif ESP32-S3-WROOM-1 module (dual-core 240 MHz, Wi-Fi 4, Bluetooth LE 5): Bluetooth for setup and pairing, Wi-Fi for the cloud. Speakers carry a TI TLV320AIC3204 codec feeding a TI TPA3116D2 class-D amplifier, TDK ICS-43434 I2S MEMS microphones and WS2812B addressable LEDs. A CH224K sink requests 12 V over USB-C PD for the amplifier, with a buck for logic and a TI TPS7A20 low-noise LDO for the codec and mics. Sensor nodes put a Sensirion SHT40, Bosch BMP390 and TI OPT3001 on a shared I2C bus, plus presence: a Panasonic EKMB PIR on battery nodes, a 24 GHz mmWave sensor on USB-powered ones. Battery nodes charge a 2000 mAh Li-ion cell through a TI BQ25180 and track it with a MAX17048 fuel gauge. The 4 to 6 layer speaker board splits RF, audio, LED and power into islands over solid ground, with the antenna at the board edge and a clear keep-out. Two enclosures came out of the mechanical work: a tapered Tower with a glowing base ring and a fabric-wrapped Round speaker, both for injection-molded ABS or PC with ribs that set the acoustic volume, gasketed driver mounts, light pipes and brass inserts. The Flutter app handles Bluetooth provisioning, device control, lighting scenes, alarms, push notifications and subscriptions.",
   "outcome": "The speaker measured an idle noise floor of -90 dBFS with all LEDs animating, with no audible hiss at the listening position. Wi-Fi held -62 dBm at 10 m through the metallic-finish prototype shell, and the speaker board passed CE and FCC pre-compliance scans at a partner lab before tooling. Battery sensor nodes run 14 months between charges on a single 2000 mAh Li-ion cell: about 25 uA asleep (7 uA of it the ESP32-S3 in deep sleep) plus a 0.8 s, 110 mA Wi-Fi report every 15 minutes averages 0.12 mA, leaving margin for self-discharge. The full ecosystem went from architecture to production-ready prototypes in 16 weeks.",
   "highlights": [
     {"value": "48 s", "label": "average out-of-box setup time"},
@@ -32,13 +32,13 @@
     {"label": "Lighting", "value": "WS2812B addressable RGB LEDs, light pipes"},
     {"label": "Sensors", "value": "SHT40, BMP390, OPT3001, PIR (battery) or mmWave (USB)"},
     {"label": "Speaker power", "value": "USB-C PD 12 V via CH224K, buck + TPS7A20 LDO"},
-    {"label": "Charger", "value": "TI BQ25601 1-cell 3 A buck charger, MAX17048 gauge"},
+    {"label": "Charger", "value": "TI BQ25180 1-cell 1 A linear charger, MAX17048 gauge"},
     {"label": "Speaker PCB", "value": "4 to 6 layers, 4/4 mil, 0.2-0.3 mm vias"},
     {"label": "Sensor node PCB", "value": "2 to 4 layers, radio at board edge"},
     {"label": "Enclosure", "value": "Injection-molded ABS or PC, brass inserts"},
     {"label": "App", "value": "iOS and Android, Flutter"}
   ],
-  "stack": ["ESP32-S3", "TPA3116D2", "WS2812B", "BQ25601", "CH224K USB PD", "Flutter", "MQTT", "KiCad", "SolidWorks", "KeyShot"],
+  "stack": ["ESP32-S3", "TPA3116D2", "WS2812B", "BQ25180", "CH224K USB PD", "Flutter", "MQTT", "KiCad", "SolidWorks", "KeyShot"],
   "timeline": [
     {"phase": "Architecture & component selection", "when": "Weeks 1-3", "desc": "We set the system architecture, picked the ESP32-S3 module and sensors, and defined the power tree."},
     {"phase": "Hardware and app prototype", "when": "Weeks 4-7", "desc": "Dev-kit hardware, first app screens and 3D-printed Tower and Round concepts came together."},
@@ -68,7 +68,7 @@
     "mrows": 6,
     "nodes": [
       {"id": "usbc", "label": "USB-C PD input", "sub": "CH224K sink", "icon": "plug", "layer": "Hardware", "detail": ["Requests the right PD voltage", "EMI filter on the input", "TVS and overcurrent protection"], "d": [0, 0], "m": [0, 0]},
-      {"id": "batt", "label": "Li-ion cell", "sub": "BQ25601 charger", "icon": "battery", "layer": "Hardware", "detail": ["1-cell, 3 A I2C buck charger", "MAX17048 fuel gauge on nodes", "2000 mAh, 14 months on nodes"], "d": [0, 1], "m": [1, 0]},
+      {"id": "batt", "label": "Li-ion cell", "sub": "BQ25180 charger", "icon": "battery", "layer": "Hardware", "detail": ["1-cell, 1 A I2C linear charger", "MAX17048 fuel gauge on nodes", "2000 mAh, 14 months on nodes"], "d": [0, 1], "m": [1, 0]},
       {"id": "pwr", "label": "Power management", "sub": "Buck + TPS7A20 LDO", "icon": "gauge", "layer": "Hardware", "detail": ["Buck rail for logic and LEDs", "Separate LDO for codec and mics", "Power gating for standby"], "d": [1, 0], "m": [0, 1]},
       {"id": "sens", "label": "Environment sensors", "sub": "SHT40, BMP390, OPT3001", "icon": "sensor", "layer": "Hardware", "detail": ["Shared I2C bus with address plan", "PIR on battery, mmWave on USB", "Wake-on-event from sleep"], "d": [1, 2], "m": [1, 1]},
       {"id": "mcu", "label": "ESP32-S3 module", "sub": "Wi-Fi + BLE · edge antenna", "icon": "chip", "layer": "Firmware", "detail": ["Bluetooth provisioning", "Audio streaming pipeline", "Lighting scenes and schedules"], "d": [2, 1], "m": [0.5, 2]},
@@ -102,7 +102,6 @@
       {"type": "module", "label": "ESP32-S3", "count": 1},
       {"type": "chip", "label": "AIC3204", "count": 1},
       {"type": "chip", "label": "TPA3116D2", "count": 1},
-      {"type": "chip", "label": "BQ25601", "count": 1},
       {"type": "chip", "label": "CH224K", "count": 1},
       {"type": "usb-c", "label": "USB-C PD", "count": 1},
       {"type": "inductor", "label": "BUCK", "count": 1},
@@ -110,7 +109,6 @@
       {"type": "rgb-led", "label": "WS2812B", "count": 8},
       {"type": "sensor", "label": "SHT40", "count": 1},
       {"type": "jst", "label": "SPK", "count": 1},
-      {"type": "jst", "label": "BATT", "count": 1},
       {"type": "button", "label": "PWR", "count": 3}
     ]
   },

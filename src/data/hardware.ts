@@ -33,7 +33,7 @@ export type HardwareDetail = {
   deliverables: string[];
   faqs: { q: string; a: string }[];
   architecture: Diagram;
-  firmware: { title: string; caption: string; steps: FlowStep[] };
+  firmware: { title: string; caption: string; steps: FlowStep[]; /** Section label; defaults to "Firmware" */ kicker?: string };
   board: BoardSpec;
   topView: string;
   detailView: string;

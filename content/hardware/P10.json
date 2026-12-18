@@ -66,7 +66,7 @@
     "rows": 3,
     "mrows": 5,
     "nodes": [
-      {"id": "gyro", "label": "LSM6DSO gyro", "sub": "3-axis rotation", "icon": "sensor", "layer": "Hardware", "detail": ["Head movement tracking", "100 Hz sampling", "FIFO batching"], "d": [1, 0], "m": [0, 0]},
+      {"id": "gyro", "label": "LSM6DSO gyro", "sub": "3-axis rotation", "icon": "sensor", "layer": "Hardware", "detail": ["Head movement tracking", "104 Hz sampling", "FIFO batching"], "d": [1, 0], "m": [0, 0]},
       {"id": "charge", "label": "Charge contacts", "sub": "BQ25101 · protection", "icon": "plug", "layer": "Hardware", "detail": ["No open port", "Charge current limit", "Over-temp cutoff"], "d": [0, 2], "m": [1, 0]},
       {"id": "battery", "label": "LiPo battery", "sub": "110 mAh · own pocket", "icon": "battery", "layer": "Hardware", "detail": ["Ribbed protective pocket", "Spaced from heat", "16 h motion tracking"], "d": [1, 2], "m": [1, 1]},
       {"id": "mcu", "label": "nRF52832 SoC", "sub": "Cortex-M4F · front module", "icon": "chip", "layer": "Firmware", "detail": ["Reads gyro data", "Detects motion events", "Manages sleep states"], "d": [2, 1], "m": [0.5, 2]},
@@ -83,7 +83,7 @@
       {"id": "boot", "kind": "start", "label": "Power on & self-test"},
       {"id": "adv", "kind": "step", "label": "Advertise over BLE"},
       {"id": "conn", "kind": "decision", "label": "Phone connected?", "no": {"label": "Sleep, retry on interval", "to": "adv"}},
-      {"id": "sample", "kind": "step", "label": "Sample gyro at 100 Hz", "note": "FIFO batching saves power"},
+      {"id": "sample", "kind": "step", "label": "Sample gyro at 104 Hz", "note": "FIFO batching saves power"},
       {"id": "event", "kind": "decision", "label": "Head motion event?", "no": {"label": "Low-power wait", "to": "sample"}},
       {"id": "pack", "kind": "step", "label": "Timestamp & pack event"},
       {"id": "notify", "kind": "step", "label": "Send BLE notification"},

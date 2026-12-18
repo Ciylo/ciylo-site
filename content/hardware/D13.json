@@ -96,12 +96,11 @@
   "board": {
     "shape": "rect",
     "w": 100,
-    "h": 55,
+    "h": 52,
     "parts": [
       {"type": "mcu", "label": "ATmega32U4", "count": 1},
       {"type": "terminal", "label": "IN", "count": 12},
       {"type": "soic", "label": "TLP291-4", "count": 3},
-      {"type": "chip", "label": "SMF26A", "count": 3},
       {"type": "usb-c", "label": "USB-C", "count": 1},
       {"type": "chip", "label": "USBLC6", "count": 1},
       {"type": "fuse", "label": "PTC 500mA", "count": 1},

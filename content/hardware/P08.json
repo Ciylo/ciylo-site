@@ -7,7 +7,7 @@
   "platforms": [
     "Custom PCB",
     "Power electronics",
-    "Charge firmware"
+    "Analog charge control"
   ],
   "services": [
     "hardware",
@@ -18,7 +18,7 @@
   "summary": "A compact MPPT charger that steps a 48V solar panel down to charge 12V lead-acid banks, harvesting 31% more daily energy than the PWM setup it replaced.",
   "intro": "This solar charge controller board serves off-grid lead-acid storage. It takes a 48V panel, tracks its maximum power point and charges a 12V battery through a staged, protected profile. In field trials it delivered 31% more energy per day into the battery than the PWM controller and 12V-class panel of the same wattage it replaced.",
   "challenge": "A solar panel is not a fixed power supply. Its best operating voltage moves with sunlight, temperature and shading, so a charger that just connects panel to battery throws away a large share of the energy. Lead-acid batteries punish mistakes: overcharging causes gassing and water loss, and deep discharge cuts their life short. The board needed a large step-down from a 48V panel to a 14.2V absorption voltage. It also needed to stay cool in unattended enclosures and fit on a single small PCB.",
-  "approach": "An Analog Devices LTC4013 synchronous buck charge controller (4.5V to 60V input, external N-channel MOSFETs) turns surplus panel voltage into charge current instead of heat. Its MPPT circuit samples the panel's open-circuit voltage and regulates the input at a resistor-set fraction of it, about 80%, so the operating point follows the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mΩ sense resistor: the LTC4013 regulates 50 mV across it. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. The high-current loop is laid out tight, the 33 uH power inductor keeps the stage in continuous conduction at the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
+  "approach": "An Analog Devices LTC4013 synchronous buck charge controller (4.5V to 60V input, external N-channel MOSFETs) turns surplus panel voltage into charge current instead of heat. Its MPPT circuit samples the panel's open-circuit voltage and regulates the input at a resistor-set fraction of it, about 80%, so the operating point follows the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mΩ sense resistor: the LTC4013 regulates 50 mV across it. Overcharge prevention, low-battery detection and temperature-compensated charge voltage protect the bank at every stage. The high-current loop is laid out tight, the 33 uH power inductor keeps the stage in continuous conduction at the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
   "outcome": "The buck stage measured 93.6% peak efficiency at full charge current. Side-by-side trials over 30 days showed 31% more daily energy into the battery than a PWM controller on a 12V-class panel of the same wattage. Batteries on the new charger held 97% of rated capacity after a six-month field run, and no protection-related failures were logged across 120 deployed units. The design went from first schematic to production files in 9 weeks.",
   "highlights": [
     {
@@ -53,11 +53,11 @@
     },
     {
       "title": "Battery protection built in",
-      "desc": "Overcharge prevention and a deep-discharge cutoff address the two most common causes of early lead-acid failure. Both trip before damage starts."
+      "desc": "A safety timer and overcurrent shutdown prevent overcharge, and low-battery detection stops charging a bank too deeply discharged to recover. Both trip before damage starts."
     },
     {
-      "title": "Thermal monitoring",
-      "desc": "An NTC thermistor on the LTC4013 temperature-compensates the charge voltage and pauses charging outside safe limits. The power stage stays cool in a sealed enclosure."
+      "title": "Temperature compensation",
+      "desc": "An NTC thermistor at the battery lets the LTC4013 lower the charge voltage when the bank is hot and raise it when cold. The power stage stays cool in a sealed enclosure."
     },
     {
       "title": "Setpoints on the silkscreen",
@@ -95,7 +95,7 @@
     },
     {
       "label": "Protections",
-      "value": "Overcharge, deep-discharge cutoff, thermal monitoring"
+      "value": "Overcharge, low-battery detection, NTC temperature compensation"
     },
     {
       "label": "Peak efficiency",
@@ -145,7 +145,7 @@
   "deliverables": [
     "Charger schematic and 2-layer PCB design",
     "MPPT and three-stage charge implementation",
-    "Overcharge, deep-discharge and thermal protection",
+    "Overcharge, low-battery and temperature protection",
     "Bill of materials and manufacturing files",
     "Bench test report with efficiency curves",
     "Production test procedure"
@@ -236,7 +236,7 @@
         "label": "Charge control",
         "sub": "Bulk · absorb · float",
         "icon": "gauge",
-        "layer": "Firmware",
+        "layer": "Hardware",
         "detail": [
           "14.2V absorption",
           "1A limit via sense resistor",
@@ -253,13 +253,13 @@
       },
       {
         "id": "thermal",
-        "label": "Thermal monitor",
+        "label": "NTC temp compensation",
         "sub": "NTC temperature sensing",
         "icon": "flame",
         "layer": "Hardware",
         "detail": [
-          "Watches power stage",
-          "Pauses charge when hot",
+          "Sits at the battery",
+          "Adjusts charge voltage",
           "Protects the battery"
         ],
         "d": [
@@ -274,12 +274,12 @@
       {
         "id": "protect",
         "label": "Battery protection",
-        "sub": "Overcharge · deep cutoff",
+        "sub": "Overcharge · low battery",
         "icon": "shield",
         "layer": "Hardware",
         "detail": [
           "Stops overvoltage",
-          "Deep-discharge cutoff",
+          "Low-battery detection",
           "Trips before damage"
         ],
         "d": [
@@ -364,13 +364,14 @@
     ]
   },
   "firmware": {
-    "title": "Charge control flow",
-    "caption": "Each control cycle measures the panel and battery, holds the panel near peak power and picks the right charge stage.",
+    "title": "Charge control loop",
+    "kicker": "Control logic",
+    "caption": "No firmware here: the LTC4013 runs this loop in hardware, measuring panel and battery, holding the panel near peak power and picking the charge stage.",
     "steps": [
       {
         "id": "boot",
         "kind": "start",
-        "label": "Power on & self-test"
+        "label": "Power on & soft-start"
       },
       {
         "id": "measure",
@@ -381,9 +382,9 @@
       {
         "id": "temp",
         "kind": "decision",
-        "label": "Temperature in safe range?",
+        "label": "ENAB pin high?",
         "no": {
-          "label": "Pause charging, wait",
+          "label": "Charger off, wait",
           "to": "measure"
         }
       },
@@ -413,7 +414,7 @@
         "kind": "decision",
         "label": "Battery within limits?",
         "no": {
-          "label": "Cut charge or load"
+          "label": "Stop charge, flag on STAT"
         }
       },
       {

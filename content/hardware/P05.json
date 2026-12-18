@@ -98,7 +98,7 @@
     "parts": [
       {"type": "module", "label": "nRF52840", "count": 1},
       {"type": "buzzer", "label": "VIB", "count": 1},
-      {"type": "soic", "label": "DIP-4", "count": 1},
+      {"type": "soic", "label": "MCP73831", "count": 1},
       {"type": "button", "label": "STATUS", "count": 3},
       {"type": "rgb-led", "label": "STATUS", "count": 2},
       {"type": "mosfet", "label": "DRV2605L", "count": 1},

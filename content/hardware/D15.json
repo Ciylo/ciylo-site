@@ -10,7 +10,7 @@
   "intro": "This UHF RFID system identifies and counts tagged garments in bulk inside a smart detection cabinet and streams every read to a live dashboard. It replaces item-by-item scanning for an apparel operation and lays the groundwork for room-level tracking. A full cabinet of 120 folded and hanging garments is counted in 6.5 seconds at 99.7% accuracy.",
   "challenge": "When dozens of tags answer at once their replies collide, so the firmware must run anti-collision and remove duplicates. Fabric, folding, stacking and hangers all change how well a tag couples to the antenna, and a tag deep in a stack is easy to miss. The cabinet needed even RF coverage across two shelves and a hanging rail without reading garments outside it. Continuous inventory also means burst current and heat in the reader, and both needed to stay under control all day.",
   "approach": "A compact 4-layer reader PCB pairs an ESP32-S3-WROOM-1 module (dual-core 240 MHz, Wi-Fi and BLE) with a ThingMagic M6E-Nano EPC Gen2 module over UART at 921.6 kbps, with a MOSFET that powers the reader down when idle. The ESP32-S3 posts results to the back end over Wi-Fi as HTTPS calls to the REST API. A pSemi PE42442 SP4T switch (0.1 dB compression at +35 dBm, 900 MHz) steps the reader's single port across four antennas through 50-ohm controlled-impedance lines, a matching network and SMA connectors, with the reader and RF section at the board edge behind a via fence. A regulated 5 V, 2 A input with reverse-polarity protection feeds the reader directly, since it draws 3.2 W at +27 dBm, and a TPS62160 buck makes 3.3 V for the ESP32-S3. USB-C reaches the ESP32-S3's native USB for programming. The cabinet places four inward-facing antennas around two shelves and the hanging rail, uses non-metallic standoffs and polycarbonate clips in the RF zone and keeps brass inserts to a separate electronics bay. Firmware runs repeatable inventory cycles with slotted anti-collision, duplicate filtering, fabric-specific tuning and a queued network stack. A PostgreSQL and TimescaleDB back end with a REST API, WebSocket live dashboard, reporting suite and role-based access completes the system.",
-  "outcome": "The cabinet reads 120 mixed garments in 6.5 seconds with 99.7% accuracy across cotton, denim, polyester and knit loads: two full sweeps of the four antennas at about 0.8 s dwell each, so the count is confirmed stable before it posts. Tuned reader power and inward-facing antennas cut stray reads outside the cabinet to zero beyond 30 cm. An 8-hour continuous inventory run at +27 dBm held the reader module below 52 C, well inside its operating range, at a steady cycle rate. Tag events reach the dashboard in under one second, and the full system shipped in 12 weeks.",
+  "outcome": "The cabinet reads 120 mixed garments in 6.5 seconds with 99.7% accuracy across cotton, denim, polyester and knit loads: two full sweeps of the four antennas at about 0.8 s dwell each, so the count is confirmed stable before it posts. Tuned reader power and inward-facing antennas cut stray reads outside the cabinet to zero beyond 30 cm. An 8-hour continuous inventory run at +27 dBm held the reader module below 52 C, inside its +60 C case limit, at a steady cycle rate. Tag events reach the dashboard in under one second, and the full system shipped in 12 weeks.",
   "highlights": [
     {"value": "99.7%", "label": "read accuracy across mixed fabric loads"},
     {"value": "6.5 s", "label": "to count a full cabinet of 120 garments"},
@@ -107,9 +107,9 @@
       {"type": "usb-c", "label": "USB-C", "count": 1},
       {"type": "terminal", "label": "5V IN", "count": 1},
       {"type": "chip", "label": "TPS62160", "count": 1},
-      {"type": "inductor", "label": "4.7uH", "count": 1},
+      {"type": "inductor", "label": "2.2uH", "count": 1},
       {"type": "mosfet", "label": "RF EN", "count": 1},
-      {"type": "header", "label": "SWD", "count": 1},
+      {"type": "header", "label": "JTAG", "count": 1},
       {"type": "jst", "label": "I2C EXP", "count": 1},
       {"type": "crystal", "label": "XTAL", "count": 1},
       {"type": "led", "label": "STAT", "count": 3}

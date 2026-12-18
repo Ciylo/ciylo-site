@@ -100,9 +100,9 @@
       {"type": "terminal", "label": "VALVE", "count": 4},
       {"type": "terminal", "label": "SENS", "count": 2},
       {"type": "module", "label": "RFM95W", "count": 1},
-      {"type": "module", "label": "STM32L452RE", "count": 1},
+      {"type": "mcu", "label": "STM32L452RE", "count": 1},
       {"type": "chip", "label": "BQ24650", "count": 1},
-      {"type": "inductor", "label": "TPS54331", "count": 1},
+      {"type": "soic", "label": "TPS54331", "count": 1},
       {"type": "electrolytic", "label": "470uF", "count": 1},
       {"type": "fuse", "label": "F1", "count": 1},
       {"type": "led", "label": "STAT", "count": 2}

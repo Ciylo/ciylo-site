@@ -9,7 +9,7 @@
   "summary": "An ESP32 relay controller, in-wall and touch-panel enclosures, a guest app and a hotel control panel on one MQTT cloud. Rooms pair by QR code and recover from outages on their own.",
   "intro": "This room automation product for homes and hotels combines an ESP32 relay controller that runs straight from mains, a wall-mount touch hub, motion and air-quality sensors, a guest mobile app and a staff control panel. Guests pair with a room by scanning a QR code. Rooms equipped with motion-activated lighting cut lighting and fan energy use by 31%.",
   "challenge": "Switching a light from a phone is easy to demo and hard to make dependable. The controller switches mains loads, sits inside or on a wall without looking like an add-on, and must recover by itself when Wi-Fi drops. Hotel staff needed one view of every room, with add, edit and delete, plus alerts when something goes wrong. Guests needed to control only their own room, and setup must work without an engineer on site.",
-  "approach": "The controller is based on an ESP32-WROOM-32E module, which gives Wi-Fi, Bluetooth and a dual-core 240 MHz processor on one chip. An on-board Hi-Link HLK-5M05 (85 to 265 V AC in, 5 V at 1 A) powers it straight from mains, an AP2112K LDO makes 3.3 V, and four Omron G5Q-1A4-EU relays (10 A at 250 V AC, 40 mA 5 V coils) switch lights, fans and appliances through screw terminals. The power budget adds up with margin: about 0.3 W from the wall in standby on Wi-Fi, 1.3 W with all four relays held on, and a 500 mA peak at 5 V (four coils at 160 mA, a 240 mA Wi-Fi transmit burst and a microSD write) against the module's 1 A rating. A DIP switch bank sets room options at install time, a PCF85063A RTC on a CR2032 keeps schedules and time through power cuts, and a microSD slot stores logs. We modeled an in-wall housing around the PCB with isolation and airflow for heat-sensitive parts, plus a flush wall-mount LCD touch panel. Devices talk to the cloud over MQTT, and the guest app and hotel control panel share the same backend.",
+  "approach": "The controller is based on an ESP32-WROOM-32E module, which gives Wi-Fi, Bluetooth and a dual-core 240 MHz processor on one chip. An on-board Hi-Link HLK-5M05 (85 to 265 V AC in, 5 V at 1 A) powers it straight from mains, an AP2112K LDO makes 3.3 V, and four Omron G5Q-1A4-EU relays (10 A at 250 V AC, 40 mA 5 V coils) switch lights, fans and appliances through screw terminals. The power budget adds up with margin: about 0.3 W from the wall in standby on Wi-Fi, 1.3 W with all four relays held on, and a 600 mA peak at 5 V (four coils at 160 mA, a 380 mA Wi-Fi transmit peak and a microSD write) against the module's 1 A rating. A DIP switch bank sets room options at install time, a PCF85263A RTC with battery switch-over on a CR2032 keeps schedules and time through power cuts, and a microSD slot stores logs. We modeled an in-wall housing around the PCB with isolation and airflow for heat-sensitive parts, plus a flush wall-mount LCD touch panel. Devices talk to the cloud over MQTT, and the guest app and hotel control panel share the same backend.",
   "outcome": "The system ran through a 40-room hotel pilot with zero manual restarts after network outages: devices and apps reconnected to MQTT by themselves in under 8 seconds. QR pairing brought room setup down from 20 minutes to under 2. Motion-activated lighting and single-light control cut lighting and fan energy use by 31% in occupied-room trials. Staff now add, edit and monitor every room from one panel.",
   "highlights": [
     {"value": "31%", "label": "lower lighting and fan energy use in pilot rooms"},
@@ -18,7 +18,7 @@
     {"value": "40", "label": "hotel rooms run from one control panel in the pilot"}
   ],
   "features": [
-    {"title": "Runs straight from mains", "desc": "An on-board Hi-Link HLK-5M05 turns 85 to 265 V AC into 5 V at up to 1 A, twice the board's 500 mA peak, so the in-wall unit needs no external adapter."},
+    {"title": "Runs straight from mains", "desc": "An on-board Hi-Link HLK-5M05 turns 85 to 265 V AC into 5 V at up to 1 A, well above the board's 600 mA peak, so the in-wall unit needs no external adapter."},
     {"title": "Four loads per controller", "desc": "A relay bank switches lights, fans and appliances in one room through screw terminals, with zones, scenes and fan speed steps set from the app."},
     {"title": "Self-healing connectivity", "desc": "Firmware and apps detect a restored internet link and reconnect to MQTT on their own. Guests never restart anything."},
     {"title": "Works offline", "desc": "The touch hub controls the room over local Wi-Fi and Bluetooth when the cloud is unreachable, so lights and fans still respond."},
@@ -29,10 +29,10 @@
     {"label": "Main controller", "value": "ESP32-WROOM-32E, Xtensa LX6 dual-core up to 240 MHz, 4 MB flash"},
     {"label": "Radios", "value": "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 BR/EDR and BLE"},
     {"label": "Power", "value": "Hi-Link HLK-5M05, 85 to 265 V AC in, 5 V 1 A; AP2112K 3.3 V LDO"},
-    {"label": "Power budget", "value": "0.3 W standby, 1.3 W all relays on, 2.5 W peak at 5 V"},
+    {"label": "Power budget", "value": "0.3 W standby, 1.3 W all relays on, 3 W peak at 5 V"},
     {"label": "Load switching", "value": "Four Omron G5Q-1A4-EU, 10 A at 250 V AC, 40 mA coils, screw terminals"},
     {"label": "Configuration", "value": "DIP switch bank for install-time options"},
-    {"label": "Storage & time", "value": "microSD slot, PCF85063A RTC with CR2032 backup"},
+    {"label": "Storage & time", "value": "microSD slot, PCF85263A RTC with CR2032 backup"},
     {"label": "Ports", "value": "USB-C, flat-cable display connector"},
     {"label": "Sensing", "value": "Motion, air quality with smoke alerts, indoor temperature"},
     {"label": "Messaging", "value": "MQTT with automatic reconnect"},

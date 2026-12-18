@@ -30,7 +30,7 @@
     {"label": "Processor", "value": "MediaTek MT7688, 580 MHz MIPS"},
     {"label": "Memory", "value": "128 MB RAM, 32 MB flash"},
     {"label": "OS", "value": "OpenWrt Linux"},
-    {"label": "Networking", "value": "2.4 GHz Wi-Fi b/g/n, 10/100 Ethernet"},
+    {"label": "Networking", "value": "2.4 GHz Wi-Fi b/g/n, external antenna on u.FL"},
     {"label": "Board I/O", "value": "14 JST connectors, USB-A, USB-C, battery input"},
     {"label": "Dispensing", "value": "Auger powder dosing, pump and valve liquid dosing"},
     {"label": "Hygiene", "value": "Self-rinsing blender after each use"},

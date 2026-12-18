@@ -21,8 +21,8 @@
   "summary": "A sealed device for electrical boxes that monitors ground integrity on circuits up to 240 VAC with isolated sensing and opens a 10 A relay within 42 ms of a fault.",
   "intro": "The ground monitor interrupter is a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and at a partner safety lab the coated board held a 2.5 kV hipot pre-test for the full minute.",
   "challenge": "A broken or high-resistance ground is invisible until someone touches a metal case that has become live. This device measures directly on live AC lines while keeping its own logic safe, because the client did not want the measurement side isolated from mains. Ground faults, brownouts and miswiring must be told apart from voltage and impedance readings between line, neutral and ground. The response needs to land well under a tenth of a second, the unit runs for years with nobody touching it, and creepage, clearance and coating must already be right when it reaches the certification lab.",
-  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with a TI ISO1640 I2C isolator (5000 VRMS reinforced, SOIC-16) separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. A Mean Well IRM-05-12 module (85 to 264 VAC in, 12 V at 0.42 A out) powers the relay coil, and a TPS54202 buck steps 12 V down to 5 V. Interrupt-driven firmware opens an Omron G5Q-1A4-EU relay (10 A at 250 VAC) without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
-  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. At a partner safety lab, the coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived chamber cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
+  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with a TI ISO1640 I2C isolator (5000 VRMS reinforced, SOIC-16) separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an AD9833 DDS generator injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. A Mean Well IRM-05-12 module (85 to 305 VAC in, 12 V at 0.42 A out) powers the relay coil, and a TPS54202 buck steps 12 V down to 5 V. Interrupt-driven firmware opens an Omron G5Q-1A4-EU relay (10 A at 250 VAC) without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
+  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. At a partner safety lab, the coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived chamber cycling from -30 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
   "highlights": [
     {
       "value": "42 ms",
@@ -98,7 +98,7 @@
     },
     {
       "label": "Active test signal",
-      "value": "XR-2206, 10 Hz to 1 kHz injection"
+      "value": "AD9833 DDS, 10 Hz to 1 kHz injection"
     },
     {
       "label": "Cutoff relay",
@@ -114,14 +114,14 @@
     },
     {
       "label": "Thermal range",
-      "value": "-40 °C to +85 °C, components derated 20%"
+      "value": "-30 °C to +85 °C, components derated 20%"
     }
   ],
   "stack": [
     "ESP32-S3",
     "AMC1301",
     "INA219",
-    "XR-2206",
+    "AD9833",
     "TPS7A4700",
     "ESP-IDF",
     "KiCad",
@@ -274,7 +274,7 @@
         "detail": [
           "Scale 240 VAC to ADC range",
           "Guard rings on sense lines",
-          "XR-2206 test injection"
+          "AD9833 test injection"
         ],
         "d": [
           2,
@@ -530,8 +530,8 @@
         "count": 1
       },
       {
-        "type": "soic",
-        "label": "XR-2206",
+        "type": "chip",
+        "label": "AD9833",
         "count": 1
       },
       {

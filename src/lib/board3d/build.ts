@@ -16,6 +16,9 @@
 import * as THREE from "three";
 import type { BoardSpec, PartType, BoardStyle } from "./types";
 
+/** Identical repeated ICs all carry the part number, as on a real board. */
+const CHIPS = new Set(["mcu", "chip", "soic"]);
+
 // ---------- seeded random ----------
 function rng(seed: number) {
   let s = seed >>> 0 || 1;
@@ -152,7 +155,7 @@ const overlaps = (a: Placed, b: { x: number; z: number; w: number; d: number }, 
 export function layout(spec: BoardSpec) {
   const rand = rng(hash(spec.seed ?? spec.parts.map((p) => p.type + p.label).join()));
   const list: { type: PartType; label?: string }[] = [];
-  for (const p of spec.parts) for (let i = 0; i < Math.min(p.count ?? 1, 12); i++) list.push({ type: p.type, label: i === 0 ? p.label : undefined });
+  for (const p of spec.parts) for (let i = 0; i < Math.min(p.count ?? 1, 12); i++) list.push({ type: p.type, label: i === 0 || CHIPS.has(p.type) ? p.label : undefined });
   // scale oversize parts down if the board is tiny (wearables)
   const area = spec.w * spec.h;
   list.sort((a, b) => FOOT[b.type].w * FOOT[b.type].d - FOOT[a.type].w * FOOT[a.type].d);
@@ -467,7 +470,7 @@ function partMesh(p: Placed, M: Mats, style: BoardStyle): THREE.Object3D {
     case "chip":
     case "soic": {
       const b = box(w, h, d, M.ic);
-      topLabel(b, p.label ?? (p.type === "soic" ? "TPS7A" : "IC"), w, d, M.ic);
+      topLabel(b, p.label ?? "IC", w, d, M.ic);
       g.add(b);
       // gull-wing leads
       const n = p.type === "soic" ? 4 : Math.max(4, Math.round(w / 0.8));

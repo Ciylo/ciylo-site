@@ -102,7 +102,7 @@
       {"type": "chip", "label": "TMC2209", "count": 5},
       {"type": "jst", "label": "Motor", "count": 5},
       {"type": "jst", "label": "I/O", "count": 1},
-      {"type": "mosfet", "label": "LM2596", "count": 2},
+      {"type": "mosfet", "label": "LM2596", "count": 1},
       {"type": "usb-c", "label": "USB", "count": 1},
       {"type": "button", "label": "BOOT", "count": 1},
       {"type": "button", "label": "EN", "count": 1},

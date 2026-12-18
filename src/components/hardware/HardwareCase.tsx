@@ -177,7 +177,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
       <section className="border-t border-ink-800 bg-ink-900 py-20 text-white">
         <div className="wrap grid gap-12 lg:grid-cols-[4fr_8fr]">
           <div className="flex flex-col gap-3 lg:sticky lg:top-28 lg:self-start">
-            <p className="kicker text-ink-300">Firmware</p>
+            <p className="kicker text-ink-300">{hw.firmware.kicker ?? "Firmware"}</p>
             <SplitHeading text={hw.firmware.title} className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
             <p className="text-ink-300">{hw.firmware.caption}</p>
           </div>
