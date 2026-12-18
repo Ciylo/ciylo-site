@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
  * Trust + engagement block for hardware buyers, modelled on what the strongest
  * engineering firms show (vendor rows like Cardinal Peak/Softeq, IP and
  * compliance statements like Softeq/Simplexity, engagement models like
- * Softeq/Cardinal Peak, but with starting prices, which almost none publish).
+ * Softeq/Cardinal Peak).
  */
 const silicon = ["Espressif ESP32", "ST STM32", "Nordic nRF52 / nRF53", "u-blox GNSS", "Semtech LoRa", "Quectel LTE-M", "Microchip AVR", "TI power"];
 
@@ -18,7 +18,7 @@ const assurances = [
 ];
 
 const models = [
-  { name: "Feasibility sprint", price: "from $1,500", time: "1–2 weeks", desc: "Architecture, part selection, block diagram, power budget and a costed plan you can take anywhere." },
+  { name: "Feasibility sprint", price: "fixed fee", time: "1–2 weeks", desc: "Architecture, part selection, block diagram, power budget and a costed plan you can take anywhere." },
   { name: "Prototype build", price: "fixed price", time: "6–20 weeks", desc: "Schematic, PCB, firmware and enclosure to working units, quoted against a fixed scope. 40% to start, 60% on delivery." },
   { name: "Dedicated hardware team", price: "monthly", time: "ongoing", desc: "Electronics, firmware and mechanical engineers working as your in-house team, billed monthly, with weekly demos." },
 ];
