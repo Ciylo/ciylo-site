@@ -46,7 +46,7 @@ export default function TeamsPage() {
           <RevealItem className="rounded-[20px] bg-ink-50 p-5">
             <p className="kicker text-teal-700">Advisors</p>
             <p className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{advisorCount}</p>
-            <p className="mt-1 text-[13px] leading-snug text-ink-500">Senior hardware and software engineers, 10+ years each.</p>
+            <p className="mt-1 text-[13px] leading-snug text-ink-500">Senior engineers, 10+ years each.</p>
           </RevealItem>
         </RevealGroup>
       </section>
