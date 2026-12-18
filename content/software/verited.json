@@ -1,0 +1,67 @@
+{
+  "slug": "verited",
+  "highlights": [
+    { "value": "3,200", "label": "Students in year one" },
+    { "value": "92%", "label": "Sessions start on time" },
+    { "value": "<2 s", "label": "To join a live class" },
+    { "value": "38%", "label": "More repeat bookings" }
+  ],
+  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under two seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
+  "decisions": [
+    { "title": "Availability as time ranges", "desc": "Tutor availability is stored as recurring ranges in UTC and expanded into each viewer's time zone. Booking takes an exclusive lock on the slot, so two students can never claim the same hour." },
+    { "title": "Classrooms created on demand", "desc": "A BrainCert room is created through its API a few minutes before each session and closed afterward. Join links are signed per user, so a forwarded link does not let a stranger in." },
+    { "title": "Matching inside the database", "desc": "Tutor matching scores subject fit, grade level and overlapping hours in one PostgreSQL query. Results return in under 100 ms with no separate search service to run." },
+    { "title": "WebSocket messaging", "desc": "Chat runs over WebSockets, and each message is saved before delivery. Offline users get a push notification instead, and filters block shared phone numbers and emails." },
+    { "title": "Payment held until the lesson", "desc": "Card payments are authorised at booking and captured after the session ends. Cancellations inside the policy window refund automatically, with no support ticket needed." },
+    { "title": "Family accounts with roles", "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for minors start with stricter privacy defaults." }
+  ],
+  "stack": ["React", "React Native", "Node.js", "PostgreSQL", "Socket.IO", "BrainCert API", "Stripe", "Firebase Cloud Messaging", "AWS"],
+  "timeline": [
+    { "phase": "Discovery", "when": "Weeks 1-2", "desc": "Mapped how students, parents and tutors found, booked and ran lessons across separate tools." },
+    { "phase": "Accounts, matching and booking", "when": "Weeks 3-6", "desc": "Built roles, tutor profiles, matching and the clash-free booking calendar." },
+    { "phase": "Messaging and payments", "when": "Weeks 7-9", "desc": "Added real-time chat with moderation, card payments and tutor payouts." },
+    { "phase": "Classroom integration", "when": "Weeks 10-11", "desc": "Connected BrainCert so booked sessions open straight into a live classroom." },
+    { "phase": "Beta and launch", "when": "Weeks 12-13", "desc": "Ran a beta with a first group of tutors and families, then launched on web and both app stores." }
+  ],
+  "deliverables": [
+    "Web app for students, parents and tutors",
+    "iOS and Android apps",
+    "Tutor matching and booking engine",
+    "Secure in-platform messaging",
+    "BrainCert live classroom integration",
+    "Payments, refunds and tutor payouts"
+  ],
+  "faqs": [
+    { "q": "Do students need to install anything for class?", "a": "No. The classroom opens in the browser or the mobile app with one tap from the booking. Whiteboard, screen sharing and recording work without extra software." },
+    { "q": "How are time zones handled?", "a": "Every slot is stored in UTC and shown in each user's local time. Reminders go out 24 hours and 15 minutes before a session, in the recipient's own zone." },
+    { "q": "Is messaging safe for younger students?", "a": "Messages stay inside the platform, and filters block phone numbers, emails and outside links. Parents can view their child's conversations and bookings at any time." }
+  ],
+  "architecture": {
+    "title": "How VeritEd fits together",
+    "caption": "Students and tutors meet through matching and booking, talk in secure chat, and step into a live classroom when the session starts.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "students", "label": "Student and parent app", "sub": "Web, iOS and Android", "icon": "users", "layer": "App",
+        "detail": ["Find and book tutors", "Parent oversight", "Session history"], "d": [0, 0], "m": [0, 0] },
+      { "id": "tutors", "label": "Tutor app", "sub": "Availability and payouts", "icon": "pen", "layer": "People",
+        "detail": ["Recurring availability", "Session notes", "Earnings and payouts"], "d": [0, 2], "m": [1, 0] },
+      { "id": "api", "label": "Platform API", "sub": "Accounts, roles, bookings", "icon": "api", "layer": "Cloud",
+        "detail": ["Role-based access", "Privacy defaults for minors", "Audit log"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "match", "label": "Tutor matching", "sub": "Subject, level, hours", "icon": "chart", "layer": "Cloud",
+        "detail": ["Single SQL query", "Under 100 ms", "Ranked suggestions"], "d": [2, 0], "m": [0, 2] },
+      { "id": "chat", "label": "Messaging service", "sub": "WebSockets plus push", "icon": "bell", "layer": "Connectivity",
+        "detail": ["Saved before delivery", "Contact detail filters", "Push when offline"], "d": [2, 2], "m": [1, 2] },
+      { "id": "booking", "label": "Booking engine", "sub": "UTC slots, no clashes", "icon": "dashboard", "layer": "Cloud",
+        "detail": ["Exclusive slot locks", "Time zone display", "Timed reminders"], "d": [3, 1], "m": [0.5, 3] },
+      { "id": "classroom", "label": "Live classroom", "sub": "BrainCert rooms", "icon": "camera", "layer": "Connectivity",
+        "detail": ["Created before each class", "Signed join links", "Recordings saved"], "d": [4, 0], "m": [0, 4] },
+      { "id": "pay", "label": "Payments", "sub": "Hold, capture, refund", "icon": "card", "layer": "Cloud",
+        "detail": ["Authorised at booking", "Captured after class", "Automatic refunds"], "d": [4, 2], "m": [1, 4] }
+    ],
+    "edges": [["students", "api"], ["tutors", "api"], ["api", "match"], ["api", "chat"], ["match", "booking"], ["booking", "classroom"], ["booking", "pay"]]
+  },
+  "seoTitle": "VeritEd: online tutoring platform case study",
+  "seoDescription": "How Ciylo built VeritEd, a one-to-one tutoring platform with tutor matching, clash-free booking, safe messaging and a built-in live classroom."
+}

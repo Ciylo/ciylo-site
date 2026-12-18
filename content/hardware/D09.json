@@ -1,0 +1,125 @@
+{
+  "code": "D09",
+  "slug": "line-following-robot",
+  "name": "Line-Following Robot",
+  "tagline": "A self-timing race robot built inside a 15 cm cube and under budget",
+  "industry": "Automation & Robotics",
+  "platforms": ["Custom PCB", "Firmware", "3D-printed chassis"],
+  "services": ["robotics", "embedded", "hardware", "mechanical", "product-development"],
+  "summary": "An autonomous line-following robot for a university competition: ESP32-S3 control, TB6612 motor drive, custom 2-layer PCB and a 3D-printed chassis, 480 g and under the BOM cap.",
+  "intro": "This fully autonomous line-following robot was made for a university Senior Design Day competition. It finds the course, follows it with no human input, and times its own run to the hundredth of a second. The finished robot weighed 480 g, ran 38 minutes per charge and came in $13 under its BOM cap.",
+  "challenge": "The rules set a hard envelope: 15 x 15 x 15 cm, under 600 g, 20 to 40 minutes of battery run time, and a $125 + PCB BOM limit. The robot needed a start button with a 5-second countdown and an onboard timer with hundredths-of-a-second resolution. Fast line following needs a tight control loop and reliable sensing under unknown venue lighting. Motor switching current is a classic source of false sensor readings. And on competition day there is one run, so a lost robot needed to stop safely instead of driving off the course.",
+  "approach": "The platform is two-wheel drive with a caster, an IR reflective sensor array at the bottom front and two N20 geared DC motors driven by a TB6612FNG dual H-bridge straight from the battery. An ESP32-S3-WROOM-1 module runs the sensor sampling, a PID control loop, the run timer and the top-mounted display. Power comes from a 1S 1000 mAh Li-ion pack charged over USB-C by a TI BQ25601, with a 5 V boost rail for the sensors and display and a 3.3 V buck-boost rail for the ESP32. The 2-layer PCB keeps analog sensor inputs away from the motor power section, uses a solid bottom ground plane and sizes motor traces for 2 A per channel. Firmware is a state machine with countdown, running, finish and a defined Line Lost error state, plus sensor calibration and motor characterization routines. We proved everything on a breadboard first, then fabricated the PCB at JLCPCB and assembled it in-house alongside a PLA chassis printed to the competition envelope.",
+  "outcome": "Scrutineering signed it off at 480 g against a 600 g limit, with a final BOM of $112. Battery tests showed 38 minutes of continuous line following per charge, about 790 mAh at a 1.25 A average draw. After calibration it held the line on 96% of test laps across four lighting setups, and the full robot shipped in 7 weeks with a single PCB revision.",
+  "highlights": [
+    {"value": "480 g", "label": "total weight, 20% under the 600 g competition limit"},
+    {"value": "38 min", "label": "continuous run time per charge"},
+    {"value": "96%", "label": "clean laps across four venue lighting setups"},
+    {"value": "7 wks", "label": "from kick-off to a competition-ready robot"}
+  ],
+  "features": [
+    {"title": "Recovery built in", "desc": "A dedicated Line Lost state stops the motors and shows the fault on the display, so a lost run gives the operator a clear reset instead of a runaway robot."},
+    {"title": "Motor noise kept off the sensors", "desc": "Analog sensor inputs sit in their own PCB region away from the TB6612 power stage, with a solid bottom ground plane to stop false line detections."},
+    {"title": "Thermal headroom on the drive stage", "desc": "Motor traces carry 2 A per channel with copper pours and thermal vias under the driver, so the board stays stable through long runs and stall events."},
+    {"title": "Calibration for real venues", "desc": "On-board sensor thresholding and per-motor characterization cancel out lighting changes and motor mismatch, so the robot drives the same at the venue as in the lab."},
+    {"title": "Breadboard before layout", "desc": "Line detection, calibrated turns, timing and the display were proven on a development platform before PCB layout, which kept the build to one board revision."},
+    {"title": "Chassis drawn to the envelope", "desc": "A 150 x 100 mm plate chassis with rear caster, central battery bay and fixed sensor brackets keeps the weight balanced and the sensors at a constant height."}
+  ],
+  "specs": [
+    {"label": "MCU", "value": "ESP32-S3-WROOM-1, dual-core Xtensa LX7 up to 240 MHz"},
+    {"label": "Motor driver", "value": "TB6612FNG dual H-bridge, 1.2 A avg / 3.2 A peak per channel"},
+    {"label": "Drive", "value": "2 x N20 geared DC motors (3-6 V) + caster"},
+    {"label": "Line sensing", "value": "IR reflective sensor array, bottom front"},
+    {"label": "Charger", "value": "TI BQ25601, 1-cell 3 A I2C buck charger"},
+    {"label": "Power rails", "value": "1S Li-ion; 5 V boost, 3.3 V buck-boost"},
+    {"label": "PCB", "value": "2-layer, solid bottom ground plane, 2 A motor traces"},
+    {"label": "Envelope", "value": "Within 15 x 15 x 15 cm, 150 x 100 mm chassis plate"},
+    {"label": "Weight", "value": "480 g (limit 600 g)"},
+    {"label": "Run timer", "value": "Hundredths-of-a-second resolution, on-board display"},
+    {"label": "Battery", "value": "1S 1000 mAh Li-ion, 38 min continuous run"}
+  ],
+  "stack": ["ESP32-S3", "TB6612FNG", "BQ25601", "PID control", "FreeRTOS", "KiCad", "SolidWorks", "JLCPCB", "PLA 3D printing"],
+  "timeline": [
+    {"phase": "Kick-off & hardware selection", "when": "Week 1", "desc": "We locked the rules into requirements and chose the MCU, driver, sensors and battery."},
+    {"phase": "Breadboard prototype", "when": "Weeks 1-3", "desc": "We proved line detection, calibrated movement, the countdown and the timer on a development platform."},
+    {"phase": "PCB and chassis", "when": "Weeks 2-5", "desc": "Schematic with ERC, layout with DRC to JLCPCB rules, and PLA chassis prints ran in parallel with firmware."},
+    {"phase": "Integration & tuning", "when": "Weeks 5-6", "desc": "We tuned the control loop, added the state machine and stress-tested the motor stage at stall."},
+    {"phase": "Validation & handover", "when": "Week 7", "desc": "Lighting tests, weight and BOM checks, then a competition-ready robot with full documentation."}
+  ],
+  "deliverables": [
+    "Firmware for line detection, motor control, state machine, timing and display",
+    "Verified schematics",
+    "Gerber, drill and pick-and-place files",
+    "Assembled and tested PCBs",
+    "Final BOM showing compliance with the cost cap",
+    "Chassis CAD: STEP, STL and 2D drawings",
+    "A competition-ready robot"
+  ],
+  "faqs": [
+    {"q": "Was this built from an off-the-shelf robot kit?", "a": "No. We designed a custom PCB and a custom chassis to the competition limits, and picked proven parts like the ESP32-S3 and TB6612FNG for reliability and cost. Those choices kept the robot at 480 g and $13 under the BOM cap."},
+    {"q": "What happens if the robot loses the line?", "a": "The firmware drops into a defined error state, stops the motors and shows Line Lost on the display. The operator resets it to the start line and runs again, with no guesswork about what failed."},
+    {"q": "Can the same team build a robot or motor-control product for us?", "a": "Firmware, PCB and mechanical design run in parallel inside one team, which is why this robot was ready in 7 weeks. The same approach fits AGVs, guided carts, educational kits and compact battery-powered machines."}
+  ],
+  "architecture": {
+    "title": "How the Line-Following Robot fits together",
+    "caption": "IR sensors feed the ESP32-S3, which drives both motors through the TB6612 and runs the timer and display.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "ir", "label": "IR line sensors", "sub": "Reflective array, front", "icon": "sensor", "layer": "Hardware", "detail": ["Mounted in fixed brackets at the bottom front", "RC filtering on the PCB", "Thresholds calibrated on start-up"], "d": [0, 0], "m": [0, 0]},
+      {"id": "btn", "label": "Start button & LEDs", "sub": "5 s countdown", "icon": "touch", "layer": "Hardware", "detail": ["Top-mounted for judges and operator", "LED blink on each countdown second", "Also opens the test and debug mode"], "d": [0, 1], "m": [1, 0]},
+      {"id": "batt", "label": "Li-ion battery", "sub": "1S 1000 mAh, removable lid", "icon": "battery", "layer": "Hardware", "detail": ["Central bay for balanced weight", "1S 1000 mAh, 38 min per charge", "Recharged on the robot"], "d": [0, 2], "m": [0, 1]},
+      {"id": "chg", "label": "BQ25601 charger", "sub": "1-cell, USB-C input", "icon": "plug", "layer": "Hardware", "detail": ["I2C-controlled buck charger", "Powers the 5 V and 3.3 V regulators", "Charge status read by the MCU"], "d": [1, 2], "m": [1, 1]},
+      {"id": "mcu", "label": "ESP32-S3-WROOM-1", "sub": "Dual-core LX7 · 240 MHz", "icon": "chip", "layer": "Firmware", "detail": ["PID line-following loop", "State machine: countdown, run, finish, error", "Run timer to 0.01 s"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "disp", "label": "Top display", "sub": "Countdown, time, errors", "icon": "dashboard", "layer": "Hardware", "detail": ["Shows the 5 s countdown", "Shows the final run time", "Shows Line Lost on a fault"], "d": [2, 0], "m": [0, 3]},
+      {"id": "drv", "label": "TB6612FNG driver", "sub": "Dual H-bridge, PWM", "icon": "gauge", "layer": "Hardware", "detail": ["1.2 A avg / 3.2 A peak per channel", "2 A traces with thermal vias", "Isolated from the sensor section"], "d": [3, 1], "m": [1, 3]},
+      {"id": "ml", "label": "Left motor", "sub": "N20 geared DC", "icon": "wrench", "layer": "Hardware", "detail": ["Per-motor speed characterization", "Rigid printed bracket", "Large-tread drive wheel"], "d": [4, 0], "m": [0, 4]},
+      {"id": "mr", "label": "Right motor", "sub": "N20 geared DC", "icon": "wrench", "layer": "Hardware", "detail": ["Matched to the left motor in firmware", "Rigid printed bracket", "Caster balances the chassis"], "d": [4, 2], "m": [1, 4]}
+    ],
+    "edges": [["ir", "mcu"], ["btn", "mcu"], ["batt", "chg"], ["chg", "mcu"], ["mcu", "disp"], ["mcu", "drv"], ["drv", "ml"], ["drv", "mr"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "A state machine runs the countdown, the timed run, the finish and a safe Line Lost stop.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, calibrate sensors"},
+      {"id": "idle", "kind": "step", "label": "Ready on the start line", "note": "Display shows READY"},
+      {"id": "press", "kind": "decision", "label": "Start button pressed?", "no": {"label": "Keep waiting", "to": "idle"}},
+      {"id": "count", "kind": "step", "label": "5 s countdown, LEDs blink"},
+      {"id": "go", "kind": "step", "label": "Start timer, motors on"},
+      {"id": "follow", "kind": "step", "label": "PID line following", "note": "IR array sampled every 1 ms"},
+      {"id": "online", "kind": "decision", "label": "Line still detected?", "no": {"label": "Stop, show Line Lost, reset", "to": "idle"}},
+      {"id": "finish", "kind": "decision", "label": "Finish line reached?", "no": {"label": "Keep following", "to": "follow"}},
+      {"id": "stop", "kind": "step", "label": "Stop motors and timer"},
+      {"id": "done", "kind": "end", "label": "Show final run time"}
+    ]
+  },
+  "board": {
+    "shape": "rounded",
+    "w": 90,
+    "h": 70,
+    "parts": [
+      {"type": "module", "label": "ESP32-S3-WROOM-1", "count": 1},
+      {"type": "oled", "label": "DISPLAY", "count": 1},
+      {"type": "chip", "label": "TB6612FNG", "count": 1},
+      {"type": "chip", "label": "BQ25601", "count": 1},
+      {"type": "inductor", "label": "1.0uH", "count": 2},
+      {"type": "usb-c", "label": "CHARGE", "count": 1},
+      {"type": "jst", "label": "MOTOR", "count": 2},
+      {"type": "jst", "label": "BATT", "count": 1},
+      {"type": "header", "label": "IR SENS", "count": 1},
+      {"type": "button", "label": "START", "count": 1},
+      {"type": "switch", "label": "PWR", "count": 1},
+      {"type": "led", "label": "CNT", "count": 3}
+    ]
+  },
+  "gallery": [
+    {"file": "03 Chassis with motors (3D).jpg", "title": "Round chassis with motors", "desc": "Isometric CAD of the compact round chassis with both drive motors and wheels fitted."},
+    {"file": "04 Chassis top view.png", "title": "Round chassis, top view", "desc": "Top view of the mini round chassis showing motor slots and mounting holes."},
+    {"file": "05 Chassis dimensions.png", "title": "Plate chassis dimensions", "desc": "The 150 x 100 mm plate chassis, drawn inside the 150 mm competition cube."},
+    {"file": "06 Chassis isometric (3D).png", "title": "Plate chassis assembly", "desc": "Isometric view with PCB mounts, two driven wheels, motors and the rear caster."}
+  ],
+  "seoTitle": "Autonomous Line-Following Robot | Ciylo Case Study",
+  "seoDescription": "ESP32-S3 line-following robot with custom PCB and 3D-printed chassis: 480 g, 38 min run time, self-timed to 0.01 s, built in 7 weeks."
+}

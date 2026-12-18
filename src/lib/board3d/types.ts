@@ -30,6 +30,8 @@ export type BoardStyle = {
   revText?: string;
   screenText?: string;
   screenSub?: string;
+  /** Enclosure plastic colour */
+  shell?: string;
   /** Stage background: two gradient stops */
   bg: [string, string];
   /** Rim light colour */

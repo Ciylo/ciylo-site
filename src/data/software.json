@@ -1,0 +1,3301 @@
+{
+ "ai-medik": {
+  "slug": "ai-medik",
+  "highlights": [
+   {
+    "value": "86%",
+    "label": "Care level matches doctor"
+   },
+   {
+    "value": "4 min",
+    "label": "Average symptom session"
+   },
+   {
+    "value": "90 s",
+    "label": "Visit summary ready"
+   },
+   {
+    "value": "8,500",
+    "label": "Patients in year one"
+   }
+  ],
+  "outcome": "AI Medik reached 8,500 patients in its first year, with a typical symptom session taking about four minutes. In a clinician review of 600 sessions, the suggested care level matched the doctor's call 86% of the time, and no red-flag case was routed below urgent care. Visit summaries are ready about 90 seconds after a consultation ends, so follow-ups start with full context instead of a reread of old notes.",
+  "decisions": [
+   {
+    "title": "Triage, not diagnosis",
+    "desc": "The model returns a care level and possible causes, never a prescription. A rules layer screens for red-flag symptoms first and escalates to urgent care whatever the model says."
+   },
+   {
+    "title": "Structured symptom intake",
+    "desc": "Follow-up questions come from a clinical template (onset, severity, duration, history) rather than open chat. Structured answers made outputs reproducible and easy for doctors to audit."
+   },
+   {
+    "title": "Health profile as context",
+    "desc": "Lifestyle, lab and radiology details from the personal health profile reach the model as compact structured fields. Session quality rose without sending whole documents on every turn."
+   },
+   {
+    "title": "Transcription after the call",
+    "desc": "Consultation audio is transcribed and summarised in a background job once the call ends. The live video stays light, and the summary arrives in about 90 seconds."
+   },
+   {
+    "title": "Doctor-approved summaries",
+    "desc": "Summaries land as drafts in the doctor's inbox and reach the patient only after approval. No generated text enters a patient record unreviewed."
+   },
+   {
+    "title": "Video through a managed SFU",
+    "desc": "Remote consultations run on a managed WebRTC service instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent."
+   }
+  ],
+  "stack": [
+   "React",
+   "React Native",
+   "Node.js",
+   "PostgreSQL",
+   "Redis",
+   "OpenAI",
+   "Whisper",
+   "Twilio Video",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Clinical scoping",
+    "when": "Weeks 1-3",
+    "desc": "Defined care levels, red-flag rules and the symptom templates with clinical advisors."
+   },
+   {
+    "phase": "AI session engine",
+    "when": "Weeks 4-8",
+    "desc": "Built guided symptom sessions, the rules layer and the personal health profile."
+   },
+   {
+    "phase": "Booking and consultations",
+    "when": "Weeks 6-11",
+    "desc": "Shipped specialist search, appointment booking and video visits on web and mobile."
+   },
+   {
+    "phase": "Transcription and summaries",
+    "when": "Weeks 12-14",
+    "desc": "Added recording, transcription and the doctor approval flow for visit summaries."
+   },
+   {
+    "phase": "Clinical validation and launch",
+    "when": "Weeks 15-16",
+    "desc": "Clinicians reviewed 600 test sessions before the public release."
+   }
+  ],
+  "deliverables": [
+   "Patient web, iOS and Android apps",
+   "Doctor portal with appointments, inbox and payments",
+   "AI symptom assessment with red-flag rules",
+   "Video consultation module",
+   "Transcription and visit summary pipeline",
+   "Personal health information profile"
+  ],
+  "faqs": [
+   {
+    "q": "Does AI Medik replace a doctor?",
+    "a": "No. It gives a first assessment and a suggested care level, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice."
+   },
+   {
+    "q": "How accurate is the symptom assessment?",
+    "a": "In a clinician review of 600 sessions, the suggested care level matched the doctor's judgement 86% of the time. When the two disagreed, the AI leaned toward more care, not less."
+   },
+   {
+    "q": "Can doctors manage their own schedule?",
+    "a": "Yes. Doctors set availability in the portal and patients book open slots directly. Calendar sync keeps outside commitments from creating clashes."
+   }
+  ],
+  "architecture": {
+   "title": "How AI Medik fits together",
+   "caption": "Symptom sessions pass safety rules before the model, consultations run over video, and both feed one health record.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "patient",
+     "label": "Patient apps",
+     "sub": "Web, iOS and Android",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Guided symptom sessions",
+      "Specialist booking",
+      "Health profile"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "doctor",
+     "label": "Doctor portal",
+     "sub": "Schedule, inbox, payments",
+     "icon": "hospital",
+     "layer": "People",
+     "detail": [
+      "Set availability",
+      "Approve summaries",
+      "Message patients"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Care API",
+     "sub": "Sessions and appointments",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Role-based access",
+      "Booking without clashes",
+      "Audit logging"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "rules",
+     "label": "Red-flag rules",
+     "sub": "Checked before the model",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Urgent symptom list",
+      "Forced escalation",
+      "Versioned rule sets"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "llm",
+     "label": "Symptom model",
+     "sub": "Care level and causes",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Template-driven questions",
+      "Profile as context",
+      "No prescriptions"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "video",
+     "label": "Video visits",
+     "sub": "Managed WebRTC",
+     "icon": "camera",
+     "layer": "Connectivity",
+     "detail": [
+      "Works on weak networks",
+      "Consent-based recording",
+      "In-call chat"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "stt",
+     "label": "Transcription",
+     "sub": "Summary in about 90 s",
+     "icon": "pen",
+     "layer": "AI",
+     "detail": [
+      "Runs after the call",
+      "Draft for the doctor",
+      "Shared on approval"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "db",
+     "label": "Health record",
+     "sub": "Sessions, visits, labs",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Encrypted at rest",
+      "Context for follow-ups",
+      "Patient-owned history"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      0.5,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "patient",
+     "api"
+    ],
+    [
+     "doctor",
+     "api"
+    ],
+    [
+     "api",
+     "rules"
+    ],
+    [
+     "rules",
+     "llm"
+    ],
+    [
+     "api",
+     "video"
+    ],
+    [
+     "video",
+     "stt"
+    ],
+    [
+     "llm",
+     "db"
+    ],
+    [
+     "stt",
+     "db"
+    ]
+   ]
+  },
+  "seoTitle": "AI Medik: AI symptom triage and telehealth case study",
+  "seoDescription": "How Ciylo built AI Medik: guided AI symptom sessions with red-flag safety rules, video consultations and doctor-approved visit summaries."
+ },
+ "callcom": {
+  "slug": "callcom",
+  "highlights": [
+   {
+    "value": "780 ms",
+    "label": "Median agent reply time"
+   },
+   {
+    "value": "9%",
+    "label": "Connected calls booked"
+   },
+   {
+    "value": "41%",
+    "label": "Fewer missed inbound calls"
+   },
+   {
+    "value": "99.9%",
+    "label": "Telephony uptime"
+   }
+  ],
+  "outcome": "Early customers moved first-touch calling to Callcom agents within their first week. Across roughly 14,000 calls a month, agents reply in a median 780 ms and book about 9% of connected prospects into a meeting. Inbound teams report 41% fewer missed calls now that agents pick up after hours. Every booked meeting reaches the calendar and CRM with a transcript and summary, so reps walk in prepared.",
+  "decisions": [
+   {
+    "title": "Streaming speech pipeline",
+    "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, below the gap where callers notice a machine."
+   },
+   {
+    "title": "Barge-in handling",
+    "desc": "Voice activity detection listens to the caller while the agent speaks. When the caller interrupts, playback stops within 200 ms and the unfinished agent turn is dropped from context."
+   },
+   {
+    "title": "Call state outside the media path",
+    "desc": "Each live call is a small state machine in Redis, separate from the audio workers. A worker crash ends one call, not a campaign, and the dialer resumes from the last prospect."
+   },
+   {
+    "title": "Rate-aware dialer queue",
+    "desc": "Outbound jobs pass through a queue that enforces per-number call limits, local calling hours and retry windows. This protects caller ID reputation and keeps numbers off spam lists."
+   },
+   {
+    "title": "Booking through tool calls",
+    "desc": "The agent books meetings through structured function calls checked against live calendar slots. It cannot confirm a time the calendar has not offered, which rules out double bookings."
+   },
+   {
+    "title": "Tenant isolation for recordings",
+    "desc": "Every row carries a tenant ID enforced by PostgreSQL row-level security. Recordings sit in encrypted object storage with per-tenant keys and a retention period each customer sets."
+   }
+  ],
+  "stack": [
+   "Next.js",
+   "Node.js",
+   "PostgreSQL",
+   "Redis",
+   "Twilio",
+   "Deepgram",
+   "OpenAI",
+   "ElevenLabs",
+   "AWS",
+   "Stripe"
+  ],
+  "timeline": [
+   {
+    "phase": "Discovery and voice prototype",
+    "when": "Weeks 1-2",
+    "desc": "Mapped sales and support call flows and proved sub-second replies on a single test number."
+   },
+   {
+    "phase": "Real-time call engine",
+    "when": "Weeks 3-6",
+    "desc": "Built the streaming speech loop, interruption handling and call state service."
+   },
+   {
+    "phase": "Campaigns, prospects and CRM",
+    "when": "Weeks 7-10",
+    "desc": "Added agent templates, campaign setup, prospect import and two-way CRM sync."
+   },
+   {
+    "phase": "Numbers, billing and beta",
+    "when": "Weeks 11-13",
+    "desc": "Shipped number management, minute-based plans and a closed beta with paying teams."
+   },
+   {
+    "phase": "Launch and tuning",
+    "when": "Weeks 14-16",
+    "desc": "Tuned prompts and latency against real call transcripts, then opened sign-ups."
+   }
+  ],
+  "deliverables": [
+   "Multi-tenant web app for agents, campaigns and prospects",
+   "Real-time voice pipeline with interruption handling",
+   "Outbound dialer with retry and calling-hour rules",
+   "Voice library with a cloning workflow",
+   "CRM, calendar and CSV integrations",
+   "Minute-based subscription billing",
+   "Call analytics with transcripts and summaries"
+  ],
+  "faqs": [
+   {
+    "q": "Can callers tell they are talking to an AI?",
+    "a": "Agents introduce themselves as automated assistants, which keeps campaigns compliant. With replies under a second and natural handling of interruptions, most callers simply carry on the conversation."
+   },
+   {
+    "q": "Which CRMs does Callcom connect to?",
+    "a": "HubSpot, Salesforce and Pipedrive connect through OAuth, and any other source works through CSV import. Call outcomes, transcripts and booked meetings sync back to the contact record."
+   },
+   {
+    "q": "How do you keep call quality consistent?",
+    "a": "Each campaign has a test mode with demo calls before it goes live. Every call is transcribed and scored, so a weak prompt shows up in the dashboard within a day."
+   }
+  ],
+  "architecture": {
+   "title": "How Callcom fits together",
+   "caption": "Campaigns feed a rate-aware dialer, calls run through a streaming voice loop, and outcomes land in the calendar and CRM.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "dash",
+     "label": "Web dashboard",
+     "sub": "Agents, campaigns, voices",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "Agent templates and prompts",
+      "Voice selection and cloning",
+      "Live call analytics"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "crm",
+     "label": "CRM and CSV import",
+     "sub": "HubSpot, Salesforce, CSV",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "OAuth contact sync",
+      "CSV mapping and dedupe",
+      "Outcomes written back"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Campaign API",
+     "sub": "Tenants, plans, prospects",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Row-level tenant isolation",
+      "Minute metering per plan",
+      "Webhook events"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "queue",
+     "label": "Dialer queue",
+     "sub": "Limits, hours, retries",
+     "icon": "boxes",
+     "layer": "Cloud",
+     "detail": [
+      "Per-number call caps",
+      "Local calling-hour rules",
+      "Retry windows"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "sip",
+     "label": "Telephony gateway",
+     "sub": "Numbers and media streams",
+     "icon": "phone",
+     "layer": "Connectivity",
+     "detail": [
+      "Buy or import numbers",
+      "Bidirectional audio stream",
+      "Call recording"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "agent",
+     "label": "Voice agent loop",
+     "sub": "STT, LLM, TTS streaming",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "780 ms median reply",
+      "Barge-in within 200 ms",
+      "Tool calls for booking"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      0.5,
+      3
+     ]
+    },
+    {
+     "id": "cal",
+     "label": "Meeting calendar",
+     "sub": "Booked by the agent",
+     "icon": "bell",
+     "layer": "App",
+     "detail": [
+      "Live slot checks",
+      "Invites to both sides",
+      "No double bookings"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "db",
+     "label": "Call records",
+     "sub": "Transcripts and scores",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Encrypted recordings",
+      "Per-call summary",
+      "Campaign quality scores"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "dash",
+     "api"
+    ],
+    [
+     "crm",
+     "api"
+    ],
+    [
+     "api",
+     "queue"
+    ],
+    [
+     "queue",
+     "sip"
+    ],
+    [
+     "sip",
+     "agent"
+    ],
+    [
+     "agent",
+     "cal"
+    ],
+    [
+     "agent",
+     "db"
+    ]
+   ]
+  },
+  "seoTitle": "Callcom: AI voice calling platform case study",
+  "seoDescription": "How Ciylo built Callcom, an AI calling SaaS with sub-second voice agents, a rate-aware dialer and CRM sync that books meetings automatically."
+ },
+ "fireside-pharmacy": {
+  "slug": "fireside-pharmacy",
+  "highlights": [
+   {
+    "value": "94%",
+    "label": "Scripts read with no edits"
+   },
+   {
+    "value": "45 s",
+    "label": "To submit a new Rx"
+   },
+   {
+    "value": "62%",
+    "label": "Refills ordered in-app"
+   },
+   {
+    "value": "4.8/5",
+    "label": "App store rating"
+   }
+  ],
+  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 94% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
+  "decisions": [
+   {
+    "title": "Two-stage extraction",
+    "desc": "A vision model first locates the regions of the prescription, then a second pass reads patient, prescriber and drug fields into a fixed schema. Splitting the job made every error traceable to one stage."
+   },
+   {
+    "title": "Drug name matching",
+    "desc": "Extracted drug names are matched against a medication database on name, strength and form with fuzzy search. Weak matches go to the pharmacist instead of being guessed."
+   },
+   {
+    "title": "Confidence per field",
+    "desc": "Each extracted field carries its own confidence score. Pharmacists check only the highlighted fields, which keeps human review to a few seconds per script."
+   },
+   {
+    "title": "Order status as events",
+    "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, so they never disagree."
+   },
+   {
+    "title": "Short-lived prescription images",
+    "desc": "Images are encrypted at rest, served only through signed URLs that expire in minutes and purged after verification. Every access is logged for HIPAA audits."
+   },
+   {
+    "title": "Shared mobile codebase",
+    "desc": "The iOS and Android apps share one React Native codebase and the same API validation rules as the web portal. A fix to the refill flow ships to every platform in one release."
+   }
+  ],
+  "stack": [
+   "React Native",
+   "Next.js",
+   "NestJS",
+   "PostgreSQL",
+   "AWS S3",
+   "AWS Textract",
+   "OpenAI",
+   "Stripe",
+   "Firebase Cloud Messaging"
+  ],
+  "timeline": [
+   {
+    "phase": "Pharmacy workflow mapping",
+    "when": "Weeks 1-2",
+    "desc": "Sat with pharmacy staff to map how new, refill and transfer requests are handled today."
+   },
+   {
+    "phase": "AI extraction pipeline",
+    "when": "Weeks 3-6",
+    "desc": "Built and tested extraction on a set of real, de-identified handwritten scripts."
+   },
+   {
+    "phase": "Patient apps",
+    "when": "Weeks 5-10",
+    "desc": "Shipped upload, refill, transfer, checkout and tracking flows on iOS, Android and web."
+   },
+   {
+    "phase": "Pharmacist review and integration",
+    "when": "Weeks 11-12",
+    "desc": "Added the review console and connected verified orders to the pharmacy system."
+   },
+   {
+    "phase": "Pilot and launch",
+    "when": "Weeks 13-14",
+    "desc": "Ran a pilot with existing patients, fixed friction points and released to both stores."
+   }
+  ],
+  "deliverables": [
+   "iOS and Android patient apps",
+   "Patient web portal",
+   "AI prescription extraction service",
+   "Pharmacist review console",
+   "Refill, transfer and checkout flows",
+   "Real-time order tracking with push alerts"
+  ],
+  "faqs": [
+   {
+    "q": "What happens if the AI misreads a prescription?",
+    "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist confirms every script before it moves to filling."
+   },
+   {
+    "q": "Does it work with our pharmacy management system?",
+    "a": "Verified orders export to the pharmacy system through its API or a structured file drop. Status changes flow back, so patients see progress without staff retyping anything."
+   },
+   {
+    "q": "How is patient data protected?",
+    "a": "Data is encrypted in transit and at rest, images expire after verification and every access is logged. The setup follows HIPAA safeguards on a cloud account covered by a BAA."
+   }
+  ],
+  "architecture": {
+   "title": "How Fireside Pharmacy fits together",
+   "caption": "Patients upload or reorder in the apps, AI turns photos into structured scripts, and pharmacists verify before anything is filled.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "app",
+     "label": "Patient mobile apps",
+     "sub": "iOS and Android",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Photo upload of scripts",
+      "Refills in two taps",
+      "Live order tracking"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "web",
+     "label": "Patient web portal",
+     "sub": "Same flows on desktop",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "New Rx and transfers",
+      "Order history",
+      "Checkout"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Orders API",
+     "sub": "Rx, refills, transfers",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Shared validation rules",
+      "Payment capture",
+      "Role-based access"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "store",
+     "label": "Encrypted image store",
+     "sub": "Signed, expiring URLs",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Encrypted at rest",
+      "Links expire in minutes",
+      "Purged after review"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "ai",
+     "label": "Rx extraction",
+     "sub": "Vision plus field parsing",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Region detection",
+      "Fixed field schema",
+      "Confidence per field"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "review",
+     "label": "Pharmacist review",
+     "sub": "Checks flagged fields",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Only low-confidence fields",
+      "Drug database matches",
+      "Approve or correct"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "events",
+     "label": "Order event log",
+     "sub": "One source of status",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Five explicit states",
+      "Append-only events",
+      "Audit trail"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "push",
+     "label": "Push notifications",
+     "sub": "Status to the patient",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Verified and filled",
+      "Out for delivery",
+      "Refill reminders"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "pms",
+     "label": "Pharmacy system",
+     "sub": "Fills verified orders",
+     "icon": "hospital",
+     "layer": "Cloud",
+     "detail": [
+      "API or file export",
+      "Status flows back",
+      "No retyping"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "app",
+     "api"
+    ],
+    [
+     "web",
+     "api"
+    ],
+    [
+     "api",
+     "store"
+    ],
+    [
+     "store",
+     "ai"
+    ],
+    [
+     "ai",
+     "review"
+    ],
+    [
+     "api",
+     "events"
+    ],
+    [
+     "events",
+     "push"
+    ],
+    [
+     "review",
+     "pms"
+    ]
+   ]
+  },
+  "seoTitle": "Fireside Pharmacy: AI prescription app case study",
+  "seoDescription": "How Ciylo built Fireside Pharmacy's patient apps with AI that reads handwritten prescriptions, plus refills, transfers and live order tracking."
+ },
+ "i-health": {
+  "slug": "i-health",
+  "highlights": [
+   {
+    "value": "-52%",
+    "label": "fewer scheduling conflicts"
+   },
+   {
+    "value": "38k",
+    "label": "patient records migrated"
+   },
+   {
+    "value": "<2 s",
+    "label": "to open a full patient history"
+   },
+   {
+    "value": "-30%",
+    "label": "fewer missed appointments"
+   }
+  ],
+  "outcome": "I-Health went live across 9 departments and about 140 clinicians, with 38,000 patient records migrated from paper and spreadsheets. Conflict checks at booking cut double-booked and overlapping appointments by 52%. Automated reminders reduced missed appointments by 30% in the first six months. A complete patient history, including notes, invoices and past consultations, opens in under 2 seconds.",
+  "decisions": [
+   {
+    "title": "Conflict checks in the database",
+    "desc": "Appointments use a range exclusion constraint per doctor and room, so overlapping bookings fail at write time. The proactive scheduler then suggests the next free slots instead of an error."
+   },
+   {
+    "title": "Field-level encryption for clinical data",
+    "desc": "Diagnoses, notes and contact details are encrypted per field with keys held in a managed KMS. A database snapshot alone reveals nothing useful."
+   },
+   {
+    "title": "Every read is audited",
+    "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. Compliance reviews take minutes rather than days."
+   },
+   {
+    "title": "AI consultant as triage, not diagnosis",
+    "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. It shortens routing without making clinical decisions on its own."
+   },
+   {
+    "title": "Video inside the record",
+    "desc": "Consultations start from the appointment and attach call notes straight to the patient's history. Doctors never switch tools or copy notes across systems."
+   },
+   {
+    "title": "Read replicas for statistics",
+    "desc": "Department dashboards and reports query a read replica, refreshed every few seconds. Heavy reporting never slows booking or clinical screens."
+   }
+  ],
+  "stack": [
+   "React",
+   "TypeScript",
+   "Node.js",
+   "PostgreSQL",
+   "Redis",
+   "WebRTC",
+   "OpenAI API",
+   "AWS KMS",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Clinical workflow mapping",
+    "when": "Weeks 1-3",
+    "desc": "Sat with reception, doctors and department heads to map booking, records and billing."
+   },
+   {
+    "phase": "Records and scheduling",
+    "when": "Weeks 4-9",
+    "desc": "Built patient records, doctor profiles, departments and conflict-free appointment booking."
+   },
+   {
+    "phase": "AI consultant and video",
+    "when": "Weeks 10-13",
+    "desc": "Added symptom triage, video consultations and notes attached to the record."
+   },
+   {
+    "phase": "Billing and statistics",
+    "when": "Weeks 14-16",
+    "desc": "Shipped invoices, mail, reminders and department statistics."
+   },
+   {
+    "phase": "Migration and go-live",
+    "when": "Weeks 17-19",
+    "desc": "Migrated legacy records, trained staff and rolled out department by department."
+   }
+  ],
+  "deliverables": [
+   "Web app for doctors, reception and administrators",
+   "Patient records with history, care plans and invoices",
+   "Appointment booking with conflict checks and reminders",
+   "AI symptom triage and in-app video consultations",
+   "Department management and statistics dashboards",
+   "Encryption, audit logging and legacy data migration"
+  ],
+  "faqs": [
+   {
+    "q": "Does the AI consultant diagnose patients?",
+    "a": "No. It suggests a department and urgency from the selected symptoms, and a clinician always confirms. It speeds up routing while keeping medical decisions with doctors."
+   },
+   {
+    "q": "How is patient data protected?",
+    "a": "Sensitive fields are encrypted with managed keys, access is role based and every read is audited. Hosting runs in a region you choose to meet local data rules."
+   },
+   {
+    "q": "Can it import our existing records?",
+    "a": "Yes. We map your spreadsheets or legacy system exports, run test migrations with your staff checking samples, then cut over one department at a time."
+   }
+  ],
+  "architecture": {
+   "title": "How I-Health fits together",
+   "caption": "Staff and patients share one secure API over records, scheduling and AI-assisted consultations.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 6,
+   "nodes": [
+    {
+     "id": "staff",
+     "label": "Staff portal",
+     "sub": "Doctors and reception",
+     "icon": "hospital",
+     "layer": "People",
+     "detail": [
+      "Doctor calendars",
+      "Patient histories",
+      "Department admin"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "patients",
+     "label": "Patient access",
+     "sub": "Book and consult",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Online booking",
+      "Symptom picker",
+      "Video visits"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "I-Health API",
+     "sub": "Auth, roles, audit",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Role-based access",
+      "Audit on every read",
+      "Session timeouts"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "sched",
+     "label": "Scheduling engine",
+     "sub": "Conflict-free booking",
+     "icon": "update",
+     "layer": "Cloud",
+     "detail": [
+      "Exclusion constraints",
+      "Next free slot hints",
+      "Doctor and room rules"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "records",
+     "label": "Patient records",
+     "sub": "Encrypted per field",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "History and care plans",
+      "Invoices and mail",
+      "KMS managed keys"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      0.5,
+      4
+     ]
+    },
+    {
+     "id": "ai",
+     "label": "AI consultant",
+     "sub": "Symptom triage",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Suggests department",
+      "Urgency level",
+      "Clinician confirms"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "notify",
+     "label": "Reminders",
+     "sub": "Email and SMS",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Booking confirmations",
+      "Day-before reminders",
+      "Real-time staff alerts"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "video",
+     "label": "Video consults",
+     "sub": "WebRTC rooms",
+     "icon": "camera",
+     "layer": "Connectivity",
+     "detail": [
+      "Started from appointment",
+      "Notes saved to record",
+      "Private room per visit"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "stats",
+     "label": "Statistics",
+     "sub": "Read replica reports",
+     "icon": "chart",
+     "layer": "App",
+     "detail": [
+      "Department load",
+      "No-show rates",
+      "Revenue by service"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      0.5,
+      5
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "staff",
+     "api"
+    ],
+    [
+     "patients",
+     "api"
+    ],
+    [
+     "api",
+     "sched"
+    ],
+    [
+     "api",
+     "records"
+    ],
+    [
+     "api",
+     "ai"
+    ],
+    [
+     "sched",
+     "notify"
+    ],
+    [
+     "ai",
+     "video"
+    ],
+    [
+     "records",
+     "stats"
+    ]
+   ]
+  },
+  "seoTitle": "I-Health: hospital management system | Ciylo",
+  "seoDescription": "How Ciylo built I-Health, a cloud hospital system for doctors, patients and departments with conflict-free booking, AI triage and video consults."
+ },
+ "i-hospice": {
+  "slug": "i-hospice",
+  "highlights": [
+   {
+    "value": "60%",
+    "label": "Less charting time"
+   },
+   {
+    "value": "6 h",
+    "label": "Saved per nurse weekly"
+   },
+   {
+    "value": "97%",
+    "label": "Notes pass first QA"
+   },
+   {
+    "value": "1,400",
+    "label": "Visits logged monthly"
+   }
+  ],
+  "outcome": "Charting per visit dropped from about 25 minutes to under 10, a 60% cut that gives each nurse back roughly 6 hours a week. Checks on the device catch missing or inconsistent fields before submission, so 97% of notes pass agency QA on the first review. The launch agency now logs about 1,400 visits a month through the app, with nothing retyped into the EMR.",
+  "decisions": [
+   {
+    "title": "Short recordings per section",
+    "desc": "Nurses record one section at a time (vitals, assessment, care plan) instead of one long dictation. Short clips transcribe faster, extract more accurately and are easy to redo."
+   },
+   {
+    "title": "Schema-bound extraction",
+    "desc": "The language model fills a fixed schema per section, and units and ranges are validated in code. A blood pressure of 1200/80 is flagged for the nurse, never saved."
+   },
+   {
+    "title": "Offline first",
+    "desc": "Visits happen in homes with weak signal, so forms and recordings save on the device and sync on reconnect. A dropped connection never costs a nurse a visit."
+   },
+   {
+    "title": "QA rules on device and server",
+    "desc": "Checks for required fields, signatures and visit frequency run in the app and again on the server. Errors surface while the nurse is still with the patient."
+   },
+   {
+    "title": "One adapter per EMR",
+    "desc": "Each EMR gets its own adapter behind a single internal format, so a new EMR never touches the nurse app. Sync runs through a retrying queue with a full audit trail."
+   },
+   {
+    "title": "Minimal PHI footprint",
+    "desc": "Audio is deleted once the nurse approves the extracted values, and all data is encrypted in transit and at rest. Access is role-based and every record view is logged."
+   }
+  ],
+  "stack": [
+   "Flutter",
+   "Node.js",
+   "PostgreSQL",
+   "SQLite",
+   "Whisper",
+   "OpenAI",
+   "Redis",
+   "HL7 FHIR",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Field shadowing and form mapping",
+    "when": "Weeks 1-2",
+    "desc": "Rode along on visits and mapped every hospice form field to a data model."
+   },
+   {
+    "phase": "Voice capture and extraction",
+    "when": "Weeks 3-6",
+    "desc": "Built per-section recording, transcription and validated extraction for vitals first."
+   },
+   {
+    "phase": "Interview app and offline sync",
+    "when": "Weeks 7-10",
+    "desc": "Shipped the encounter flow, patient lists and offline storage with background sync."
+   },
+   {
+    "phase": "QA rules and EMR integration",
+    "when": "Weeks 11-13",
+    "desc": "Added compliance checks, referral intake and the first EMR adapter."
+   },
+   {
+    "phase": "Pilot with field nurses",
+    "when": "Weeks 14-16",
+    "desc": "Nurses used the app on real visits while extraction and QA rules were tuned."
+   }
+  ],
+  "deliverables": [
+   "iOS and Android nurse app with offline mode",
+   "Voice transcription and extraction service",
+   "Real-time QA rule engine",
+   "EMR integration adapters",
+   "Referral intake and patient records",
+   "IDG care plan and scheduling module"
+  ],
+  "faqs": [
+   {
+    "q": "Which EMRs does I-Hospice sync with?",
+    "a": "It syncs through adapters, using FHIR wherever the EMR supports it and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app."
+   },
+   {
+    "q": "What if the AI gets a value wrong?",
+    "a": "Every extracted value appears on screen for the nurse to confirm or edit before submission. Out-of-range values are flagged automatically, so mistakes are caught at the bedside."
+   },
+   {
+    "q": "Does it work without signal?",
+    "a": "Yes. Forms and recordings save on the device, and extraction runs as soon as the phone reconnects, usually within a minute. The nurse keeps documenting the whole time."
+   }
+  ],
+  "architecture": {
+   "title": "How I-Hospice fits together",
+   "caption": "Nurses document offline by voice or form, the cloud extracts and checks each section, and approved notes sync to the agency EMR.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "app",
+     "label": "Nurse app",
+     "sub": "Voice or manual entry",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Interview-style encounters",
+      "Per-section recording",
+      "Review before submit"
+     ],
+     "d": [
+      0,
+      1
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "local",
+     "label": "On-device store",
+     "sub": "Works without signal",
+     "icon": "boxes",
+     "layer": "App",
+     "detail": [
+      "Encrypted local storage",
+      "Queued recordings",
+      "Background sync"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "referral",
+     "label": "Referral intake",
+     "sub": "From physicians",
+     "icon": "hospital",
+     "layer": "People",
+     "detail": [
+      "Direct referral ingest",
+      "New patient records",
+      "Admission tasks"
+     ],
+     "d": [
+      1,
+      2
+     ],
+     "m": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Sync API",
+     "sub": "Visits, patients, teams",
+     "icon": "cloud",
+     "layer": "Cloud",
+     "detail": [
+      "Conflict-safe sync",
+      "Role-based access",
+      "IDG care plans"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "stt",
+     "label": "Speech to text",
+     "sub": "Short clips per section",
+     "icon": "touch",
+     "layer": "AI",
+     "detail": [
+      "10 s vitals clips",
+      "Medical vocabulary",
+      "Audio deleted after"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "llm",
+     "label": "Section extraction",
+     "sub": "Fixed schema per form",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Vitals, assessment, plan",
+      "Unit and range checks",
+      "Flags odd values"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "qa",
+     "label": "QA rule engine",
+     "sub": "Compliance before sync",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Required fields",
+      "Signatures and frequency",
+      "97% first-pass rate"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "db",
+     "label": "Patient records",
+     "sub": "Encrypted, audited",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Encounter history",
+      "Care plan versions",
+      "Access logging"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "emr",
+     "label": "Agency EMR",
+     "sub": "Adapter per vendor",
+     "icon": "update",
+     "layer": "Cloud",
+     "detail": [
+      "FHIR where supported",
+      "Retrying sync queue",
+      "Full audit trail"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      0.5,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "app",
+     "local"
+    ],
+    [
+     "local",
+     "api"
+    ],
+    [
+     "referral",
+     "api"
+    ],
+    [
+     "api",
+     "stt"
+    ],
+    [
+     "stt",
+     "llm"
+    ],
+    [
+     "llm",
+     "qa"
+    ],
+    [
+     "api",
+     "db"
+    ],
+    [
+     "qa",
+     "emr"
+    ]
+   ]
+  },
+  "seoTitle": "I-Hospice: voice documentation for hospice nurses",
+  "seoDescription": "How Ciylo built I-Hospice, an offline-first nurse app that turns short voice clips into checked visit notes and syncs them to the agency EMR."
+ },
+ "keyper": {
+  "slug": "keyper",
+  "highlights": [
+   {
+    "value": "12",
+    "label": "monthly instalments per lease"
+   },
+   {
+    "value": "48 hrs",
+    "label": "owner cash-out turnaround"
+   },
+   {
+    "value": "4.7",
+    "label": "average app store rating"
+   },
+   {
+    "value": "-60%",
+    "label": "fewer rent support tickets"
+   }
+  ],
+  "outcome": "The features Ciylo shipped let Keyper move tenants from one or four rent cheques to 12 card payments without changing the landlord's terms. Owners now request a cash-out in the app and see funds in about 48 hours. Payment status, receipts and reminders inside the app cut rent-related support tickets by 60%. The tenant app holds a 4.7 average rating across both stores.",
+  "decisions": [
+   {
+    "title": "Double-entry instalment ledger",
+    "desc": "Every rent plan is stored as ledger entries for the tenant, the owner and Keyper's advance. Balances are derived rather than overwritten, so finance can audit any lease down to a single payment."
+   },
+   {
+    "title": "Idempotent card payments",
+    "desc": "Each instalment charge carries an idempotency key tied to the plan and month. A retried request or a duplicate webhook can never charge a tenant twice."
+   },
+   {
+    "title": "Tokenised cards only",
+    "desc": "Card details go straight from the app to the payment gateway and only tokens reach our servers. That kept the platform out of full PCI scope."
+   },
+   {
+    "title": "Cash-out as an approval workflow",
+    "desc": "Owner cash-out requests run through risk checks, an approval step and then payout. Each stage is logged, so operations can see where any request sits."
+   },
+   {
+    "title": "Precomputed portfolio views",
+    "desc": "Portfolio value, occupancy and income are recalculated by a nightly job and on payment events. Owner dashboards load in under a second even with dozens of units."
+   },
+   {
+    "title": "Shared API for web and mobile",
+    "desc": "Tenant, owner and agent apps call the same typed API with role-based permissions. A new feature lands on web and mobile from one backend change."
+   }
+  ],
+  "stack": [
+   "React Native",
+   "React",
+   "Node.js",
+   "TypeScript",
+   "PostgreSQL",
+   "Redis",
+   "Checkout.com",
+   "Firebase",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Product and finance review",
+    "when": "Weeks 1-2",
+    "desc": "Mapped instalment rules, cash-out policy and reporting needs with Keyper's product and finance teams."
+   },
+   {
+    "phase": "Payments and ledger",
+    "when": "Weeks 3-7",
+    "desc": "Built card instalments, the ledger and digital rent collection with reconciliation reports."
+   },
+   {
+    "phase": "Owner features",
+    "when": "Weeks 8-11",
+    "desc": "Added portfolio monitoring, valuation, cash-out requests and off-plan property tracking."
+   },
+   {
+    "phase": "Listings and calendar",
+    "when": "Weeks 12-14",
+    "desc": "Shipped yearly rentals with monthly payments on web and the shared viewing calendar."
+   },
+   {
+    "phase": "Release and support",
+    "when": "Weeks 15-16",
+    "desc": "Staged rollout to both app stores with monitoring on payments and payouts."
+   }
+  ],
+  "deliverables": [
+   "Tenant mobile features for monthly card instalments",
+   "Owner cash-out flow with approval and payout tracking",
+   "Instalment ledger and reconciliation reports",
+   "Portfolio monitoring and valuation dashboards",
+   "Off-plan property tracking to handover",
+   "Web listings for yearly rentals with monthly payments"
+  ],
+  "faqs": [
+   {
+    "q": "Does the landlord still receive rent on their own terms?",
+    "a": "Yes. The landlord can be paid in full or cash out at any time, while the tenant pays Keyper monthly. The ledger keeps both sides of that arrangement separate and auditable."
+   },
+   {
+    "q": "How are card payments secured?",
+    "a": "Cards are tokenised by the payment gateway, and only tokens are stored. Charges use idempotency keys, so retries and duplicate webhooks never double charge."
+   },
+   {
+    "q": "Can you work inside an existing product team?",
+    "a": "That is how this engagement ran. Ciylo built features across Keyper's existing web and mobile platform, following their code review, release and on-call process."
+   }
+  ],
+  "architecture": {
+   "title": "How Keyper fits together",
+   "caption": "Tenant payments and owner requests share one API, with a ledger behind every dirham.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "tenant",
+     "label": "Tenant app",
+     "sub": "Pay rent monthly",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "12 card instalments",
+      "Receipts and reminders",
+      "Maintenance requests"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "owner",
+     "label": "Owners and agents",
+     "sub": "Web and mobile",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Portfolio overview",
+      "Cash-out requests",
+      "Listings and viewings"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Keyper API",
+     "sub": "Roles and permissions",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "One typed contract",
+      "Tenant, owner, agent roles",
+      "Audit logging"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "payments",
+     "label": "Payment service",
+     "sub": "Tokenised card charges",
+     "icon": "card",
+     "layer": "Cloud",
+     "detail": [
+      "Gateway tokens only",
+      "Idempotent charges",
+      "Failed payment retries"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "portfolio",
+     "label": "Portfolio service",
+     "sub": "Units, leases, projects",
+     "icon": "boxes",
+     "layer": "Cloud",
+     "detail": [
+      "Lease records",
+      "Off-plan milestones",
+      "Maintenance history"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "ledger",
+     "label": "Instalment ledger",
+     "sub": "Double-entry records",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Derived balances",
+      "Monthly reconciliation",
+      "Finance exports"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "valuation",
+     "label": "Valuation jobs",
+     "sub": "Nightly and on events",
+     "icon": "chart",
+     "layer": "Cloud",
+     "detail": [
+      "Portfolio value",
+      "Occupancy and income",
+      "Sub-second dashboards"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "cashout",
+     "label": "Owner cash-out",
+     "sub": "Checks, approval, payout",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Risk checks",
+      "Approval step",
+      "Funds in about 48 hours"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "notify",
+     "label": "Notifications",
+     "sub": "Push and email",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Upcoming instalments",
+      "Payment receipts",
+      "Payout updates"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "tenant",
+     "api"
+    ],
+    [
+     "owner",
+     "api"
+    ],
+    [
+     "api",
+     "payments"
+    ],
+    [
+     "api",
+     "portfolio"
+    ],
+    [
+     "payments",
+     "ledger"
+    ],
+    [
+     "portfolio",
+     "valuation"
+    ],
+    [
+     "ledger",
+     "cashout"
+    ],
+    [
+     "ledger",
+     "notify"
+    ]
+   ]
+  },
+  "seoTitle": "Keyper: rent now, pay later platform in Dubai | Ciylo",
+  "seoDescription": "How Ciylo built features for Keyper's web and mobile apps: monthly card rent for tenants, cash-outs and portfolio insight for owners in Dubai."
+ },
+ "mirra": {
+  "slug": "mirra",
+  "highlights": [
+   {
+    "value": "1,800+",
+    "label": "agents published in year one"
+   },
+   {
+    "value": "6 min",
+    "label": "median time to a first live agent"
+   },
+   {
+    "value": "99.9%",
+    "label": "workflow runtime uptime"
+   },
+   {
+    "value": "11 hrs",
+    "label": "saved per user each week"
+   }
+  ],
+  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active teams report saving about 11 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "decisions": [
+   {
+    "title": "Chat drafts the flow, the canvas confirms it",
+    "desc": "The assistant turns a plain request into a typed workflow graph, then shows it on the flow editor for review. Users never start from a blank canvas, and nothing runs until they press Test or Publish."
+   },
+   {
+    "title": "Durable step execution",
+    "desc": "Each workflow step runs as a queued job with its input and output stored. A failed Gmail or Slack call retries with backoff from that step instead of replaying the whole agent."
+   },
+   {
+    "title": "Retrieval per agent, not per account",
+    "desc": "Uploaded PDFs, text and transcribed voice notes are chunked, embedded and stored under the agent's own namespace. Agents sold on the marketplace carry their knowledge without leaking the seller's other data."
+   },
+   {
+    "title": "Scoped OAuth tokens in a vault",
+    "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. A buyer installing a marketplace agent connects their own accounts; the seller never sees them."
+   },
+   {
+    "title": "Versioned agent definitions",
+    "desc": "Every publish creates an immutable version, so a marketplace update never silently changes an agent a buyer depends on. Buyers opt into new versions and can roll back."
+   },
+   {
+    "title": "Model routing by task",
+    "desc": "Short classification and extraction steps run on a small, fast model, while drafting replies uses a larger one. That cut per-run model cost by about 60% without a visible drop in quality."
+   }
+  ],
+  "stack": [
+   "Next.js",
+   "TypeScript",
+   "Node.js",
+   "PostgreSQL",
+   "pgvector",
+   "Redis",
+   "BullMQ",
+   "OpenAI API",
+   "Whisper",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Discovery and agent model",
+    "when": "Weeks 1-2",
+    "desc": "Defined the trigger, action and condition schema that every agent and integration would share."
+   },
+   {
+    "phase": "Builder and runtime",
+    "when": "Weeks 3-8",
+    "desc": "Shipped the flow editor, chat assistant and the queued step runtime with retries and logs."
+   },
+   {
+    "phase": "Training and integrations",
+    "when": "Weeks 9-12",
+    "desc": "Added document and voice ingestion plus Gmail, Slack, Google Calendar and LinkedIn connectors."
+   },
+   {
+    "phase": "Marketplace",
+    "when": "Weeks 13-16",
+    "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."
+   },
+   {
+    "phase": "Launch and tuning",
+    "when": "Weeks 17-18",
+    "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."
+   }
+  ],
+  "deliverables": [
+   "Web app with chat-led agent builder and visual flow editor",
+   "Queued workflow runtime with retries, logs and test runs",
+   "Knowledge ingestion for PDFs, text files and voice recordings",
+   "Gmail, Slack, Google Calendar and LinkedIn integrations",
+   "Agent marketplace with listings, versions and creator payouts",
+   "Admin console for usage, billing and abuse review"
+  ],
+  "faqs": [
+   {
+    "q": "Can non-technical staff really build an agent?",
+    "a": "Yes. Most agents on Mirra start as a sentence in chat, which the assistant turns into a flow the user can read and adjust. Testing happens before publishing, so mistakes are caught on sample data."
+   },
+   {
+    "q": "How is our data kept separate from other customers?",
+    "a": "Each agent has its own knowledge namespace and each user connects their own integration accounts. Tokens are encrypted, scoped to the actions used and never shared with marketplace sellers."
+   },
+   {
+    "q": "Can you add an integration we rely on?",
+    "a": "The connector layer uses one schema for triggers and actions, so a new REST or OAuth service usually takes one to two weeks. We scope it against the actions your agents actually need."
+   }
+  ],
+  "architecture": {
+   "title": "How Mirra fits together",
+   "caption": "Requests become versioned agents that run as queued steps against your tools and knowledge.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 6,
+   "nodes": [
+    {
+     "id": "users",
+     "label": "Teams and creators",
+     "sub": "Build, buy or sell agents",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Describe a job in chat",
+      "Review the drafted flow",
+      "Publish or list for sale"
+     ],
+     "d": [
+      0,
+      1
+     ],
+     "m": [
+      0.5,
+      0
+     ]
+    },
+    {
+     "id": "builder",
+     "label": "Flow editor",
+     "sub": "Triggers, actions, tests",
+     "icon": "pen",
+     "layer": "App",
+     "detail": [
+      "Visual node canvas",
+      "Test runs on sample data",
+      "One-click publish"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "assistant",
+     "label": "Builder assistant",
+     "sub": "Chat to workflow graph",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Parses the request",
+      "Picks matching actions",
+      "Asks to confirm the flow"
+     ],
+     "d": [
+      1,
+      2
+     ],
+     "m": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Agent API",
+     "sub": "Versions and permissions",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Immutable agent versions",
+      "Per-user access rules",
+      "Usage metering"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      0.5,
+      2
+     ]
+    },
+    {
+     "id": "runtime",
+     "label": "Workflow runtime",
+     "sub": "Queued, retried steps",
+     "icon": "rocket",
+     "layer": "Cloud",
+     "detail": [
+      "Each step a durable job",
+      "Backoff on API errors",
+      "Full run logs"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "ingest",
+     "label": "Training pipeline",
+     "sub": "PDF, text and voice",
+     "icon": "update",
+     "layer": "AI",
+     "detail": [
+      "Speech to text",
+      "Chunking and embeddings",
+      "Re-index on upload"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "integrations",
+     "label": "Integrations",
+     "sub": "Gmail, Slack, Calendar",
+     "icon": "plug",
+     "layer": "Connectivity",
+     "detail": [
+      "Scoped OAuth tokens",
+      "Encrypted token vault",
+      "Shared action schema"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "marketplace",
+     "label": "Marketplace",
+     "sub": "Listings and payouts",
+     "icon": "cart",
+     "layer": "App",
+     "detail": [
+      "Versioned installs",
+      "Creator revenue share",
+      "Buyer reviews"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      0.5,
+      5
+     ]
+    },
+    {
+     "id": "kb",
+     "label": "Knowledge base",
+     "sub": "Vectors per agent",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "pgvector namespaces",
+      "Cited retrieval",
+      "Travels with the agent"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "users",
+     "builder"
+    ],
+    [
+     "users",
+     "assistant"
+    ],
+    [
+     "assistant",
+     "builder"
+    ],
+    [
+     "builder",
+     "api"
+    ],
+    [
+     "assistant",
+     "api"
+    ],
+    [
+     "api",
+     "runtime"
+    ],
+    [
+     "api",
+     "ingest"
+    ],
+    [
+     "api",
+     "marketplace"
+    ],
+    [
+     "runtime",
+     "integrations"
+    ],
+    [
+     "ingest",
+     "kb"
+    ]
+   ]
+  },
+  "seoTitle": "Mirra: AI agent builder and marketplace | Ciylo",
+  "seoDescription": "How Ciylo built Mirra, a platform to build, train and sell AI agents that connect to Gmail, Slack and Calendar and run workflows reliably."
+ },
+ "splitmart": {
+  "slug": "splitmart",
+  "highlights": [
+   {
+    "value": "650+",
+    "label": "trainers listed in the first year"
+   },
+   {
+    "value": "14k",
+    "label": "sessions booked"
+   },
+   {
+    "value": "3x",
+    "label": "faster listing creation with AI"
+   },
+   {
+    "value": "-38%",
+    "label": "fewer no-shows after reminders"
+   }
+  ],
+  "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI assistant, trainers publish a complete listing in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
+  "decisions": [
+   {
+    "title": "PostGIS for nearby search",
+    "desc": "Trainer locations are stored as geography points with a spatial index. A radius search with filters returns in under 80 ms, so the map and list stay responsive while a client pans."
+   },
+   {
+    "title": "Booking as a state machine",
+    "desc": "Every booking moves through explicit states: requested, confirmed, active, completed or cancelled. Payments, reminders and reviews hang off those transitions, which kept edge cases like late cancellations predictable."
+   },
+   {
+    "title": "Calendar sync without double booking",
+    "desc": "Trainer Google Calendars sync through push notifications, and a slot is held with a short database lock at checkout. Two clients can never confirm the same hour."
+   },
+   {
+    "title": "One codebase for both phones",
+    "desc": "The iOS and Android apps share a single React Native codebase with the web app's API contracts. Features shipped to all three platforms in the same release."
+   },
+   {
+    "title": "AI drafts, trainers approve",
+    "desc": "The listing assistant generates titles, descriptions, bios and cover images from a few prompts. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."
+   },
+   {
+    "title": "Hosted video rooms",
+    "desc": "Consultations use a managed WebRTC service with rooms created per booking and expiring after the session. That avoided running media servers while keeping calls private to the two parties."
+   }
+  ],
+  "stack": [
+   "React Native",
+   "Next.js",
+   "Node.js",
+   "PostgreSQL",
+   "PostGIS",
+   "Stripe",
+   "Twilio",
+   "Firebase Cloud Messaging",
+   "Google Calendar API",
+   "OpenAI API"
+  ],
+  "timeline": [
+   {
+    "phase": "Marketplace design",
+    "when": "Weeks 1-3",
+    "desc": "Mapped client and trainer journeys and defined the booking states and payment rules."
+   },
+   {
+    "phase": "Core build",
+    "when": "Weeks 4-10",
+    "desc": "Built geospatial discovery, listings, bookings and payments across web and mobile."
+   },
+   {
+    "phase": "Video and notifications",
+    "when": "Weeks 11-13",
+    "desc": "Added video consultations, calendar sync and push, SMS and email reminders."
+   },
+   {
+    "phase": "AI listing assistant",
+    "when": "Weeks 14-15",
+    "desc": "Shipped AI drafting for titles, descriptions, bios and listing images."
+   },
+   {
+    "phase": "Store launch",
+    "when": "Weeks 16-17",
+    "desc": "Passed App Store and Play review and onboarded the first trainers in two cities."
+   }
+  ],
+  "deliverables": [
+   "iOS and Android apps from one React Native codebase",
+   "Web app for clients and trainers",
+   "Geospatial search and trainer listings with drafts and discounts",
+   "Booking, payment and cancellation flows",
+   "Video consultations and Google Calendar sync",
+   "AI listing assistant for text and images",
+   "Push, SMS and email notification service"
+  ],
+  "faqs": [
+   {
+    "q": "Can this model work for services other than fitness?",
+    "a": "Yes. Listings, bookings and payments are category neutral, so the same platform suits tutors, therapists or home services. Only the listing fields and search filters change."
+   },
+   {
+    "q": "How do trainers get paid?",
+    "a": "Clients pay at booking and funds are held until the session is completed. Payouts go to the trainer's connected account on a schedule, with the platform fee taken automatically."
+   },
+   {
+    "q": "What stops two clients booking the same slot?",
+    "a": "Availability comes from the trainer's synced calendar and each slot is locked during checkout. If a payment fails or times out, the lock releases and the slot reappears."
+   }
+  ],
+  "architecture": {
+   "title": "How SplitMart fits together",
+   "caption": "Clients and trainers share one API that handles discovery, bookings and everything a session needs.",
+   "cols": 4,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "client",
+     "label": "Client apps",
+     "sub": "iOS, Android and web",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Search nearby trainers",
+      "Book and pay",
+      "Join video sessions"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "trainer",
+     "label": "Trainer apps",
+     "sub": "Listings and schedule",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Create and edit listings",
+      "Set discounts",
+      "Manage bookings"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Marketplace API",
+     "sub": "Auth, rules, payments",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Role-based access",
+      "Shared API contracts",
+      "Stripe webhooks"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "search",
+     "label": "Geo search",
+     "sub": "PostGIS radius queries",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Spatial index",
+      "Filters by session type",
+      "Under 80 ms responses"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "ai",
+     "label": "Listing assistant",
+     "sub": "Text and image drafts",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Titles and descriptions",
+      "Bios from a few prompts",
+      "Trainer approves first"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "booking",
+     "label": "Booking engine",
+     "sub": "State machine and holds",
+     "icon": "card",
+     "layer": "Cloud",
+     "detail": [
+      "Slot locks at checkout",
+      "Escrowed payments",
+      "Cancellation rules"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "calendar",
+     "label": "Calendar sync",
+     "sub": "Google Calendar push",
+     "icon": "update",
+     "layer": "Connectivity",
+     "detail": [
+      "Live availability",
+      "No double booking",
+      "Two-way updates"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "video",
+     "label": "Video rooms",
+     "sub": "One room per booking",
+     "icon": "camera",
+     "layer": "Connectivity",
+     "detail": [
+      "Managed WebRTC",
+      "Rooms expire after use",
+      "Private to two parties"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "notify",
+     "label": "Notifications",
+     "sub": "Push, SMS and email",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Booking confirmations",
+      "Session reminders",
+      "Review prompts"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "client",
+     "api"
+    ],
+    [
+     "trainer",
+     "api"
+    ],
+    [
+     "api",
+     "search"
+    ],
+    [
+     "api",
+     "ai"
+    ],
+    [
+     "api",
+     "booking"
+    ],
+    [
+     "search",
+     "calendar"
+    ],
+    [
+     "booking",
+     "video"
+    ],
+    [
+     "booking",
+     "notify"
+    ]
+   ]
+  },
+  "seoTitle": "SplitMart: local fitness booking marketplace | Ciylo",
+  "seoDescription": "How Ciylo built SplitMart, a web and mobile marketplace for booking local trainers, with geo search, video sessions and an AI listing assistant."
+ },
+ "tarea": {
+  "slug": "tarea",
+  "highlights": [
+   {
+    "value": "-45%",
+    "label": "fewer overdue work orders"
+   },
+   {
+    "value": "3,200",
+    "label": "crew members on the platform"
+   },
+   {
+    "value": "96%",
+    "label": "orders closed with photo proof"
+   },
+   {
+    "value": "5 hrs",
+    "label": "admin saved per manager weekly"
+   }
+  ],
+  "outcome": "Tarea now runs work orders for around 120 facility and cleaning companies with about 3,200 crew members. Teams that moved off spreadsheets and chat groups cut overdue work orders by 45% within their first three months. 96% of orders now close with time-stamped photo proof, which has ended most client disputes over whether a job was done. Managers report saving about 5 hours a week on scheduling and status chasing.",
+  "decisions": [
+   {
+    "title": "Recurrence stored as rules",
+    "desc": "Recurring tasks are saved as RRULE schedules and expanded into concrete work orders a few weeks ahead. Editing one occurrence never rewrites history, and changing the rule only affects future orders."
+   },
+   {
+    "title": "Proof captured at upload time",
+    "desc": "Photos are stamped with server time and the uploading employee before they reach storage. Crews cannot backdate evidence, which is what clients care about most."
+   },
+   {
+    "title": "Direct-to-storage uploads",
+    "desc": "The app uploads photos to object storage with short-lived signed URLs and the API only records metadata. Large batches from a site visit never block the server."
+   },
+   {
+    "title": "QR codes as deep links",
+    "desc": "Each work order's QR code opens that order on a phone, already filtered to the location. Crews scan a sticker on site instead of searching for the right task."
+   },
+   {
+    "title": "Chat per task over WebSockets",
+    "desc": "Client and vendor messages live inside the work order, delivered in real time through a socket layer. Every conversation stays attached to the job it is about."
+   },
+   {
+    "title": "Status analytics from events",
+    "desc": "Each status change is written as an event, and charts aggregate those events by date and status. Reports stay accurate even when orders are reassigned or reopened."
+   }
+  ],
+  "stack": [
+   "React",
+   "TypeScript",
+   "Node.js",
+   "NestJS",
+   "PostgreSQL",
+   "Socket.IO",
+   "Redis",
+   "Amazon S3",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Field research",
+    "when": "Weeks 1-2",
+    "desc": "Rode along with cleaning crews and managers to map how work orders actually move."
+   },
+   {
+    "phase": "Work-order core",
+    "when": "Weeks 3-7",
+    "desc": "Built tasks, recurrence, assignment, checklists and the daily and overdue dashboard."
+   },
+   {
+    "phase": "Proof and messaging",
+    "when": "Weeks 8-10",
+    "desc": "Added the photo pipeline, QR codes and real-time client and vendor chat."
+   },
+   {
+    "phase": "Calendars and analytics",
+    "when": "Weeks 11-13",
+    "desc": "Shipped client calendars, vendor management and status analytics."
+   },
+   {
+    "phase": "Pilot and rollout",
+    "when": "Weeks 14-15",
+    "desc": "Piloted with three companies, fixed what crews struggled with, then opened sign-ups."
+   }
+  ],
+  "deliverables": [
+   "Web dashboard for managers with daily and overdue tasks",
+   "Work-order detail with photos, checklists, logs and QR codes",
+   "Recurring task scheduler",
+   "Time-stamped photo gallery",
+   "Real-time client and vendor chat per task",
+   "Analytics by date and status with exports"
+  ],
+  "faqs": [
+   {
+    "q": "Will crews actually use it on site?",
+    "a": "The crew flow is three taps: scan the QR code, tick the checklist, take photos. We tested it with real cleaning teams during the pilot and removed every step they skipped."
+   },
+   {
+    "q": "Can clients see the work without seeing everything?",
+    "a": "Yes. Each task has a client visibility switch, so clients see only their own orders, photos and messages. Internal notes and other clients stay hidden."
+   },
+   {
+    "q": "Can we import our existing jobs?",
+    "a": "Recurring jobs, clients and employees import from a spreadsheet template. Most companies were running live work orders within a day."
+   }
+  ],
+  "architecture": {
+   "title": "How Tarea fits together",
+   "caption": "Managers plan and crews prove the work, with every photo, message and status change tied to one order.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 6,
+   "nodes": [
+    {
+     "id": "managers",
+     "label": "Manager dashboard",
+     "sub": "Plan, assign, review",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "Daily and overdue tasks",
+      "Client calendars",
+      "Vendor management"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "crews",
+     "label": "Crew phones",
+     "sub": "Scan, tick, photograph",
+     "icon": "phone",
+     "layer": "People",
+     "detail": [
+      "QR deep links",
+      "Checklists on site",
+      "Batch photo upload"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Tarea API",
+     "sub": "Tenants and roles",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Company isolation",
+      "Client visibility rules",
+      "Audit logs"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "orders",
+     "label": "Work-order service",
+     "sub": "Tasks and recurrence",
+     "icon": "wrench",
+     "layer": "Cloud",
+     "detail": [
+      "RRULE schedules",
+      "Assignment and status",
+      "QR code generation"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "chat",
+     "label": "Task chat",
+     "sub": "Client and vendor threads",
+     "icon": "users",
+     "layer": "Connectivity",
+     "detail": [
+      "WebSocket delivery",
+      "Thread per work order",
+      "Read receipts"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "media",
+     "label": "Photo pipeline",
+     "sub": "Stamped on upload",
+     "icon": "camera",
+     "layer": "Cloud",
+     "detail": [
+      "Signed upload URLs",
+      "Server time and employee",
+      "Thumbnails"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "store",
+     "label": "Order database",
+     "sub": "Orders and events",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "PostgreSQL",
+      "Status change events",
+      "History never rewritten"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "storage",
+     "label": "Object storage",
+     "sub": "Photo evidence",
+     "icon": "cloud",
+     "layer": "Cloud",
+     "detail": [
+      "Amazon S3",
+      "Lifecycle rules",
+      "Private by default"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "analytics",
+     "label": "Analytics",
+     "sub": "By date and status",
+     "icon": "chart",
+     "layer": "App",
+     "detail": [
+      "In progress, done, overdue",
+      "Per client and crew",
+      "CSV export"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "alerts",
+     "label": "Reminders",
+     "sub": "Due and overdue alerts",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Upcoming task nudges",
+      "Overdue escalation",
+      "Email and push"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      0,
+      5
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "managers",
+     "api"
+    ],
+    [
+     "crews",
+     "api"
+    ],
+    [
+     "api",
+     "orders"
+    ],
+    [
+     "api",
+     "chat"
+    ],
+    [
+     "api",
+     "media"
+    ],
+    [
+     "orders",
+     "store"
+    ],
+    [
+     "media",
+     "storage"
+    ],
+    [
+     "store",
+     "analytics"
+    ],
+    [
+     "store",
+     "alerts"
+    ]
+   ]
+  },
+  "seoTitle": "Tarea: work-order platform for field teams | Ciylo",
+  "seoDescription": "How Ciylo built Tarea, a work-order SaaS for facility and field teams with recurring tasks, photo proof, QR codes, task chat and analytics."
+ },
+ "verited": {
+  "slug": "verited",
+  "highlights": [
+   {
+    "value": "3,200",
+    "label": "Students in year one"
+   },
+   {
+    "value": "92%",
+    "label": "Sessions start on time"
+   },
+   {
+    "value": "<2 s",
+    "label": "To join a live class"
+   },
+   {
+    "value": "38%",
+    "label": "More repeat bookings"
+   }
+  ],
+  "outcome": "VeritEd reached 3,200 students and 260 tutors in its first year. Clash-free booking and timed reminders mean 92% of sessions start on time, and joining a class from the dashboard takes under two seconds. Repeat bookings rose 38% once families could schedule, message and learn in one place.",
+  "decisions": [
+   {
+    "title": "Availability as time ranges",
+    "desc": "Tutor availability is stored as recurring ranges in UTC and expanded into each viewer's time zone. Booking takes an exclusive lock on the slot, so two students can never claim the same hour."
+   },
+   {
+    "title": "Classrooms created on demand",
+    "desc": "A BrainCert room is created through its API a few minutes before each session and closed afterward. Join links are signed per user, so a forwarded link does not let a stranger in."
+   },
+   {
+    "title": "Matching inside the database",
+    "desc": "Tutor matching scores subject fit, grade level and overlapping hours in one PostgreSQL query. Results return in under 100 ms with no separate search service to run."
+   },
+   {
+    "title": "WebSocket messaging",
+    "desc": "Chat runs over WebSockets, and each message is saved before delivery. Offline users get a push notification instead, and filters block shared phone numbers and emails."
+   },
+   {
+    "title": "Payment held until the lesson",
+    "desc": "Card payments are authorised at booking and captured after the session ends. Cancellations inside the policy window refund automatically, with no support ticket needed."
+   },
+   {
+    "title": "Family accounts with roles",
+    "desc": "Parents, students and tutors each have their own role, and parents can see a child's bookings and messages. Accounts for minors start with stricter privacy defaults."
+   }
+  ],
+  "stack": [
+   "React",
+   "React Native",
+   "Node.js",
+   "PostgreSQL",
+   "Socket.IO",
+   "BrainCert API",
+   "Stripe",
+   "Firebase Cloud Messaging",
+   "AWS"
+  ],
+  "timeline": [
+   {
+    "phase": "Discovery",
+    "when": "Weeks 1-2",
+    "desc": "Mapped how students, parents and tutors found, booked and ran lessons across separate tools."
+   },
+   {
+    "phase": "Accounts, matching and booking",
+    "when": "Weeks 3-6",
+    "desc": "Built roles, tutor profiles, matching and the clash-free booking calendar."
+   },
+   {
+    "phase": "Messaging and payments",
+    "when": "Weeks 7-9",
+    "desc": "Added real-time chat with moderation, card payments and tutor payouts."
+   },
+   {
+    "phase": "Classroom integration",
+    "when": "Weeks 10-11",
+    "desc": "Connected BrainCert so booked sessions open straight into a live classroom."
+   },
+   {
+    "phase": "Beta and launch",
+    "when": "Weeks 12-13",
+    "desc": "Ran a beta with a first group of tutors and families, then launched on web and both app stores."
+   }
+  ],
+  "deliverables": [
+   "Web app for students, parents and tutors",
+   "iOS and Android apps",
+   "Tutor matching and booking engine",
+   "Secure in-platform messaging",
+   "BrainCert live classroom integration",
+   "Payments, refunds and tutor payouts"
+  ],
+  "faqs": [
+   {
+    "q": "Do students need to install anything for class?",
+    "a": "No. The classroom opens in the browser or the mobile app with one tap from the booking. Whiteboard, screen sharing and recording work without extra software."
+   },
+   {
+    "q": "How are time zones handled?",
+    "a": "Every slot is stored in UTC and shown in each user's local time. Reminders go out 24 hours and 15 minutes before a session, in the recipient's own zone."
+   },
+   {
+    "q": "Is messaging safe for younger students?",
+    "a": "Messages stay inside the platform, and filters block phone numbers, emails and outside links. Parents can view their child's conversations and bookings at any time."
+   }
+  ],
+  "architecture": {
+   "title": "How VeritEd fits together",
+   "caption": "Students and tutors meet through matching and booking, talk in secure chat, and step into a live classroom when the session starts.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "students",
+     "label": "Student and parent app",
+     "sub": "Web, iOS and Android",
+     "icon": "users",
+     "layer": "App",
+     "detail": [
+      "Find and book tutors",
+      "Parent oversight",
+      "Session history"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "tutors",
+     "label": "Tutor app",
+     "sub": "Availability and payouts",
+     "icon": "pen",
+     "layer": "People",
+     "detail": [
+      "Recurring availability",
+      "Session notes",
+      "Earnings and payouts"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Platform API",
+     "sub": "Accounts, roles, bookings",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Role-based access",
+      "Privacy defaults for minors",
+      "Audit log"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "match",
+     "label": "Tutor matching",
+     "sub": "Subject, level, hours",
+     "icon": "chart",
+     "layer": "Cloud",
+     "detail": [
+      "Single SQL query",
+      "Under 100 ms",
+      "Ranked suggestions"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "chat",
+     "label": "Messaging service",
+     "sub": "WebSockets plus push",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "Saved before delivery",
+      "Contact detail filters",
+      "Push when offline"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "booking",
+     "label": "Booking engine",
+     "sub": "UTC slots, no clashes",
+     "icon": "dashboard",
+     "layer": "Cloud",
+     "detail": [
+      "Exclusive slot locks",
+      "Time zone display",
+      "Timed reminders"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      0.5,
+      3
+     ]
+    },
+    {
+     "id": "classroom",
+     "label": "Live classroom",
+     "sub": "BrainCert rooms",
+     "icon": "camera",
+     "layer": "Connectivity",
+     "detail": [
+      "Created before each class",
+      "Signed join links",
+      "Recordings saved"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "pay",
+     "label": "Payments",
+     "sub": "Hold, capture, refund",
+     "icon": "card",
+     "layer": "Cloud",
+     "detail": [
+      "Authorised at booking",
+      "Captured after class",
+      "Automatic refunds"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "students",
+     "api"
+    ],
+    [
+     "tutors",
+     "api"
+    ],
+    [
+     "api",
+     "match"
+    ],
+    [
+     "api",
+     "chat"
+    ],
+    [
+     "match",
+     "booking"
+    ],
+    [
+     "booking",
+     "classroom"
+    ],
+    [
+     "booking",
+     "pay"
+    ]
+   ]
+  },
+  "seoTitle": "VeritEd: online tutoring platform case study",
+  "seoDescription": "How Ciylo built VeritEd, a one-to-one tutoring platform with tutor matching, clash-free booking, safe messaging and a built-in live classroom."
+ }
+}

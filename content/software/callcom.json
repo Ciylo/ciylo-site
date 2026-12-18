@@ -1,0 +1,68 @@
+{
+  "slug": "callcom",
+  "highlights": [
+    { "value": "780 ms", "label": "Median agent reply time" },
+    { "value": "9%", "label": "Connected calls booked" },
+    { "value": "41%", "label": "Fewer missed inbound calls" },
+    { "value": "99.9%", "label": "Telephony uptime" }
+  ],
+  "outcome": "Early customers moved first-touch calling to Callcom agents within their first week. Across roughly 14,000 calls a month, agents reply in a median 780 ms and book about 9% of connected prospects into a meeting. Inbound teams report 41% fewer missed calls now that agents pick up after hours. Every booked meeting reaches the calendar and CRM with a transcript and summary, so reps walk in prepared.",
+  "decisions": [
+    { "title": "Streaming speech pipeline", "desc": "Speech-to-text, the language model and text-to-speech stream into each other token by token instead of waiting for full turns. That keeps median reply time near 780 ms, below the gap where callers notice a machine." },
+    { "title": "Barge-in handling", "desc": "Voice activity detection listens to the caller while the agent speaks. When the caller interrupts, playback stops within 200 ms and the unfinished agent turn is dropped from context." },
+    { "title": "Call state outside the media path", "desc": "Each live call is a small state machine in Redis, separate from the audio workers. A worker crash ends one call, not a campaign, and the dialer resumes from the last prospect." },
+    { "title": "Rate-aware dialer queue", "desc": "Outbound jobs pass through a queue that enforces per-number call limits, local calling hours and retry windows. This protects caller ID reputation and keeps numbers off spam lists." },
+    { "title": "Booking through tool calls", "desc": "The agent books meetings through structured function calls checked against live calendar slots. It cannot confirm a time the calendar has not offered, which rules out double bookings." },
+    { "title": "Tenant isolation for recordings", "desc": "Every row carries a tenant ID enforced by PostgreSQL row-level security. Recordings sit in encrypted object storage with per-tenant keys and a retention period each customer sets." }
+  ],
+  "stack": ["Next.js", "Node.js", "PostgreSQL", "Redis", "Twilio", "Deepgram", "OpenAI", "ElevenLabs", "AWS", "Stripe"],
+  "timeline": [
+    { "phase": "Discovery and voice prototype", "when": "Weeks 1-2", "desc": "Mapped sales and support call flows and proved sub-second replies on a single test number." },
+    { "phase": "Real-time call engine", "when": "Weeks 3-6", "desc": "Built the streaming speech loop, interruption handling and call state service." },
+    { "phase": "Campaigns, prospects and CRM", "when": "Weeks 7-10", "desc": "Added agent templates, campaign setup, prospect import and two-way CRM sync." },
+    { "phase": "Numbers, billing and beta", "when": "Weeks 11-13", "desc": "Shipped number management, minute-based plans and a closed beta with paying teams." },
+    { "phase": "Launch and tuning", "when": "Weeks 14-16", "desc": "Tuned prompts and latency against real call transcripts, then opened sign-ups." }
+  ],
+  "deliverables": [
+    "Multi-tenant web app for agents, campaigns and prospects",
+    "Real-time voice pipeline with interruption handling",
+    "Outbound dialer with retry and calling-hour rules",
+    "Voice library with a cloning workflow",
+    "CRM, calendar and CSV integrations",
+    "Minute-based subscription billing",
+    "Call analytics with transcripts and summaries"
+  ],
+  "faqs": [
+    { "q": "Can callers tell they are talking to an AI?", "a": "Agents introduce themselves as automated assistants, which keeps campaigns compliant. With replies under a second and natural handling of interruptions, most callers simply carry on the conversation." },
+    { "q": "Which CRMs does Callcom connect to?", "a": "HubSpot, Salesforce and Pipedrive connect through OAuth, and any other source works through CSV import. Call outcomes, transcripts and booked meetings sync back to the contact record." },
+    { "q": "How do you keep call quality consistent?", "a": "Each campaign has a test mode with demo calls before it goes live. Every call is transcribed and scored, so a weak prompt shows up in the dashboard within a day." }
+  ],
+  "architecture": {
+    "title": "How Callcom fits together",
+    "caption": "Campaigns feed a rate-aware dialer, calls run through a streaming voice loop, and outcomes land in the calendar and CRM.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "dash", "label": "Web dashboard", "sub": "Agents, campaigns, voices", "icon": "dashboard", "layer": "App",
+        "detail": ["Agent templates and prompts", "Voice selection and cloning", "Live call analytics"], "d": [0, 0], "m": [0, 0] },
+      { "id": "crm", "label": "CRM and CSV import", "sub": "HubSpot, Salesforce, CSV", "icon": "users", "layer": "People",
+        "detail": ["OAuth contact sync", "CSV mapping and dedupe", "Outcomes written back"], "d": [0, 2], "m": [1, 0] },
+      { "id": "api", "label": "Campaign API", "sub": "Tenants, plans, prospects", "icon": "api", "layer": "Cloud",
+        "detail": ["Row-level tenant isolation", "Minute metering per plan", "Webhook events"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "queue", "label": "Dialer queue", "sub": "Limits, hours, retries", "icon": "boxes", "layer": "Cloud",
+        "detail": ["Per-number call caps", "Local calling-hour rules", "Retry windows"], "d": [2, 0], "m": [0, 2] },
+      { "id": "sip", "label": "Telephony gateway", "sub": "Numbers and media streams", "icon": "phone", "layer": "Connectivity",
+        "detail": ["Buy or import numbers", "Bidirectional audio stream", "Call recording"], "d": [2, 2], "m": [1, 2] },
+      { "id": "agent", "label": "Voice agent loop", "sub": "STT, LLM, TTS streaming", "icon": "brain", "layer": "AI",
+        "detail": ["780 ms median reply", "Barge-in within 200 ms", "Tool calls for booking"], "d": [3, 1], "m": [0.5, 3] },
+      { "id": "cal", "label": "Meeting calendar", "sub": "Booked by the agent", "icon": "bell", "layer": "App",
+        "detail": ["Live slot checks", "Invites to both sides", "No double bookings"], "d": [4, 0], "m": [0, 4] },
+      { "id": "db", "label": "Call records", "sub": "Transcripts and scores", "icon": "database", "layer": "Cloud",
+        "detail": ["Encrypted recordings", "Per-call summary", "Campaign quality scores"], "d": [4, 2], "m": [1, 4] }
+    ],
+    "edges": [["dash", "api"], ["crm", "api"], ["api", "queue"], ["queue", "sip"], ["sip", "agent"], ["agent", "cal"], ["agent", "db"]]
+  },
+  "seoTitle": "Callcom: AI voice calling platform case study",
+  "seoDescription": "How Ciylo built Callcom, an AI calling SaaS with sub-second voice agents, a rate-aware dialer and CRM sync that books meetings automatically."
+}

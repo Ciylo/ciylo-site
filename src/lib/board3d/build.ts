@@ -74,8 +74,10 @@ const FOOT: Record<PartType, { w: number; d: number; h: number; edge?: boolean }
 type Placed = { type: PartType; label?: string; x: number; z: number; w: number; d: number; rot: 0 | 90 };
 
 // ---------- outline ----------
-function outline(spec: BoardSpec) {
-  const { w, h } = spec;
+/** Board outline, optionally grown outward by `grow` mm (used for enclosure walls). */
+function outline(spec: BoardSpec, grow = 0, holes = true) {
+  const w = spec.w + grow * 2;
+  const h = spec.h + grow * 2;
   const s = new THREE.Shape();
   const hw = w / 2;
   const hh = h / 2;
@@ -83,7 +85,8 @@ function outline(spec: BoardSpec) {
     s.absarc(0, 0, Math.min(w, h) / 2, 0, Math.PI * 2, false);
     return s;
   }
-  const r = spec.shape === "pill" || spec.shape === "strip" ? Math.min(hh, hw) * (spec.shape === "pill" ? 0.999 : 0.6) : spec.shape === "rounded" ? Math.min(6, h * 0.2) : 1.2;
+  const r0 = spec.shape === "pill" || spec.shape === "strip" ? Math.min(spec.h, spec.w) / 2 * (spec.shape === "pill" ? 0.999 : 0.6) : spec.shape === "rounded" ? Math.min(6, spec.h * 0.2) : 1.2;
+  const r = Math.min(r0 + grow, hw, hh);
   s.moveTo(-hw + r, -hh);
   s.lineTo(hw - r, -hh);
   s.quadraticCurveTo(hw, -hh, hw, -hh + r);
@@ -94,7 +97,7 @@ function outline(spec: BoardSpec) {
   s.lineTo(-hw, -hh + r);
   s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
   // mounting holes on bigger rectangular boards
-  if ((spec.shape === "rect" || spec.shape === "rounded") && w > 35 && h > 30) {
+  if (holes && grow === 0 && (spec.shape === "rect" || spec.shape === "rounded") && w > 35 && h > 30) {
     for (const [x, y] of [
       [-hw + 3.5, -hh + 3.5],
       [hw - 3.5, -hh + 3.5],
@@ -773,7 +776,104 @@ export function buildBoard(spec: BoardSpec, style: BoardStyle) {
   }
 
   const radius = Math.hypot(spec.w, spec.h) / 2;
-  return { root, radius, placed };
+  return { root, radius, placed, style };
 }
 
 export { FOOT };
+
+/**
+ * Product enclosure derived from the board: the board outline grown by a
+ * clearance + wall becomes a tray (floor + walls) and a lid. Height follows the
+ * tallest part on the board. Lid gets a dark window over any display and a
+ * light pipe over the first LED, so each product's shell matches its board.
+ *
+ *   tray: floor 1.5 mm + walls 2 mm, inner depth = standoff + board + tallest part + 1 mm
+ *   lid:  2 mm slab, sits on the walls; window/light pipe cut-ins on top
+ */
+export function buildShell(spec: BoardSpec, style: BoardStyle, placed: Placed[]) {
+  const clear = 1.2;
+  const wall = Math.max(1.6, Math.min(3, Math.min(spec.w, spec.h) * 0.08));
+  const tallest = Math.max(2, ...placed.map((p) => Math.min(FOOT[p.type].h, 16)));
+  const standoff = 1.5;
+  const inner = standoff + 1.6 + tallest + 1;
+  const floor = 1.5;
+  const lidT = 2;
+
+  const shellColor = style.shell ?? "#e8e6e1";
+  const mat = new THREE.MeshPhysicalMaterial({ color: shellColor, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.6 });
+  const matInner = new THREE.MeshStandardMaterial({ color: new THREE.Color(shellColor).multiplyScalar(0.82), roughness: 0.8 });
+  const ext = (shape: THREE.Shape, depth: number, bevel = 0.6) => {
+    const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 64 });
+    g.rotateX(-Math.PI / 2); // extrude upward
+    return g;
+  };
+
+  // tray: floor + wall ring
+  const tray = new THREE.Group();
+  const floorMesh = new THREE.Mesh(ext(outline(spec, clear + wall, false), floor, 0.5), mat);
+  floorMesh.castShadow = floorMesh.receiveShadow = true;
+  tray.add(floorMesh);
+  const ring = outline(spec, clear + wall, false);
+  ring.holes.push(outline(spec, clear, false));
+  const walls = new THREE.Mesh(ext(ring, inner, 0.5), [mat, matInner]);
+  walls.position.y = floor;
+  walls.castShadow = walls.receiveShadow = true;
+  tray.add(walls);
+  // screw bosses at the board's mounting holes
+  if ((spec.shape === "rect" || spec.shape === "rounded") && spec.w > 35 && spec.h > 30) {
+    for (const [x, z] of [
+      [-spec.w / 2 + 3.5, -spec.h / 2 + 3.5],
+      [spec.w / 2 - 3.5, -spec.h / 2 + 3.5],
+      [-spec.w / 2 + 3.5, spec.h / 2 - 3.5],
+      [spec.w / 2 - 3.5, spec.h / 2 - 3.5],
+    ]) {
+      const boss = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.9, standoff, 24), matInner);
+      boss.position.set(x, floor + standoff / 2, z);
+      tray.add(boss);
+    }
+  }
+
+  // lid
+  const lid = new THREE.Group();
+  const lidMesh = new THREE.Mesh(ext(outline(spec, clear + wall, false), lidT, 0.8), mat);
+  lidMesh.castShadow = lidMesh.receiveShadow = true;
+  lid.add(lidMesh);
+  const top = lidT + 0.8;
+  const screen = placed.find((p) => p.type === "oled" || p.type === "lcd");
+  if (screen) {
+    const win = new THREE.Mesh(
+      new THREE.BoxGeometry(screen.w * 0.92, 0.3, screen.d * 0.86),
+      new THREE.MeshPhysicalMaterial({ color: "#07080b", roughness: 0.05, clearcoat: 1, metalness: 0.2 }),
+    );
+    win.position.set(screen.x, top, screen.z);
+    lid.add(win);
+  }
+  const led = placed.find((p) => p.type === "led" || p.type === "rgb-led");
+  if (led) {
+    const pipe = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.1, 1.1, 0.4, 24),
+      new THREE.MeshStandardMaterial({ color: style.glow ?? "#00e6c0", emissive: style.glow ?? "#00e6c0", emissiveIntensity: 2 }),
+    );
+    pipe.position.set(led.x, top, led.z);
+    lid.add(pipe);
+  }
+  const btn = placed.find((p) => p.type === "button");
+  if (btn) {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.8, 32), matInner);
+    cap.position.set(btn.x, top + 0.2, btn.z);
+    lid.add(cap);
+  }
+
+  return {
+    tray,
+    lid,
+    /** y of the board's top face when assembled (board sits on standoffs) */
+    boardY: floor + standoff + 1.6,
+    /** y of the lid's underside when assembled */
+    lidY: floor + inner,
+    height: floor + inner + lidT,
+    radius: Math.hypot(spec.w + 2 * (clear + wall), spec.h + 2 * (clear + wall)) / 2,
+  };
+}
+
+export type { Placed };

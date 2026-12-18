@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, caseStudy, faqPage } from "@/lib/schema";
 import { HardwareCase } from "@/components/hardware/HardwareCase";
+import { ResultsBand, ArchitectureSection, DecisionsSection, TimelineSection, OutcomeSection, FaqSection } from "@/components/work/CaseSections";
 
 export function generateStaticParams() {
   return work.map((c) => ({ slug: c.slug }));
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const c = getWork(slug);
   if (!c) return {};
   return {
-    title: c.hw?.seoTitle ?? `${c.name}: ${c.tagline}`,
-    description: c.hw?.seoDescription ?? c.summary,
+    title: c.hw?.seoTitle ?? c.sw?.seoTitle ?? `${c.name}: ${c.tagline}`,
+    description: c.hw?.seoDescription ?? c.sw?.seoDescription ?? c.summary,
     alternates: { canonical: `/work/${c.slug}` },
     openGraph: { images: [{ url: c.cover }] },
   };
@@ -51,7 +52,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <>
-      <JsonLd data={[breadcrumbs([["Work", "/work"], [c.name, `/work/${c.slug}`]]), caseStudy(c)]} />
+      <JsonLd data={[breadcrumbs([["Work", "/work"], [c.name, `/work/${c.slug}`]]), caseStudy(c), ...(c.sw ? [faqPage(c.sw.faqs)] : [])]} />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-28 text-white sm:pt-44 sm:pb-32">
         <div className="wrap flex flex-col gap-6">
@@ -127,18 +128,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      {c.highlights && (
-        <section className="bg-ink-900 py-16 text-white">
-          <RevealGroup className="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {c.highlights.map((h) => (
-              <RevealItem key={h.label} className="flex flex-col gap-1 border-l border-ink-700 pl-5">
-                <span className="text-[clamp(36px,4vw,52px)] font-semibold tracking-[-0.02em] text-teal-500">{h.value}</span>
-                <span className="text-sm text-ink-300">{h.label}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </section>
-      )}
+      {c.highlights && <ResultsBand items={c.highlights} accent={c.accent} />}
 
       {/* Features */}
       <section className="bg-ink-50 py-20">
@@ -208,6 +198,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
         </div>
       </section>
+
+      {c.sw && (
+        <>
+          <ArchitectureSection diagram={c.sw.architecture} />
+          <DecisionsSection items={c.sw.decisions} />
+          <TimelineSection items={c.sw.timeline} accent={c.accent} title="From first workshop to launch" />
+          <OutcomeSection outcome={c.sw.outcome} deliverables={c.sw.deliverables} stack={c.sw.stack} accent={c.accent} />
+          <FaqSection faqs={c.sw.faqs} />
+        </>
+      )}
 
       {/* Related + next */}
       {related.length > 0 && (

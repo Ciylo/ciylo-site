@@ -5,6 +5,8 @@
  *   cover.webp      Three.js render of the board (hero angle)
  *   board-top.webp  near top-down render (poster for the live 3D viewer)
  *   board-detail.webp low close-up render
+ *   product.webp    the board inside its enclosure, lid on
+ *   exploded.webp   tray, board and lid pulled apart (poster for the live viewer)
  *   g01..gNN.webp   recoloured photos, CAD renders, blueprints and app screens
  */
 import type { CaseStudy, Industry } from "./work";
@@ -35,6 +37,8 @@ export type HardwareDetail = {
   board: BoardSpec;
   topView: string;
   detailView: string;
+  productView: string;
+  explodedView: string;
   gallery: { src: string; title: string; desc: string; kind: "pcb" | "render" | "drawing" | "screen" }[];
   seoTitle: string;
   seoDescription: string;
@@ -107,6 +111,8 @@ export const hardwareWork: CaseStudy[] = (raw as unknown as Raw[]).map((r) => ({
     board: { ...r.board, seed: r.slug },
     topView: img(r.slug, "board-top"),
     detailView: img(r.slug, "board-detail"),
+    productView: img(r.slug, "product"),
+    explodedView: img(r.slug, "exploded"),
     gallery: r.gallery,
     seoTitle: r.seoTitle,
     seoDescription: r.seoDescription,

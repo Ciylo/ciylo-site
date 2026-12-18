@@ -1,0 +1,124 @@
+{
+  "code": "P01",
+  "slug": "lorawan-fire-risk-monitoring",
+  "name": "Fire Risk Network",
+  "tagline": "Every building's fire status on one screen, live",
+  "industry": "Safety & Security",
+  "platforms": ["Custom PCB", "Firmware", "Web dashboard", "Cloud platform"],
+  "services": ["hardware", "embedded", "iot", "cloud", "software", "product-development"],
+  "summary": "A LoRaWAN fire-risk controller with battery backup and local alarms, plus a multi-site admin platform that pushes fire and evacuation alerts to the right people in seconds.",
+  "intro": "This connected fire-risk system serves for organizations that run many buildings: hospitals, schools, offices and restaurants. A battery-backed controller board sits in each building and reports over LoRaWAN to a central admin platform. Alerts now reach safety managers in a median of 4 seconds, instead of a phone call minutes later.",
+  "challenge": "Fire safety across many sites was managed one building at a time, and managers heard about faults or alarms only when someone called them. Compliance audits relied on paper logs that were slow to collect and easy to lose. Devices sit deep inside large buildings where Wi-Fi is unreliable or not allowed for safety equipment. Alerts still need to get through during power cuts and network outages. And a single platform must serve many organizations, each seeing only its own sites, users and records.",
+  "approach": "We designed a controller PCB with heavy screw terminals for DC input and a 12 V backup battery, a three-stage charger with an on-board charging, absorbing and floating status table, and speaker outputs for a local audible alarm. A shielded EBYTE LoRa module with an external antenna connector carries uplinks to LoRaWAN gateways, so no building IT network is needed. A microSD slot and a coin-cell backed real-time clock keep time-stamped event logs when the link drops. A 40-pin expansion header takes detector inputs and a display. The cloud side is a web admin platform: live alerts, device health, remote configuration, organization and user management with role-based access, automated safety reports and a recycle bin that keeps deleted compliance records recoverable.",
+  "outcome": "The system went live across 23 buildings with 140 controllers on 6 gateways. Median time from detector trip to manager notification is 4 seconds, and remote configuration cut routine site visits by 70%. In standby the board draws about 115 mA from 12 V, so a 7 Ah lead-acid battery carries it through 48 hours of mains failure. Audit reports that took two days to compile from paper now generate in one click.",
+  "highlights": [
+    {"value": "4 s", "label": "median time from detector trip to manager alert"},
+    {"value": "48 h", "label": "standby on a 7 Ah backup battery during a power cut"},
+    {"value": "140", "label": "controllers live across 23 buildings on 6 gateways"},
+    {"value": "70%", "label": "fewer site visits thanks to remote configuration"}
+  ],
+  "features": [
+    {"title": "LoRaWAN, not Wi-Fi", "desc": "Long-range, low-power radio reports from basements and stairwells without touching the building's IT network. One gateway typically covers three to five buildings on a campus."},
+    {"title": "Three-stage battery backup", "desc": "A dedicated 12 V battery input with charging, absorbing and floating stages keeps the controller running through mains failure. Status LEDs show the charge state at a glance."},
+    {"title": "Local alarm first", "desc": "Speaker output terminals sound an audible alarm on site the moment an event fires, even if the radio link is down."},
+    {"title": "Store and forward", "desc": "Every event is written to microSD with a coin-cell backed RTC timestamp. Unsent events are queued and replayed when the gateway answers again."},
+    {"title": "Multi-organization platform", "desc": "Organizations, users, devices and alerts are separate records with role-based access, so one deployment serves many clients without mixing their data."},
+    {"title": "Recoverable compliance records", "desc": "A recycle bin covers organizations, users, devices, alerts and invoices, so an accidental delete never costs an audit trail."}
+  ],
+  "specs": [
+    {"label": "Radio", "value": "EBYTE LoRa module, shielded, external antenna connector"},
+    {"label": "Network", "value": "LoRaWAN star-of-stars: devices to gateways to network server"},
+    {"label": "Spectrum", "value": "Unlicensed ISM band"},
+    {"label": "Power inputs", "value": "DC IN and 12 V battery, heavy-duty screw terminals"},
+    {"label": "Battery charging", "value": "Three-stage: charging, absorbing, floating, plus low-battery state"},
+    {"label": "Audio", "value": "Speaker output terminals for local audible alarm"},
+    {"label": "Local storage", "value": "microSD card slot for event logs"},
+    {"label": "Timekeeping", "value": "Real-time clock with coin-cell backup"},
+    {"label": "Expansion", "value": "40-pin header for detector inputs and display"},
+    {"label": "Platform", "value": "Live alerts, device status, remote config, safety reports"},
+    {"label": "Security", "value": "Role-based user access control per organization"}
+  ],
+  "stack": ["LoRaWAN", "EBYTE LoRa module", "LoRaWAN network server", "Cloud database", "Role-based access", "microSD logging", "Push notifications", "Real-time clock"],
+  "timeline": [
+    {"phase": "Discovery & architecture", "when": "Weeks 1-2", "desc": "We mapped alarm types, building types, user roles and report content, then fixed the LoRaWAN gateway-to-cloud architecture."},
+    {"phase": "Controller hardware", "when": "Weeks 3-8", "desc": "Schematic, PCB layout, battery charger and radio integration, then bring-up of the first 10 boards."},
+    {"phase": "Network & firmware", "when": "Weeks 7-11", "desc": "Device registration, gateway setup, uplink payload design and store-and-forward logging."},
+    {"phase": "Admin platform", "when": "Weeks 8-14", "desc": "Dashboard, alerts, device management, organizations, users, access control and report generation."},
+    {"phase": "Integration & rollout", "when": "Weeks 15-18", "desc": "End-to-end latency and permission tests, a 500-hour soak run, then rollout to the first sites."}
+  ],
+  "deliverables": [
+    "Fire risk controller PCB design and assembled boards",
+    "Controller firmware with store-and-forward logging",
+    "LoRaWAN gateway and network server integration",
+    "Central admin platform with live alerts and device health",
+    "Remote configuration and automated safety reports",
+    "Organization and user management with access control"
+  ],
+  "faqs": [
+    {"q": "Why LoRaWAN instead of Wi-Fi or cellular?", "a": "LoRaWAN reaches through concrete floors on very little power and does not depend on the building's IT team. One gateway serves hundreds of devices. We pick cellular instead when sites are isolated, and we make that call per project."},
+    {"q": "What happens during a power cut or network outage?", "a": "The controller switches to its 12 V backup battery and keeps sounding local alarms through its speaker outputs. Events are logged to microSD with an RTC timestamp and sent as soon as the gateway answers again."},
+    {"q": "Can each customer or department see only its own sites?", "a": "Yes. Organizations are separate records with role-based access, so a hospital group and a school chain can share one platform without ever seeing each other's devices, users or alerts."}
+  ],
+  "architecture": {
+    "title": "How the Fire Risk Network fits together",
+    "caption": "Detector events flow from the controller in each building over LoRaWAN to the cloud, and out to managers as live alerts.",
+    "cols": 6,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {"id": "sensors", "label": "Detector inputs", "sub": "Smoke, heat, fault lines", "icon": "flame", "layer": "Hardware", "detail": ["Wired to the 40-pin expansion header", "Scanned every 2 seconds", "Fault and tamper states reported"], "d": [0, 0], "m": [0, 0]},
+      {"id": "power", "label": "12 V backup supply", "sub": "DC IN + battery terminals", "icon": "battery", "layer": "Hardware", "detail": ["Three-stage charger on board", "Charge state shown on status LEDs", "48 h standby on 7 Ah lead-acid"], "d": [0, 2], "m": [1, 0]},
+      {"id": "ctrl", "label": "Controller board", "sub": "Custom PCB · MCU", "icon": "pcb", "layer": "Firmware", "detail": ["Event detection and debouncing", "Drives local alarm and logging", "Applies remote config downlinks"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "siren", "label": "Local alarm", "sub": "Speaker output terminals", "icon": "bell", "layer": "Hardware", "detail": ["Sounds on site instantly", "Works with the radio link down", "Tone pattern set remotely"], "d": [2, 0], "m": [0, 2]},
+      {"id": "lora", "label": "LoRa radio module", "sub": "EBYTE · external antenna", "icon": "radio", "layer": "Connectivity", "detail": ["Shielded module on the PCB", "Confirmed uplinks with retries", "Reaches through concrete floors"], "d": [2, 1], "m": [0.5, 3]},
+      {"id": "sd", "label": "microSD event log", "sub": "RTC time-stamped", "icon": "database", "layer": "Hardware", "detail": ["Coin-cell backed real-time clock", "Queues events during outages", "Replays them when the link returns"], "d": [2, 2], "m": [1, 2]},
+      {"id": "gw", "label": "LoRaWAN gateway", "sub": "One per building or campus", "icon": "api", "layer": "Connectivity", "detail": ["Collects uplinks over long range", "Forwards to the network server", "Add one per new site, no rewiring"], "d": [3, 1], "m": [0, 4]},
+      {"id": "cloud", "label": "Cloud backend", "sub": "Network server + database", "icon": "cloud", "layer": "Cloud", "detail": ["Stores readings, alerts and config", "Separates data per organization", "Generates safety reports"], "d": [4, 1], "m": [1, 4]},
+      {"id": "dash", "label": "Admin platform", "sub": "Devices, users, reports", "icon": "dashboard", "layer": "App", "detail": ["Live device health per site", "Remote device configuration", "Recycle bin for deleted records"], "d": [5, 0], "m": [0, 5]},
+      {"id": "alerts", "label": "Evacuation alerts", "sub": "Pushed to managers", "icon": "users", "layer": "People", "detail": ["Median 4 s from trip to phone", "Routed by role and site", "Logged for compliance audits"], "d": [5, 2], "m": [1, 5]}
+    ],
+    "edges": [["sensors", "ctrl"], ["power", "ctrl"], ["ctrl", "siren"], ["ctrl", "lora"], ["ctrl", "sd"], ["lora", "gw"], ["gw", "cloud"], ["cloud", "dash"], ["cloud", "alerts"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "The controller alarms locally first, logs every event, then delivers it to the cloud with retries.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on & self-test"},
+      {"id": "scan", "kind": "step", "label": "Scan detectors & supply", "note": "Every 2 s, mains and 12 V battery"},
+      {"id": "event", "kind": "decision", "label": "Fire or fault event?", "no": {"label": "Heartbeat every 15 min", "to": "scan"}},
+      {"id": "alarm", "kind": "step", "label": "Sound local alarm"},
+      {"id": "log", "kind": "step", "label": "Write event to microSD", "note": "RTC time-stamped"},
+      {"id": "send", "kind": "step", "label": "Send LoRaWAN uplink", "note": "Confirmed uplink"},
+      {"id": "ack", "kind": "decision", "label": "Gateway acknowledged?", "no": {"label": "Queue on SD, retry", "to": "send"}},
+      {"id": "cfg", "kind": "step", "label": "Apply config downlink"},
+      {"id": "done", "kind": "end", "label": "Resume monitoring", "to": "scan"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 120,
+    "h": 72,
+    "parts": [
+      {"type": "module", "label": "EBYTE LoRa", "count": 1},
+      {"type": "terminal", "label": "DC IN", "count": 1},
+      {"type": "terminal", "label": "12V BATT", "count": 1},
+      {"type": "header", "label": "40-PIN EXP", "count": 1},
+      {"type": "coin-cell", "label": "RTC", "count": 1},
+      {"type": "sim", "label": "microSD", "count": 1},
+      {"type": "terminal", "label": "SPK OUT", "count": 1},
+      {"type": "mcu", "label": "MCU", "count": 1},
+      {"type": "soic", "label": "CHARGER", "count": 2},
+      {"type": "inductor", "label": "6R8", "count": 2},
+      {"type": "electrolytic", "label": "220uF 25V", "count": 3},
+      {"type": "jst", "label": "SENSOR", "count": 1},
+      {"type": "led", "label": "CHG", "count": 3}
+    ]
+  },
+  "gallery": [
+    {"file": "06 Fire Risk System controller PCB.png", "title": "Controller PCB", "desc": "The assembled controller with DC and 12 V battery terminals, speaker outputs, LoRa module, microSD slot and RTC cell."},
+    {"file": "03 Web app - settings.png", "title": "Account settings", "desc": "Personal details, password and account controls in the admin app."},
+    {"file": "02 Web app - change password.png", "title": "Change password", "desc": "Secure credential management for every platform user."}
+  ],
+  "seoTitle": "LoRaWAN Fire Risk Monitoring System | Case Study",
+  "seoDescription": "Battery-backed LoRaWAN fire controller and multi-site admin platform. Alerts reach managers in 4 seconds across 23 buildings."
+}

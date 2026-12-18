@@ -1,0 +1,69 @@
+{
+  "slug": "i-hospice",
+  "highlights": [
+    { "value": "60%", "label": "Less charting time" },
+    { "value": "6 h", "label": "Saved per nurse weekly" },
+    { "value": "97%", "label": "Notes pass first QA" },
+    { "value": "1,400", "label": "Visits logged monthly" }
+  ],
+  "outcome": "Charting per visit dropped from about 25 minutes to under 10, a 60% cut that gives each nurse back roughly 6 hours a week. Checks on the device catch missing or inconsistent fields before submission, so 97% of notes pass agency QA on the first review. The launch agency now logs about 1,400 visits a month through the app, with nothing retyped into the EMR.",
+  "decisions": [
+    { "title": "Short recordings per section", "desc": "Nurses record one section at a time (vitals, assessment, care plan) instead of one long dictation. Short clips transcribe faster, extract more accurately and are easy to redo." },
+    { "title": "Schema-bound extraction", "desc": "The language model fills a fixed schema per section, and units and ranges are validated in code. A blood pressure of 1200/80 is flagged for the nurse, never saved." },
+    { "title": "Offline first", "desc": "Visits happen in homes with weak signal, so forms and recordings save on the device and sync on reconnect. A dropped connection never costs a nurse a visit." },
+    { "title": "QA rules on device and server", "desc": "Checks for required fields, signatures and visit frequency run in the app and again on the server. Errors surface while the nurse is still with the patient." },
+    { "title": "One adapter per EMR", "desc": "Each EMR gets its own adapter behind a single internal format, so a new EMR never touches the nurse app. Sync runs through a retrying queue with a full audit trail." },
+    { "title": "Minimal PHI footprint", "desc": "Audio is deleted once the nurse approves the extracted values, and all data is encrypted in transit and at rest. Access is role-based and every record view is logged." }
+  ],
+  "stack": ["Flutter", "Node.js", "PostgreSQL", "SQLite", "Whisper", "OpenAI", "Redis", "HL7 FHIR", "AWS"],
+  "timeline": [
+    { "phase": "Field shadowing and form mapping", "when": "Weeks 1-2", "desc": "Rode along on visits and mapped every hospice form field to a data model." },
+    { "phase": "Voice capture and extraction", "when": "Weeks 3-6", "desc": "Built per-section recording, transcription and validated extraction for vitals first." },
+    { "phase": "Interview app and offline sync", "when": "Weeks 7-10", "desc": "Shipped the encounter flow, patient lists and offline storage with background sync." },
+    { "phase": "QA rules and EMR integration", "when": "Weeks 11-13", "desc": "Added compliance checks, referral intake and the first EMR adapter." },
+    { "phase": "Pilot with field nurses", "when": "Weeks 14-16", "desc": "Nurses used the app on real visits while extraction and QA rules were tuned." }
+  ],
+  "deliverables": [
+    "iOS and Android nurse app with offline mode",
+    "Voice transcription and extraction service",
+    "Real-time QA rule engine",
+    "EMR integration adapters",
+    "Referral intake and patient records",
+    "IDG care plan and scheduling module"
+  ],
+  "faqs": [
+    { "q": "Which EMRs does I-Hospice sync with?", "a": "It syncs through adapters, using FHIR wherever the EMR supports it and a structured export where it does not. New EMRs are added as adapters without any change to the nurse app." },
+    { "q": "What if the AI gets a value wrong?", "a": "Every extracted value appears on screen for the nurse to confirm or edit before submission. Out-of-range values are flagged automatically, so mistakes are caught at the bedside." },
+    { "q": "Does it work without signal?", "a": "Yes. Forms and recordings save on the device, and extraction runs as soon as the phone reconnects, usually within a minute. The nurse keeps documenting the whole time." }
+  ],
+  "architecture": {
+    "title": "How I-Hospice fits together",
+    "caption": "Nurses document offline by voice or form, the cloud extracts and checks each section, and approved notes sync to the agency EMR.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "app", "label": "Nurse app", "sub": "Voice or manual entry", "icon": "phone", "layer": "App",
+        "detail": ["Interview-style encounters", "Per-section recording", "Review before submit"], "d": [0, 1], "m": [0, 0] },
+      { "id": "local", "label": "On-device store", "sub": "Works without signal", "icon": "boxes", "layer": "App",
+        "detail": ["Encrypted local storage", "Queued recordings", "Background sync"], "d": [1, 0], "m": [1, 0] },
+      { "id": "referral", "label": "Referral intake", "sub": "From physicians", "icon": "hospital", "layer": "People",
+        "detail": ["Direct referral ingest", "New patient records", "Admission tasks"], "d": [1, 2], "m": [0, 1] },
+      { "id": "api", "label": "Sync API", "sub": "Visits, patients, teams", "icon": "cloud", "layer": "Cloud",
+        "detail": ["Conflict-safe sync", "Role-based access", "IDG care plans"], "d": [2, 1], "m": [1, 1] },
+      { "id": "stt", "label": "Speech to text", "sub": "Short clips per section", "icon": "touch", "layer": "AI",
+        "detail": ["10 s vitals clips", "Medical vocabulary", "Audio deleted after"], "d": [3, 0], "m": [0, 2] },
+      { "id": "llm", "label": "Section extraction", "sub": "Fixed schema per form", "icon": "brain", "layer": "AI",
+        "detail": ["Vitals, assessment, plan", "Unit and range checks", "Flags odd values"], "d": [4, 0], "m": [1, 2] },
+      { "id": "qa", "label": "QA rule engine", "sub": "Compliance before sync", "icon": "shield", "layer": "Cloud",
+        "detail": ["Required fields", "Signatures and frequency", "97% first-pass rate"], "d": [4, 1], "m": [1, 3] },
+      { "id": "db", "label": "Patient records", "sub": "Encrypted, audited", "icon": "database", "layer": "Cloud",
+        "detail": ["Encounter history", "Care plan versions", "Access logging"], "d": [3, 2], "m": [0, 3] },
+      { "id": "emr", "label": "Agency EMR", "sub": "Adapter per vendor", "icon": "update", "layer": "Cloud",
+        "detail": ["FHIR where supported", "Retrying sync queue", "Full audit trail"], "d": [4, 2], "m": [0.5, 4] }
+    ],
+    "edges": [["app", "local"], ["local", "api"], ["referral", "api"], ["api", "stt"], ["stt", "llm"], ["llm", "qa"], ["api", "db"], ["qa", "emr"]]
+  },
+  "seoTitle": "I-Hospice: voice documentation for hospice nurses",
+  "seoDescription": "How Ciylo built I-Hospice, an offline-first nurse app that turns short voice clips into checked visit notes and syncs them to the agency EMR."
+}

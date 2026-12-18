@@ -1,0 +1,69 @@
+{
+  "slug": "tarea",
+  "highlights": [
+    {"value": "-45%", "label": "fewer overdue work orders"},
+    {"value": "3,200", "label": "crew members on the platform"},
+    {"value": "96%", "label": "orders closed with photo proof"},
+    {"value": "5 hrs", "label": "admin saved per manager weekly"}
+  ],
+  "outcome": "Tarea now runs work orders for around 120 facility and cleaning companies with about 3,200 crew members. Teams that moved off spreadsheets and chat groups cut overdue work orders by 45% within their first three months. 96% of orders now close with time-stamped photo proof, which has ended most client disputes over whether a job was done. Managers report saving about 5 hours a week on scheduling and status chasing.",
+  "decisions": [
+    {"title": "Recurrence stored as rules", "desc": "Recurring tasks are saved as RRULE schedules and expanded into concrete work orders a few weeks ahead. Editing one occurrence never rewrites history, and changing the rule only affects future orders."},
+    {"title": "Proof captured at upload time", "desc": "Photos are stamped with server time and the uploading employee before they reach storage. Crews cannot backdate evidence, which is what clients care about most."},
+    {"title": "Direct-to-storage uploads", "desc": "The app uploads photos to object storage with short-lived signed URLs and the API only records metadata. Large batches from a site visit never block the server."},
+    {"title": "QR codes as deep links", "desc": "Each work order's QR code opens that order on a phone, already filtered to the location. Crews scan a sticker on site instead of searching for the right task."},
+    {"title": "Chat per task over WebSockets", "desc": "Client and vendor messages live inside the work order, delivered in real time through a socket layer. Every conversation stays attached to the job it is about."},
+    {"title": "Status analytics from events", "desc": "Each status change is written as an event, and charts aggregate those events by date and status. Reports stay accurate even when orders are reassigned or reopened."}
+  ],
+  "stack": ["React", "TypeScript", "Node.js", "NestJS", "PostgreSQL", "Socket.IO", "Redis", "Amazon S3", "AWS"],
+  "timeline": [
+    {"phase": "Field research", "when": "Weeks 1-2", "desc": "Rode along with cleaning crews and managers to map how work orders actually move."},
+    {"phase": "Work-order core", "when": "Weeks 3-7", "desc": "Built tasks, recurrence, assignment, checklists and the daily and overdue dashboard."},
+    {"phase": "Proof and messaging", "when": "Weeks 8-10", "desc": "Added the photo pipeline, QR codes and real-time client and vendor chat."},
+    {"phase": "Calendars and analytics", "when": "Weeks 11-13", "desc": "Shipped client calendars, vendor management and status analytics."},
+    {"phase": "Pilot and rollout", "when": "Weeks 14-15", "desc": "Piloted with three companies, fixed what crews struggled with, then opened sign-ups."}
+  ],
+  "deliverables": [
+    "Web dashboard for managers with daily and overdue tasks",
+    "Work-order detail with photos, checklists, logs and QR codes",
+    "Recurring task scheduler",
+    "Time-stamped photo gallery",
+    "Real-time client and vendor chat per task",
+    "Analytics by date and status with exports"
+  ],
+  "faqs": [
+    {"q": "Will crews actually use it on site?", "a": "The crew flow is three taps: scan the QR code, tick the checklist, take photos. We tested it with real cleaning teams during the pilot and removed every step they skipped."},
+    {"q": "Can clients see the work without seeing everything?", "a": "Yes. Each task has a client visibility switch, so clients see only their own orders, photos and messages. Internal notes and other clients stay hidden."},
+    {"q": "Can we import our existing jobs?", "a": "Recurring jobs, clients and employees import from a spreadsheet template. Most companies were running live work orders within a day."}
+  ],
+  "architecture": {
+    "title": "How Tarea fits together",
+    "caption": "Managers plan and crews prove the work, with every photo, message and status change tied to one order.",
+    "cols": 5, "rows": 3, "mrows": 6,
+    "nodes": [
+      {"id": "managers", "label": "Manager dashboard", "sub": "Plan, assign, review", "icon": "dashboard", "layer": "App",
+        "detail": ["Daily and overdue tasks", "Client calendars", "Vendor management"], "d": [0, 0], "m": [0, 0]},
+      {"id": "crews", "label": "Crew phones", "sub": "Scan, tick, photograph", "icon": "phone", "layer": "People",
+        "detail": ["QR deep links", "Checklists on site", "Batch photo upload"], "d": [0, 2], "m": [1, 0]},
+      {"id": "api", "label": "Tarea API", "sub": "Tenants and roles", "icon": "api", "layer": "Cloud",
+        "detail": ["Company isolation", "Client visibility rules", "Audit logs"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "orders", "label": "Work-order service", "sub": "Tasks and recurrence", "icon": "wrench", "layer": "Cloud",
+        "detail": ["RRULE schedules", "Assignment and status", "QR code generation"], "d": [2, 0], "m": [0, 2]},
+      {"id": "chat", "label": "Task chat", "sub": "Client and vendor threads", "icon": "users", "layer": "Connectivity",
+        "detail": ["WebSocket delivery", "Thread per work order", "Read receipts"], "d": [2, 1], "m": [1, 3]},
+      {"id": "media", "label": "Photo pipeline", "sub": "Stamped on upload", "icon": "camera", "layer": "Cloud",
+        "detail": ["Signed upload URLs", "Server time and employee", "Thumbnails"], "d": [2, 2], "m": [1, 2]},
+      {"id": "store", "label": "Order database", "sub": "Orders and events", "icon": "database", "layer": "Cloud",
+        "detail": ["PostgreSQL", "Status change events", "History never rewritten"], "d": [3, 0], "m": [0, 3]},
+      {"id": "storage", "label": "Object storage", "sub": "Photo evidence", "icon": "cloud", "layer": "Cloud",
+        "detail": ["Amazon S3", "Lifecycle rules", "Private by default"], "d": [3, 2], "m": [1, 4]},
+      {"id": "analytics", "label": "Analytics", "sub": "By date and status", "icon": "chart", "layer": "App",
+        "detail": ["In progress, done, overdue", "Per client and crew", "CSV export"], "d": [4, 0], "m": [0, 4]},
+      {"id": "alerts", "label": "Reminders", "sub": "Due and overdue alerts", "icon": "bell", "layer": "Connectivity",
+        "detail": ["Upcoming task nudges", "Overdue escalation", "Email and push"], "d": [4, 1], "m": [0, 5]}
+    ],
+    "edges": [["managers", "api"], ["crews", "api"], ["api", "orders"], ["api", "chat"], ["api", "media"], ["orders", "store"], ["media", "storage"], ["store", "analytics"], ["store", "alerts"]]
+  },
+  "seoTitle": "Tarea: work-order platform for field teams | Ciylo",
+  "seoDescription": "How Ciylo built Tarea, a work-order SaaS for facility and field teams with recurring tasks, photo proof, QR codes, task chat and analytics."
+}

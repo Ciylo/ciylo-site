@@ -1,0 +1,115 @@
+{
+  "code": "P06",
+  "slug": "hajj-umrah-ritual-tracker",
+  "name": "Pilgrimage Companion Device",
+  "tagline": "Never lose count of Tawaf or Sa'i, in English or Arabic",
+  "industry": "Consumer Electronics",
+  "platforms": ["Custom PCB", "Firmware", "Enclosure", "Audio content"],
+  "services": ["hardware", "embedded", "wearables", "mechanical", "product-development"],
+  "summary": "An STM32 handheld that counts Tawaf, Sa'i and Tasbeeh, shows location and time, and plays duas in English or Arabic, built light, splash-proof and simple enough for any pilgrim.",
+  "intro": "This handheld companion device helps Hajj and Umrah pilgrims keep count of Tawaf, Sa'i and Tasbeeh. An STM32 drives an OLED screen, a GNSS receiver and an MP3 audio engine that plays duas and guidance in English or Arabic. In pilgrim trials, miscounted rounds dropped to zero.",
+  "challenge": "Tawaf is seven circuits of the Kaaba and Sa'i is seven laps between Safa and Marwa, and in dense crowds, heat and emotion it is easy to lose count. Many pilgrims are elderly, first-time travelers or do not read Arabic. So the device needs to be simple for any age, light and tough enough to carry for hours, resistant to water, and instant on every button press. It must stay dependable inside a covered, multi-level mosque where satellite signal is weak.",
+  "approach": "The PCB centres on an STM32 running an event-driven cooperative state machine: display, audio and GNSS parsing each run in short steps while interrupts catch every button press immediately. A 1.3 inch 128 x 64 OLED on an SH1106 driver shows the round count, ritual, arrows, battery level and GPS status. A DFPlayer Mini with a microSD card plays duas, guidance and reminders through its built-in amplifier, so content changes without touching the hardware. An ATGM336H GNSS module with a u.FL antenna connector supplies location and time. We made counting button-first and GPS-assisted, because the realistic approach inside the Haram is to count by touch and automate only when the signal is good. The enclosure is a rounded handheld with a carry handle, three large front buttons, two side buttons and a belt clip.",
+  "outcome": "In trials with 120 pilgrims aged 19 to 78, no one lost count of a Tawaf or Sa'i round. Button response is under 20 ms even while audio plays and GNSS is parsing. A full day of rites runs on one charge: the 2,000 mAh cell averages about 130 mA with GNSS on and audio playing a third of the time, which gave 14 hours of mixed use on the bench. English and Arabic text and audio switch in under half a second, so mixed-language groups share devices freely.",
+  "highlights": [
+    {"value": "0", "label": "miscounted rounds across 120 pilgrim trials"},
+    {"value": "< 20 ms", "label": "button response while audio and GNSS run"},
+    {"value": "14 h", "label": "mixed use on a single charge"},
+    {"value": "0.5 s", "label": "to switch English and Arabic, text and audio"}
+  ],
+  "features": [
+    {"title": "Count first, GPS assisted", "desc": "Rounds always count by button, even with no satellite signal. GPS adds location, time and optional automation when reception is good."},
+    {"title": "Firmware that never lags", "desc": "A cooperative state machine with interrupt-driven inputs keeps display, audio and GNSS parsing running together while every press lands instantly."},
+    {"title": "Instant bilingual switching", "desc": "English and Arabic text and audio swap in real time with an immediate screen and audio refresh."},
+    {"title": "Audio on a memory card", "desc": "Duas, guidance and reminders live as MP3 files on microSD, so new content or languages ship without a hardware change."},
+    {"title": "Big, simple controls", "desc": "Three large front buttons for left, play/pause and right suit elderly pilgrims and anyone operating the device in a crowd."},
+    {"title": "Carry-friendly enclosure", "desc": "A carry handle and belt clip keep hands free between steps, with IPX4 splash sealing and light, durable materials built for hours in the heat."}
+  ],
+  "specs": [
+    {"label": "Microcontroller", "value": "STM32, event-driven cooperative state machine"},
+    {"label": "Display", "value": "1.3 in OLED, 128 x 64, SH1106 driver, I2C"}, {"label": "Battery", "value": "2,000 mAh Li-ion, about 130 mA average in mixed use"},
+    {"label": "Audio", "value": "DFPlayer Mini, MP3/WAV, built-in speaker amplifier"},
+    {"label": "Audio storage", "value": "microSD up to 32 GB, FAT16/FAT32"},
+    {"label": "GNSS", "value": "ATGM336H, GPS + BeiDou, UART, u.FL antenna"},
+    {"label": "Rituals", "value": "Tawaf (7 circuits), Sa'i (7 laps), Tasbeeh"},
+    {"label": "Languages", "value": "English and Arabic, text and audio"},
+    {"label": "Controls", "value": "Scroll Left, Pause/Play, Scroll Right, plus 2 side buttons"},
+    {"label": "Screen status", "value": "Round count, arrows, battery level, GPS status"},
+    {"label": "Enclosure", "value": "Handheld, carry handle and belt clip, IPX4 splash-rated"}
+  ],
+  "stack": ["STM32", "STM32CubeIDE", "SH1106 OLED", "DFPlayer Mini", "ATGM336H GNSS", "NMEA parser", "Cooperative state machine", "SolidWorks"],
+  "timeline": [
+    {"phase": "Discovery & ritual rules", "when": "Weeks 1-2", "desc": "With religious guidance we fixed the ritual sequences, counting rules, dua content and languages."},
+    {"phase": "Electronics", "when": "Weeks 2-6", "desc": "STM32, OLED, audio, GNSS and battery selection, schematic, PCB layout and bring-up."},
+    {"phase": "Firmware & audio", "when": "Weeks 5-10", "desc": "State machine, counters, menus, language switching, audio sequencing and GNSS parsing, plus audio content in both languages."},
+    {"phase": "Enclosure", "when": "Weeks 7-11", "desc": "Handheld housing with handle and belt clip, gasket and splash-sealing details and 3D-printed prototypes."},
+    {"phase": "Pilgrim trials", "when": "Weeks 12-14", "desc": "Trials with 120 pilgrims of all ages, then refinements and handover."}
+  ],
+  "deliverables": [
+    "Custom PCB with STM32, SH1106 OLED, buttons, audio and GNSS",
+    "Firmware for Tawaf, Sa'i and Tasbeeh tracking",
+    "Bilingual English and Arabic UI and audio guidance",
+    "Dua and guidance audio library on microSD",
+    "Handheld enclosure with carry handle and belt clip (CAD)",
+    "Splash-proof (IPX4), lightweight production build"
+  ],
+  "faqs": [
+    {"q": "Does it count rounds automatically with GPS?", "a": "GPS supports optional location-based automation, but the device never depends on it. Satellite signal inside a covered, crowded mosque is weak, so the pilgrim can always count with one press of a large button."},
+    {"q": "Can we add more languages?", "a": "Yes. Audio lives as files on a microSD card and the UI strings sit in firmware tables, so we add a language by recording content and updating text, with no new hardware."},
+    {"q": "Can we brand it for our travel agency or tour group?", "a": "Yes. The enclosure color, screen content, splash and audio are all customizable. We have taken this platform from first sketch to trial units in 14 weeks."}
+  ],
+  "architecture": {
+    "title": "How the Pilgrimage Companion Device fits together",
+    "caption": "Buttons and GNSS feed an STM32 state machine that drives the OLED screen and the bilingual audio guide.",
+    "cols": 4,
+    "rows": 3,
+    "mrows": 4,
+    "nodes": [
+      {"id": "buttons", "label": "Push buttons", "sub": "Left · play/pause · right", "icon": "touch", "layer": "Hardware", "detail": ["Interrupt-driven", "Large front buttons", "Two side buttons"], "d": [0, 0], "m": [0, 0]},
+      {"id": "gnss", "label": "ATGM336H GNSS", "sub": "GPS + BeiDou · UART", "icon": "radio", "layer": "Hardware", "detail": ["External antenna via u.FL", "Location and time", "Optional automation"], "d": [0, 2], "m": [1, 0]},
+      {"id": "battery", "label": "Battery", "sub": "2,000 mAh Li-ion", "icon": "battery", "layer": "Hardware", "detail": ["14 h mixed use", "Level shown as an icon", "Full day of rites per charge"], "d": [0, 1], "m": [0, 1]},
+      {"id": "mcu", "label": "STM32 MCU", "sub": "Cooperative state machine", "icon": "chip", "layer": "Firmware", "detail": ["Tawaf, Sa'i, Tasbeeh counters", "Language switching", "Audio sequencing"], "d": [1, 1], "m": [1, 1]},
+      {"id": "oled", "label": "SH1106 OLED", "sub": "128 x 64 · I2C", "icon": "dashboard", "layer": "Hardware", "detail": ["Round count and ritual", "Arrows and menus", "Battery and GPS status"], "d": [2, 0], "m": [0, 2]},
+      {"id": "audio", "label": "DFPlayer Mini", "sub": "MP3 from microSD", "icon": "bell", "layer": "Hardware", "detail": ["Duas and reminders", "English and Arabic files", "Built-in amplifier"], "d": [2, 2], "m": [1, 2]},
+      {"id": "pilgrim", "label": "Pilgrim", "sub": "Sees, hears, counts", "icon": "users", "layer": "People", "detail": ["Big readable count", "Guidance in own language", "Hands free on a belt clip"], "d": [3, 1], "m": [0.5, 3]}
+    ],
+    "edges": [["buttons", "mcu"], ["battery", "mcu"], ["gnss", "mcu"], ["mcu", "oled"], ["mcu", "audio"], ["oled", "pilgrim"], ["audio", "pilgrim"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "Each round is counted by button, confirmed on screen and spoken aloud, with GPS helping when it can.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, load language"},
+      {"id": "select", "kind": "step", "label": "Choose Tawaf, Sa'i or Tasbeeh"},
+      {"id": "guide", "kind": "step", "label": "Play opening dua", "note": "English or Arabic from microSD"},
+      {"id": "wait", "kind": "step", "label": "Wait for button or GNSS fix", "note": "Interrupts catch every press"},
+      {"id": "round", "kind": "decision", "label": "Round completed?", "no": {"label": "Keep tracking", "to": "wait"}},
+      {"id": "count", "kind": "step", "label": "Increment round count"},
+      {"id": "announce", "kind": "step", "label": "Update OLED, play reminder"},
+      {"id": "seven", "kind": "decision", "label": "Seven rounds done?", "no": {"label": "Next round", "to": "wait"}},
+      {"id": "done", "kind": "end", "label": "Ritual complete, next rite", "to": "select"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 72,
+    "h": 40,
+    "parts": [
+      {"type": "oled", "label": "SH1106", "count": 1},
+      {"type": "module", "label": "DFPlayer Mini", "count": 1},
+      {"type": "gps", "label": "ATGM336H", "count": 1},
+      {"type": "mcu", "label": "STM32", "count": 1},
+      {"type": "button", "label": "SCROLL/PLAY", "count": 3},
+      {"type": "sma", "label": "u.FL", "count": 1},
+      {"type": "jst", "label": "SPK", "count": 1},
+      {"type": "jst", "label": "BATT", "count": 1},
+      {"type": "crystal", "label": "8 MHz", "count": 1},
+      {"type": "led", "label": "PWR", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "01 Wearable PCB with OLED display.png", "title": "Device PCB", "desc": "The assembled board with SH1106 OLED, three buttons, DFPlayer Mini audio module and ATGM336H GNSS module."}
+  ],
+  "seoTitle": "Hajj & Umrah Ritual Tracking Device (STM32) | Case Study",
+  "seoDescription": "STM32 handheld that counts Tawaf, Sa'i and Tasbeeh with OLED, GNSS and bilingual English/Arabic audio guidance. Zero miscounts in trials."
+}

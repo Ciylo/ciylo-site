@@ -1,0 +1,120 @@
+{
+  "code": "D08",
+  "slug": "wireless-charger-usb-c-dongle",
+  "name": "Wireless Charger & Dongle",
+  "tagline": "A stalled wireless charger tuned, cooled and validated for production",
+  "industry": "Energy & Power",
+  "platforms": ["Coil tuning", "Firmware", "USB-C PD", "Validation"],
+  "services": ["hardware", "embedded", "certification", "manufacturing", "product-development"],
+  "summary": "We took a client's nearly finished wireless charger and USB-C receiver dongle through coil tuning, PD validation, foreign object detection and a 72-hour burn-in to production.",
+  "intro": "A client had a wireless charging transmitter and a USB-C receiver dongle with the enclosure drawn and the PCB mostly laid out, but the system did not yet run reliably. We tuned the coils, brought up USB-C power delivery, added foreign object detection and closed the thermal loop without touching the enclosure. Six weeks later it passed a 72-hour full-load burn-in with zero thermal trips.",
+  "challenge": "The hardest part of the product was still open: making power move reliably and safely between two coils. Coupling falls sharply as distance grows, so efficiency depended on exact coil matching, resonance tuning and alignment. Every lost watt became heat in a closed enclosure, and a coin or key in the field could heat up dangerously. The dongle must negotiate USB-C power correctly with whatever device is plugged in. And all of it needed to fit the existing enclosure and layout, with no restart.",
+  "approach": "On the transmitter, an ST STWBC2 controller drives a half-bridge resonant inverter on GaN FETs through STDRIVEG600 gate drivers, with an INA226 power monitor and a TMP117 precision temperature sensor on I2C. The dongle pairs an ST STWLC38 receiver with a low-loss synchronous rectifier, a TCPP03-M20 for VBUS and CC-line protection and a CYPD3174 USB PD source controller that offers 5, 9 and 12 V within the 15 W link budget. We impedance-matched the Litz-wire and ferrite coils, tuned the resonant capacitors with stable Murata GQM parts and mapped efficiency at 3, 6 and 9 mm coil gaps. Firmware added PWM-based dynamic frequency tuning to hold resonance as alignment shifts, Q-factor foreign object detection with thresholds set on the bench, and current and temperature throttling. Heatsink and fan placement, thermal vias and a layout review against the enclosure handled continuous 15 W delivery, about 20 W at the transmitter input.",
+  "outcome": "Thermal rework cut the transmitter's hottest spot by 18 °C, and the 72-hour burn-in at maximum load finished with zero throttling events or trips. Foreign object detection cut power within 300 ms whenever a coin or key entered the field. The dongle completed 1,000 USB-C plug cycles across 5 V, 9 V and 12 V profiles with 99.6% of handshakes completing cleanly and the four misses recovering on automatic retry. FCC and CE pre-compliance scans cleared the limits with at least 4 dB of margin, and the client received firmware v1.1 with production tuning parameters in 6 weeks.",
+  "highlights": [
+    {"value": "72 h", "label": "full-load burn-in with zero thermal trips"},
+    {"value": "18 °C", "label": "cooler transmitter hotspot after thermal rework"},
+    {"value": "300 ms", "label": "to cut power when metal enters the field"},
+    {"value": "1,000", "label": "USB-C PD plug cycles, 99.6% clean handshakes"}
+  ],
+  "features": [
+    {"title": "Finishing, not restarting", "desc": "We kept the client's enclosure and layout and spent the effort where the risk was: tuning, power delivery, heat and test."},
+    {"title": "Tuned at real coil gaps", "desc": "Coil impedance and resonance were optimized and efficiency was mapped at 3, 6 and 9 mm coil gaps, giving the client hard data for product claims instead of a single best case."},
+    {"title": "Resonance that follows the load", "desc": "PWM-based dynamic frequency tuning keeps the link near resonance as distance and alignment change, so power stays steady when the device moves."},
+    {"title": "Safe around metal", "desc": "Q-factor foreign object detection, with thresholds tuned on the bench, stops transmission within 300 ms when keys or coins sit in the field."},
+    {"title": "Closed-loop thermal protection", "desc": "Live INA226 current and TMP117 temperature data drive throttling, backed by heatsink and fan design, thermal imaging and a 72-hour burn-in."},
+    {"title": "USB-C done safely", "desc": "A TCPP03-M20 guards VBUS and CC lines, and the PD handshake was validated across 5 V, 9 V and 12 V profiles over 1,000 plug cycles."}
+  ],
+  "specs": [
+    {"label": "Tx controller", "value": "ST STWBC2, Qi 1.3 EPP 15 W transmitter controller with integrated Cortex-M0+"},
+    {"label": "Tx power stage", "value": "Half-bridge resonant inverter, GaN FETs, STDRIVEG600 gate drivers"},
+    {"label": "Tx thermal design", "value": "15 W delivered continuously, about 20 W input"},
+    {"label": "Rx controller", "value": "ST STWLC38, Qi 1.3 EPP receiver up to 15 W, synchronous rectifier"},
+    {"label": "USB-C protection", "value": "TCPP03-M20, source-side VBUS and CC-line protection"},
+    {"label": "USB PD controller", "value": "CYPD3174 source controller, PD 3.0, up to 15 W out"},
+    {"label": "PD profiles validated", "value": "5 V, 9 V and 12 V"},
+    {"label": "Monitoring", "value": "INA226 current and power, TMP117 precision temperature"},
+    {"label": "Coils", "value": "Litz wire with ferrite, Murata GQM resonant capacitors"},
+    {"label": "FOD method", "value": "Q-factor decay monitoring"},
+    {"label": "Efficiency mapping", "value": "Measured at 3, 6 and 9 mm coil gaps"}
+  ],
+  "stack": ["STWBC2", "STWLC38", "GaN half-bridge", "USB-C PD 3.0", "CYPD3174", "TCPP03-M20", "INA226", "TMP117", "Thermal imaging"],
+  "timeline": [
+    {"phase": "Component lock & bench rig", "when": "Weeks 1-2", "desc": "We finalized the ICs and proved coil coupling, the PD handshake and basic FOD on a bench setup."},
+    {"phase": "Firmware core", "when": "Weeks 2-3", "desc": "Dynamic frequency tuning, PD negotiation, FOD and thermal safeguards, plus low-power idle modes."},
+    {"phase": "Coil tuning & thermal rework", "when": "Weeks 3-5", "desc": "Impedance matching, resonance tuning, efficiency maps at 3, 6 and 9 mm coil gaps, heatsink and fan placement."},
+    {"phase": "Validation & handoff", "when": "Weeks 5-6", "desc": "72-hour burn-in, PD interoperability, FCC and CE pre-checks, then firmware v1.1 and BOM updates."}
+  ],
+  "deliverables": [
+    "Coil tuning report with impedance, frequency and efficiency graphs",
+    "BMS and USB-C PD validation logs",
+    "Thermal imaging data and cooling recommendations",
+    "System performance report with safety thresholds",
+    "FCC/CE pre-compliance summary",
+    "Firmware v1.1 with production tuning parameters",
+    "Final BOM adjustments for production"
+  ],
+  "faqs": [
+    {"q": "Our hardware is 80% done but stuck. Can you take it over?", "a": "Usually, yes. The work starts from your existing enclosure and layout and closes the gap with tuning, firmware and testing. This charger went from unreliable to production-ready in 6 weeks without a redesign."},
+    {"q": "How do you keep a wireless charger safe?", "a": "Foreign object detection, live current and temperature throttling, and protected USB-C. Then we prove it with thermal imaging and a 72-hour burn-in at full load."},
+    {"q": "Do you test for certification before the lab?", "a": "EMI and FCC/CE pre-checks run on our own bench, so formal testing holds no surprises. This system cleared pre-compliance with at least 4 dB of margin."}
+  ],
+  "architecture": {
+    "title": "How the Wireless Charger & Dongle fits together",
+    "caption": "The transmitter drives a tuned coil pair, and the dongle rectifies the power and negotiates a USB-C profile with the device.",
+    "cols": 6,
+    "rows": 3,
+    "mrows": 7,
+    "nodes": [
+      {"id": "telemetry", "label": "INA226 + TMP117", "sub": "Power and temperature", "icon": "gauge", "layer": "Hardware", "detail": ["Live current and power", "Precision hotspot temp", "Drives thermal throttling"], "d": [0, 0], "m": [0, 0]},
+      {"id": "ctrl", "label": "STWBC2 controller", "sub": "Tx control · Cortex-M0+", "icon": "chip", "layer": "Firmware", "detail": ["Dynamic frequency tuning", "Q-factor FOD", "Throttle on telemetry"], "d": [1, 0], "m": [1, 0]},
+      {"id": "power", "label": "AC/DC + DC-DC", "sub": "Transmitter supply", "icon": "plug", "layer": "Hardware", "detail": ["Feeds the inverter", "Sized for 20 W input", "Heatsinked and fan-cooled"], "d": [0, 1], "m": [0, 1]},
+      {"id": "inverter", "label": "GaN half-bridge", "sub": "STDRIVEG600 drivers", "icon": "flame", "layer": "Hardware", "detail": ["Resonant inverter", "PWM from controller", "Thermal vias under FETs"], "d": [1, 1], "m": [1, 1]},
+      {"id": "txcoil", "label": "Tx coil array", "sub": "Litz wire · ferrite", "icon": "radio", "layer": "Connectivity", "detail": ["Impedance matched", "Murata GQM resonant caps", "Q-factor watched for FOD"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "rxcoil", "label": "Rx coil", "sub": "Litz wire · ferrite", "icon": "radio", "layer": "Connectivity", "detail": ["Tuned to the Tx resonance", "Efficiency mapped at 3-9 mm gaps", "Inside the dongle"], "d": [3, 1], "m": [0.5, 3]},
+      {"id": "rx", "label": "STWLC38 receiver", "sub": "Sync rectifier", "icon": "chip", "layer": "Hardware", "detail": ["Low-loss rectification", "Reports link status", "Feeds the PD stage"], "d": [4, 1], "m": [0, 4]},
+      {"id": "mcu", "label": "Dongle MCU + temp", "sub": "Supervision", "icon": "sensor", "layer": "Firmware", "detail": ["Monitors dongle heat", "Status LED states", "Fault handling"], "d": [4, 0], "m": [1, 4]},
+      {"id": "pd", "label": "USB-C PD stage", "sub": "CYPD3174 · TCPP03-M20", "icon": "shield", "layer": "Hardware", "detail": ["5, 9 and 12 V profiles", "VBUS and CC protection", "1,000 plug cycles tested"], "d": [5, 1], "m": [0.5, 5]},
+      {"id": "device", "label": "Charged device", "sub": "Any USB-C sink", "icon": "phone", "layer": "People", "detail": ["Plugs into the dongle", "Negotiates its profile", "Charges hands-free"], "d": [5, 2], "m": [0.5, 6]}
+    ],
+    "edges": [["telemetry", "ctrl"], ["ctrl", "inverter"], ["power", "inverter"], ["inverter", "txcoil"], ["txcoil", "rxcoil"], ["rxcoil", "rx"], ["rx", "mcu"], ["rx", "pd"], ["mcu", "pd"], ["pd", "device"]]
+  },
+  "firmware": {
+    "title": "Charging flow",
+    "caption": "From alignment and a foreign object check to a negotiated USB-C profile, with recovery when the dongle link fails.",
+    "steps": [
+      {"id": "place", "kind": "start", "label": "Device placed on charger"},
+      {"id": "align", "kind": "decision", "label": "Alignment detected?", "no": {"label": "LED pulse: reposition", "to": "place"}},
+      {"id": "fod", "kind": "decision", "label": "No foreign object found?", "no": {"label": "Halt power, flag FOD"}},
+      {"id": "start", "kind": "step", "label": "Start charging, tune freq", "note": "PWM keeps the link near resonance"},
+      {"id": "ok", "kind": "decision", "label": "Charge link established?", "no": {"label": "Check dongle, retry", "to": "start"}},
+      {"id": "pd", "kind": "step", "label": "Negotiate USB-C PD profile", "note": "5 V, 9 V or 12 V"},
+      {"id": "led", "kind": "step", "label": "Solid LED: charging active"},
+      {"id": "monitor", "kind": "step", "label": "Monitor battery, temp, current", "note": "Throttle on INA226/TMP117 limits"},
+      {"id": "full", "kind": "decision", "label": "Battery full?", "no": {"label": "Keep charging", "to": "monitor"}},
+      {"id": "done", "kind": "end", "label": "LED off: charge complete"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 90,
+    "h": 70,
+    "parts": [
+      {"type": "coil", "label": "TX COIL", "count": 1},
+      {"type": "chip", "label": "STWBC2", "count": 1},
+      {"type": "mosfet", "label": "GaN FET", "count": 2},
+      {"type": "soic", "label": "STDRIVEG600", "count": 1},
+      {"type": "inductor", "label": "DC-DC", "count": 1},
+      {"type": "electrolytic", "label": "470uF", "count": 2},
+      {"type": "chip", "label": "INA226", "count": 1},
+      {"type": "sensor", "label": "TMP117", "count": 1},
+      {"type": "terminal", "label": "DC IN", "count": 1},
+      {"type": "jst", "label": "FAN", "count": 1},
+      {"type": "led", "label": "STATUS", "count": 1},
+      {"type": "header", "label": "SWD", "count": 1}
+    ]
+  },
+  "gallery": [],
+  "seoTitle": "Wireless Charger and USB-C Dongle Validation | Ciylo",
+  "seoDescription": "How Ciylo took a stalled wireless charger and USB-C dongle to production: coil tuning, FOD, USB-C PD validation and a 72-hour burn-in."
+}

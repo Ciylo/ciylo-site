@@ -1,0 +1,124 @@
+{
+  "code": "D15",
+  "slug": "rfid-garment-tracking",
+  "name": "RFID Garment Tracking",
+  "tagline": "Reads a cabinet of tagged garments in seconds and streams it live",
+  "industry": "Logistics & RFID",
+  "platforms": ["Reader PCB", "Firmware", "Smart enclosure", "Web dashboard"],
+  "services": ["iot", "hardware", "embedded", "mechanical", "cloud", "software"],
+  "summary": "A UHF RFID system for apparel: a four-antenna smart detection cabinet reads folded and hanging garments in bulk and streams counts to a live dashboard, ready to scale to whole rooms.",
+  "intro": "This UHF RFID system identifies and counts tagged garments in bulk inside a smart detection cabinet and streams every read to a live dashboard. It replaces item-by-item scanning for an apparel operation and lays the groundwork for room-level tracking. A full cabinet of 120 folded and hanging garments is counted in 6.5 seconds at 99.7% accuracy.",
+  "challenge": "When dozens of tags answer at once their replies collide, so the firmware must run anti-collision and remove duplicates. Fabric, folding, stacking and hangers all change how well a tag couples to the antenna, and a tag deep in a stack is easy to miss. The cabinet needed even RF coverage across two shelves and a hanging rail without reading garments outside it. Continuous inventory also means burst current and heat in the reader, and both needed to stay under control all day.",
+  "approach": "A compact 4-layer reader PCB pairs a low-power MCU with a ThingMagic M6E-Nano EPC Gen2 module over UART, with a MOSFET that powers the reader down when idle. An RF switch drives four antennas through 50-ohm controlled-impedance lines, a matching network and SMA connectors, with the reader and RF section at the board edge behind a via fence. Power comes from a regulated 5 V input with reverse-polarity protection and a DC-DC converter to 3.3 V, plus USB-C for programming. The cabinet places four inward-facing antennas around two shelves and the hanging rail, uses non-metallic standoffs and polycarbonate clips in the RF zone and keeps brass inserts to a separate electronics bay. Firmware runs repeatable inventory cycles with slotted anti-collision, duplicate filtering, fabric-specific tuning and a queued network stack. A PostgreSQL and TimescaleDB back end with a REST API, WebSocket live dashboard, reporting suite and role-based access completes the system.",
+  "outcome": "The cabinet reads 120 mixed garments in 6.5 seconds with 99.7% accuracy across cotton, denim, polyester and knit loads: two full sweeps of the four antennas at about 0.8 s dwell each, so the count is confirmed stable before it posts. Tuned reader power and inward-facing antennas cut stray reads outside the cabinet to zero beyond 30 cm. An 8-hour continuous inventory run at +27 dBm held the reader module below 52 C, well inside its operating range, at a steady cycle rate. Tag events reach the dashboard in under one second, and the full system shipped in 12 weeks.",
+  "highlights": [
+    {"value": "99.7%", "label": "read accuracy across mixed fabric loads"},
+    {"value": "6.5 s", "label": "to count a full cabinet of 120 garments"},
+    {"value": "<1 s", "label": "from tag read to live dashboard update"},
+    {"value": "12 wks", "label": "from architecture to working system"}
+  ],
+  "features": [
+    {"title": "Anti-collision at the core", "desc": "Gen2 slotted anti-collision plus a firmware pipeline for duplicate filtering and validation counts dozens of garments once, and correctly."},
+    {"title": "Four-antenna coverage", "desc": "Antennas around both shelves and the hanging rail give even field strength, so a shirt deep in a folded stack still gets read."},
+    {"title": "RF-friendly mechanics", "desc": "Non-metallic standoffs and polycarbonate clips in the RF zone, with brass inserts kept to the electronics bay, stop hardware from distorting the field."},
+    {"title": "Clean RF layout", "desc": "A signal-ground-power-signal stack-up, 50-ohm traces, edge-mounted reader and antenna ports and a ground via fence keep noise down."},
+    {"title": "Stable under continuous reading", "desc": "Burst-current testing, copper under the regulators and thermal characterization keep the reader steady through all-day inventory."},
+    {"title": "Built to scale", "desc": "An external antenna port, modular sensor connector and time-series database let one cabinet grow into multi-zone, room-level tracking."}
+  ],
+  "specs": [
+    {"label": "RFID module", "value": "ThingMagic M6E-Nano, EPC Gen2 / ISO 18000-6C"},
+    {"label": "Reader output", "value": "0 to +27 dBm, adjustable"},
+    {"label": "Antennas", "value": "4 in the cabinet via RF switch, SMA, 50-ohm"},
+    {"label": "Reader interface", "value": "UART, MOSFET power control"},
+    {"label": "Input power", "value": "5 V regulated, DC-DC to 3.3 V, reverse-polarity protection"},
+    {"label": "Programming port", "value": "USB-C"},
+    {"label": "PCB", "value": "4-layer signal-ground-power-signal, 50-ohm RF traces"},
+    {"label": "Read performance", "value": "120 garments in 6.5 s, 99.7% accuracy"},
+    {"label": "Enclosure", "value": "Acrylic and PETG prototype, molded ABS or PC production"},
+    {"label": "Back end", "value": "PostgreSQL + TimescaleDB, REST API, WebSocket"}
+  ],
+  "stack": ["M6E-Nano", "EPC Gen2", "UHF RFID", "PostgreSQL", "TimescaleDB", "REST API", "WebSocket", "KiCad", "SolidWorks"],
+  "timeline": [
+    {"phase": "Architecture & material selection", "when": "Weeks 1-2", "desc": "We defined the reader, antenna layout and cabinet materials, checking RF loss for each plastic."},
+    {"phase": "Prototype validation", "when": "Weeks 3-4", "desc": "We proved multi-tag reads on development hardware with real garments, folded and hanging."},
+    {"phase": "Reader PCB & cabinet", "when": "Weeks 4-8", "desc": "The 4-layer reader board and the acrylic and PETG cabinet were built in parallel with the firmware."},
+    {"phase": "Back end & integration", "when": "Weeks 7-10", "desc": "Database, REST API and the live dashboard came online and connected to the reader."},
+    {"phase": "Endurance & handover", "when": "Weeks 11-12", "desc": "Accuracy, anti-collision, interference and thermal tests, then production-ready binaries and files."}
+  ],
+  "deliverables": [
+    "Functional smart detection cabinet",
+    "Reader PCB with schematics, Gerbers, pick-and-place and BOM",
+    "Firmware with anti-collision pipeline and production binaries",
+    "Enclosure CAD with material selection rationale",
+    "Database, REST API and real-time dashboard",
+    "Validation report on read accuracy and reliability",
+    "Fit, tolerance and durability test report"
+  ],
+  "faqs": [
+    {"q": "How many garments can it read at once?", "a": "Our cabinet counts 120 mixed garments in 6.5 seconds at 99.7% accuracy. EPC Gen2 anti-collision scales well past that, and we validate capacity with your actual tags and products."},
+    {"q": "Will it pick up garments outside the box?", "a": "Not in practice. Inward-facing antennas and tuned reader power kept stray reads to zero beyond 30 cm in our tests, and power is adjustable in firmware per site."},
+    {"q": "Can it connect to our ERP or inventory system?", "a": "Yes. Every read lands in a time-series database behind a REST API, which is the usual integration point, and a WebSocket dashboard shows it live for staff."}
+  ],
+  "architecture": {
+    "title": "How the RFID Garment Tracking system fits together",
+    "caption": "Four antennas feed the M6E-Nano reader, and the MCU streams validated reads to the database and dashboard.",
+    "cols": 6,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {"id": "garments", "label": "Tagged garments", "sub": "Shelves and hanging rail", "icon": "boxes", "layer": "Hardware", "detail": ["Fabric-optimized UHF tags", "Folded stacks on two shelves", "Hanging compartment"], "d": [0, 1], "m": [0, 0]},
+      {"id": "ant", "label": "4 antennas + RF switch", "sub": "50-ohm · SMA", "icon": "radio", "layer": "Hardware", "detail": ["Inward-facing for even coverage", "Non-metallic mounts", "Switched per inventory cycle"], "d": [1, 1], "m": [1, 0]},
+      {"id": "reader", "label": "M6E-Nano reader", "sub": "EPC Gen2 · 0 to +27 dBm", "icon": "card", "layer": "Hardware", "detail": ["Slotted anti-collision", "UART to the MCU", "MOSFET power-down when idle"], "d": [2, 1], "m": [1, 1]},
+      {"id": "power", "label": "Power input", "sub": "5 V, DC-DC to 3.3 V", "icon": "plug", "layer": "Hardware", "detail": ["Reverse-polarity protection", "Sized for reader bursts", "USB-C for programming"], "d": [3, 0], "m": [0, 1]},
+      {"id": "mcu", "label": "Low-power MCU", "sub": "UART · SPI · network", "icon": "chip", "layer": "Firmware", "detail": ["Real-time tag pipeline", "Duplicate filtering, validation", "Queued uploads with retry"], "d": [3, 1], "m": [0.5, 2]},
+      {"id": "leds", "label": "Status LEDs", "sub": "Power, detect, error", "icon": "bell", "layer": "Hardware", "detail": ["Tag-detect indication", "Error pattern on faults", "Optional I2C display port"], "d": [3, 2], "m": [0, 3]},
+      {"id": "api", "label": "REST API", "sub": "Device communication", "icon": "api", "layer": "Cloud", "detail": ["Authenticated device posts", "ERP integration point", "Access control"], "d": [4, 1], "m": [1, 3]},
+      {"id": "db", "label": "PostgreSQL", "sub": "TimescaleDB events", "icon": "database", "layer": "Cloud", "detail": ["Time-series tag events", "Loss-prevention reporting", "Ready for multi-zone data"], "d": [5, 1], "m": [1, 4]},
+      {"id": "dash", "label": "Live dashboard", "sub": "WebSocket updates", "icon": "dashboard", "layer": "App", "detail": ["Reads appear in under 1 s", "Analytics and reports", "Role-based access"], "d": [5, 2], "m": [1, 5]}
+    ],
+    "edges": [["garments", "ant"], ["ant", "reader"], ["reader", "mcu"], ["power", "mcu"], ["mcu", "leds"], ["mcu", "api"], ["api", "db"], ["db", "dash"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "Each inventory cycle sweeps all four antennas, cleans the results and pushes them to the dashboard.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, self-test"},
+      {"id": "net", "kind": "step", "label": "Connect to REST API"},
+      {"id": "idle", "kind": "step", "label": "Idle, wait for trigger", "note": "Door close, schedule or API call"},
+      {"id": "enable", "kind": "step", "label": "Enable reader via MOSFET"},
+      {"id": "scan", "kind": "step", "label": "Gen2 scan on all 4 antennas", "note": "Slotted anti-collision"},
+      {"id": "filter", "kind": "step", "label": "Filter duplicates, validate"},
+      {"id": "clean", "kind": "decision", "label": "Count stable over 2 cycles?", "no": {"label": "Raise power, rescan", "to": "scan"}},
+      {"id": "post", "kind": "step", "label": "Post results to API"},
+      {"id": "ack", "kind": "decision", "label": "Upload acknowledged?", "no": {"label": "Queue and retry", "to": "post"}},
+      {"id": "done", "kind": "end", "label": "Reader off, dashboard live", "to": "idle"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 80,
+    "h": 60,
+    "parts": [
+      {"type": "module", "label": "M6E-NANO", "count": 1},
+      {"type": "mcu", "label": "MCU", "count": 1},
+      {"type": "chip", "label": "RF SW", "count": 1},
+      {"type": "sma", "label": "ANT", "count": 4},
+      {"type": "usb-c", "label": "USB-C", "count": 1},
+      {"type": "terminal", "label": "5V IN", "count": 1},
+      {"type": "chip", "label": "DC-DC 3V3", "count": 1},
+      {"type": "inductor", "label": "4.7uH", "count": 1},
+      {"type": "mosfet", "label": "RF EN", "count": 1},
+      {"type": "header", "label": "SWD", "count": 1},
+      {"type": "jst", "label": "I2C EXP", "count": 1},
+      {"type": "crystal", "label": "XTAL", "count": 1},
+      {"type": "led", "label": "STAT", "count": 3}
+    ]
+  },
+  "gallery": [
+    {"file": "04 Smart detection box render 1 (3D).png", "title": "Smart detection cabinet", "desc": "Render with folded garments on two shelves, a hanging rail and wall-mounted RFID antennas."},
+    {"file": "05 Smart detection box render 2 (3D).png", "title": "Cabinet, alternate view", "desc": "Antennas placed beside the shelves and the hanging compartment for even coverage."},
+    {"file": "03 Smart detection box annotated view.png", "title": "Annotated cabinet layout", "desc": "Four RFID antennas, two racks, the hanging compartment and the electronics bay at the bottom."}
+  ],
+  "seoTitle": "RFID Garment Tracking Cabinet and Dashboard | Ciylo",
+  "seoDescription": "UHF RFID cabinet that counts 120 tagged garments in 6.5 s at 99.7% accuracy, with a custom reader PCB, four antennas and a live dashboard."
+}

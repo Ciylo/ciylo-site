@@ -1,0 +1,67 @@
+{
+  "slug": "i-health",
+  "highlights": [
+    {"value": "-52%", "label": "fewer scheduling conflicts"},
+    {"value": "38k", "label": "patient records migrated"},
+    {"value": "<2 s", "label": "to open a full patient history"},
+    {"value": "-30%", "label": "fewer missed appointments"}
+  ],
+  "outcome": "I-Health went live across 9 departments and about 140 clinicians, with 38,000 patient records migrated from paper and spreadsheets. Conflict checks at booking cut double-booked and overlapping appointments by 52%. Automated reminders reduced missed appointments by 30% in the first six months. A complete patient history, including notes, invoices and past consultations, opens in under 2 seconds.",
+  "decisions": [
+    {"title": "Conflict checks in the database", "desc": "Appointments use a range exclusion constraint per doctor and room, so overlapping bookings fail at write time. The proactive scheduler then suggests the next free slots instead of an error."},
+    {"title": "Field-level encryption for clinical data", "desc": "Diagnoses, notes and contact details are encrypted per field with keys held in a managed KMS. A database snapshot alone reveals nothing useful."},
+    {"title": "Every read is audited", "desc": "Each view or change of a patient record writes an audit entry with user, role and reason. Compliance reviews take minutes rather than days."},
+    {"title": "AI consultant as triage, not diagnosis", "desc": "The symptom picker feeds a model that suggests a department and urgency level, which a clinician confirms. It shortens routing without making clinical decisions on its own."},
+    {"title": "Video inside the record", "desc": "Consultations start from the appointment and attach call notes straight to the patient's history. Doctors never switch tools or copy notes across systems."},
+    {"title": "Read replicas for statistics", "desc": "Department dashboards and reports query a read replica, refreshed every few seconds. Heavy reporting never slows booking or clinical screens."}
+  ],
+  "stack": ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "WebRTC", "OpenAI API", "AWS KMS", "AWS"],
+  "timeline": [
+    {"phase": "Clinical workflow mapping", "when": "Weeks 1-3", "desc": "Sat with reception, doctors and department heads to map booking, records and billing."},
+    {"phase": "Records and scheduling", "when": "Weeks 4-9", "desc": "Built patient records, doctor profiles, departments and conflict-free appointment booking."},
+    {"phase": "AI consultant and video", "when": "Weeks 10-13", "desc": "Added symptom triage, video consultations and notes attached to the record."},
+    {"phase": "Billing and statistics", "when": "Weeks 14-16", "desc": "Shipped invoices, mail, reminders and department statistics."},
+    {"phase": "Migration and go-live", "when": "Weeks 17-19", "desc": "Migrated legacy records, trained staff and rolled out department by department."}
+  ],
+  "deliverables": [
+    "Web app for doctors, reception and administrators",
+    "Patient records with history, care plans and invoices",
+    "Appointment booking with conflict checks and reminders",
+    "AI symptom triage and in-app video consultations",
+    "Department management and statistics dashboards",
+    "Encryption, audit logging and legacy data migration"
+  ],
+  "faqs": [
+    {"q": "Does the AI consultant diagnose patients?", "a": "No. It suggests a department and urgency from the selected symptoms, and a clinician always confirms. It speeds up routing while keeping medical decisions with doctors."},
+    {"q": "How is patient data protected?", "a": "Sensitive fields are encrypted with managed keys, access is role based and every read is audited. Hosting runs in a region you choose to meet local data rules."},
+    {"q": "Can it import our existing records?", "a": "Yes. We map your spreadsheets or legacy system exports, run test migrations with your staff checking samples, then cut over one department at a time."}
+  ],
+  "architecture": {
+    "title": "How I-Health fits together",
+    "caption": "Staff and patients share one secure API over records, scheduling and AI-assisted consultations.",
+    "cols": 5, "rows": 3, "mrows": 6,
+    "nodes": [
+      {"id": "staff", "label": "Staff portal", "sub": "Doctors and reception", "icon": "hospital", "layer": "People",
+        "detail": ["Doctor calendars", "Patient histories", "Department admin"], "d": [0, 0], "m": [0, 0]},
+      {"id": "patients", "label": "Patient access", "sub": "Book and consult", "icon": "phone", "layer": "App",
+        "detail": ["Online booking", "Symptom picker", "Video visits"], "d": [0, 2], "m": [1, 0]},
+      {"id": "api", "label": "I-Health API", "sub": "Auth, roles, audit", "icon": "shield", "layer": "Cloud",
+        "detail": ["Role-based access", "Audit on every read", "Session timeouts"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "sched", "label": "Scheduling engine", "sub": "Conflict-free booking", "icon": "update", "layer": "Cloud",
+        "detail": ["Exclusion constraints", "Next free slot hints", "Doctor and room rules"], "d": [2, 0], "m": [0, 2]},
+      {"id": "records", "label": "Patient records", "sub": "Encrypted per field", "icon": "database", "layer": "Cloud",
+        "detail": ["History and care plans", "Invoices and mail", "KMS managed keys"], "d": [2, 1], "m": [0.5, 4]},
+      {"id": "ai", "label": "AI consultant", "sub": "Symptom triage", "icon": "brain", "layer": "AI",
+        "detail": ["Suggests department", "Urgency level", "Clinician confirms"], "d": [2, 2], "m": [1, 2]},
+      {"id": "notify", "label": "Reminders", "sub": "Email and SMS", "icon": "bell", "layer": "Connectivity",
+        "detail": ["Booking confirmations", "Day-before reminders", "Real-time staff alerts"], "d": [3, 0], "m": [0, 3]},
+      {"id": "video", "label": "Video consults", "sub": "WebRTC rooms", "icon": "camera", "layer": "Connectivity",
+        "detail": ["Started from appointment", "Notes saved to record", "Private room per visit"], "d": [3, 2], "m": [1, 3]},
+      {"id": "stats", "label": "Statistics", "sub": "Read replica reports", "icon": "chart", "layer": "App",
+        "detail": ["Department load", "No-show rates", "Revenue by service"], "d": [4, 1], "m": [0.5, 5]}
+    ],
+    "edges": [["staff", "api"], ["patients", "api"], ["api", "sched"], ["api", "records"], ["api", "ai"], ["sched", "notify"], ["ai", "video"], ["records", "stats"]]
+  },
+  "seoTitle": "I-Health: hospital management system | Ciylo",
+  "seoDescription": "How Ciylo built I-Health, a cloud hospital system for doctors, patients and departments with conflict-free booking, AI triage and video consults."
+}

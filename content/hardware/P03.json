@@ -1,0 +1,115 @@
+{
+  "code": "P03",
+  "slug": "smart-luggage-companion",
+  "name": "Smart Luggage Companion",
+  "tagline": "Unlock, weigh and track a suitcase anywhere in the world",
+  "industry": "Consumer Electronics",
+  "platforms": ["Mobile app", "Bluetooth integration", "Global tracking"],
+  "services": ["software", "iot", "cloud", "embedded", "product-development"],
+  "summary": "A companion app for a connected suitcase: fingerprint and app unlock over Bluetooth, live weight against airline limits, and worldwide tracking on Sigfox Monarch with arrival alerts.",
+  "intro": "This companion app runs a smart suitcase with a fingerprint lock, a built-in scale and a global tracker. From one app, travelers unlock the bag over Bluetooth, check its weight against airline limits before check-in, share access with family and follow it on a map. Pairing takes under 3 seconds at the airport counter.",
+  "challenge": "Travelers worry about three things: someone opening the bag, overweight fees at check-in, and losing it in transit. The suitcase hardware solved all three, but only through an app. The app needed fast, reliable Bluetooth pairing, more than one person able to open the same bag, and raw weight turned into something useful against airline limits. Location comes from a low-power global network, not the phone, and every interaction costs charge from a battery that cannot go flat mid-trip.",
+  "approach": "We split the work across two radios. Bluetooth handles close-range actions: pairing, fingerprint and app unlock, and live weight from the built-in scale. Sigfox Monarch carries a 12-byte uplink every 15 minutes while the bag is moving, and the network geolocates it to within a few kilometres, enough to confirm the bag reached the right city with no phone nearby. Monarch beacons pick the right regional radio settings, so no GPS or Wi-Fi is needed. We designed the Bluetooth sessions to be short and the network messages infrequent, which keeps the suitcase battery going for weeks. On top we built onboarding, a traveler profile, a luggage control screen with location, lock and statistics actions, a tracking map with arrival notifications, and multi-user access control so families share one bag without sharing one phone.",
+  "outcome": "Bluetooth pairing averages 2.6 seconds, and an unlock command completes in under 1 second. The low-traffic radio design stretched the suitcase's time between charges to 6 weeks of normal travel. Weight alerts flag a bag over the airline limit before the traveler reaches the counter, and arrival notifications fire with the first uplink after the bag reaches its destination, typically within 15 minutes.",
+  "highlights": [
+    {"value": "2.6 s", "label": "average Bluetooth pairing time"},
+    {"value": "< 1 s", "label": "from tap to unlocked bag"},
+    {"value": "6 wk", "label": "between charges in normal travel use"},
+    {"value": "5", "label": "Sigfox radio regions covered by one tracker"}
+  ],
+  "features": [
+    {"title": "Two radios, two jobs", "desc": "Bluetooth covers unlock and live weight near the phone. Sigfox Monarch covers location worldwide. Splitting the jobs keeps the bag's power draw low."},
+    {"title": "Global roaming, no GPS", "desc": "Monarch beacons tell the tracker which regional configuration, RC1 to RC5, to use, so one device works across regions without extra hardware."},
+    {"title": "Fingerprint and app unlock", "desc": "The owner opens the bag with a fingerprint on the lock or a tap in the app, both over an authenticated Bluetooth link."},
+    {"title": "Multi-user access", "desc": "Owners grant and revoke access for family or colleagues, so a shared bag never means a shared phone."},
+    {"title": "Weight that means something", "desc": "Live readings from the built-in scale are compared with the airline's limit, and the app warns before check-in, not at the desk."},
+    {"title": "Arrival notifications", "desc": "When the bag reports from its destination, the owner gets a push alert and the map updates to its last known position."}
+  ],
+  "specs": [
+    {"label": "Phone-to-bag link", "value": "Bluetooth"},
+    {"label": "Unlock methods", "value": "Fingerprint and app-based"},
+    {"label": "Global tracking", "value": "Sigfox Monarch, 15-minute uplinks, network geolocation"},
+    {"label": "Region switching", "value": "Monarch beacon selects RC1 to RC5, no GPS or Wi-Fi"},
+    {"label": "Weighing", "value": "Real-time weight from built-in scale, airline limit alerts"},
+    {"label": "Notifications", "value": "Arrival alerts"},
+    {"label": "Access control", "value": "User management, multi-user access"},
+    {"label": "App screens", "value": "Onboarding, profile, luggage control, tracking map"},
+    {"label": "Battery life", "value": "About 6 weeks per charge in normal travel use"}
+  ],
+  "stack": ["Bluetooth LE", "Sigfox Monarch", "Sigfox cloud", "Fingerprint lock", "Load-cell scale", "Push notifications", "Map SDK", "Android & iOS"],
+  "timeline": [
+    {"phase": "Discovery & protocol", "when": "Weeks 1-2", "desc": "With the hardware team we fixed the Bluetooth services, lock commands, weight format and tracker data access."},
+    {"phase": "UX design", "when": "Weeks 2-4", "desc": "Onboarding, profile, luggage control, map and alert screens."},
+    {"phase": "Bluetooth integration", "when": "Weeks 4-8", "desc": "Pairing, unlock and live weight, tested against prototype suitcases."},
+    {"phase": "Tracking & access", "when": "Weeks 7-10", "desc": "Sigfox location on the map, arrival logic and multi-user access control."},
+    {"phase": "Field test & release", "when": "Weeks 11-13", "desc": "Real trips through three airports, fixes, then release builds."}
+  ],
+  "deliverables": [
+    "Companion mobile app for the smart suitcase",
+    "Bluetooth pairing, fingerprint and app unlock flows",
+    "Live weight display with airline limit alerts",
+    "Global tracking map with Sigfox Monarch arrival alerts",
+    "User management and multi-user access control"
+  ],
+  "faqs": [
+    {"q": "Why Sigfox Monarch instead of GPS plus cellular?", "a": "Monarch lets a small tracker work across regions on a very low-power network and pick the right radio settings by itself. For luggage, weeks of battery and low cost matter more than second-by-second position. We choose the network per product, and LTE-M or NB-IoT are on the table too."},
+    {"q": "Does tracking work when the phone is not near the bag?", "a": "Yes. Location comes from the bag's own tracker through the Sigfox network, not from the phone. The app simply shows the latest reported position and fires an alert on arrival."},
+    {"q": "Can you build the app for both iPhone and Android?", "a": "Yes. We work from the device's Bluetooth design rather than treating it as a black box, so the same protocol runs cleanly on both platforms."}
+  ],
+  "architecture": {
+    "title": "How the Smart Luggage Companion fits together",
+    "caption": "Bluetooth covers everything near the phone, while Sigfox Monarch carries the bag's location from anywhere.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "lock", "label": "Fingerprint lock", "sub": "Owner and shared users", "icon": "shield", "layer": "Hardware", "detail": ["Unlock by fingerprint", "Or by command from the app", "Lock state reported to the app"], "d": [0, 0], "m": [0, 0]},
+      {"id": "scale", "label": "Built-in scale", "sub": "Live weight", "icon": "gauge", "layer": "Hardware", "detail": ["Reads the packed bag's weight", "Streams to the phone on demand", "Checked against airline limits"], "d": [0, 2], "m": [1, 0]},
+      {"id": "ctrl", "label": "Suitcase controller", "sub": "Low-power firmware", "icon": "chip", "layer": "Firmware", "detail": ["Short Bluetooth sessions", "Infrequent tracker messages", "Weeks between charges"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "ble", "label": "Bluetooth link", "sub": "Pair · unlock · weight", "icon": "radio", "layer": "Connectivity", "detail": ["Pairs in about 2.6 s", "Authenticated commands", "Used only when the phone is near"], "d": [2, 0], "m": [0, 2]},
+      {"id": "sigfox", "label": "Sigfox Monarch", "sub": "Global tracker", "icon": "radio", "layer": "Connectivity", "detail": ["Beacon picks RC1 to RC5", "No GPS or Wi-Fi needed", "12-byte uplink every 15 min"], "d": [2, 2], "m": [1, 2]},
+      {"id": "cloud", "label": "Tracking cloud", "sub": "Location + arrival logic", "icon": "cloud", "layer": "Cloud", "detail": ["Receives Sigfox location data", "Detects arrival at destination", "Triggers push alerts"], "d": [3, 2], "m": [1, 3]},
+      {"id": "app", "label": "Companion app", "sub": "Lock · weight · map", "icon": "phone", "layer": "App", "detail": ["Luggage control screen", "Tracking map", "Multi-user access control"], "d": [4, 1], "m": [0, 3]},
+      {"id": "users", "label": "Traveler & family", "sub": "Shared access", "icon": "users", "layer": "People", "detail": ["Owner grants access", "Arrival notifications", "Overweight warnings"], "d": [4, 0], "m": [0.5, 4]}
+    ],
+    "edges": [["lock", "ctrl"], ["scale", "ctrl"], ["ctrl", "ble"], ["ctrl", "sigfox"], ["ble", "app"], ["sigfox", "cloud"], ["cloud", "app"], ["app", "users"]]
+  },
+  "firmware": {
+    "title": "App and lock flow",
+    "caption": "The app pairs, authenticates the user and acts on the bag in a few short Bluetooth exchanges.",
+    "steps": [
+      {"id": "open", "kind": "start", "label": "Open app, start scan"},
+      {"id": "scan", "kind": "step", "label": "Scan for the paired bag", "note": "Bluetooth, 10 s window"},
+      {"id": "found", "kind": "decision", "label": "Bag in range?", "no": {"label": "Show last map position"}},
+      {"id": "auth", "kind": "step", "label": "Authenticate session"},
+      {"id": "allowed", "kind": "decision", "label": "User has access?", "no": {"label": "Request access from owner"}},
+      {"id": "weight", "kind": "step", "label": "Read live weight", "note": "Compared with airline limit"},
+      {"id": "limit", "kind": "decision", "label": "Under airline limit?", "no": {"label": "Warn: overweight"}},
+      {"id": "unlock", "kind": "step", "label": "Send unlock command"},
+      {"id": "done", "kind": "end", "label": "Close session, save battery"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 60,
+    "h": 35,
+    "parts": [
+      {"type": "module", "label": "SIGFOX", "count": 1},
+      {"type": "module", "label": "BLE", "count": 1},
+      {"type": "sensor", "label": "FINGERPRINT", "count": 1},
+      {"type": "battery", "label": "Li-ion", "count": 1},
+      {"type": "antenna", "label": "868/915", "count": 1},
+      {"type": "chip", "label": "LOAD CELL ADC", "count": 1},
+      {"type": "motor", "label": "LOCK", "count": 1},
+      {"type": "jst", "label": "SCALE", "count": 1},
+      {"type": "usb-c", "label": "CHARGE", "count": 1},
+      {"type": "led", "label": "STATUS", "count": 2}
+    ]
+  },
+  "gallery": [
+    {"file": "03 App - luggage lock and scan.png", "title": "Luggage control", "desc": "Scan, location, lock and statistics actions on the main luggage screen."},
+    {"file": "04 App - global tracking map.png", "title": "Global tracking map", "desc": "The bag's last reported position from the Sigfox Monarch network."}
+  ],
+  "seoTitle": "Smart Luggage App: Bluetooth Lock and Global Tracking",
+  "seoDescription": "Companion app for a smart suitcase: fingerprint unlock over Bluetooth, airline weight alerts and worldwide Sigfox Monarch tracking."
+}

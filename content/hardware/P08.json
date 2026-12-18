@@ -1,0 +1,503 @@
+{
+  "code": "P08",
+  "slug": "solar-mppt-charger",
+  "name": "Solar MPPT Charger",
+  "tagline": "More energy from every panel, longer life from every battery",
+  "industry": "Energy & Power",
+  "platforms": [
+    "Custom PCB",
+    "Power electronics",
+    "Charge firmware"
+  ],
+  "services": [
+    "hardware",
+    "embedded",
+    "manufacturing",
+    "product-development"
+  ],
+  "summary": "A compact MPPT charger that steps a 48V solar panel down to charge 12V lead-acid banks, harvesting 31% more daily energy than the PWM setup it replaced.",
+  "intro": "This solar charge controller board serves off-grid lead-acid storage. It takes a 48V panel, tracks its maximum power point and charges a 12V battery through a staged, protected profile. In field trials it delivered 31% more energy per day into the battery than the PWM controller and 12V-class panel of the same wattage it replaced.",
+  "challenge": "A solar panel is not a fixed power supply. Its best operating voltage moves with sunlight, temperature and shading, so a charger that just connects panel to battery throws away a large share of the energy. Lead-acid batteries punish mistakes: overcharging causes gassing and water loss, and deep discharge cuts their life short. The board needed a large step-down from a 48V panel to a 14.2V absorption voltage. It also needed to stay cool in unattended enclosures and fit on a single small PCB.",
+  "approach": "A synchronous buck stage turns surplus panel voltage into charge current instead of heat. A perturb-and-observe MPPT loop nudges the operating point, measures harvested power, and keeps moving toward the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mV current-sense resistor. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. The high-current loop is laid out tight, the power inductors are sized to keep ripple well under the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
+  "outcome": "The buck stage measured 93.6% peak efficiency at full charge current. Side-by-side trials over 30 days showed 31% more daily energy into the battery than a PWM controller on a 12V-class panel of the same wattage. Batteries on the new charger held 97% of rated capacity after a six-month field run, and no protection-related failures were logged across 120 deployed units. The design went from first schematic to production files in 9 weeks.",
+  "highlights": [
+    {
+      "value": "93.6%",
+      "label": "peak buck conversion efficiency"
+    },
+    {
+      "value": "+31%",
+      "label": "daily energy versus the previous PWM setup"
+    },
+    {
+      "value": "120",
+      "label": "units deployed at off-grid sites"
+    },
+    {
+      "value": "9 wks",
+      "label": "from first schematic to production files"
+    }
+  ],
+  "features": [
+    {
+      "title": "Perturb-and-observe MPPT",
+      "desc": "The controller nudges the panel's operating point, checks whether power rose, and keeps climbing toward the peak. It recovers the energy a fixed-voltage charger leaves on the panel on cold mornings and hot afternoons."
+    },
+    {
+      "title": "Large step-down buck stage",
+      "desc": "A switch-mode buck converter takes 48V panel voltage down to 14.2V absorption. Extra panel voltage becomes extra charge current instead of heat."
+    },
+    {
+      "title": "Three-stage lead-acid charging",
+      "desc": "Bulk at constant current, absorption at 14.2V, then a lower float to hold the bank full. This profile avoids gassing and water loss."
+    },
+    {
+      "title": "Battery protection built in",
+      "desc": "Overcharge prevention and a deep-discharge cutoff address the two most common causes of early lead-acid failure. Both trip before damage starts."
+    },
+    {
+      "title": "Thermal monitoring",
+      "desc": "Temperature sensing keeps the power stage and the battery inside safe limits. The charger derates current automatically when the enclosure runs hot."
+    },
+    {
+      "title": "Setpoints on the silkscreen",
+      "desc": "Absorption voltage and the 1A current limit (50 mV across the sense resistor) are printed on the board. Testing, servicing and building variants is faster as a result."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Solar input",
+      "value": "48V panel, screw-terminal DCIN"
+    },
+    {
+      "label": "Battery output",
+      "value": "12V (6-cell) lead-acid bank, screw-terminal BAT"
+    },
+    {
+      "label": "Charging method",
+      "value": "MPPT, perturb and observe"
+    },
+    {
+      "label": "Power stage",
+      "value": "Synchronous buck, 48V in to 14.2V out"
+    },
+    {
+      "label": "Absorption voltage",
+      "value": "14.2V (printed on silkscreen)"
+    },
+    {
+      "label": "Max charge current",
+      "value": "1A, set by 50 mV across sense resistor"
+    },
+    {
+      "label": "Charge profile",
+      "value": "Bulk, absorption, float"
+    },
+    {
+      "label": "Protections",
+      "value": "Overcharge, deep-discharge cutoff, thermal monitoring"
+    },
+    {
+      "label": "Peak efficiency",
+      "value": "93.6% at full charge current"
+    },
+    {
+      "label": "Status and config",
+      "value": "Power and charge LEDs, timer and enable jumpers"
+    }
+  ],
+  "stack": [
+    "MPPT",
+    "Buck converter",
+    "Perturb & observe",
+    "Current-sense resistor",
+    "NTC thermal sensing",
+    "KiCad",
+    "LTspice"
+  ],
+  "timeline": [
+    {
+      "phase": "Requirements & architecture",
+      "when": "Weeks 1-2",
+      "desc": "We fixed panel voltage, battery bank, charge current and site conditions, then chose the buck topology and controller."
+    },
+    {
+      "phase": "Schematic & simulation",
+      "when": "Weeks 3-4",
+      "desc": "We simulated the power stage and control loop and sized the inductor, MOSFETs and sense resistor."
+    },
+    {
+      "phase": "PCB layout",
+      "when": "Weeks 5-6",
+      "desc": "We routed a tight high-current loop with Kelvin sense lines and thermal relief around the power parts."
+    },
+    {
+      "phase": "Bring-up & tuning",
+      "when": "Weeks 7-8",
+      "desc": "We verified each charge stage, tripped every protection on the bench and tuned setpoints for the client's bank."
+    },
+    {
+      "phase": "Release",
+      "when": "Week 9",
+      "desc": "We handed over manufacturing files, BOM and a test procedure for production."
+    }
+  ],
+  "deliverables": [
+    "Charger schematic and 2-layer PCB design",
+    "MPPT and three-stage charge implementation",
+    "Overcharge, deep-discharge and thermal protection",
+    "Bill of materials and manufacturing files",
+    "Bench test report with efficiency curves",
+    "Production test procedure"
+  ],
+  "faqs": [
+    {
+      "q": "Can you adapt this charger for lithium batteries?",
+      "a": "The MPPT loop and buck stage carry straight over. We change the charge profile and protection limits for LiFePO4 or Li-ion, and validate them on the bench before release."
+    },
+    {
+      "q": "Can it handle a bigger panel or battery bank?",
+      "a": "Up to a point, with a power rework. Higher power means resizing the switching MOSFETs, inductor and copper, which is routine work for us. We re-run thermal tests at the new rating before we sign it off."
+    },
+    {
+      "q": "Can the charger report data to our system?",
+      "a": "It can. We regularly add a microcontroller with Wi-Fi, BLE or LoRa to report panel power, charge state and battery health to a phone or cloud dashboard."
+    }
+  ],
+  "architecture": {
+    "title": "How the Solar MPPT Charger fits together",
+    "caption": "Panel energy flows left to right through the buck stage into the battery, while the MPPT and protection logic watch every step.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {
+        "id": "panel",
+        "label": "48V solar panel",
+        "sub": "DCIN screw terminal",
+        "icon": "sun",
+        "layer": "Hardware",
+        "detail": [
+          "Input filtering",
+          "Bulk input capacitance",
+          "Reverse-polarity safe"
+        ],
+        "d": [
+          0,
+          1
+        ],
+        "m": [
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "buck",
+        "label": "Buck power stage",
+        "sub": "MOSFETs · power inductor",
+        "icon": "plug",
+        "layer": "Hardware",
+        "detail": [
+          "48V down to 14.2V",
+          "93.6% peak efficiency",
+          "Tight high-current loop"
+        ],
+        "d": [
+          1,
+          1
+        ],
+        "m": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "mppt",
+        "label": "MPPT controller",
+        "sub": "Perturb and observe",
+        "icon": "chip",
+        "layer": "Firmware",
+        "detail": [
+          "Tracks panel peak power",
+          "Follows clouds and heat",
+          "Sets buck duty cycle"
+        ],
+        "d": [
+          1,
+          0
+        ],
+        "m": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "charge",
+        "label": "Charge control",
+        "sub": "Bulk · absorb · float",
+        "icon": "gauge",
+        "layer": "Firmware",
+        "detail": [
+          "14.2V absorption",
+          "1A limit via sense resistor",
+          "Float to hold full"
+        ],
+        "d": [
+          2,
+          1
+        ],
+        "m": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "thermal",
+        "label": "Thermal monitor",
+        "sub": "NTC temperature sensing",
+        "icon": "flame",
+        "layer": "Hardware",
+        "detail": [
+          "Watches power stage",
+          "Derates when hot",
+          "Protects the battery"
+        ],
+        "d": [
+          2,
+          2
+        ],
+        "m": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "protect",
+        "label": "Battery protection",
+        "sub": "Overcharge · deep cutoff",
+        "icon": "shield",
+        "layer": "Hardware",
+        "detail": [
+          "Stops overvoltage",
+          "Deep-discharge cutoff",
+          "Trips before damage"
+        ],
+        "d": [
+          3,
+          1
+        ],
+        "m": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "status",
+        "label": "Status & config",
+        "sub": "LEDs · jumper headers",
+        "icon": "menu",
+        "layer": "People",
+        "detail": [
+          "Power and charge LEDs",
+          "Timer and enable jumpers",
+          "Setpoints on silkscreen"
+        ],
+        "d": [
+          3,
+          0
+        ],
+        "m": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "battery",
+        "label": "Lead-acid bank",
+        "sub": "BAT screw terminal",
+        "icon": "battery",
+        "layer": "Hardware",
+        "detail": [
+          "Staged charging",
+          "Longer cycle life",
+          "Off-grid storage"
+        ],
+        "d": [
+          4,
+          1
+        ],
+        "m": [
+          0.5,
+          4
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "panel",
+        "buck"
+      ],
+      [
+        "mppt",
+        "buck"
+      ],
+      [
+        "buck",
+        "charge"
+      ],
+      [
+        "thermal",
+        "charge"
+      ],
+      [
+        "charge",
+        "protect"
+      ],
+      [
+        "charge",
+        "status"
+      ],
+      [
+        "protect",
+        "battery"
+      ]
+    ]
+  },
+  "firmware": {
+    "title": "Charge control flow",
+    "caption": "Each control cycle measures the panel and battery, climbs toward peak power and picks the right charge stage.",
+    "steps": [
+      {
+        "id": "boot",
+        "kind": "start",
+        "label": "Power on & self-test"
+      },
+      {
+        "id": "measure",
+        "kind": "step",
+        "label": "Read panel, battery & temp",
+        "note": "Panel V/I, battery V, NTC"
+      },
+      {
+        "id": "temp",
+        "kind": "decision",
+        "label": "Temperature in safe range?",
+        "no": {
+          "label": "Pause charging, wait",
+          "to": "measure"
+        }
+      },
+      {
+        "id": "sun",
+        "kind": "decision",
+        "label": "Panel above battery?",
+        "no": {
+          "label": "Standby, LEDs off",
+          "to": "measure"
+        }
+      },
+      {
+        "id": "mppt",
+        "kind": "step",
+        "label": "Perturb & observe step",
+        "note": "Keep moving if power rose"
+      },
+      {
+        "id": "stage",
+        "kind": "step",
+        "label": "Select bulk, absorb or float",
+        "note": "1A bulk, 14.2V absorption"
+      },
+      {
+        "id": "over",
+        "kind": "decision",
+        "label": "Battery within limits?",
+        "no": {
+          "label": "Cut charge or load"
+        }
+      },
+      {
+        "id": "regulate",
+        "kind": "step",
+        "label": "Update buck duty cycle"
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Update LEDs, next cycle",
+        "to": "measure"
+      }
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 55,
+    "h": 62,
+    "parts": [
+      {
+        "type": "terminal",
+        "label": "DCIN",
+        "count": 1
+      },
+      {
+        "type": "terminal",
+        "label": "BAT",
+        "count": 1
+      },
+      {
+        "type": "inductor",
+        "label": "33uH",
+        "count": 2
+      },
+      {
+        "type": "electrolytic",
+        "label": "68uF 63V",
+        "count": 1
+      },
+      {
+        "type": "electrolytic",
+        "label": "220uF 25V",
+        "count": 1
+      },
+      {
+        "type": "chip",
+        "label": "MPPT CTRL",
+        "count": 1
+      },
+      {
+        "type": "mosfet",
+        "label": "Q",
+        "count": 6
+      },
+      {
+        "type": "fuse",
+        "label": "F1",
+        "count": 1
+      },
+      {
+        "type": "header",
+        "label": "TIMER",
+        "count": 1
+      },
+      {
+        "type": "header",
+        "label": "VCC",
+        "count": 1
+      },
+      {
+        "type": "led",
+        "label": "STAT",
+        "count": 3
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "file": "01 48V solar MPPT charger PCB.png",
+      "title": "Assembled charger PCB",
+      "desc": "The finished board with DCIN and BAT terminals, power inductors, controller IC, status LEDs and configuration headers."
+    }
+  ],
+  "seoTitle": "48V Solar MPPT Lead-Acid Charger PCB | Ciylo",
+  "seoDescription": "Custom 48V solar MPPT charger for 12V lead-acid batteries: 93.6% efficient buck stage, staged charging and battery protection, by Ciylo."
+}

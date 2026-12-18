@@ -1,0 +1,67 @@
+{
+  "slug": "keyper",
+  "highlights": [
+    {"value": "12", "label": "monthly instalments per lease"},
+    {"value": "48 hrs", "label": "owner cash-out turnaround"},
+    {"value": "4.7", "label": "average app store rating"},
+    {"value": "-60%", "label": "fewer rent support tickets"}
+  ],
+  "outcome": "The features Ciylo shipped let Keyper move tenants from one or four rent cheques to 12 card payments without changing the landlord's terms. Owners now request a cash-out in the app and see funds in about 48 hours. Payment status, receipts and reminders inside the app cut rent-related support tickets by 60%. The tenant app holds a 4.7 average rating across both stores.",
+  "decisions": [
+    {"title": "Double-entry instalment ledger", "desc": "Every rent plan is stored as ledger entries for the tenant, the owner and Keyper's advance. Balances are derived rather than overwritten, so finance can audit any lease down to a single payment."},
+    {"title": "Idempotent card payments", "desc": "Each instalment charge carries an idempotency key tied to the plan and month. A retried request or a duplicate webhook can never charge a tenant twice."},
+    {"title": "Tokenised cards only", "desc": "Card details go straight from the app to the payment gateway and only tokens reach our servers. That kept the platform out of full PCI scope."},
+    {"title": "Cash-out as an approval workflow", "desc": "Owner cash-out requests run through risk checks, an approval step and then payout. Each stage is logged, so operations can see where any request sits."},
+    {"title": "Precomputed portfolio views", "desc": "Portfolio value, occupancy and income are recalculated by a nightly job and on payment events. Owner dashboards load in under a second even with dozens of units."},
+    {"title": "Shared API for web and mobile", "desc": "Tenant, owner and agent apps call the same typed API with role-based permissions. A new feature lands on web and mobile from one backend change."}
+  ],
+  "stack": ["React Native", "React", "Node.js", "TypeScript", "PostgreSQL", "Redis", "Checkout.com", "Firebase", "AWS"],
+  "timeline": [
+    {"phase": "Product and finance review", "when": "Weeks 1-2", "desc": "Mapped instalment rules, cash-out policy and reporting needs with Keyper's product and finance teams."},
+    {"phase": "Payments and ledger", "when": "Weeks 3-7", "desc": "Built card instalments, the ledger and digital rent collection with reconciliation reports."},
+    {"phase": "Owner features", "when": "Weeks 8-11", "desc": "Added portfolio monitoring, valuation, cash-out requests and off-plan property tracking."},
+    {"phase": "Listings and calendar", "when": "Weeks 12-14", "desc": "Shipped yearly rentals with monthly payments on web and the shared viewing calendar."},
+    {"phase": "Release and support", "when": "Weeks 15-16", "desc": "Staged rollout to both app stores with monitoring on payments and payouts."}
+  ],
+  "deliverables": [
+    "Tenant mobile features for monthly card instalments",
+    "Owner cash-out flow with approval and payout tracking",
+    "Instalment ledger and reconciliation reports",
+    "Portfolio monitoring and valuation dashboards",
+    "Off-plan property tracking to handover",
+    "Web listings for yearly rentals with monthly payments"
+  ],
+  "faqs": [
+    {"q": "Does the landlord still receive rent on their own terms?", "a": "Yes. The landlord can be paid in full or cash out at any time, while the tenant pays Keyper monthly. The ledger keeps both sides of that arrangement separate and auditable."},
+    {"q": "How are card payments secured?", "a": "Cards are tokenised by the payment gateway, and only tokens are stored. Charges use idempotency keys, so retries and duplicate webhooks never double charge."},
+    {"q": "Can you work inside an existing product team?", "a": "That is how this engagement ran. Ciylo built features across Keyper's existing web and mobile platform, following their code review, release and on-call process."}
+  ],
+  "architecture": {
+    "title": "How Keyper fits together",
+    "caption": "Tenant payments and owner requests share one API, with a ledger behind every dirham.",
+    "cols": 5, "rows": 3, "mrows": 5,
+    "nodes": [
+      {"id": "tenant", "label": "Tenant app", "sub": "Pay rent monthly", "icon": "phone", "layer": "App",
+        "detail": ["12 card instalments", "Receipts and reminders", "Maintenance requests"], "d": [0, 0], "m": [0, 0]},
+      {"id": "owner", "label": "Owners and agents", "sub": "Web and mobile", "icon": "users", "layer": "People",
+        "detail": ["Portfolio overview", "Cash-out requests", "Listings and viewings"], "d": [0, 2], "m": [1, 0]},
+      {"id": "api", "label": "Keyper API", "sub": "Roles and permissions", "icon": "api", "layer": "Cloud",
+        "detail": ["One typed contract", "Tenant, owner, agent roles", "Audit logging"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "payments", "label": "Payment service", "sub": "Tokenised card charges", "icon": "card", "layer": "Cloud",
+        "detail": ["Gateway tokens only", "Idempotent charges", "Failed payment retries"], "d": [2, 0], "m": [0, 2]},
+      {"id": "portfolio", "label": "Portfolio service", "sub": "Units, leases, projects", "icon": "boxes", "layer": "Cloud",
+        "detail": ["Lease records", "Off-plan milestones", "Maintenance history"], "d": [2, 2], "m": [1, 2]},
+      {"id": "ledger", "label": "Instalment ledger", "sub": "Double-entry records", "icon": "database", "layer": "Cloud",
+        "detail": ["Derived balances", "Monthly reconciliation", "Finance exports"], "d": [3, 0], "m": [0, 3]},
+      {"id": "valuation", "label": "Valuation jobs", "sub": "Nightly and on events", "icon": "chart", "layer": "Cloud",
+        "detail": ["Portfolio value", "Occupancy and income", "Sub-second dashboards"], "d": [3, 2], "m": [1, 3]},
+      {"id": "cashout", "label": "Owner cash-out", "sub": "Checks, approval, payout", "icon": "shield", "layer": "Cloud",
+        "detail": ["Risk checks", "Approval step", "Funds in about 48 hours"], "d": [4, 0], "m": [0, 4]},
+      {"id": "notify", "label": "Notifications", "sub": "Push and email", "icon": "bell", "layer": "Connectivity",
+        "detail": ["Upcoming instalments", "Payment receipts", "Payout updates"], "d": [4, 1], "m": [1, 4]}
+    ],
+    "edges": [["tenant", "api"], ["owner", "api"], ["api", "payments"], ["api", "portfolio"], ["payments", "ledger"], ["portfolio", "valuation"], ["ledger", "cashout"], ["ledger", "notify"]]
+  },
+  "seoTitle": "Keyper: rent now, pay later platform in Dubai | Ciylo",
+  "seoDescription": "How Ciylo built features for Keyper's web and mobile apps: monthly card rent for tenants, cash-outs and portfolio insight for owners in Dubai."
+}

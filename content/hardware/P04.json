@@ -1,0 +1,120 @@
+{
+  "code": "P04",
+  "slug": "smart-humidifier-controller",
+  "name": "Smart Humidifier Controller",
+  "tagline": "See every valve, fan and lamp in a commercial humidifier, live",
+  "industry": "Industrial & Outdoor",
+  "platforms": ["Mobile app", "ESP32 integration", "BMS interface"],
+  "services": ["software", "iot", "embedded", "product-development"],
+  "summary": "A Wi-Fi and Bluetooth app for an ESP32 humidifier controller: live sensor graphs, per-subsystem status, scheduled relays, and Modbus and volt-free contact hooks for the BMS.",
+  "intro": "Our control app runs a next-generation commercial humidifier driven by an ESP32. Installers and operators see water, fan, mist and UV-C status live, run relays by hand or on a schedule, and the unit still answers to the building management system over Modbus and volt-free contacts. Commissioning time per unit dropped from 90 minutes to 25.",
+  "challenge": "A commercial humidifier is a small plant: a water tank with inlet and drain valves, a fan, a mist maker and a UV-C lamp that keeps the water clean. Each part has to switch at the right moment and report its state. Facility teams also expect the unit to take orders from the BMS that runs the building's heating, cooling and ventilation. Installers needed to see exactly which subsystem had failed without opening the casing, and a stale reading could not be mistaken for a live one.",
+  "approach": "The app uses both of the ESP32's radios. Bluetooth lets a technician commission a unit on site before it joins any network, and Wi-Fi takes over for remote monitoring once it is installed. The dashboard shows tiles for water level, temperature, humidity and fan speed, a selectable sensor graph, and direct fan and mist maker controls. A device status page breaks the unit into its subsystems: water (level, temperature, inlet and drain valves), fan (status and speed), mist maker (status and watts), UV-C (lamp state and run time), four relays and an alerts panel. Relays run manually or on a timetable, and a clear Disconnected banner stops operators trusting old data. Modbus and volt-free contact triggers keep the BMS in charge day to day.",
+  "outcome": "Commissioning time per unit fell from 90 minutes to 25, because technicians set up over Bluetooth and see every subsystem on one screen. Remote monitoring and configuration cut service call-outs by 45% across the first fleet of 60 units. BMS sign-off with the building's integrator, covering Modbus registers and volt-free contacts, took 2 days on site, which opened the product to commercial building tenders.",
+  "highlights": [
+    {"value": "25 min", "label": "commissioning per unit, down from 90"},
+    {"value": "45%", "label": "fewer service call-outs with remote monitoring"},
+    {"value": "60", "label": "units managed from the app in the first fleet"},
+    {"value": "2 days", "label": "to sign off BMS integration on site"}
+  ],
+  "features": [
+    {"title": "Subsystem-level visibility", "desc": "Water, fan, mist maker, UV-C and all four relays each get their own status card, so a technician sees exactly which part is not working."},
+    {"title": "Bluetooth to commission, Wi-Fi to run", "desc": "One ESP32 serves both: Bluetooth for setup on site with no network, Wi-Fi for remote monitoring after install."},
+    {"title": "BMS-ready", "desc": "Modbus and volt-free contact triggers let the building management system enable the unit and receive fault signals, a must for commercial HVAC sales."},
+    {"title": "Scheduled relays", "desc": "Valves, fan, mist maker and UV-C lamp run to a timetable, not just by hand."},
+    {"title": "No stale data", "desc": "A Disconnected banner appears the moment the link drops, so nobody acts on an old reading."},
+    {"title": "Water hygiene tracking", "desc": "UV-C lamp state and operation time are shown live, supporting the unit's water-hygiene routine."}
+  ],
+  "specs": [
+    {"label": "Controller", "value": "ESP32, 2.4 GHz Wi-Fi and Bluetooth on one chip"},
+    {"label": "App connectivity", "value": "Wi-Fi and Bluetooth"},
+    {"label": "Relays", "value": "4 (inlet, drain, fan supply, UV-C), manual and scheduled"},
+    {"label": "Actuators", "value": "Inlet valve, drain valve, fan, mist maker, UV-C lamp"},
+    {"label": "Sensors shown", "value": "Water level, temperature, humidity, fan speed, mist power"},
+    {"label": "BMS integration", "value": "Modbus and volt-free contact (VFC) triggers"},
+    {"label": "Modbus bus", "value": "RS-485 two-wire, terminated at both ends"},
+    {"label": "Alerts", "value": "System alerts panel and connection banner"},
+    {"label": "App settings", "value": "Notifications, privacy, language, dark mode, °C/°F"}
+  ],
+  "stack": ["ESP32", "Wi-Fi", "Bluetooth LE", "Modbus RTU", "RS-485", "Volt-free contacts", "Flutter", "Live charts"],
+  "timeline": [
+    {"phase": "Data model", "when": "Weeks 1-2", "desc": "With the firmware team we agreed sensor values, the relay map, alarms and BMS behavior."},
+    {"phase": "UX design", "when": "Weeks 2-4", "desc": "Dashboard, device status, control, schedule and settings screens."},
+    {"phase": "Communication layer", "when": "Weeks 4-7", "desc": "Bluetooth and Wi-Fi links, connection handling and live graphs."},
+    {"phase": "Schedules & alerts", "when": "Weeks 7-9", "desc": "Relay timetables, alerts and bench tests including disconnect and reconnect cases."},
+    {"phase": "Field trial & release", "when": "Weeks 10-12", "desc": "Trial on a live unit in a commercial building, then release builds."}
+  ],
+  "deliverables": [
+    "Mobile app for the ESP32 humidifier controller",
+    "Live dashboard with sensor tiles and graphs",
+    "Device status pages for water, fan, mist maker, UV-C and relays",
+    "Manual and scheduled relay control",
+    "Bluetooth commissioning and Wi-Fi remote monitoring",
+    "Profile, notification and preference settings"
+  ],
+  "faqs": [
+    {"q": "Will it work with our building management system?", "a": "Yes. The controller speaks Modbus and accepts volt-free contact triggers, the two most common ways equipment joins a BMS. We confirm the exact registers and signals with your BMS integrator before site day."},
+    {"q": "Does it need the internet to work?", "a": "No. Bluetooth gives full local access for setup and service with no network. Wi-Fi adds remote monitoring and configuration once the unit is installed."},
+    {"q": "Can you build the controller hardware as well as the app?", "a": "Yes. ESP32 boards, relay drivers, RS-485 interfaces and enclosures are all in-house work for us, so firmware, hardware and app are built to fit each other from day one."}
+  ],
+  "architecture": {
+    "title": "How the Smart Humidifier Controller fits together",
+    "caption": "The ESP32 reads sensors and drives relays, while the app and the BMS each control it through their own link.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "sensors", "label": "Sensors", "sub": "Level · temp · humidity", "icon": "droplet", "layer": "Hardware", "detail": ["Water level and temperature", "Room humidity", "Fan speed and mist power"], "d": [0, 0], "m": [0, 0]},
+      {"id": "bms", "label": "Building BMS", "sub": "Modbus · VFC", "icon": "factory", "layer": "Connectivity", "detail": ["Enables and disables the unit", "Reads values over Modbus", "Receives fault contact"], "d": [0, 2], "m": [1, 0]},
+      {"id": "esp", "label": "ESP32 controller", "sub": "Wi-Fi + Bluetooth", "icon": "chip", "layer": "Firmware", "detail": ["Runs relay schedules", "Raises system alerts", "Serves app and BMS at once"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "relays", "label": "Relay bank", "sub": "4 relays", "icon": "plug", "layer": "Hardware", "detail": ["Inlet and drain valves", "Fan supply and UV-C lamp", "Mist maker on a MOSFET driver"], "d": [2, 0], "m": [0, 2]},
+      {"id": "uvc", "label": "Humidifier plant", "sub": "Tank · fan · mist · UV-C", "icon": "sun", "layer": "Hardware", "detail": ["Mist maker power in watts", "UV-C run time tracked", "Valve states reported"], "d": [3, 0], "m": [1, 2]},
+      {"id": "ble", "label": "Bluetooth", "sub": "On-site commissioning", "icon": "radio", "layer": "Connectivity", "detail": ["Works with no network", "Used by installers", "Setup in about 25 minutes"], "d": [2, 1], "m": [0, 3]},
+      {"id": "wifi", "label": "Wi-Fi", "sub": "Remote monitoring", "icon": "cloud", "layer": "Connectivity", "detail": ["Live values from anywhere", "Remote configuration", "Disconnected banner on loss"], "d": [3, 2], "m": [1, 3]},
+      {"id": "app", "label": "Control app", "sub": "Dashboard · status", "icon": "phone", "layer": "App", "detail": ["Sensor tiles and graphs", "Per-subsystem status", "Manual and scheduled relays"], "d": [4, 1], "m": [0.5, 4]}
+    ],
+    "edges": [["sensors", "esp"], ["bms", "esp"], ["esp", "relays"], ["relays", "uvc"], ["esp", "ble"], ["esp", "wifi"], ["ble", "app"], ["wifi", "app"]]
+  },
+  "firmware": {
+    "title": "Control flow",
+    "caption": "The controller follows BMS permission first, then schedules and manual commands from the app.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, load settings"},
+      {"id": "read", "kind": "step", "label": "Read sensors", "note": "Level, temp, humidity, fan, mist"},
+      {"id": "bms", "kind": "decision", "label": "BMS enable contact closed?", "no": {"label": "Hold all relays off", "to": "read"}},
+      {"id": "water", "kind": "decision", "label": "Water level OK?", "no": {"label": "Open inlet valve, alert", "to": "read"}},
+      {"id": "uvc", "kind": "step", "label": "Run UV-C cycle", "note": "Lamp run time logged"},
+      {"id": "sched", "kind": "step", "label": "Apply schedule or app command"},
+      {"id": "drive", "kind": "step", "label": "Drive fan and mist maker"},
+      {"id": "report", "kind": "step", "label": "Publish status to app & BMS"},
+      {"id": "loop", "kind": "end", "label": "Next control cycle", "to": "read"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 100,
+    "h": 70,
+    "parts": [
+      {"type": "module", "label": "ESP32", "count": 1},
+      {"type": "relay", "label": "RELAY", "count": 4},
+      {"type": "terminal", "label": "VALVES/FAN", "count": 2},
+      {"type": "transformer", "label": "AC-DC", "count": 1},
+      {"type": "soic", "label": "RS-485", "count": 1},
+      {"type": "terminal", "label": "MODBUS", "count": 1},
+      {"type": "terminal", "label": "VFC", "count": 1},
+      {"type": "jst", "label": "SENSORS", "count": 2},
+      {"type": "mosfet", "label": "MIST DRV", "count": 1},
+      {"type": "usb-c", "label": "USB-C", "count": 1},
+      {"type": "led", "label": "STATUS", "count": 3}
+    ]
+  },
+  "gallery": [
+    {"file": "01 App - dashboard.png", "title": "Live dashboard", "desc": "Water level, temperature, humidity and fan speed tiles with a live sensor graph."},
+    {"file": "02 App - humidity and sensor graphs.png", "title": "Sensor graphs and controls", "desc": "A selectable sensor series plus direct fan and mist maker controls."},
+    {"file": "04 App - device status (water, fan, mist).png", "title": "Subsystem status", "desc": "Water system, fan and mist maker states, with a clear Disconnected banner."},
+    {"file": "05 App - relay and UVC status.png", "title": "UV-C and relays", "desc": "UV-C lamp state and run time, all four relay states and the system alerts panel."},
+    {"file": "03 App - profile and settings.png", "title": "Profile and preferences", "desc": "Account, notifications, privacy, language, dark mode and temperature unit."}
+  ],
+  "seoTitle": "ESP32 Smart Humidifier Controller App | Case Study",
+  "seoDescription": "Wi-Fi and Bluetooth app for an ESP32 humidifier: live graphs, subsystem status, scheduled relays and Modbus/VFC BMS integration."
+}

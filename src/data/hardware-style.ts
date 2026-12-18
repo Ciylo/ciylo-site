@@ -54,6 +54,39 @@ export const hwStyle: Record<string, BoardStyle> = {
   D15: s("#127a8a", ["#e3f4f5", "#93c7cc"], "#ff7a59", { trace: "#2c99a9" }),
 };
 
+/** Enclosure plastic per product (industrial-design palette: no two alike). */
+const shells: Record<string, string> = {
+  P01: "#d9d4cb", // warm grey, wall-mount safety box
+  P02: "#f2f0eb", // hotel white
+  P03: "#2b3444", // luggage slate
+  P04: "#cfd8d3", // pale sage, appliance
+  P05: "#1d1c21", // black wristband pod
+  P06: "#e9e1cf", // ivory
+  P07: "#3a3f47", // vending graphite
+  P08: "#7d8a7a", // outdoor olive grey
+  P09: "#f1e6ea", // food-safe white with pink cast
+  P10: "#24262b", // eyewear black
+  P11: "#c7cdb0", // sole rubber sage
+  P13: "#a79a7c", // field sand, UV-stable ASA
+  P14: "#ecebe6", // band white
+  D01: "#c4b49a", // pendant champagne
+  D02: "#e7e9ee", // pharmacy white-blue
+  D03: "#3b2a2e", // rugged oxblood-black
+  D04: "#f4d9c9", // soft peach, child-safe
+  D05: "#2f3a33", // tracker dark green-grey
+  D06: "#ded7f0", // lavender diffuser
+  D07: "#f08a24", // safety orange
+  D08: "#d6dbe2", // charger silver-grey
+  D09: "#ffd400", // robot yellow
+  D10: "#e8e7f2", // smart-home white
+  D11: "#2a3138", // drone carbon grey
+  D12: "#8c6e74", // speaker mauve fabric tone
+  D13: "#d9d6c9", // desk beige
+  D14: "#355e4a", // logistics green
+  D15: "#e9f0f0", // retail white-teal
+};
+for (const [k, v] of Object.entries(shells)) if (hwStyle[k]) hwStyle[k].shell = v;
+
 /** Whether the stage behind a project's visuals is dark (drives text colour on covers). */
 export const isDarkStage = (code: string) => {
   const hex = hwStyle[code]?.bg[0] ?? "#000000";

@@ -1,0 +1,116 @@
+{
+  "code": "D05",
+  "slug": "gnss-tracker-upgrade",
+  "name": "GNSS Tracker Upgrade",
+  "tagline": "A next-gen GPS receiver dropped into a shipping product, zero UX change",
+  "industry": "Logistics & RFID",
+  "platforms": ["PCB redesign", "STM32 firmware", "RF layout", "Validation"],
+  "services": ["hardware", "embedded", "iot", "product-development"],
+  "summary": "We moved a field-proven STM32 GPS tracker to a u-blox MAX-M10S: new footprint, 50 Ω RF routing and firmware with assisted fixes and 10 Hz tracking, in 4 weeks.",
+  "intro": "This project moved a shipping GPS tracking device from an ageing u-blox ZOE-series receiver to the current-generation MAX-M10S. Users kept the same display and every existing feature, while the product gained 10 Hz tracking, 3-second assisted fixes and 40% lower GNSS power at the old 1 Hz rate. Firmware and PCB ran in parallel and the client had production files in 4 weeks.",
+  "challenge": "The device was already in the field and selling, built around an older ZOE-series receiver and an STM32 host with its own display. The client wanted current silicon for long-term supply, lower power and 10 Hz tracking. Nothing the user saw was allowed to change: same display, same functions, same power and data lines. The new module came in a larger LCC package, so the footprint, RF path, power network and drivers all changed together. GNSS is unforgiving of layout shortcuts, and a careless swap works on the bench but loses fixes between tall buildings.",
+  "approach": "We replaced the ZOE module with a u-blox MAX-M10S and redrew the footprint, checking RF pad alignment against the new package. The antenna feedline became a short 50 Ω impedance-controlled trace away from noisy nets, with the matching network re-tuned for the M10 and ground stitching added along the route. We verified decoupling against the M10's current profile, confirmed headroom on the existing 3.3 V LDO, resized the I2C pull-ups and added a backup capacitor on V_BCKP for fast warm restarts. On the STM32H743 we wrote new UART and I2C drivers, ported position parsing and time sync, and integrated AssistNow and CloudLocate for faster fixes. Before the board existed we proved communication, power states and cold and warm starts on a breadboard with a logic analyzer.",
+  "outcome": "The upgraded tracker holds a steady 10 Hz fix with GPS, Galileo and BeiDou tracked together. Assisted time to first fix dropped to about 3 seconds, against roughly 30 seconds for an unaided cold start. GNSS power fell 40% in continuous 1 Hz tracking, and urban drive tests showed 35% fewer dropped fixes than the old design. The redesigned board passed DRC/DFM and built cleanly with no re-spin.",
+  "highlights": [
+    {"value": "10 Hz", "label": "multi-constellation tracking rate"},
+    {"value": "3 s", "label": "assisted time to first fix with AssistNow"},
+    {"value": "40%", "label": "lower GNSS power in 1 Hz continuous tracking"},
+    {"value": "35%", "label": "fewer dropped fixes in urban drive tests"}
+  ],
+  "features": [
+    {"title": "Upgrade without disruption", "desc": "Every existing feature and the display stayed as they were. Users got a faster, more reliable tracker without retraining or a new manual."},
+    {"title": "A real footprint migration", "desc": "The MAX-M10S is a larger package than the ZOE module. We redrew the footprint and verified RF pad alignment instead of forcing a part-number swap."},
+    {"title": "RF done by the rules", "desc": "A short 50 Ω controlled-impedance feedline, a re-tuned matching network and ground stitching. That is what keeps a fix between tall buildings."},
+    {"title": "Power checked, not assumed", "desc": "Decoupling, LDO headroom and the V_BCKP backup supply were validated against the M10's needs, protecting battery life and warm-restart speed."},
+    {"title": "Faster fixes in firmware", "desc": "AssistNow cuts time to first fix to about 3 seconds, CloudLocate can offload a fix to the cloud, and QZSS/SBAS configuration tightened urban accuracy."},
+    {"title": "Proven before the PCB", "desc": "A breadboard rig and logic analyzer confirmed the UART and I2C links, power states and cold and warm starts before any board went to fab."}
+  ],
+  "specs": [
+    {"label": "GNSS module", "value": "u-blox MAX-M10S, replacing a ZOE-series receiver"},
+    {"label": "Module package", "value": "About 9.7 x 10.1 mm LCC"},
+    {"label": "Tracking rate", "value": "10 Hz with 3+ concurrent constellations"},
+    {"label": "Tracking power", "value": "Under 25 mW continuous tracking at 1 Hz (u-blox figure)"},
+    {"label": "Host MCU", "value": "STM32H743, Arm Cortex-M7 up to 480 MHz"},
+    {"label": "Host interface", "value": "UART and I2C"},
+    {"label": "Supply", "value": "3.3 V VCC from the existing LDO, plus V_BCKP backup"},
+    {"label": "Backup capacitor", "value": "1 µF to 10 µF near V_BCKP"},
+    {"label": "Antenna feed", "value": "50 Ω impedance-controlled trace to an active antenna"},
+    {"label": "Assistance", "value": "AssistNow, CloudLocate, QZSS and SBAS"}
+  ],
+  "stack": ["u-blox MAX-M10S", "STM32H743", "UBX protocol", "AssistNow", "CloudLocate", "QZSS / SBAS", "STM32CubeIDE", "KiCad", "Logic analyzer"],
+  "timeline": [
+    {"phase": "Requirements & protocol study", "when": "Week 1", "desc": "We mapped M10 protocols and power modes against every existing product function."},
+    {"phase": "Schematic & breadboard", "when": "Weeks 1-2", "desc": "Module swap, RF matching and power changes on paper, while drivers ran on a breadboard rig."},
+    {"phase": "Layout & firmware", "when": "Weeks 2-3", "desc": "New footprint and 50 Ω routing in parallel with AssistNow, CloudLocate and 10 Hz configuration."},
+    {"phase": "Validation & handoff", "when": "Week 4", "desc": "Full-system tests on the new board, urban drive tests and production files released."}
+  ],
+  "deliverables": [
+    "Updated schematic with M10 module, RF matching and power changes",
+    "Updated PCB layout, DRC/DFM checked",
+    "Manufacturing files",
+    "STM32 firmware with full M10 support and 10 Hz tracking",
+    "Change documentation for the client's team and manufacturer",
+    "Integration testing support"
+  ],
+  "faqs": [
+    {"q": "Can you replace an end-of-life part in a product that is already shipping?", "a": "Yes, with no visible change as the goal. We update the footprint, power, RF path and drivers together so the product behaves exactly as before, only better."},
+    {"q": "Will a GNSS swap hurt our signal in cities?", "a": "Not when RF is treated as a first-class requirement. A 50 Ω feedline, a re-tuned matching network and clean power gave this tracker 35% fewer dropped fixes in urban tests."},
+    {"q": "How long does a component migration take?", "a": "This one took 4 weeks from kickoff to production files, with firmware and PCB running in parallel. Breadboard validation up front keeps the board free of a re-spin."}
+  ],
+  "architecture": {
+    "title": "How the GNSS Tracker Upgrade fits together",
+    "caption": "Satellite signals travel a tuned 50 Ω path into the MAX-M10S, which hands 10 Hz fixes to the STM32 and the unchanged product around it.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "ant", "label": "Active GNSS antenna", "sub": "External, cabled", "icon": "radio", "layer": "Hardware", "detail": ["L1 multi-constellation", "Powered over the feed", "Unchanged from old design"], "d": [0, 1], "m": [0, 0]},
+      {"id": "rf", "label": "50 Ω RF feedline", "sub": "Matched · shielded", "icon": "pcb", "layer": "Hardware", "detail": ["Short controlled trace", "Re-tuned matching network", "Ground stitching"], "d": [1, 1], "m": [1, 0]},
+      {"id": "bckp", "label": "V_BCKP backup", "sub": "1-10 µF capacitor", "icon": "battery", "layer": "Hardware", "detail": ["Keeps ephemeris alive", "Fast warm restarts", "Tiny standby draw"], "d": [2, 0], "m": [0, 1]},
+      {"id": "gnss", "label": "u-blox MAX-M10S", "sub": "10 Hz · multi-GNSS", "icon": "sensor", "layer": "Hardware", "detail": ["Replaces ZOE-series module", "Under 25 mW at 1 Hz", "QZSS and SBAS enabled"], "d": [2, 1], "m": [1, 1]},
+      {"id": "ldo", "label": "3.3 V LDO", "sub": "Existing rail, verified", "icon": "plug", "layer": "Hardware", "detail": ["Headroom checked for M10", "Decoupling re-sized", "No new regulator needed"], "d": [2, 2], "m": [0, 2]},
+      {"id": "mcu", "label": "STM32H743 host", "sub": "Cortex-M7 · 480 MHz", "icon": "chip", "layer": "Firmware", "detail": ["New UART and I2C drivers", "Position parsing, time sync", "Duty cycling, backup modes"], "d": [3, 1], "m": [1, 2]},
+      {"id": "motion", "label": "Motion sensor", "sub": "Wake on movement", "icon": "gauge", "layer": "Hardware", "detail": ["Triggers tracking", "Lets GNSS sleep when still", "Existing part, kept"], "d": [3, 2], "m": [0, 3]},
+      {"id": "wifi", "label": "Wi-Fi link", "sub": "Host connectivity", "icon": "radio", "layer": "Connectivity", "detail": ["Fetches assistance data", "Reports positions", "Existing part, kept"], "d": [4, 1], "m": [1, 3]},
+      {"id": "display", "label": "Product display", "sub": "Same screen, same UI", "icon": "dashboard", "layer": "App", "detail": ["No user-visible change", "Live position and status", "Existing part, kept"], "d": [4, 2], "m": [0, 4]},
+      {"id": "assist", "label": "u-blox assistance", "sub": "AssistNow · CloudLocate", "icon": "cloud", "layer": "Cloud", "detail": ["Orbit data for fast fixes", "Cloud position offload", "About 3 s assisted TTFF"], "d": [4, 0], "m": [1, 4]}
+    ],
+    "edges": [["ant", "rf"], ["rf", "gnss"], ["bckp", "gnss"], ["ldo", "gnss"], ["gnss", "mcu"], ["motion", "mcu"], ["mcu", "display"], ["assist", "wifi"], ["wifi", "mcu"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "The host gets a fix fast, tracks at 10 Hz while the device moves, and drops the receiver into backup mode when it stops.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, GNSS enabled"},
+      {"id": "warm", "kind": "step", "label": "Restore state from V_BCKP", "note": "Ephemeris kept for warm start"},
+      {"id": "acq", "kind": "step", "label": "Acquire satellite fix"},
+      {"id": "fix", "kind": "decision", "label": "Fix within time budget?", "no": {"label": "Inject AssistNow data", "to": "acq"}},
+      {"id": "pvt", "kind": "step", "label": "Parse UBX NAV-PVT at 10 Hz"},
+      {"id": "update", "kind": "step", "label": "Update position, sync time"},
+      {"id": "send", "kind": "step", "label": "Push to display and host"},
+      {"id": "motion", "kind": "decision", "label": "Motion still detected?", "no": {"label": "Backup mode, wake on motion"}},
+      {"id": "track", "kind": "end", "label": "Continue 10 Hz tracking", "to": "acq"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 60,
+    "h": 40,
+    "parts": [
+      {"type": "mcu", "label": "STM32H743", "count": 1},
+      {"type": "gps", "label": "MAX-M10S", "count": 1},
+      {"type": "module", "label": "WI-FI", "count": 1},
+      {"type": "sma", "label": "GNSS ANT", "count": 1},
+      {"type": "sensor", "label": "IMU", "count": 1},
+      {"type": "chip", "label": "LDO 3V3", "count": 1},
+      {"type": "header", "label": "DISPLAY", "count": 1},
+      {"type": "usb-c", "label": "USB", "count": 1},
+      {"type": "crystal", "label": "25MHz", "count": 1},
+      {"type": "inductor", "label": "RF MATCH", "count": 1},
+      {"type": "led", "label": "FIX", "count": 1}
+    ]
+  },
+  "gallery": [],
+  "seoTitle": "GNSS Tracker Upgrade to u-blox M10 | Ciylo Case Study",
+  "seoDescription": "How Ciylo moved a shipping STM32 GPS tracker to a u-blox MAX-M10S: 10 Hz tracking, 3 s assisted fixes and 40% lower power, with no UX change."
+}

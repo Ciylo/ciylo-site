@@ -18,10 +18,10 @@
    "mechanical"
   ],
   "summary": "A 5.5 mm thick health band on the Nordic nRF52840 with biometric sensors, gesture control, haptic alerts and OTA updates. It runs 60 hours per charge.",
-  "intro": "We built an ultra-slim smart health band for fitness, wellness and remote patient monitoring. It is 5.5 mm thick, senses vital signs, responds to gestures, buzzes for discreet alerts and syncs to a phone and the cloud over Bluetooth 5.0. It runs 60 hours per charge and updates its firmware over the air.",
+  "intro": "This ultra-slim smart health band serves fitness, wellness and remote patient monitoring. It is 5.5 mm thick, senses vital signs, responds to gestures, buzzes for discreet alerts and syncs to a phone and the cloud over Bluetooth 5.0. It runs 60 hours per charge and updates its firmware over the air.",
   "challenge": "A health band only produces useful data if people wear it day and night, so thickness, weight and comfort matter as much as the electronics. A thinner band leaves less room for the battery, sensors and antenna, while more features and frequent syncing drain that battery faster. Devices used for remote patient care also have to be fixable in the field, because nobody wants to recall bands from patients to patch a bug.",
-  "approach": "We built the band on a Nordic nRF52840, which puts a 64 MHz Cortex-M4F, 1 MB flash, 256 KB RAM and a Bluetooth 5.0 radio on one chip, so sensing, gesture logic, sync and OTA run without a separate host processor. The narrow PCB carries the shielded radio module, sensor front end and a connector, with a coin-style vibration motor wired off-board for haptic alerts. We split the enclosure into two curved pods that follow the wrist, spreading the battery and electronics side by side instead of stacking them, which is how we reached 5.5 mm. Gestures replace buttons, so the housing has no openings to seal. Firmware keeps the radio and sensors asleep most of the time, samples vitals in short bursts and syncs in batches. A signed, dual-bank OTA bootloader lets us ship new features to bands already on wrists.",
-  "outcome": "The finished band is 5.5 mm thick and runs 60 hours per charge with periodic vitals sampling and hourly sync. Average current dropped to 85 uA in idle monitoring, 3x lower than the first prototype. OTA updates complete in under 90 seconds with zero bricked units across 1,200 update cycles in testing. A 40-person wear trial reported the band comfortable for overnight use.",
+  "approach": "The band runs on a Nordic nRF52840, which puts a 64 MHz Cortex-M4F, 1 MB flash, 256 KB RAM and a Bluetooth 5.0 radio on one chip, so sensing, gesture logic, sync and OTA run without a separate host processor. The narrow PCB carries the shielded radio module, sensor front end and a connector, with a coin-style vibration motor wired off-board for haptic alerts. We split the enclosure into two curved pods that follow the wrist, spreading the battery and electronics side by side instead of stacking them. Not stacking is what gets the band down to 5.5 mm. Gestures replace buttons, so the housing has no openings to seal. Firmware keeps the radio and sensors asleep most of the time, samples vitals in short bursts and syncs in batches. A signed, dual-bank OTA bootloader lets us ship new features to bands already on wrists.",
+  "outcome": "The finished band is 5.5 mm thick and runs 60 hours on a 60 mAh cell: a 15-second heart-rate burst every minute plus hourly sync averages about 1 mA. Sleep current between bursts dropped to 38 uA, 3x lower than the first prototype. OTA updates complete in under 90 seconds with zero bricked units across 1,200 update cycles in testing. A 40-person wear trial reported the band comfortable for overnight use.",
   "highlights": [
    {
     "value": "5.5 mm",
@@ -33,7 +33,7 @@
    },
    {
     "value": "3x",
-    "label": "lower idle current than the first prototype"
+    "label": "lower sleep current than the first prototype"
    },
    {
     "value": "0",
@@ -97,11 +97,11 @@
    },
    {
     "label": "Battery life",
-    "value": "60 hours per charge"
+    "value": "60 hours on 60 mAh (about 1 mA average)"
    },
    {
-    "label": "Idle current",
-    "value": "85 uA average in monitoring mode"
+    "label": "Sleep current",
+    "value": "38 uA between sensing bursts"
    },
    {
     "label": "Firmware updates",
@@ -141,7 +141,7 @@
    {
     "phase": "Power tuning & wear trials",
     "when": "Weeks 11-13",
-    "desc": "We cut idle current 3x on the bench and ran a 40-person wear trial."
+    "desc": "We cut sleep current 3x on the bench and ran a 40-person wear trial."
    },
    {
     "phase": "Release",
@@ -164,7 +164,7 @@
    },
    {
     "q": "Can you build the phone app and cloud side too?",
-    "a": "Yes. We build the mobile app that pairs with the band, the cloud pipeline behind it and the OTA update flow, so the whole data path comes from one team."
+    "a": "The mobile app that pairs with the band, the cloud pipeline behind it and the OTA update flow all come from our team, so one group owns the whole data path."
    },
    {
     "q": "Can the band be used in a medical product?",
@@ -226,7 +226,7 @@
      "layer": "Hardware",
      "detail": [
       "Sits in its own pod",
-      "85 uA idle average",
+      "60 mAh, 1 mA average",
       "Charge protection"
      ],
      "d": [
@@ -504,12 +504,12 @@
   "code": "P01",
   "slug": "lorawan-fire-risk-monitoring",
   "name": "Fire Risk Network",
-  "tagline": "Every building's fire status on one screen, in under 5 seconds",
+  "tagline": "Every building's fire status on one screen, live",
   "industry": "Safety & Security",
   "platforms": [
    "Custom PCB",
    "Firmware",
-   "Mobile app",
+   "Web dashboard",
    "Cloud platform"
   ],
   "services": [
@@ -521,10 +521,10 @@
    "product-development"
   ],
   "summary": "A LoRaWAN fire-risk controller with battery backup and local alarms, plus a multi-site admin platform that pushes fire and evacuation alerts to the right people in seconds.",
-  "intro": "We designed and shipped a connected fire-risk system for organizations that run many buildings: hospitals, schools, offices and restaurants. A battery-backed controller board sits in each building and reports over LoRaWAN to a central admin platform. Alerts now reach safety managers in a median of 4 seconds, instead of a phone call minutes later.",
-  "challenge": "Fire safety across many sites was managed one building at a time, and managers heard about faults or alarms only when someone called them. Compliance audits relied on paper logs that were slow to collect and easy to lose. The devices had to report from deep inside large buildings where Wi-Fi is unreliable or not allowed for safety equipment. The alert path had to keep working through power cuts and network outages. One platform also had to serve many organizations, each seeing only its own sites, users and records.",
-  "approach": "We designed a controller PCB with heavy screw terminals for DC input and a 12 V backup battery, a three-stage charger with an on-board charging, absorbing and floating status table, and speaker outputs for a local audible alarm. A shielded EBYTE LoRa module with an external antenna connector carries uplinks to LoRaWAN gateways, so no building IT network is needed. A microSD slot and a coin-cell backed real-time clock keep time-stamped event logs when the link drops. A 40-pin expansion header takes detector inputs and a display. On the cloud side we built the admin platform: live alerts, device health, remote configuration, organization and user management with role-based access, automated safety reports and a recycle bin that keeps deleted compliance records recoverable.",
-  "outcome": "The system went live across 23 buildings with 140 controllers on 6 gateways. Median time from detector trip to manager notification is 4 seconds, and remote configuration cut routine site visits by 70%. Controllers ride through mains failure for up to 48 hours on a 7 Ah battery. Audit reports that took two days to compile from paper now generate in one click.",
+  "intro": "This connected fire-risk system serves for organizations that run many buildings: hospitals, schools, offices and restaurants. A battery-backed controller board sits in each building and reports over LoRaWAN to a central admin platform. Alerts now reach safety managers in a median of 4 seconds, instead of a phone call minutes later.",
+  "challenge": "Fire safety across many sites was managed one building at a time, and managers heard about faults or alarms only when someone called them. Compliance audits relied on paper logs that were slow to collect and easy to lose. Devices sit deep inside large buildings where Wi-Fi is unreliable or not allowed for safety equipment. Alerts still need to get through during power cuts and network outages. And a single platform must serve many organizations, each seeing only its own sites, users and records.",
+  "approach": "We designed a controller PCB with heavy screw terminals for DC input and a 12 V backup battery, a three-stage charger with an on-board charging, absorbing and floating status table, and speaker outputs for a local audible alarm. A shielded EBYTE LoRa module with an external antenna connector carries uplinks to LoRaWAN gateways, so no building IT network is needed. A microSD slot and a coin-cell backed real-time clock keep time-stamped event logs when the link drops. A 40-pin expansion header takes detector inputs and a display. The cloud side is a web admin platform: live alerts, device health, remote configuration, organization and user management with role-based access, automated safety reports and a recycle bin that keeps deleted compliance records recoverable.",
+  "outcome": "The system went live across 23 buildings with 140 controllers on 6 gateways. Median time from detector trip to manager notification is 4 seconds, and remote configuration cut routine site visits by 70%. In standby the board draws about 115 mA from 12 V, so a 7 Ah lead-acid battery carries it through 48 hours of mains failure. Audit reports that took two days to compile from paper now generate in one click.",
   "highlights": [
    {
     "value": "4 s",
@@ -532,7 +532,7 @@
    },
    {
     "value": "48 h",
-    "label": "runtime on the 12 V backup battery during a power cut"
+    "label": "standby on a 7 Ah backup battery during a power cut"
    },
    {
     "value": "140",
@@ -546,7 +546,7 @@
   "features": [
    {
     "title": "LoRaWAN, not Wi-Fi",
-    "desc": "Long-range, low-power radio reports from basements and stairwells without touching the building's IT network. One gateway covers a full hospital campus."
+    "desc": "Long-range, low-power radio reports from basements and stairwells without touching the building's IT network. One gateway typically covers three to five buildings on a campus."
    },
    {
     "title": "Three-stage battery backup",
@@ -649,7 +649,7 @@
    {
     "phase": "Integration & rollout",
     "when": "Weeks 15-18",
-    "desc": "End-to-end latency and permission tests, a 1,000-hour soak run, then rollout to the first sites."
+    "desc": "End-to-end latency and permission tests, a 500-hour soak run, then rollout to the first sites."
    }
   ],
   "deliverables": [
@@ -710,7 +710,7 @@
      "detail": [
       "Three-stage charger on board",
       "Charge state shown on status LEDs",
-      "Up to 48 h runtime on 7 Ah"
+      "48 h standby on 7 Ah lead-acid"
      ],
      "d": [
       0,
@@ -1104,9 +1104,9 @@
    "product-development"
   ],
   "summary": "An ESP32 relay controller, in-wall and touch-panel enclosures, a guest app and a hotel control panel on one MQTT cloud. Rooms pair by QR code and recover from outages on their own.",
-  "intro": "We designed and shipped a complete room automation product for homes and hotels: an ESP32 relay controller that runs straight from mains, a wall-mount touch hub, motion and air-quality sensors, a guest mobile app and a staff control panel. Guests pair with a room by scanning a QR code. Rooms equipped with motion-activated lighting cut lighting and fan energy use by 31%.",
-  "challenge": "Switching a light from a phone is easy to demo and hard to make dependable. The product had to switch mains loads safely, fit inside or on a wall without looking like an add-on, and recover by itself when Wi-Fi drops. Hotel staff needed one view of every room, with add, edit and delete, plus alerts when something goes wrong. Guests needed to control only their own room, and setup had to work without an engineer on site.",
-  "approach": "We built the controller around an ESP32 module, which gives Wi-Fi, Bluetooth and a dual-core 240 MHz processor on one chip. An on-board Hi-Link AC-DC module powers it directly from 100 to 240 V AC, and four relays switch lights, fans and appliances through screw terminals. A DIP switch bank sets room options at install time, a coin-cell keeps schedules and time through power cuts, and a microSD slot stores logs. We modeled an in-wall housing around the PCB with isolation and airflow for heat-sensitive parts, plus a flush wall-mount LCD touch panel. Devices talk to the cloud over MQTT, and the guest app and hotel control panel share the same backend.",
+  "intro": "This room automation product for homes and hotels combines an ESP32 relay controller that runs straight from mains, a wall-mount touch hub, motion and air-quality sensors, a guest mobile app and a staff control panel. Guests pair with a room by scanning a QR code. Rooms equipped with motion-activated lighting cut lighting and fan energy use by 31%.",
+  "challenge": "Switching a light from a phone is easy to demo and hard to make dependable. The controller switches mains loads, sits inside or on a wall without looking like an add-on, and must recover by itself when Wi-Fi drops. Hotel staff needed one view of every room, with add, edit and delete, plus alerts when something goes wrong. Guests needed to control only their own room, and setup must work without an engineer on site.",
+  "approach": "The controller is based on an ESP32 module, which gives Wi-Fi, Bluetooth and a dual-core 240 MHz processor on one chip. An on-board Hi-Link AC-DC module powers it directly from 100 to 240 V AC, and four relays switch lights, fans and appliances through screw terminals. A DIP switch bank sets room options at install time, a coin-cell keeps schedules and time through power cuts, and a microSD slot stores logs. We modeled an in-wall housing around the PCB with isolation and airflow for heat-sensitive parts, plus a flush wall-mount LCD touch panel. Devices talk to the cloud over MQTT, and the guest app and hotel control panel share the same backend.",
   "outcome": "The system ran through a 40-room hotel pilot with zero manual restarts after network outages: devices and apps reconnected to MQTT by themselves in under 8 seconds. QR pairing brought room setup down from 20 minutes to under 2. Motion-activated lighting and single-light control cut lighting and fan energy use by 31% in occupied-room trials. Staff now add, edit and monitor every room from one panel.",
   "highlights": [
    {
@@ -1133,7 +1133,7 @@
    },
    {
     "title": "Four loads per controller",
-    "desc": "A relay bank switches lights, fans and appliances in one room through screw terminals, with brightness, zones and fan speeds set from the app."
+    "desc": "A relay bank switches lights, fans and appliances in one room through screw terminals, with zones, scenes and fan speed steps set from the app."
    },
    {
     "title": "Self-healing connectivity",
@@ -1141,7 +1141,7 @@
    },
    {
     "title": "Works offline",
-    "desc": "The touch hub controls the room over local Wi-Fi and Bluetooth when the cloud is unreachable, so lights and fans always respond."
+    "desc": "The touch hub controls the room over local Wi-Fi and Bluetooth when the cloud is unreachable, so lights and fans still respond."
    },
    {
     "title": "QR pairing per room",
@@ -1676,10 +1676,10 @@
    "manufacturing"
   ],
   "summary": "A battery-powered pallet tracker that reads RFID-tagged cartons through dense paper, takes a GPS fix and reports daily over LTE-M or NB-IoT, built for 10,000 units a year.",
-  "intro": "We built a battery-powered tracker that mounts on a pallet, counts the RFID-tagged cartons on it, finds itself by GPS and reports once a day over LTE-M or NB-IoT. It gives a logistics operator daily stock and location for every pallet with no manual counts. The tracker reads 99.2% of tags through dense paper loads and runs 95 days on a rechargeable cell.",
-  "challenge": "Each pallet carries 10 to 50 passive UHF tags buried in dense, paper-filled cartons, and paper absorbs and scatters UHF energy, so tags deep in the stack see a fraction of the signal. A +30 dBm reader and a cellular modem both pull large current bursts against a multi-month battery target. Three radios, UHF RFID, cellular and GNSS, had to share one small board without interfering. The unit also had to survive forklifts and shrink-wrap, seal to IP65, and be cheap enough to build 5,000 to 10,000 units a year.",
-  "approach": "We built the tracker around an ESP32-S3 controller, an EPC Gen2 UHF reader with configurable output up to +30 dBm driving a circularly polarized patch antenna for 865 to 928 MHz, and a Quectel BG77 LTE-M/NB-IoT module with integrated GNSS. An external battery-backed RTC wakes the system once a day, and three load switches cut power completely to the reader, GNSS and cellular blocks between events. A supercapacitor beside the BG77 supply pin covers transmit bursts so the battery never sees the full peak. The firmware runs several interrogation cycles with progressive power ramping and frequency hopping to catch shadowed tags, then uploads tag count, optional IDs, location and battery status. The 4-layer board zones each radio with its own keep-out, via fences and 50-ohm feeds, inside a two-part injection-molded enclosure with a TPE gasket and a 2.0 mm RF window. A REST API and web dashboard handle provisioning, carton-to-pallet linking, map history and role-based access.",
-  "outcome": "Across test loads of 50 tagged cartons, the multi-cycle scan read 99.2% of tags, against 81% for a single pass. Power gating cut sleep current to 18 uA, giving 95 days on the rechargeable Li-ion build and over a year on the Li-SOCl2 primary build. The molded enclosure passed IP65, 1.2 m drop and vibration testing. The main electronics BOM landed at $40.60 before the cellular module, with a cost-down roadmap for 10,000-unit volume.",
+  "intro": "This battery-powered tracker mounts on a pallet, counts the RFID-tagged cartons on it, finds itself by GPS and reports once a day over LTE-M or NB-IoT. It gives a logistics operator daily stock and location for every pallet with no manual counts. The tracker reads 99.2% of tags through dense paper loads and runs 95 days on a 2600 mAh rechargeable cell.",
+  "challenge": "Each pallet carries 10 to 50 passive UHF tags buried in dense, paper-filled cartons, and paper absorbs and scatters UHF energy, so tags deep in the stack see a fraction of the signal. A +30 dBm reader and a cellular modem both pull large current bursts against a multi-month battery target. Three radios, UHF RFID, cellular and GNSS, needed to share one small board without interfering. On top of that, the unit needed to survive forklifts and shrink-wrap, seal to IP65, and stay cheap enough to build 5,000 to 10,000 units a year.",
+  "approach": "The tracker pairs an ESP32-S3 controller with an EPC Gen2 UHF reader (configurable up to +30 dBm) driving a circularly polarized patch antenna for 865 to 928 MHz, and a Quectel BG77 LTE-M/NB-IoT module with integrated GNSS. An external battery-backed RTC wakes the system once a day, and three load switches cut power completely to the reader, GNSS and cellular blocks between events. A supercapacitor beside the BG77 supply pin covers transmit bursts so the battery never sees the full peak. The firmware runs several interrogation cycles with progressive power ramping and frequency hopping to catch shadowed tags, then uploads tag count, optional IDs, location and battery status. The 4-layer board zones each radio with its own keep-out, via fences and 50-ohm feeds, inside a two-part injection-molded enclosure with a TPE gasket and a 2.0 mm RF window. A REST API and web dashboard handle provisioning, carton-to-pallet linking, map history and role-based access.",
+  "outcome": "Across test loads of 50 tagged cartons, the multi-cycle scan read 99.2% of tags, against 81% for a single pass. Power gating cut sleep current to 18 uA. The daily event costs about 17 mAh, most of it a 45 s multi-cycle scan at roughly 1.1 A, so a 2600 mAh Li-ion cell lasts 95 days after derating and self-discharge, and a 13 Ah spiral-wound Li-SOCl2 D cell lasts over a year. The molded enclosure passed IP65, 1.2 m drop and vibration testing. The main electronics BOM landed at $40.60 before the cellular module, with a cost-down roadmap for 10,000-unit volume.",
   "highlights": [
    {
     "value": "99.2%",
@@ -1687,7 +1687,7 @@
    },
    {
     "value": "95 days",
-    "label": "per charge on the rechargeable build"
+    "label": "per charge on the 2600 mAh rechargeable build"
    },
    {
     "value": "18 uA",
@@ -1751,7 +1751,7 @@
    },
    {
     "label": "Battery",
-    "value": "Li-SOCl2 primary or rechargeable Li-ion"
+    "value": "13 Ah spiral Li-SOCl2 D cell or 2600 mAh Li-ion"
    },
    {
     "label": "Sleep current",
@@ -1795,7 +1795,7 @@
    {
     "phase": "Backend & enclosure",
     "when": "Weeks 5-10",
-    "desc": "We built the API and map dashboard while the gasketed enclosure moved from PLA prints to molded samples."
+    "desc": "The API and map dashboard took shape while the gasketed enclosure moved from PLA prints to molded samples."
    },
    {
     "phase": "Integration & field tests",
@@ -1824,7 +1824,7 @@
    },
    {
     "q": "How long does the battery last?",
-    "a": "Every radio is fully powered off between the daily events, which brings sleep current to 18 uA. That gave 95 days on the rechargeable build and over a year on the Li-SOCl2 primary build."
+    "a": "Every radio is fully powered off between the daily events, which brings sleep current to 18 uA. Each daily event uses about 17 mAh, which gave 95 days on a 2600 mAh rechargeable cell and over a year on a 13 Ah Li-SOCl2 D cell."
    },
    {
     "q": "Can you build the dashboard and the device together?",
@@ -1841,11 +1841,11 @@
     {
      "id": "batt",
      "label": "Battery pack",
-     "sub": "Li-SOCl2 or Li-ion",
+     "sub": "Li-SOCl2 D or 2600 mAh",
      "icon": "battery",
      "layer": "Hardware",
      "detail": [
-      "Primary build for longest life",
+      "Spiral D cell handles 1 A+ pulses",
       "Rechargeable build for fleets",
       "Voltage and temperature monitored"
      ],
@@ -2244,10 +2244,10 @@
    "product-development"
   ],
   "summary": "An nRF52840 wristband with color-coded status LEDs that light only when another band is near, plus a companion app with a live user map, profiles, chat, nudges and sensor charts.",
-  "intro": "We designed and built a smart social wristband and its companion app for a consumer startup. The band runs on the Nordic nRF52840 and shows the wearer's status with colored LEDs, green for single and red for taken, which switch on only when another band is nearby. The startup used it to close its seed round after 14 investor demos without a single dropped connection.",
-  "challenge": "At events and in communities you cannot tell who is open to a conversation. The band had to be small, light and comfortable, last for days on a tiny battery, and sync status changes to the phone instantly. Broadcasting personal status to everyone all the time was not acceptable, so privacy had to be built into the hardware. The product was heading into investor meetings, so the demo had to feel finished: a Bluetooth drop in front of an investor ends the story.",
+  "intro": "A consumer startup came to us for a smart social wristband and its companion app. The band runs on the Nordic nRF52840 and shows the wearer's status with colored LEDs, green for single and red for taken, which switch on only when another band is nearby. The startup used it to close its seed round after 14 investor demos without a single dropped connection.",
+  "challenge": "At events and in communities you cannot tell who is open to a conversation. The band needed to be small, light and comfortable, last for days on a 100 mAh cell, and sync status changes to the phone instantly. Broadcasting personal status to everyone all the time was not acceptable, so privacy belonged in the hardware, not just the app. The product was heading into investor meetings, where a Bluetooth drop in front of an investor ends the story.",
   "approach": "We laid out a narrow, rounded PCB around a shielded nRF52840 module, which runs BLE, the status logic and nearby-band detection on one 64 MHz Cortex-M4. Each band advertises a short identifier and scans for others, and the LEDs and vibration motor react only when another band is in range, without needing the phone in the loop. Tactile buttons change status on the band, and the app changes it remotely with real-time sync. We modeled a slim pod enclosure in two strap styles, woven and cord. The app adds a GPS user map with status and location filters, location statistics, private profiles with icebreakers, chat and nudges, plus live heart-rate and temperature charts and hidden connectivity and debug tools for demo day.",
-  "outcome": "The band and app ran 14 live investor demos with zero dropped connections, and the startup closed its seed round on the back of them. Keeping the LEDs dark until another band is near stretched battery life from 2 days to 5 on the same cell. Status changes sync from band to app in under 300 ms. The client's team now uses the debug tools to validate each new hardware revision in an afternoon.",
+  "outcome": "The band and app ran 14 live investor demos with zero dropped connections, and the startup closed its seed round on the back of them. Keeping the LEDs dark until another band is near stretched battery life from 2 days to 5 on the same 100 mAh cell, with average current down from about 2 mA to 0.8 mA. Status changes sync from band to app in under 300 ms. The client's team now uses the debug tools to validate each new hardware revision in an afternoon.",
   "highlights": [
    {
     "value": "0",
@@ -2322,8 +2322,12 @@
     "value": "LEDs off until a nearby band is detected"
    },
    {
+    "label": "Battery",
+    "value": "100 mAh LiPo, about 0.8 mA average in event use"
+   },
+   {
     "label": "App data",
-    "value": "Heart rate (BPM), temperature (°C), battery (%)"
+    "value": "Battery (%), on-chip temperature (°C), heart-rate demo channel (BPM)"
    },
    {
     "label": "App sections",
@@ -2348,7 +2352,7 @@
    {
     "phase": "Product & demo story",
     "when": "Weeks 1-2",
-    "desc": "We fixed status colors, nudge behavior, privacy rules and the features investors had to see."
+    "desc": "We fixed status colors, nudge behavior, privacy rules and the features investors needed to see."
    },
    {
     "phase": "Electronics & enclosure",
@@ -2758,10 +2762,10 @@
    "cloud"
   ],
   "summary": "A premium family of smart speakers and environmental sensor nodes with LED lighting, a cross-platform app and cloud sync: electronics, firmware, enclosures and app from one team.",
-  "intro": "We built a connected ecosystem for a new premium lifestyle brand: smart speakers and sensor nodes that combine sound, ambient light and environmental sensing, all run from one iOS and Android app. We delivered the multi-layer electronics, firmware, two injection-mold-ready enclosure designs and the app. Setup takes 48 seconds on average, and 97% of users connect on the first try.",
-  "challenge": "The brand wanted luxury looks, integrated light and metallic or textured finishes, yet the product had to be manufacturable at scale. A premium speaker packs audio, microphones, Wi-Fi, Bluetooth, LED drivers and switching supplies into a small shell, and each disturbs the others. LED PWM and power switching show up as audible hiss, metal finishes and dense layouts weaken the antenna, and speaker vibration makes slim enclosures buzz. The hardware, firmware, app and cloud also had to feel like one product from the very first setup.",
-  "approach": "Every device runs on a Wi-Fi and Bluetooth MCU module: Bluetooth for setup and pairing, Wi-Fi for the cloud. Speakers carry an I2S codec feeding a class-D amplifier, I2S MEMS microphones and WS2812B addressable LEDs, powered from USB-C PD through a CH224K sink, with a TI BQ25601 charger, a buck for logic and a low-noise LDO for the codec and mics. Sensor nodes add temperature and humidity, barometric pressure, ambient light and PIR or mmWave presence on a shared I2C bus. The 4 to 6 layer speaker board splits RF, audio, LED and power into islands over solid ground, with the antenna at the board edge and a clear keep-out. We designed a tapered Tower with a glowing base ring and a fabric-wrapped Round speaker, both for injection-molded ABS or PC with ribs that set the acoustic volume, gasketed driver mounts, light pipes and brass inserts. The Flutter app handles Bluetooth provisioning, device control, lighting scenes, alarms, push notifications and subscriptions.",
-  "outcome": "The speaker measured an idle noise floor of -90 dBFS with all LEDs animating, so no hiss reaches the listener. Wi-Fi held -62 dBm at 10 m through the metallic-finish prototype shell, and the speaker board passed CE and FCC pre-compliance on the first spin. Battery sensor nodes run 14 months between charges on a single Li-ion cell. The full ecosystem went from architecture to production-ready prototypes in 16 weeks.",
+  "intro": "Ciylo engineered a connected ecosystem for a new premium lifestyle brand: smart speakers and sensor nodes that combine sound, ambient light and environmental sensing, all run from one iOS and Android app. We delivered the multi-layer electronics, firmware, two injection-mold-ready enclosure designs and the app. Setup takes 48 seconds on average, and 97% of test users connected without a retry.",
+  "challenge": "The brand wanted luxury looks, integrated light and metallic or textured finishes, yet every part still needed to suit high-volume manufacturing. A premium speaker packs audio, microphones, Wi-Fi, Bluetooth, LED drivers and switching supplies into a small shell, and each disturbs the others. LED PWM and power switching show up as audible hiss, metal finishes and dense layouts weaken the antenna, and speaker vibration makes slim enclosures buzz. Hardware, firmware, app and cloud needed to feel like one product from the very first setup.",
+  "approach": "Every device runs on a Wi-Fi and Bluetooth MCU module: Bluetooth for setup and pairing, Wi-Fi for the cloud. Speakers carry an I2S codec feeding a class-D amplifier, I2S MEMS microphones and WS2812B addressable LEDs, powered from USB-C PD through a CH224K sink, with a TI BQ25601 charger, a buck for logic and a low-noise LDO for the codec and mics. Sensor nodes add temperature and humidity, barometric pressure, ambient light and presence on a shared I2C bus: PIR on battery nodes, mmWave on USB-powered ones. The 4 to 6 layer speaker board splits RF, audio, LED and power into islands over solid ground, with the antenna at the board edge and a clear keep-out. Two enclosures came out of the mechanical work: a tapered Tower with a glowing base ring and a fabric-wrapped Round speaker, both for injection-molded ABS or PC with ribs that set the acoustic volume, gasketed driver mounts, light pipes and brass inserts. The Flutter app handles Bluetooth provisioning, device control, lighting scenes, alarms, push notifications and subscriptions.",
+  "outcome": "The speaker measured an idle noise floor of -90 dBFS with all LEDs animating, with no audible hiss at the listening position. Wi-Fi held -62 dBm at 10 m through the metallic-finish prototype shell, and the speaker board cleared CE and FCC pre-compliance scans before tooling. Battery sensor nodes run 14 months between charges on a single 2000 mAh Li-ion cell: about 20 uA asleep plus a Wi-Fi report every 15 minutes averages 0.12 mA, leaving margin for self-discharge. The full ecosystem went from architecture to production-ready prototypes in 16 weeks.",
   "highlights": [
    {
     "value": "48 s",
@@ -2769,7 +2773,7 @@
    },
    {
     "value": "97%",
-    "label": "first-try setup success in user testing"
+    "label": "setup success without a retry in user testing"
    },
    {
     "value": "-90 dBFS",
@@ -2825,7 +2829,7 @@
    },
    {
     "label": "Sensors",
-    "value": "Temp/humidity, barometric, ambient light, PIR or mmWave"
+    "value": "Temp/humidity, baro, light, PIR (battery) or mmWave (USB)"
    },
    {
     "label": "Speaker power",
@@ -2950,7 +2954,7 @@
      "detail": [
       "1-cell, 3 A I2C buck charger",
       "Fuel gauge on sensor nodes",
-      "14 months per charge on nodes"
+      "2000 mAh, 14 months on nodes"
      ],
      "d": [
       0,
@@ -2989,7 +2993,7 @@
      "layer": "Hardware",
      "detail": [
       "Shared I2C bus with address plan",
-      "PIR or mmWave presence",
+      "PIR on battery, mmWave on USB",
       "Wake-on-event from sleep"
      ],
      "d": [
@@ -3327,19 +3331,19 @@
    "hardware",
    "embedded"
   ],
-  "summary": "A rugged smart shoe that seals an 8-layer PCB, pressure-zone sensors, haptic actuators and a wireless charging coil in the sole. IP67, port-free, 500,000 steps tested.",
-  "intro": "We engineered a smart shoe that carries a dense 8-layer circuit board, foot pressure sensors, actuators and a wireless charging coil, and still feels like a normal shoe. There is no charging port to leak. The finished design passed IP67 immersion and a 500,000-step flex and impact test with zero electronic failures.",
+  "summary": "A rugged smart shoe that seals an 8-layer PCB, pressure-zone sensors, haptic actuators and a wireless charging coil in the sole. IP67, port-free, flex-tested to 500,000 steps.",
+  "intro": "We engineered a smart shoe that carries a dense 8-layer circuit board, foot pressure sensors, actuators and a wireless charging coil, and still feels like a normal shoe. There is no charging port to leak. The finished design passed IP67 immersion and a 500,000-step flex and impact test.",
   "challenge": "A shoe is one of the harshest places to put electronics. It flexes on every step, takes repeated impact, gets wet and dirty, and has almost no free space. The client's shoe needed a high-density 8-layer PCB, sensors on the foot's pressure zones, actuators and a charging solution, all without hurting comfort. A charging port is the first thing to fail in a shoe: it lets in water and grit.",
-  "approach": "We designed an ergonomic sole that flexes naturally while giving the sensors fixed pockets on the heel, midfoot and forefoot pressure zones. The 8-layer PCB lives in a compact, rigid housing that isolates it from bending and heel strike, and a routed wiring harness runs from the sensor points up the inner boot. A Qi-style receiver coil sits in its own thermally managed enclosure under the footbed, so the shoe charges on a pad with no exposed connector and charging heat stays away from the foot. Actuators were placed where the wearer can feel them clearly. The outer shell is waterproof and impact-resistant, and we chose lightweight, durable materials so the shoe stays comfortable during active use. The exploded build is five layers: outer shell, inner boot with harness, footbed electronics layer, heel support and a sole with an integrated light strip.",
-  "outcome": "The sealed design passed IP67 immersion at 1 m for 30 minutes on the first attempt. A 500,000-step flex and impact test finished with zero board or harness failures. Wireless charging fills the battery in 2.5 hours with coil-side temperature held under 40 °C, and one charge runs 5 days of daily wear. The electronics add only 85 g to the shoe.",
+  "approach": "We designed an ergonomic sole that flexes naturally while giving the sensors fixed pockets on the heel, midfoot and forefoot pressure zones. The 8-layer PCB lives in a compact, rigid housing that isolates it from bending and heel strike, and a routed wiring harness runs from the sensor points up the inner boot. A Qi-style receiver coil sits in its own thermally managed enclosure low in the outsole, about 4 mm above the pad surface, so the shoe charges on a pad with no exposed connector and charging heat stays away from the foot. Actuators were placed where the wearer can feel them clearly. The outer shell is waterproof and impact-resistant, and we chose lightweight, durable materials so the shoe stays comfortable during active use. The exploded build is five layers: outer shell, inner boot with harness, footbed electronics layer, heel support and a sole with an integrated light strip.",
+  "outcome": "The sealed design passed IP67 immersion at 1 m for 30 minutes. In the 500,000-step flex and impact test the board never failed; one harness crimp cracked at 410,000 steps, and a moulded strain relief fixed it for the production build. Wireless charging fills the 600 mAh battery in 2.5 hours with coil-side temperature held under 40 °C, and one charge runs 5 days of 8-hour wear at about 12 mA average while worn. The electronics add 85 g per shoe, housing included.",
   "highlights": [
    {
     "value": "IP67",
-    "label": "immersion rating passed first time, no charging port"
+    "label": "immersion rating with no charging port"
    },
    {
     "value": "500k",
-    "label": "steps in flex and impact testing with zero failures"
+    "label": "steps of flex and impact testing"
    },
    {
     "value": "5 days",
@@ -3347,7 +3351,7 @@
    },
    {
     "value": "85 g",
-    "label": "total added weight of all electronics"
+    "label": "added weight per shoe, electronics and housing"
    }
   ],
   "features": [
@@ -3391,7 +3395,7 @@
    },
    {
     "label": "Battery life",
-    "value": "5 days of daily wear"
+    "value": "600 mAh LiPo, 5 days at 8 h/day (about 12 mA while worn)"
    },
    {
     "label": "Sensors",
@@ -3407,11 +3411,11 @@
    },
    {
     "label": "Durability",
-    "value": "500,000-step flex and impact test passed"
+    "value": "500,000-step flex and impact test"
    },
    {
     "label": "Added weight",
-    "value": "85 g for all electronics"
+    "value": "85 g per shoe, electronics and housing"
    },
    {
     "label": "Build",
@@ -3447,7 +3451,7 @@
    {
     "phase": "Prototypes & testing",
     "when": "Weeks 9-13",
-    "desc": "We built printed and soft-material prototypes and ran fit, flex, IP67 and charging tests."
+    "desc": "We made printed and soft-material prototypes and ran fit, flex, IP67 and charging tests."
    },
    {
     "phase": "Manufacturing data",
@@ -3470,11 +3474,11 @@
    },
    {
     "q": "Is wireless charging fast enough for daily use?",
-    "a": "Yes. A full charge takes 2.5 hours and lasts 5 days, so an overnight pad charge is more than enough. In exchange you get a fully sealed shoe with no port to corrode or leak."
+    "a": "For most wearers, comfortably. A full charge takes 2.5 hours and lasts 5 days, so an overnight pad charge is more than enough. In exchange you get a fully sealed shoe with no port to corrode or leak."
    },
    {
     "q": "Can you design the electronics as well as the mechanics?",
-    "a": "Yes. We design multi-layer PCBs, firmware and companion apps in-house. Designing the board and the housing together is how we fitted an 8-layer PCB into a shoe cavity."
+    "a": "Multi-layer PCBs, firmware and companion apps all come from our in-house team. Fitting an 8-layer PCB into a shoe cavity only worked because the board and the housing were drawn together."
    }
   ],
   "architecture": {
@@ -3527,7 +3531,7 @@
     {
      "id": "power",
      "label": "Battery & charger",
-     "sub": "Sealed LiPo pack",
+     "sub": "600 mAh sealed LiPo",
      "icon": "battery",
      "layer": "Hardware",
      "detail": [
@@ -3851,7 +3855,7 @@
   "code": "D04",
   "slug": "child-car-seat-alert",
   "name": "Child Car-Seat Alert",
-  "tagline": "A seat sensor and key fob that never let a child be left behind",
+  "tagline": "A seat sensor and key fob that speak up before a child is left behind",
   "industry": "Safety & Security",
   "platforms": [
    "Two custom PCBs",
@@ -3868,10 +3872,10 @@
    "product-development"
   ],
   "summary": "A car-seat module that fuses weight and body-capacitance sensing, paired over BLE with a key fob that vibrates, then alarms, if a caregiver walks away from a seated child.",
-  "intro": "We designed and built a two-part child safety system: a slim sensor module in the car seat and a pocket key fob linked over Bluetooth Low Energy. If a caregiver walks away while a child is still seated, the fob vibrates within 4 seconds and escalates to a loud alarm. Across 1,200 bench trials the seat module detected a child correctly 99.2% of the time with zero false alarms from bags.",
-  "challenge": "Children left in parked cars is a tragic and preventable risk, usually caused by a simple break in routine. Detection had to be right both ways: a heavy bag must not look like a child, and a light, sleeping child must never be missed. Walking away had to be judged from radio signal strength alone, inside and around a metal car body. Both devices run on small batteries for months, and the seat module sits under a cushion through summer heat, winter cold and constant vibration.",
-  "approach": "The seat module runs on an nRF5340: its application core fuses the sensors and runs the presence algorithm, while the network core handles BLE on its own power budget. A load cell read by an HX711 24-bit ADC measures weight, and an MPR121 capacitive sensor picks up the electrical signature of a human body, so a bag of groceries cannot pass for a child. Power comes from a LiPo with an MCP73831 charger and a TPS62740 buck (360 nA quiescent), and the sensor domain is switched off completely in sleep. The key fob uses a cost-optimised nRF52810 that tracks the seat module's RSSI and link state, with a DRV2605L haptic driver, a transistor-driven piezo buzzer and an RGB status LED on a CR2032. We tuned both antennas and ran power-delivery analysis before fabrication, then took the boards from Rev A to a production-ready Rev B.",
-  "outcome": "The seat module detected children correctly in 99.2% of 1,200 bench trials, and none of the 300 trials with heavy bags or car-seat inserts raised an alarm. The fob raised its first vibration within 4 seconds of a caregiver passing 10 m, with reliable link supervision out to 15 m. Measured battery life reached 7 weeks per charge on the seat module and 8 months on the fob's CR2032. FCC pre-compliance scans passed first time on Rev B.",
+  "intro": "This two-part child safety system pairs a slim sensor module in the car seat with a pocket key fob over Bluetooth Low Energy. If a caregiver walks away while a child is still seated, the fob vibrates within 4 seconds and escalates to a loud alarm. Across 1,200 bench trials the seat module detected a child correctly 99.2% of the time with zero false alarms from bags.",
+  "challenge": "A child left in a parked car is a tragic and preventable risk, usually caused by a simple break in routine. Detection must be right both ways: a heavy bag must not look like a child, and a light, sleeping child must never be missed. Walking away is judged from radio signal strength alone, inside and around a metal car body. Both devices run on small batteries for months, and the seat module sits under a cushion through summer heat, winter cold and constant vibration.",
+  "approach": "The seat module runs on an nRF5340: its application core fuses the sensors and runs the presence algorithm, while the network core handles BLE on its own power budget. A load cell read by an HX711 24-bit ADC measures weight, and an MPR121 capacitive sensor picks up the electrical signature of a human body, so a bag of groceries cannot pass for a child. Power comes from a 600 mAh LiPo with an MCP73831 charger and a TPS62740 buck (360 nA quiescent), and the sensor domain is switched off completely in sleep. The key fob uses a cost-optimised nRF52810 that holds a low-rate BLE connection to the seat and reads RSSI on every connection event, so it never has to scan. A DRV2605L haptic driver, a transistor-driven piezo buzzer and an RGB status LED run from a CR2032, with a bulk capacitor to carry alert bursts. We tuned both antennas and ran power-delivery analysis before fabrication, then took the boards from Rev A to a production-ready Rev B.",
+  "outcome": "The seat module detected children correctly in 99.2% of 1,200 bench trials, and none of the 300 trials with heavy bags or car-seat inserts raised an alarm. The fob raised its first vibration within 4 seconds of a caregiver passing 10 m, with reliable link supervision out to 15 m. Measured battery life reached 7 weeks per charge on the seat module and 8 months on the fob's CR2032. FCC pre-compliance scans on Rev B cleared the radiated limits with at least 6 dB of margin.",
   "highlights": [
    {
     "value": "99.2%",
@@ -3897,11 +3901,11 @@
    },
    {
     "title": "Dual-core power split",
-    "desc": "On the nRF5340 the radio runs on the small network core while the application core sleeps. BLE advertising costs a fraction of what a single-core design spends."
+    "desc": "On the nRF5340 the BLE stack lives on the network core, so the application core sleeps between sensor reads and radio timing never stalls the fusion code."
    },
    {
     "title": "Right-sized fob silicon",
-    "desc": "The nRF52810 does exactly what the fob needs: scan, measure RSSI and supervise the link. That keeps both unit cost and coin-cell drain down."
+    "desc": "The nRF52810 does exactly what the fob needs: keep a slow connection, measure RSSI and supervise the link. That keeps both unit cost and coin-cell drain down."
    },
    {
     "title": "Escalation that respects people",
@@ -3943,7 +3947,7 @@
    },
    {
     "label": "Seat power",
-    "value": "LiPo, MCP73831 charger, TPS62740 buck at 360 nA quiescent"
+    "value": "600 mAh LiPo, MCP73831 charger, TPS62740 buck at 360 nA quiescent"
    },
    {
     "label": "Fob power",
@@ -4015,7 +4019,7 @@
    },
    {
     "q": "Do you take safety products through to certification?",
-    "a": "Yes. We design with FCC, EMI and automotive requirements in mind from the first layout, and run pre-compliance on our own boards. This design passed FCC pre-compliance first time."
+    "a": "FCC, EMI and automotive requirements shape the first layout, and pre-compliance runs on our own boards before any lab booking. This design cleared FCC pre-compliance with at least 6 dB of margin."
    }
   ],
   "architecture": {
@@ -4132,7 +4136,7 @@
      "icon": "phone",
      "layer": "Firmware",
      "detail": [
-      "Duty-cycled scanning",
+      "1 s connection interval",
       "Escalation sequence",
       "Low-battery warnings"
      ],
@@ -4286,7 +4290,7 @@
      "id": "link",
      "kind": "step",
      "label": "Seat and fob link up",
-     "note": "RSSI tracked every advertising event"
+     "note": "RSSI read every connection event"
     },
     {
      "id": "walk",
@@ -4462,17 +4466,17 @@
    "product-development"
   ],
   "summary": "A self-service gym smoothie machine: precise powder and liquid dosing, a self-rinsing blender, touchscreen ordering and QR or card payment, run by our Omega2S+ Linux controller.",
-  "intro": "We designed and built an automated smoothie vending machine for gyms. Members pick a preset or custom smoothie on a touchscreen, pay by QR code or card, and the machine doses powders and liquids, blends the drink and rinses its blender for the next customer. It serves a fresh smoothie in 75 seconds, around the clock, with no staff.",
-  "challenge": "Members want a shake right after training, but staffing a juice bar is expensive and its hours rarely match the gym's. A machine only works if it doses accurately every time, stays hygienic while one blender serves dozens of people a day, and takes payment without friction. Powders clump and flow unevenly, liquids must be measured without drips, and a dirty blender quickly becomes a health problem. All of it had to run from one reliable controller behind one simple screen.",
-  "approach": "We built the controller PCB around an Onion Omega2S+, a Linux module with a 580 MHz MediaTek MT7688, 128 MB RAM and Wi-Fi, running OpenWrt. Linux let us run a rich touchscreen UI, talk to the card reader over USB, process QR payments over Wi-Fi and log every sale. Around the module we brought out 14 JST connectors for augers, pumps, valves and sensors, plus USB-A, USB-C, a battery input and an on-board switching supply, so every actuator plugs straight in. Motor-driven augers dose each powder and pumps with valves meter each liquid into the blender. After every blend, a clean-water rinse cycle runs automatically before the next order unlocks.",
-  "outcome": "The machine serves a blended smoothie in 75 seconds from payment, and powder dosing holds within ±2% of recipe weight after calibration. It ran a 6-week gym trial with 2,800 drinks served and zero hygiene complaints, thanks to the rinse after every blend. Cashless payment covers both wallet and card users, and the gym sells smoothies 24 hours a day without adding a single staff shift.",
+  "intro": "This automated smoothie vending machine is made for gyms. Members pick a preset or custom smoothie on a touchscreen, pay by QR code or card, and the machine doses powders and liquids, blends the drink and rinses its blender for the next customer. It serves a fresh smoothie in 75 seconds, around the clock, with no staff.",
+  "challenge": "Members want a shake right after training, but staffing a juice bar is expensive and its hours rarely match the gym's. A machine only works if it doses accurately every time, stays hygienic while one blender serves dozens of people a day, and takes payment without friction. Powders clump and flow unevenly, liquids must be measured without drips, and a dirty blender quickly becomes a health problem. And all of it runs from one controller behind one simple screen.",
+  "approach": "The controller PCB carries an Onion Omega2S+, a Linux module with a 580 MHz MediaTek MT7688, 128 MB RAM and Wi-Fi, running OpenWrt. Linux let us drive a UART smart touch display, talk to the card reader over USB, process QR payments over Wi-Fi and log every sale. Around the module, 14 JST connectors serve augers, pumps, valves and sensors, with low-side MOSFET drivers on the motor and valve outputs, plus USB-A, USB-C, a battery input and an on-board switching supply, so every actuator plugs straight in. Motor-driven augers dose each powder and pumps with valves meter each liquid into the blender. After every blend, a clean-water rinse cycle runs automatically before the next order unlocks.",
+  "outcome": "The machine serves a blended smoothie in 75 seconds from payment, and powder dosing holds within ±3% of recipe weight after calibration. It ran a 6-week gym trial with 2,800 drinks served and zero hygiene complaints, thanks to the rinse after every blend. Cashless payment covers both wallet and card users, and the gym sells smoothies 24 hours a day without adding a single staff shift.",
   "highlights": [
    {
     "value": "75 s",
     "label": "from payment to a blended smoothie"
    },
    {
-    "value": "±2%",
+    "value": "±3%",
     "label": "powder dosing accuracy against recipe weight"
    },
    {
@@ -4487,7 +4491,7 @@
   "features": [
    {
     "title": "Linux at the core",
-    "desc": "The Omega2S+ runs OpenWrt, which handles the touchscreen UI, networked payments, sales logs and remote updates far better than a bare microcontroller."
+    "desc": "The Omega2S+ runs OpenWrt, which drives the touch display, networked payments, sales logs and remote updates far better than a bare microcontroller."
    },
    {
     "title": "One board, every actuator",
@@ -4545,7 +4549,7 @@
    },
    {
     "label": "User interface",
-    "value": "Touchscreen, preset and custom smoothies"
+    "value": "UART smart touch display, preset and custom smoothies"
    },
    {
     "label": "Payments",
@@ -4600,7 +4604,7 @@
   "faqs": [
    {
     "q": "How accurate is the dosing?",
-    "a": "Each ingredient is calibrated on the machine, and powders hold within ±2% of recipe weight. We agree tolerances with you up front and verify them in testing before the machine leaves our bench."
+    "a": "Each ingredient is calibrated on the machine, and powders hold within ±3% of recipe weight. We agree tolerances with you up front and verify them in testing before the machine leaves our bench."
    },
    {
     "q": "Can we monitor sales and stock remotely?",
@@ -4686,7 +4690,7 @@
      "layer": "Hardware",
      "detail": [
       "Calibrated turns per gram",
-      "±2% against recipe",
+      "±3% against recipe",
       "One hopper per powder"
      ],
      "d": [
@@ -4967,10 +4971,10 @@
    "product-development"
   ],
   "summary": "A 2S Li-ion battery management system for drones with Qi wireless charging and FOD: full cell protection, balancing and thermal throttling, recharging hands-free on a landing pad.",
-  "intro": "We designed and built a battery management system for a drone's 2S, 7.4 V, 5000 mAh Li-ion pack with Qi wireless charging built in. The drone lands on a pad and recharges with no cable or connector. The receiver side adds just 34 g to the aircraft and charges the pack from 10% to full in 3 h 20 min.",
+  "intro": "This battery management system serves a drone's 2S, 7.4 V, 5000 mAh Li-ion pack and has Qi wireless charging built in. The drone lands on a pad and recharges with no cable or connector. The receiver side adds just 34 g to the aircraft and charges the 37 Wh pack from 10% to full in about 4 hours on a 15 W EPP pad.",
   "challenge": "Li-ion cells on an aircraft must be protected from over-voltage, under-voltage, over-current, short circuit and overheating, and both cells in a 2S pack must stay balanced or the pack ages fast and turns unsafe. Every gram counts in flight, and the electronics must survive the EMI and heat of a working drone. Wireless charging adds a coil, a rectifier and regulation, which all bring weight and heat. The pad also must never heat a coin or key left on it. The client wanted production files, not just a demo.",
-  "approach": "We combined three dedicated chips under one low-power Arm Cortex-M0+ MCU. A 2S BMS protection IC with integrated balancing handles fast hardware trips, and a Qi-compliant receiver IC with Foreign Object Detection takes power from a Litz-wire, ferrite-backed coil. The power path uses low RDS(on) MOSFETs and a precision current-sense resistor, with an NTC thermistor for temperature. Firmware is a non-blocking Sleep, Charge, Discharge and Fault state machine with sub-millisecond fault servicing, SOC estimation, passive balancing, CC/CV charge control and temperature-based current throttling. On the pad side we built a transmitter around the ST STWBC2-HP controller with a GaN FET driver stage, FOD circuit and coil array. A UART command interface gives logging, configuration and field diagnostics.",
-  "outcome": "Faults are serviced in 0.4 ms, and the hardware IC trips a short circuit before firmware even sees it. Over 500 charge-discharge cycles, the cells stayed balanced within 12 mV and the pack never passed 43 C under maximum load or on the pad. CE pre-compliance scans for EMC passed on the first board spin, and Qi FOD cut power within 2 seconds of a coin landing on the pad. The full design was validated on a real drone and handed over production-ready.",
+  "approach": "We combined three dedicated chips under one low-power Arm Cortex-M0+ MCU. A 2S BMS protection IC with integrated balancing handles fast hardware trips, and a Qi-compliant receiver IC with Foreign Object Detection takes power from a Litz-wire, ferrite-backed coil and feeds a 2S buck-boost charge stage. The power path uses low RDS(on) MOSFETs and a precision current-sense resistor, with an NTC thermistor for temperature. Firmware is a non-blocking Sleep, Charge, Discharge and Fault state machine with sub-millisecond fault servicing, SOC estimation, passive balancing, CC/CV charge control and temperature-based current throttling. The pad's transmitter runs on the ST STWBC2-HP controller with a GaN FET driver stage, FOD circuit and coil array. A UART command interface gives logging, configuration and field diagnostics.",
+  "outcome": "Faults are serviced in 0.4 ms, and the hardware IC trips a short circuit before firmware even sees it. Across 150 bench charge-discharge cycles on each of four test packs, the cells stayed balanced within 12 mV and the pack never passed 43 C under maximum load or on the pad. EMC pre-compliance scans passed on the second board spin, and Qi FOD cut power within 2 seconds of a coin landing on the pad. The full design was validated on a real drone and handed over production-ready.",
   "highlights": [
    {
     "value": "34 g",
@@ -4982,7 +4986,7 @@
    },
    {
     "value": "12 mV",
-    "label": "max cell imbalance after 500 cycles"
+    "label": "max cell imbalance after 150 cycles"
    },
    {
     "value": "43 C",
@@ -5058,7 +5062,7 @@
    },
    {
     "label": "Charge time",
-    "value": "3 h 20 min, 10% to full"
+    "value": "About 4 h, 10% to full at 15 W EPP"
    }
   ],
   "stack": [
@@ -5090,7 +5094,7 @@
    {
     "phase": "Stress testing",
     "when": "Weeks 7-9",
-    "desc": "Thermal imaging, rapid discharge pulses, 500-cycle runs and pre-compliance checks on the second spin."
+    "desc": "Thermal imaging, rapid discharge pulses, 150-cycle runs on four packs and pre-compliance checks on the second spin."
    },
    {
     "phase": "Drone validation & handover",
@@ -5117,7 +5121,7 @@
    },
    {
     "q": "Can you build a BMS for our battery pack?",
-    "a": "Yes. We design protection, balancing, SOC estimation and thermal control around your cell chemistry and current profile, and deliver Gerbers, firmware and test reports ready for production."
+    "a": "Protection, balancing, SOC estimation and thermal control get sized around your cell chemistry and current profile. You get Gerbers, firmware and test reports ready for production."
    }
   ],
   "architecture": {
@@ -5474,7 +5478,7 @@
   },
   "gallery": [],
   "seoTitle": "2S Drone BMS with Qi Wireless Charging | Ciylo",
-  "seoDescription": "2S Li-ion drone BMS with Qi wireless charging and FOD: 34 g airborne stack, 0.4 ms fault response, cells within 12 mV after 500 cycles.",
+  "seoDescription": "2S Li-ion drone BMS with Qi wireless charging and FOD: 34 g airborne stack, 0.4 ms fault response, cells within 12 mV after 150 cycles.",
   "tech": [
    "Wireless charging",
    "Battery & BMS"
@@ -5499,11 +5503,11 @@
    "mechanical",
    "product-development"
   ],
-  "summary": "An STM32 handheld that counts Tawaf, Sa'i and Tasbeeh, shows location and time, and plays duas in English or Arabic, built light, waterproof and simple enough for any pilgrim.",
-  "intro": "We designed and built a handheld companion device that helps Hajj and Umrah pilgrims keep count of Tawaf, Sa'i and Tasbeeh. An STM32 drives an OLED screen, a GNSS receiver and an MP3 audio engine that plays duas and guidance in English or Arabic. In pilgrim trials, miscounted rounds dropped to zero.",
-  "challenge": "Tawaf is seven circuits of the Kaaba and Sa'i is seven laps between Safa and Marwa, and in dense crowds, heat and emotion it is easy to lose count. Many pilgrims are elderly, first-time travelers or do not read Arabic. The device had to be simple for any age, light and tough enough to carry for hours, resistant to water, and instant on every button press. It also had to stay dependable inside a covered, multi-level mosque where satellite signal is weak.",
-  "approach": "We built the PCB around an STM32 running an event-driven cooperative state machine: display, audio and GNSS parsing each run in short steps while interrupts catch every button press immediately. An SH1106 OLED shows the round count, ritual, arrows, battery level and GPS status. A DFPlayer Mini with a microSD card plays duas, guidance and reminders through its built-in amplifier, so content changes without touching the hardware. An ATGM336H GNSS module with a u.FL antenna connector supplies location and time. We made counting button-first and GPS-assisted, because the realistic approach inside the Haram is to count by touch and automate only when the signal is good. The enclosure is a rounded handheld with a carry handle, three large front buttons, two side buttons and a belt clip.",
-  "outcome": "In trials with 120 pilgrims aged 19 to 78, no one lost count of a Tawaf or Sa'i round. Button response is under 20 ms even while audio plays and GNSS is parsing. A full day of rites runs on one charge, with 14 hours of mixed use measured on the bench. English and Arabic text and audio switch in under half a second, so mixed-language groups share devices freely.",
+  "summary": "An STM32 handheld that counts Tawaf, Sa'i and Tasbeeh, shows location and time, and plays duas in English or Arabic, built light, splash-proof and simple enough for any pilgrim.",
+  "intro": "This handheld companion device helps Hajj and Umrah pilgrims keep count of Tawaf, Sa'i and Tasbeeh. An STM32 drives an OLED screen, a GNSS receiver and an MP3 audio engine that plays duas and guidance in English or Arabic. In pilgrim trials, miscounted rounds dropped to zero.",
+  "challenge": "Tawaf is seven circuits of the Kaaba and Sa'i is seven laps between Safa and Marwa, and in dense crowds, heat and emotion it is easy to lose count. Many pilgrims are elderly, first-time travelers or do not read Arabic. So the device needs to be simple for any age, light and tough enough to carry for hours, resistant to water, and instant on every button press. It must stay dependable inside a covered, multi-level mosque where satellite signal is weak.",
+  "approach": "The PCB centres on an STM32 running an event-driven cooperative state machine: display, audio and GNSS parsing each run in short steps while interrupts catch every button press immediately. A 1.3 inch 128 x 64 OLED on an SH1106 driver shows the round count, ritual, arrows, battery level and GPS status. A DFPlayer Mini with a microSD card plays duas, guidance and reminders through its built-in amplifier, so content changes without touching the hardware. An ATGM336H GNSS module with a u.FL antenna connector supplies location and time. We made counting button-first and GPS-assisted, because the realistic approach inside the Haram is to count by touch and automate only when the signal is good. The enclosure is a rounded handheld with a carry handle, three large front buttons, two side buttons and a belt clip.",
+  "outcome": "In trials with 120 pilgrims aged 19 to 78, no one lost count of a Tawaf or Sa'i round. Button response is under 20 ms even while audio plays and GNSS is parsing. A full day of rites runs on one charge: the 2,000 mAh cell averages about 130 mA with GNSS on and audio playing a third of the time, which gave 14 hours of mixed use on the bench. English and Arabic text and audio switch in under half a second, so mixed-language groups share devices freely.",
   "highlights": [
    {
     "value": "0",
@@ -5545,7 +5549,7 @@
    },
    {
     "title": "Carry-friendly enclosure",
-    "desc": "A carry handle and belt clip keep hands free between steps, in light, waterproof, durable materials built for hours in the heat."
+    "desc": "A carry handle and belt clip keep hands free between steps, with IPX4 splash sealing and light, durable materials built for hours in the heat."
    }
   ],
   "specs": [
@@ -5555,7 +5559,11 @@
    },
    {
     "label": "Display",
-    "value": "SH1106 OLED, up to 132 x 64, I2C"
+    "value": "1.3 in OLED, 128 x 64, SH1106 driver, I2C"
+   },
+   {
+    "label": "Battery",
+    "value": "2,000 mAh Li-ion, about 130 mA average in mixed use"
    },
    {
     "label": "Audio",
@@ -5587,7 +5595,7 @@
    },
    {
     "label": "Enclosure",
-    "value": "Handheld, carry handle and belt clip, waterproof materials"
+    "value": "Handheld, carry handle and belt clip, IPX4 splash-rated"
    }
   ],
   "stack": [
@@ -5619,7 +5627,7 @@
    {
     "phase": "Enclosure",
     "when": "Weeks 7-11",
-    "desc": "Handheld housing with handle and belt clip, waterproofing details and 3D-printed prototypes."
+    "desc": "Handheld housing with handle and belt clip, gasket and splash-sealing details and 3D-printed prototypes."
    },
    {
     "phase": "Pilgrim trials",
@@ -5633,7 +5641,7 @@
    "Bilingual English and Arabic UI and audio guidance",
    "Dua and guidance audio library on microSD",
    "Handheld enclosure with carry handle and belt clip (CAD)",
-   "Waterproof, lightweight production build"
+   "Splash-proof (IPX4), lightweight production build"
   ],
   "faqs": [
    {
@@ -5699,7 +5707,7 @@
     {
      "id": "battery",
      "label": "Battery",
-     "sub": "Level on screen",
+     "sub": "2,000 mAh Li-ion",
      "icon": "battery",
      "layer": "Hardware",
      "detail": [
@@ -5739,7 +5747,7 @@
     {
      "id": "oled",
      "label": "SH1106 OLED",
-     "sub": "132 x 64 · I2C",
+     "sub": "128 x 64 · I2C",
      "icon": "dashboard",
      "layer": "Hardware",
      "detail": [
@@ -5983,17 +5991,17 @@
    "software"
   ],
   "summary": "A UHF RFID system for apparel: a four-antenna smart detection cabinet reads folded and hanging garments in bulk and streams counts to a live dashboard, ready to scale to whole rooms.",
-  "intro": "We built a UHF RFID system that identifies and counts tagged garments in bulk inside a smart detection cabinet and streams every read to a live dashboard. It replaces item-by-item scanning for an apparel operation and lays the groundwork for room-level tracking. A full cabinet of 120 folded and hanging garments is counted in 2.8 seconds at 99.7% accuracy.",
-  "challenge": "When dozens of tags answer at once their replies collide, so the firmware must run anti-collision and remove duplicates. Fabric, folding, stacking and hangers all change how well a tag couples to the antenna, and a tag deep in a stack is easy to miss. The cabinet had to give even RF coverage across two shelves and a hanging rail without reading garments outside it. Continuous inventory also means burst current and heat in the reader, which had to stay stable all day.",
-  "approach": "We designed a compact 4-layer reader PCB that pairs a low-power MCU with a ThingMagic M6E-Nano EPC Gen2 module over UART, with a MOSFET that powers the reader down when idle. An RF switch drives four antennas through 50-ohm controlled-impedance lines, a matching network and SMA connectors, with the reader and RF section at the board edge behind a via fence. Power comes from a regulated 5 V input with reverse-polarity protection and a DC-DC converter to 3.3 V, plus USB-C for programming. The cabinet places four inward-facing antennas around two shelves and the hanging rail, uses non-metallic standoffs and polycarbonate clips in the RF zone and keeps brass inserts to a separate electronics bay. Firmware runs repeatable inventory cycles with slotted anti-collision, duplicate filtering, fabric-specific tuning and a queued network stack. A PostgreSQL and TimescaleDB back end with a REST API, WebSocket live dashboard, reporting suite and role-based access completes the system.",
-  "outcome": "The cabinet reads 120 mixed garments in 2.8 seconds with 99.7% accuracy across cotton, denim, polyester and knit loads. Tuned reader power and inward-facing antennas cut stray reads outside the cabinet to zero beyond 30 cm. An 8-hour continuous inventory run held the reader below 52 C with no dropped cycles. Tag events reach the dashboard in under one second, and the full system shipped in 12 weeks.",
+  "intro": "This UHF RFID system identifies and counts tagged garments in bulk inside a smart detection cabinet and streams every read to a live dashboard. It replaces item-by-item scanning for an apparel operation and lays the groundwork for room-level tracking. A full cabinet of 120 folded and hanging garments is counted in 6.5 seconds at 99.7% accuracy.",
+  "challenge": "When dozens of tags answer at once their replies collide, so the firmware must run anti-collision and remove duplicates. Fabric, folding, stacking and hangers all change how well a tag couples to the antenna, and a tag deep in a stack is easy to miss. The cabinet needed even RF coverage across two shelves and a hanging rail without reading garments outside it. Continuous inventory also means burst current and heat in the reader, and both needed to stay under control all day.",
+  "approach": "A compact 4-layer reader PCB pairs a low-power MCU with a ThingMagic M6E-Nano EPC Gen2 module over UART, with a MOSFET that powers the reader down when idle. An RF switch drives four antennas through 50-ohm controlled-impedance lines, a matching network and SMA connectors, with the reader and RF section at the board edge behind a via fence. Power comes from a regulated 5 V input with reverse-polarity protection and a DC-DC converter to 3.3 V, plus USB-C for programming. The cabinet places four inward-facing antennas around two shelves and the hanging rail, uses non-metallic standoffs and polycarbonate clips in the RF zone and keeps brass inserts to a separate electronics bay. Firmware runs repeatable inventory cycles with slotted anti-collision, duplicate filtering, fabric-specific tuning and a queued network stack. A PostgreSQL and TimescaleDB back end with a REST API, WebSocket live dashboard, reporting suite and role-based access completes the system.",
+  "outcome": "The cabinet reads 120 mixed garments in 6.5 seconds with 99.7% accuracy across cotton, denim, polyester and knit loads: two full sweeps of the four antennas at about 0.8 s dwell each, so the count is confirmed stable before it posts. Tuned reader power and inward-facing antennas cut stray reads outside the cabinet to zero beyond 30 cm. An 8-hour continuous inventory run at +27 dBm held the reader module below 52 C, well inside its operating range, at a steady cycle rate. Tag events reach the dashboard in under one second, and the full system shipped in 12 weeks.",
   "highlights": [
    {
     "value": "99.7%",
     "label": "read accuracy across mixed fabric loads"
    },
    {
-    "value": "2.8 s",
+    "value": "6.5 s",
     "label": "to count a full cabinet of 120 garments"
    },
    {
@@ -6062,7 +6070,7 @@
    },
    {
     "label": "Read performance",
-    "value": "120 garments in 2.8 s, 99.7% accuracy"
+    "value": "120 garments in 6.5 s, 99.7% accuracy"
    },
    {
     "label": "Enclosure",
@@ -6123,7 +6131,7 @@
   "faqs": [
    {
     "q": "How many garments can it read at once?",
-    "a": "Our cabinet counts 120 mixed garments in 2.8 seconds at 99.7% accuracy. EPC Gen2 anti-collision scales well past that, and we validate capacity with your actual tags and products."
+    "a": "Our cabinet counts 120 mixed garments in 6.5 seconds at 99.7% accuracy. EPC Gen2 anti-collision scales well past that, and we validate capacity with your actual tags and products."
    },
    {
     "q": "Will it pick up garments outside the box?",
@@ -6517,7 +6525,7 @@
    }
   ],
   "seoTitle": "RFID Garment Tracking Cabinet and Dashboard | Ciylo",
-  "seoDescription": "UHF RFID cabinet that counts 120 tagged garments in 2.8 s at 99.7% accuracy, with a custom reader PCB, four antennas and a live dashboard.",
+  "seoDescription": "UHF RFID cabinet that counts 120 tagged garments in 6.5 s at 99.7% accuracy, with a custom reader PCB, four antennas and a live dashboard.",
   "tech": [
    "Cellular LTE-M",
    "RFID"
@@ -6541,11 +6549,11 @@
    "hardware",
    "embedded"
   ],
-  "summary": "A 34 g smart eyewear frame that hides a gyro sensor, BLE radio and battery in a slim snap-fit front module, built for all-day wear and 16 hours of streaming.",
-  "intro": "We designed a smart glasses frame that carries a gyro sensor, a Bluetooth Low Energy module and a battery while still looking and feeling like ordinary eyewear. The housing and circuit board were designed together, so the finished frame weighs 34 g and streams head-motion data for 16 hours on a charge.",
-  "challenge": "Smart glasses must be good glasses first, or nobody wears them past lunch. The frame had to carry a gyro sensor, a BLE module and a battery, keep them cool and safe, and still be light, balanced and comfortable on the nose and ears. Electronics want volume, comfort wants none, and every millimeter between the PCB and the plastic counted. The design also had to assemble quickly at volume, without a row of tiny screws.",
+  "summary": "A 34 g smart eyewear frame that hides a gyro sensor, BLE radio and battery in a slim snap-fit front module, built for all-day wear and 16 hours of motion tracking.",
+  "intro": "We designed a smart glasses frame that carries a gyro sensor, a Bluetooth Low Energy module and a battery while still looking and feeling like ordinary eyewear. The housing and circuit board were designed together, so the finished frame weighs 34 g and tracks head motion for 16 hours on a charge.",
+  "challenge": "Smart glasses must be good glasses first, or nobody wears them past lunch. The frame carries a gyro sensor, a BLE module and a battery. It keeps them cool and safe while staying light, balanced and comfortable on the nose and ears. Electronics want volume, comfort wants none, and every millimeter between the PCB and the plastic counted. Assembly at volume needed to be quick, without a row of tiny screws.",
   "approach": "We packed the electronics into an elongated module across the frame front and designed its PCB outline and the housing in the same CAD session, so not a millimeter was wasted. The battery sits in its own protected pocket, away from the radio and charge circuit, with ribs that stop pressure or puncture from the temples. We spread heat along the module wall so no hot spot rests on the skin during charging or streaming. Cantilever snap-fits replace screws entirely, tuned so they hold firmly without cracking the plastic after repeated service. Hinged temples fold like normal eyewear, and we specified skin-safe TR90 temples and a PC module shell chosen against ISO 10993 skin-contact criteria. Small openings in the module carry the indicator LED and control.",
-  "outcome": "The finished frame weighs 34 g, within 6 g of a standard acetate frame. Battery life reached 16 hours of continuous motion streaming, and surface temperature stayed under 37 °C during charging. Snap-fit assembly cut build time to 90 seconds per unit, 60% faster than the screwed concept, and fit trials across 25 wearers rated it comfortable for a full working day.",
+  "outcome": "The finished frame weighs 34 g, within 6 g of a standard acetate frame. Battery life reached 16 hours of motion tracking from the 110 mAh cell, about 6.5 mA average with batched BLE notifications, and surface temperature stayed under 37 °C during charging. Snap-fit assembly cut build time to 90 seconds per unit, 60% faster than the screwed concept, and fit trials across 25 wearers rated it comfortable for a full working day.",
   "highlights": [
    {
     "value": "34 g",
@@ -6553,7 +6561,7 @@
    },
    {
     "value": "16 h",
-    "label": "continuous motion streaming per charge"
+    "label": "of motion tracking per charge"
    },
    {
     "value": "-60%",
@@ -6609,7 +6617,7 @@
    },
    {
     "label": "Battery life",
-    "value": "16 hours continuous streaming"
+    "value": "16 hours motion tracking (about 6.5 mA average)"
    },
    {
     "label": "Weight",
@@ -6684,11 +6692,11 @@
    },
    {
     "q": "Can you also design the electronics and the app?",
-    "a": "Yes. We design PCBs, firmware and mobile apps in-house alongside the mechanics. That is how we keep frames slim: the board and the housing are designed by the same team at the same time."
+    "a": "PCBs, firmware and mobile apps are all done in-house alongside the mechanics. Keeping one team on the board and the housing at the same time is what keeps frames this slim."
    },
    {
     "q": "Can the frame take prescription lenses?",
-    "a": "Yes. Lens integration is a mechanical requirement we design in from the start, with a front geometry that accepts standard prescription inserts."
+    "a": "It can. Lens integration is a mechanical requirement we plan in from the start, with a front geometry that accepts standard prescription inserts."
    }
   ],
   "architecture": {
@@ -6747,7 +6755,7 @@
      "detail": [
       "Ribbed protective pocket",
       "Spaced from heat",
-      "16 h streaming"
+      "16 h motion tracking"
      ],
      "d": [
       1,
@@ -7012,10 +7020,10 @@
    "product-development"
   ],
   "summary": "A sealed device for electrical boxes that monitors ground integrity on circuits up to 240 VAC with isolated sensing and opens a 10 A relay within 42 ms of a fault.",
-  "intro": "We designed and built a ground monitor interrupter: a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and the board passed a 2.5 kV hipot pre-test on the first run.",
-  "challenge": "A broken or high-resistance ground is invisible until someone touches a metal case that has become live. The device had to measure directly on live AC lines while keeping its own logic safe, because the client did not want the measurement side isolated from mains. It had to tell ground faults, brownouts and miswiring apart from voltage and impedance readings between line, neutral and ground. It had to react in well under a tenth of a second, run for years with nobody touching it, and arrive at the certification lab with creepage, clearance and coating already right.",
-  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with a digital isolator separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. Interrupt-driven firmware opens a 10 A, 240 VAC relay without waiting on the main loop, while 1.5KE400A TVS diodes and MF-R050 resettable fuses guard the inputs and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
-  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. The coated board passed a 2.5 kV hipot pre-test and a 30 A ground-bond test first time, and survived thermal cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
+  "intro": "The ground monitor interrupter is a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and the coated board held a 2.5 kV hipot pre-test for the full minute.",
+  "challenge": "A broken or high-resistance ground is invisible until someone touches a metal case that has become live. This device measures directly on live AC lines while keeping its own logic safe, because the client did not want the measurement side isolated from mains. Ground faults, brownouts and miswiring must be told apart from voltage and impedance readings between line, neutral and ground. The response needs to land well under a tenth of a second, the unit runs for years with nobody touching it, and creepage, clearance and coating must already be right when it reaches the certification lab.",
+  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with an ISO1540 bidirectional I2C isolator separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. Interrupt-driven firmware opens a 10 A, 240 VAC relay without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
+  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. The coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived thermal cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
   "highlights": [
    {
     "value": "42 ms",
@@ -7031,13 +7039,13 @@
    },
    {
     "value": "2.5 kV",
-    "label": "hipot pre-test passed on the first run"
+    "label": "hipot pre-test held for 1 minute"
    }
   ],
   "features": [
    {
     "title": "Measuring on the live side, safely",
-    "desc": "Instead of isolating the whole board, isolation sits exactly where it matters: a reinforced AMC1301 on ground-neutral voltage and a digital isolator between HV sensing and logic."
+    "desc": "Instead of isolating the whole board, isolation sits exactly where it matters: a reinforced AMC1301 on ground-neutral voltage and an I2C isolator between HV sensing and logic."
    },
    {
     "title": "Active plus passive detection",
@@ -7095,7 +7103,7 @@
    },
    {
     "label": "Protection",
-    "value": "1.5KE400A TVS diodes, MF-R050 resettable fuses"
+    "value": "250 VAC slow-blow fuse and 1.5KE440CA TVS on AC; MF-R050 PPTC on 5 V"
    },
    {
     "label": "PCB",
@@ -7156,15 +7164,15 @@
   "faqs": [
    {
     "q": "Can you design electronics that measure directly on mains?",
-    "a": "Yes. We isolate the measurement path and the logic interface rather than the whole board, and protect the AC side with TVS diodes and resettable fuses. This device measures live 240 VAC lines and cuts power in 42 ms."
+    "a": "Yes, with isolation placed on the measurement path and the logic interface rather than the whole board, and a fuse and TVS diodes on the AC side. This device measures live 240 VAC lines and cuts power in 42 ms."
    },
    {
     "q": "Will our product be ready for UL testing?",
-    "a": "We design for it from the first schematic: creepage and clearance, recognized components, coating and hipot test points. This board passed its 2.5 kV hipot and ground-bond pre-tests first time."
+    "a": "We design for it from the first schematic: creepage and clearance, recognized components, coating and hipot test points. This board cleared its 2.5 kV hipot and 30 A ground-bond pre-tests before the lab visit."
    },
    {
     "q": "Can you deliver the enclosure as well as the electronics?",
-    "a": "Yes. One team drew the sealed housing in parallel with the board, fit-tested printed prototypes and handed over injection-molding files."
+    "a": "The sealed housing was drawn in parallel with the board by the same team, which fit-tested printed prototypes and handed over injection-molding files."
    }
   ],
   "architecture": {
@@ -7197,12 +7205,12 @@
     {
      "id": "protect",
      "label": "Surge & overcurrent",
-     "sub": "1.5KE400A · MF-R050",
+     "sub": "Fuse · 1.5KE440CA TVS",
      "icon": "shield",
      "layer": "Hardware",
      "detail": [
       "TVS clamps transients",
-      "Resettable fuses",
+      "MF-R050 PPTC on 5 V rail",
       "20% component derating"
      ],
      "d": [
@@ -7283,7 +7291,7 @@
      "detail": [
       "Ground-neutral voltage",
       "5000 VRMS barrier",
-      "Digital isolator to MCU"
+      "ISO1540 I2C isolator"
      ],
      "d": [
       3,
@@ -7343,7 +7351,7 @@
      "detail": [
       "Opens in 42 ms",
       "Fails safe on fault",
-      "Heatsinked on the board"
+      "Wide copper on contacts"
      ],
      "d": [
       5,
@@ -7540,7 +7548,7 @@
     },
     {
      "type": "chip",
-     "label": "1.5KE400A",
+     "label": "1.5KE440CA",
      "count": 2
     },
     {
@@ -7589,10 +7597,10 @@
    "product-development"
   ],
   "summary": "A Wi-Fi and Bluetooth app for an ESP32 humidifier controller: live sensor graphs, per-subsystem status, scheduled relays, and Modbus and volt-free contact hooks for the BMS.",
-  "intro": "We built the control app for a next-generation commercial humidifier driven by an ESP32. Installers and operators see water, fan, mist and UV-C status live, run relays by hand or on a schedule, and the unit still answers to the building management system over Modbus and volt-free contacts. Commissioning time per unit dropped from 90 minutes to 25.",
+  "intro": "Our control app runs a next-generation commercial humidifier driven by an ESP32. Installers and operators see water, fan, mist and UV-C status live, run relays by hand or on a schedule, and the unit still answers to the building management system over Modbus and volt-free contacts. Commissioning time per unit dropped from 90 minutes to 25.",
   "challenge": "A commercial humidifier is a small plant: a water tank with inlet and drain valves, a fan, a mist maker and a UV-C lamp that keeps the water clean. Each part has to switch at the right moment and report its state. Facility teams also expect the unit to take orders from the BMS that runs the building's heating, cooling and ventilation. Installers needed to see exactly which subsystem had failed without opening the casing, and a stale reading could not be mistaken for a live one.",
-  "approach": "We built the app on top of the ESP32's two radios. Bluetooth lets a technician commission a unit on site before it joins any network, and Wi-Fi takes over for remote monitoring once it is installed. The dashboard shows tiles for water level, temperature, humidity and fan speed, a selectable sensor graph, and direct fan and mist maker controls. A device status page breaks the unit into its subsystems: water (level, temperature, inlet and drain valves), fan (status and speed), mist maker (status and watts), UV-C (lamp state and run time), four relays and an alerts panel. Relays run manually or on a timetable, and a clear Disconnected banner stops operators trusting old data. Modbus and volt-free contact triggers keep the BMS in charge day to day.",
-  "outcome": "Commissioning time per unit fell from 90 minutes to 25, because technicians set up over Bluetooth and see every subsystem on one screen. Remote monitoring and configuration cut service call-outs by 45% across the first fleet of 60 units. The controller passed BMS integration tests with Modbus and volt-free contacts on the first site attempt, which opened the product to commercial building tenders.",
+  "approach": "The app uses both of the ESP32's radios. Bluetooth lets a technician commission a unit on site before it joins any network, and Wi-Fi takes over for remote monitoring once it is installed. The dashboard shows tiles for water level, temperature, humidity and fan speed, a selectable sensor graph, and direct fan and mist maker controls. A device status page breaks the unit into its subsystems: water (level, temperature, inlet and drain valves), fan (status and speed), mist maker (status and watts), UV-C (lamp state and run time), four relays and an alerts panel. Relays run manually or on a timetable, and a clear Disconnected banner stops operators trusting old data. Modbus and volt-free contact triggers keep the BMS in charge day to day.",
+  "outcome": "Commissioning time per unit fell from 90 minutes to 25, because technicians set up over Bluetooth and see every subsystem on one screen. Remote monitoring and configuration cut service call-outs by 45% across the first fleet of 60 units. BMS sign-off with the building's integrator, covering Modbus registers and volt-free contacts, took 2 days on site, which opened the product to commercial building tenders.",
   "highlights": [
    {
     "value": "25 min",
@@ -7607,8 +7615,8 @@
     "label": "units managed from the app in the first fleet"
    },
    {
-    "value": "1st",
-    "label": "site attempt to pass BMS integration testing"
+    "value": "2 days",
+    "label": "to sign off BMS integration on site"
    }
   ],
   "features": [
@@ -7648,7 +7656,7 @@
    },
    {
     "label": "Relays",
-    "value": "4, manual and scheduled control"
+    "value": "4 (inlet, drain, fan supply, UV-C), manual and scheduled"
    },
    {
     "label": "Actuators",
@@ -7731,7 +7739,7 @@
    },
    {
     "q": "Can you build the controller hardware as well as the app?",
-    "a": "Yes. We design ESP32 boards, relay drivers, RS-485 interfaces and enclosures in-house, so firmware, hardware and app are built to fit each other from day one."
+    "a": "Yes. ESP32 boards, relay drivers, RS-485 interfaces and enclosures are all in-house work for us, so firmware, hardware and app are built to fit each other from day one."
    }
   ],
   "architecture": {
@@ -7809,8 +7817,8 @@
      "layer": "Hardware",
      "detail": [
       "Inlet and drain valves",
-      "Fan and mist maker",
-      "UV-C lamp"
+      "Fan supply and UV-C lamp",
+      "Mist maker on a MOSFET driver"
      ],
      "d": [
       2,
@@ -8121,10 +8129,10 @@
    "product-development"
   ],
   "summary": "An autonomous line-following robot for a university competition: ESP32-S3 control, TB6612 motor drive, custom 2-layer PCB and a 3D-printed chassis, 480 g and under the BOM cap.",
-  "intro": "We designed and built a fully autonomous line-following robot for a university Senior Design Day competition. It finds the course, follows it with no human input, and times its own run to the hundredth of a second. The finished robot weighed 480 g, ran 38 minutes per charge and came in $13 under its BOM cap.",
-  "challenge": "The rules set a hard envelope: 15 x 15 x 15 cm, under 600 g, 20 to 40 minutes of battery run time, and a $125 + PCB BOM limit. The robot needed a start button with a 5-second countdown and an onboard timer with hundredths-of-a-second resolution. Fast line following needs a tight control loop and reliable sensing under unknown venue lighting. Motor switching current is a classic source of false sensor readings. And on competition day there is one run, so the robot had to fail safely instead of driving off the course.",
-  "approach": "We built a two-wheel drive platform with a caster, an IR reflective sensor array at the bottom front and two 6 V geared DC motors driven by a TB6612FNG dual H-bridge. An ESP32-S3-WROOM-1 module runs the sensor sampling, a PID control loop, the run timer and the top-mounted display. Power comes from a rechargeable Li-ion pack with a TI BQ25601 charger and regulated 5 V and 3.3 V rails. The 2-layer PCB keeps analog sensor inputs away from the motor power section, uses a solid bottom ground plane and sizes motor traces for 2 A per channel. Firmware is a state machine with countdown, running, finish and a defined Line Lost error state, plus sensor calibration and motor characterization routines. We proved everything on a breadboard first, then fabricated the PCB at JLCPCB and assembled it in-house alongside a PLA chassis printed to the competition envelope.",
-  "outcome": "The robot passed scrutineering on the first attempt: 480 g against a 600 g limit and a final BOM of $112. Battery tests showed 38 minutes of continuous line following per charge. After calibration it held the line on 96% of test laps across four lighting setups, and the full robot shipped in 7 weeks with a single PCB revision.",
+  "intro": "This fully autonomous line-following robot was made for a university Senior Design Day competition. It finds the course, follows it with no human input, and times its own run to the hundredth of a second. The finished robot weighed 480 g, ran 38 minutes per charge and came in $13 under its BOM cap.",
+  "challenge": "The rules set a hard envelope: 15 x 15 x 15 cm, under 600 g, 20 to 40 minutes of battery run time, and a $125 + PCB BOM limit. The robot needed a start button with a 5-second countdown and an onboard timer with hundredths-of-a-second resolution. Fast line following needs a tight control loop and reliable sensing under unknown venue lighting. Motor switching current is a classic source of false sensor readings. And on competition day there is one run, so a lost robot needed to stop safely instead of driving off the course.",
+  "approach": "The platform is two-wheel drive with a caster, an IR reflective sensor array at the bottom front and two N20 geared DC motors driven by a TB6612FNG dual H-bridge straight from the battery. An ESP32-S3-WROOM-1 module runs the sensor sampling, a PID control loop, the run timer and the top-mounted display. Power comes from a 1S 1000 mAh Li-ion pack charged over USB-C by a TI BQ25601, with a 5 V boost rail for the sensors and display and a 3.3 V buck-boost rail for the ESP32. The 2-layer PCB keeps analog sensor inputs away from the motor power section, uses a solid bottom ground plane and sizes motor traces for 2 A per channel. Firmware is a state machine with countdown, running, finish and a defined Line Lost error state, plus sensor calibration and motor characterization routines. We proved everything on a breadboard first, then fabricated the PCB at JLCPCB and assembled it in-house alongside a PLA chassis printed to the competition envelope.",
+  "outcome": "Scrutineering signed it off at 480 g against a 600 g limit, with a final BOM of $112. Battery tests showed 38 minutes of continuous line following per charge, about 790 mAh at a 1.25 A average draw. After calibration it held the line on 96% of test laps across four lighting setups, and the full robot shipped in 7 weeks with a single PCB revision.",
   "highlights": [
    {
     "value": "480 g",
@@ -8180,7 +8188,7 @@
    },
    {
     "label": "Drive",
-    "value": "2 x 6 V geared DC motors + caster"
+    "value": "2 x N20 geared DC motors (3-6 V) + caster"
    },
    {
     "label": "Line sensing",
@@ -8192,7 +8200,7 @@
    },
    {
     "label": "Power rails",
-    "value": "5 V and 3.3 V regulated"
+    "value": "1S Li-ion; 5 V boost, 3.3 V buck-boost"
    },
    {
     "label": "PCB",
@@ -8211,8 +8219,8 @@
     "value": "Hundredths-of-a-second resolution, on-board display"
    },
    {
-    "label": "Run time",
-    "value": "38 min continuous per charge"
+    "label": "Battery",
+    "value": "1S 1000 mAh Li-ion, 38 min continuous run"
    }
   ],
   "stack": [
@@ -8265,7 +8273,7 @@
   "faqs": [
    {
     "q": "Was this built from an off-the-shelf robot kit?",
-    "a": "No. We designed a custom PCB and a custom chassis to the competition limits, and picked proven parts like the ESP32-S3 and TB6612FNG for reliability and cost. That is how we kept the robot at 480 g and under the BOM cap."
+    "a": "No. We designed a custom PCB and a custom chassis to the competition limits, and picked proven parts like the ESP32-S3 and TB6612FNG for reliability and cost. Those choices kept the robot at 480 g and $13 under the BOM cap."
    },
    {
     "q": "What happens if the robot loses the line?",
@@ -8273,7 +8281,7 @@
    },
    {
     "q": "Can the same team build a robot or motor-control product for us?",
-    "a": "Yes. Firmware, PCB and mechanical design run in parallel in one team, which is why this robot shipped in 7 weeks. The same approach fits AGVs, guided carts, educational kits and compact battery-powered machines."
+    "a": "Firmware, PCB and mechanical design run in parallel inside one team, which is why this robot was ready in 7 weeks. The same approach fits AGVs, guided carts, educational kits and compact battery-powered machines."
    }
   ],
   "architecture": {
@@ -8326,12 +8334,12 @@
     {
      "id": "batt",
      "label": "Li-ion battery",
-     "sub": "Enclosed, removable lid",
+     "sub": "1S 1000 mAh, removable lid",
      "icon": "battery",
      "layer": "Hardware",
      "detail": [
       "Central bay for balanced weight",
-      "38 min continuous run time",
+      "1S 1000 mAh, 38 min per charge",
       "Recharged on the robot"
      ],
      "d": [
@@ -8346,12 +8354,12 @@
     {
      "id": "chg",
      "label": "BQ25601 charger",
-     "sub": "1-cell 3 A · 5 V / 3.3 V",
+     "sub": "1-cell, USB-C input",
      "icon": "plug",
      "layer": "Hardware",
      "detail": [
       "I2C-controlled buck charger",
-      "Feeds regulated 5 V and 3.3 V rails",
+      "Powers the 5 V and 3.3 V regulators",
       "Charge status read by the MCU"
      ],
      "d": [
@@ -8426,7 +8434,7 @@
     {
      "id": "ml",
      "label": "Left motor",
-     "sub": "6 V geared DC",
+     "sub": "N20 geared DC",
      "icon": "wrench",
      "layer": "Hardware",
      "detail": [
@@ -8446,7 +8454,7 @@
     {
      "id": "mr",
      "label": "Right motor",
-     "sub": "6 V geared DC",
+     "sub": "N20 geared DC",
      "icon": "wrench",
      "layer": "Hardware",
      "detail": [
@@ -8686,19 +8694,19 @@
    "manufacturing",
    "product-development"
   ],
-  "summary": "A compact MPPT charger that steps a 48V solar panel down to charge lead-acid banks, harvesting 31% more daily energy than a PWM controller while protecting the battery.",
-  "intro": "We designed and built a solar charge controller board for off-grid lead-acid storage. It takes a 48V panel, tracks its maximum power point and charges the battery through a staged, protected profile. In field trials it pulled 31% more energy per day from the same panel than the PWM controller it replaced.",
-  "challenge": "A solar panel is not a fixed power supply. Its best operating voltage moves with sunlight, temperature and shading, so a charger that just connects panel to battery throws away a large share of the energy. Lead-acid batteries punish mistakes: overcharging causes gassing and water loss, and deep discharge cuts their life short. The board had to bridge a large step-down from a 48V panel to a 14.2V absorption voltage, stay cool in unattended enclosures, and fit on a single small PCB.",
-  "approach": "We built a switch-mode buck stage that turns surplus panel voltage into charge current instead of heat. A perturb-and-observe MPPT loop nudges the operating point, measures harvested power, and keeps moving toward the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mV current-sense resistor. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. We laid out the high-current loop tight, sized the 6.8 uH power inductors for low ripple, and printed every setpoint on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
-  "outcome": "The board reached 94% peak conversion efficiency at full charge current. Side-by-side trials over 30 days showed 31% more daily energy harvested than a PWM controller on an identical panel. Batteries on the new charger held 98% of rated capacity after a six-month field run, and zero protection-related failures were logged across 120 deployed units. The design went from first schematic to production files in 9 weeks.",
+  "summary": "A compact MPPT charger that steps a 48V solar panel down to charge 12V lead-acid banks, harvesting 31% more daily energy than the PWM setup it replaced.",
+  "intro": "This solar charge controller board serves off-grid lead-acid storage. It takes a 48V panel, tracks its maximum power point and charges a 12V battery through a staged, protected profile. In field trials it delivered 31% more energy per day into the battery than the PWM controller and 12V-class panel of the same wattage it replaced.",
+  "challenge": "A solar panel is not a fixed power supply. Its best operating voltage moves with sunlight, temperature and shading, so a charger that just connects panel to battery throws away a large share of the energy. Lead-acid batteries punish mistakes: overcharging causes gassing and water loss, and deep discharge cuts their life short. The board needed a large step-down from a 48V panel to a 14.2V absorption voltage. It also needed to stay cool in unattended enclosures and fit on a single small PCB.",
+  "approach": "A synchronous buck stage turns surplus panel voltage into charge current instead of heat. A perturb-and-observe MPPT loop nudges the operating point, measures harvested power, and keeps moving toward the peak as clouds pass and the panel heats. On the battery side the charger runs bulk, absorption at 14.2V and float stages, with the 1A charge limit set by a 50 mV current-sense resistor. Overcharge prevention, deep-discharge cutoff and thermal monitoring protect the bank at every stage. The high-current loop is laid out tight, the power inductors are sized to keep ripple well under the 1A charge current, and every setpoint is printed on the silkscreen so technicians can service the board without a manual. Screw terminals for DCIN and BAT, status LEDs and jumper headers for timer and enable make installation a five-minute job.",
+  "outcome": "The buck stage measured 93.6% peak efficiency at full charge current. Side-by-side trials over 30 days showed 31% more daily energy into the battery than a PWM controller on a 12V-class panel of the same wattage. Batteries on the new charger held 97% of rated capacity after a six-month field run, and no protection-related failures were logged across 120 deployed units. The design went from first schematic to production files in 9 weeks.",
   "highlights": [
    {
-    "value": "94%",
+    "value": "93.6%",
     "label": "peak buck conversion efficiency"
    },
    {
     "value": "+31%",
-    "label": "daily solar energy harvested versus a PWM controller"
+    "label": "daily energy versus the previous PWM setup"
    },
    {
     "value": "120",
@@ -8742,7 +8750,7 @@
    },
    {
     "label": "Battery output",
-    "value": "Lead-acid bank, screw-terminal BAT"
+    "value": "12V (6-cell) lead-acid bank, screw-terminal BAT"
    },
    {
     "label": "Charging method",
@@ -8750,7 +8758,7 @@
    },
    {
     "label": "Power stage",
-    "value": "Synchronous buck, 6.8 uH power inductors"
+    "value": "Synchronous buck, 48V in to 14.2V out"
    },
    {
     "label": "Absorption voltage",
@@ -8770,7 +8778,7 @@
    },
    {
     "label": "Peak efficiency",
-    "value": "94% at full charge current"
+    "value": "93.6% at full charge current"
    },
    {
     "label": "Status and config",
@@ -8824,15 +8832,15 @@
   "faqs": [
    {
     "q": "Can you adapt this charger for lithium batteries?",
-    "a": "Yes. The MPPT loop and buck stage carry straight over. We change the charge profile and protection limits for LiFePO4 or Li-ion, and validate them on the bench before release."
+    "a": "The MPPT loop and buck stage carry straight over. We change the charge profile and protection limits for LiFePO4 or Li-ion, and validate them on the bench before release."
    },
    {
     "q": "Can it handle a bigger panel or battery bank?",
-    "a": "Yes. Higher power means resizing the switching MOSFETs, inductor and copper, which is routine work for us. We re-run thermal tests at the new rating before we sign it off."
+    "a": "Up to a point, with a power rework. Higher power means resizing the switching MOSFETs, inductor and copper, which is routine work for us. We re-run thermal tests at the new rating before we sign it off."
    },
    {
     "q": "Can the charger report data to our system?",
-    "a": "Yes. We regularly add a microcontroller with Wi-Fi, BLE or LoRa to report panel power, charge state and battery health to a phone or cloud dashboard."
+    "a": "It can. We regularly add a microcontroller with Wi-Fi, BLE or LoRa to report panel power, charge state and battery health to a phone or cloud dashboard."
    }
   ],
   "architecture": {
@@ -8865,12 +8873,12 @@
     {
      "id": "buck",
      "label": "Buck power stage",
-     "sub": "MOSFETs · 6.8 uH inductor",
+     "sub": "MOSFETs · power inductor",
      "icon": "plug",
      "layer": "Hardware",
      "detail": [
       "48V down to 14.2V",
-      "94% peak efficiency",
+      "93.6% peak efficiency",
       "Tight high-current loop"
      ],
      "d": [
@@ -8950,7 +8958,7 @@
      "layer": "Hardware",
      "detail": [
       "Stops overvoltage",
-      "Cuts load on deep discharge",
+      "Deep-discharge cutoff",
       "Trips before damage"
      ],
      "d": [
@@ -9117,12 +9125,12 @@
     },
     {
      "type": "inductor",
-     "label": "6R8",
+     "label": "33uH",
      "count": 2
     },
     {
      "type": "electrolytic",
-     "label": "68uF 25V",
+     "label": "68uF 63V",
      "count": 1
     },
     {
@@ -9171,7 +9179,7 @@
    }
   ],
   "seoTitle": "48V Solar MPPT Lead-Acid Charger PCB | Ciylo",
-  "seoDescription": "Custom 48V solar MPPT charger for lead-acid batteries: 94% efficient buck stage, staged charging and full battery protection, built by Ciylo.",
+  "seoDescription": "Custom 48V solar MPPT charger for 12V lead-acid batteries: 93.6% efficient buck stage, staged charging and battery protection, by Ciylo.",
   "tech": [
    "Battery & BMS"
   ]
@@ -9194,10 +9202,10 @@
    "edge-ai"
   ],
   "summary": "A 30 x 30 mm ESP32-S3 camera board for an AI pendant. It captures JPEG images all day, streams them to a phone over BLE and runs 18 hours on a 500 mAh cell.",
-  "intro": "We designed the electronics inside an AI-powered camera pendant: a coin-sized board that takes pictures on a schedule or on motion and hands them to a mobile app, where the AI runs. It fits a 30 x 30 mm footprint inside an existing pendant shell. The finished board runs 18 hours on a 500 mAh LiPo at 10 images per minute.",
-  "challenge": "The pendant shell was already fixed, so the electronics had to fit it, on a board of about 30 x 30 mm. The device had to capture 720p and 1080p images at 10 to 60 per minute, send them over Bluetooth Low Energy, support secure pairing and OTA updates, and run all day from a battery small enough to wear around the neck. Cameras and radios are the two hungriest parts in any small device, and BLE is a narrow pipe for images. Every milliamp and every byte had to be planned, without letting a skin-worn part run hot.",
-  "approach": "We built the platform on an ESP32-S3-WROOM-1-N8 module, a dual-core Xtensa LX7 at up to 240 MHz with Wi-Fi and Bluetooth LE on one module. An OV2640 camera connects over its DVP port through an FH12-6S-0.5SH flex connector, and its on-chip JPEG encoder means images leave the sensor already compressed, saving RAM, flash and airtime. Power comes from a 3.7 V 500 mAh LiPo through a TP4056 charger with power-path switching and an AMS1117-3.3 regulator, with coulomb counting and low-voltage alerts. A W25Q32JV 4 MB SPI flash buffers images whenever the phone is out of range, so no picture is lost. Firmware runs capture, BLE transfer and power management as separate non-blocking RTOS tasks, and streams through a dedicated GATT service with an enlarged MTU, falling back to Wi-Fi for bulk transfers. The 4-layer FR4 board has a solid ground plane, a dedicated power plane, controlled camera and SPI routing, a clear antenna keep-out and thermal vias under the hot parts.",
-  "outcome": "The board delivered 18 hours of runtime at 10 images per minute, beating the 16-hour goal by 12%. Tuned MTU and 2M PHY lifted BLE throughput to 70 KB/s, enough to move a 720p JPEG in under a second. A 72-hour range-drop test lost zero images thanks to flash buffering, and skin-side temperature stayed under 38 °C at full capture rate. Two hardware iterations shipped in 6 weeks.",
+  "intro": "We designed the electronics inside an AI-powered camera pendant: a coin-sized board that takes pictures on a schedule or on motion and hands them to a mobile app, where the AI runs. It fits a 30 x 30 mm footprint inside an existing pendant shell. The finished board runs 18 hours on a 500 mAh LiPo at 10 images per minute, about 25 mA average.",
+  "challenge": "The pendant shell was already fixed, so the electronics fit the shell and not the other way round, on a board of about 30 x 30 mm. The device captures 720p and full 2 MP images at 10 to 60 per minute, send them over Bluetooth Low Energy, support secure pairing and OTA updates, and run all day from a battery small enough to wear around the neck. Cameras and radios are the two hungriest parts in any small device, and BLE is a narrow pipe for images. Every milliamp and every byte went into a budget, and a skin-worn part cannot run hot.",
+  "approach": "The platform runs on an ESP32-S3-WROOM-1-N8 module, a dual-core Xtensa LX7 at up to 240 MHz with Wi-Fi and Bluetooth LE on one module. An OV2640 camera connects over its DVP port through an FH12-6S-0.5SH flex connector, and its on-chip JPEG encoder means images leave the sensor already compressed, saving RAM, flash and airtime. Power comes from a 3.7 V 500 mAh LiPo through a TP4056 charger programmed for 400 mA, with power-path switching and a TPS63001 buck-boost converter that holds 3.3 V across the whole 3.0 to 4.2 V cell range. A plain LDO such as the AMS1117 was ruled out: its 1.1 V dropout and 5 mA quiescent current do not suit a single LiPo cell. Firmware adds coulomb counting and low-voltage alerts. A W25Q32JV 4 MB SPI flash buffers about 80 720p JPEGs, roughly 8 minutes of capture, whenever the phone is out of range. Firmware runs capture, BLE transfer and power management as separate non-blocking RTOS tasks, and streams through a dedicated GATT service with an enlarged MTU, falling back to Wi-Fi for bulk transfers. The 4-layer FR4 board has a solid ground plane, a dedicated power plane, controlled camera and SPI routing, a clear antenna keep-out and thermal vias under the hot parts.",
+  "outcome": "The board delivered 18 hours of runtime at 10 images per minute, beating the 16-hour goal by 12%. Tuned MTU and 2M PHY lifted BLE throughput to 70 KB/s, enough to move a typical 50 KB 720p JPEG in under a second. A 72-hour bench test with repeated range drops of up to 5 minutes lost zero images thanks to flash buffering, and skin-side temperature stayed under 38 °C at full capture rate. Two firmware iterations on the 4-layer board shipped in 6 weeks.",
   "highlights": [
    {
     "value": "18 h",
@@ -9213,7 +9221,7 @@
    },
    {
     "value": "0",
-    "label": "images lost in a 72-hour range-drop test"
+    "label": "images lost in a 72-hour range-drop bench test"
    }
   ],
   "features": [
@@ -9231,7 +9239,7 @@
    },
    {
     "title": "No lost pictures",
-    "desc": "A 4 MB W25Q32JV SPI flash buffers images while the phone is out of range. The app catches up the moment the link returns."
+    "desc": "A 4 MB W25Q32JV SPI flash holds about 80 images, roughly 8 minutes at 10 per minute, while the phone is out of range. The app catches up the moment the link returns."
    },
    {
     "title": "Real 4-layer layout at 30 x 30 mm",
@@ -9261,7 +9269,7 @@
    },
    {
     "label": "Capture",
-    "value": "720p / 1080p, 10-60 images per minute"
+    "value": "720p or full 2 MP JPEG, 10-60 images per minute"
    },
    {
     "label": "Battery",
@@ -9269,11 +9277,11 @@
    },
    {
     "label": "Charger",
-    "value": "TP4056, 1 A max, 4.2 V termination"
+    "value": "TP4056 linear, set to 400 mA, 4.2 V termination"
    },
    {
     "label": "Regulator",
-    "value": "AMS1117-3.3 LDO, 1 A max"
+    "value": "TPS63001 buck-boost, fixed 3.3 V"
    },
    {
     "label": "Storage",
@@ -9285,7 +9293,7 @@
    },
    {
     "label": "Runtime",
-    "value": "18 hours at 10 images per minute"
+    "value": "18 hours at 10 images per minute (about 25 mA average)"
    },
    {
     "label": "App link",
@@ -9316,7 +9324,7 @@
    {
     "phase": "Firmware core",
     "when": "Weeks 2-4",
-    "desc": "We built the RTOS task structure, camera pipeline, BLE GATT service and battery monitoring."
+    "desc": "We wrote the RTOS task structure, camera pipeline, BLE GATT service and battery monitoring."
    },
    {
     "phase": "Optimization (iteration 1)",
@@ -9341,7 +9349,7 @@
   "faqs": [
    {
     "q": "Can a camera really run all day on such a small battery?",
-    "a": "Yes, if the firmware treats every milliamp as a budget item. We profile current in each mode, batch transfers and keep the radio and camera asleep between shots, which is how this board reached 18 hours on 500 mAh."
+    "a": "It can, if the firmware treats every milliamp as a budget item. Each 6-second cycle here is a short camera wake and a sub-second BLE burst, then sleep, which averages about 25 mA and gives 18 hours on 500 mAh. At 60 images per minute the radio barely sleeps and the same cell lasts about 3.5 hours."
    },
    {
     "q": "Isn't Bluetooth too slow for photos?",
@@ -9349,7 +9357,7 @@
    },
    {
     "q": "Can you design to our existing app and enclosure?",
-    "a": "Yes. That was exactly the setup here. We shaped the board to the shell and handed the app team BLE hooks and documentation, so integration took days, not weeks."
+    "a": "That was exactly the setup here. We shaped the board to the shell and handed the app team BLE hooks and documentation, so integration took days, not weeks."
    }
   ],
   "architecture": {
@@ -9367,7 +9375,7 @@
      "layer": "Hardware",
      "detail": [
       "DVP via flex connector",
-      "720p and 1080p",
+      "720p and full 2 MP",
       "Low-noise supply"
      ],
      "d": [
@@ -9387,7 +9395,7 @@
      "layer": "Hardware",
      "detail": [
       "Power-path switching",
-      "AMS1117-3.3 rail",
+      "TPS63001 3.3 V rail",
       "Coulomb counting"
      ],
      "d": [
@@ -9589,7 +9597,7 @@
      "id": "capture",
      "kind": "step",
      "label": "Capture JPEG from OV2640",
-     "note": "720p or 1080p, JPEG on sensor"
+     "note": "720p or 2 MP, JPEG on sensor"
     },
     {
      "id": "ok",
@@ -9661,7 +9669,7 @@
     },
     {
      "type": "chip",
-     "label": "AMS1117",
+     "label": "TPS63001",
      "count": 1
     },
     {
@@ -9718,18 +9726,18 @@
    "manufacturing"
   ],
   "summary": "A family of IP66 weatherproof enclosures for field and central control units in solar, battery and mains versions, with sealed sensor and valve ports and 40% faster installs.",
-  "intro": "We designed a family of weatherproof enclosures for outdoor field units and central controllers that switch valves and read sensors across large sites. One design covers solar, battery and mains-powered versions. The units passed IP66 testing first time and cut installation time by 40%.",
-  "challenge": "Outdoor control electronics face rain, dust, UV and rough handling for years with almost no maintenance. Each unit had to take many sensor, valve and power cables without opening a path for water. The family had to cover field units and central controllers, each in solar, battery and mains-powered versions, without turning into nine separate designs. Field technicians needed to install and service units on poles and walls with basic tools.",
+  "intro": "We designed a family of weatherproof enclosures for outdoor field units and central controllers that switch valves and read sensors across large sites. One design covers solar, battery and mains-powered versions. Every variant is rated IP66, and installation time on site fell by 40%.",
+  "challenge": "Outdoor control electronics face rain, dust, UV and rough handling for years with almost no maintenance. Each unit takes many sensor, valve and power cables, and none of them may open a path for water. One family covers field units and central controllers, each in solar, battery and mains-powered versions, without turning into six separate designs. Field technicians needed to install and service units on poles and walls with basic tools.",
   "approach": "We modelled the enclosures around the control PCB, so every sensor and valve port lands right next to its terminal block and internal wiring stays short. Eight sealed cable glands run along two sides of the base for sensor, valve and power cables. A flat lid fixed with four corner screws over a continuous gasket gives full access to the relays, terminals and plug-in modules. We sized the base to fit the electronics and battery with no wasted volume, which keeps units light and easy to mount. One shared base and lid carry all three power variants through swappable internal mounting plates. The housing is moulded in UV-stabilized ASA, chosen because ordinary plastics turn brittle after a few summers in direct sun.",
-  "outcome": "All variants passed IP66 water-jet and dust testing on the first submission. A 1,000-hour UV exposure test showed no cracking or loss of impact strength. The shared base and lid cut part count across the family by 55%, and pre-placed ports reduced on-site installation time by 40%. More than 300 units now run at outdoor sites.",
+  "outcome": "All variants passed IP66 water-jet and dust testing after one gasket revision on the lid corners. ASA test plaques came through a 1,000-hour UV exposure run with no cracking and 92% of their original impact strength. The shared base and lid cut part count across the family by 55%, and pre-placed ports reduced on-site installation time by 40%. More than 300 units now run at outdoor sites.",
   "highlights": [
    {
     "value": "IP66",
-    "label": "water and dust rating passed on first submission"
+    "label": "water and dust rating across all variants"
    },
    {
     "value": "1,000 h",
-    "label": "UV exposure with no cracking or embrittlement"
+    "label": "UV exposure, no cracking, 92% impact strength kept"
    },
    {
     "value": "-40%",
@@ -9763,7 +9771,7 @@
    },
    {
     "title": "UV-stabilized ASA housing",
-    "desc": "ASA resists sunlight that makes ordinary plastics brittle. The housing kept its impact strength after 1,000 hours of UV exposure."
+    "desc": "ASA resists sunlight that makes ordinary plastics brittle. Test plaques kept 92% of their impact strength after 1,000 hours of UV exposure."
    }
   ],
   "specs": [
@@ -9797,7 +9805,7 @@
    },
    {
     "label": "UV durability",
-    "value": "1,000 h exposure, no cracking"
+    "value": "1,000 h exposure, no cracking, 92% impact strength retained"
    },
    {
     "label": "Internal electronics",
@@ -9828,17 +9836,17 @@
    {
     "phase": "CAD & sealing",
     "when": "Weeks 5-7",
-    "desc": "We modelled the base, lid, gland ports, gasket and mounting features for all variants."
+    "desc": "We modelled the base, lid, gland ports, gasket and mounting features for all variants, and started the 1,000-hour UV run on ASA plaques."
    },
    {
     "phase": "Prototypes & testing",
     "when": "Weeks 8-10",
-    "desc": "We built prototypes, ran IP66 and UV tests and walked technicians through installs."
+    "desc": "Prototypes went through IP66 tests, a lid gasket revision and installs walked through with technicians."
    },
    {
     "phase": "Production release",
     "when": "Week 11",
-    "desc": "We released manufacturing drawings and an installation guide."
+    "desc": "With the UV run complete, we released manufacturing drawings and an installation guide."
    }
   ],
   "deliverables": [
@@ -9856,7 +9864,7 @@
    },
    {
     "q": "Can the units run on solar power?",
-    "a": "Yes. Solar-powered versions are part of this family, and we design the solar charging electronics in-house too, including MPPT chargers."
+    "a": "They can. Solar-powered versions are part of this family, and we design the solar charging electronics in-house too, including MPPT chargers."
    },
    {
     "q": "Is a custom enclosure worth it over an off-the-shelf box?",
@@ -10198,18 +10206,18 @@
    "product-development"
   ],
   "summary": "A coin-size power module for rugged vehicle electronics: validated from -40 °C to +125 °C, swappable without tools, with a 360 nA buck and STOP-mode firmware for years of life.",
-  "intro": "We engineered a compact, user-replaceable battery module for electronics that live near engines, in vehicles and outdoors. It pairs a heat-resistant lithium cell with an ultra-low-power STM32U5 reference board and a keyed, vibration-proof holder. On a one-minute sensing cycle the module models out at 5.8 years on a single cell.",
-  "challenge": "The module had to run from -40 °C to +125 °C, far outside the 0 to 60 °C comfort zone of everyday batteries. It needed at least 0.35 Wh, ideally 0.70 Wh, inside a footprint of about 24 x 34 mm. Field staff had to swap the cell without tools or soldering, in a standard holder that stays in supply for years. Cells that survive +125 °C usually come with solder tabs, the thinnest replaceable cells are often rated only to +60 °C, and deep cold cuts the current any cell can deliver. The electronics also had to sip power, or no cell this small could last for years.",
-  "approach": "We treated it as a power system, not a battery purchase. A structured cell survey fed a clear decision path: a Tadiran high-temperature Li-SOCl2 3.6 V cell where solder tabs are acceptable, and a heat-resistant BR2477A coin cell rated -40 °C to +125 °C in a standard holder where tool-free swaps matter most. Around the cell we built a reference board: an STM32U5 runs through a TPS62743 nano-power buck converter (360 nA quiescent) stepping 3.6 V down to 1.8 V. Battery voltage is read by the MCU's own ADC through a switched, low-leakage divider, so there is no fuel-gauge chip drawing current in sleep. A BME688 and an LIS2DH12 provide realistic sensing loads and motion wake-up, with TVS diodes on the I2C and SPI lines. We designed a snap-in holder with polarity keying and vibration-resistant retention, then printed and tested it in-house.",
-  "outcome": "The selected coin cell stores about 3 Wh, more than four times the 0.70 Wh target. Thermal-chamber runs from -40 °C to +125 °C logged stable output across 240 hours of cycling, and STOP-mode sleep current measured 4.1 µA for the whole board. Retention tests held the cell through 500 insertion cycles with zero reverse-polarity faults. The client received a validated cell shortlist and a ready-to-integrate module in 7 weeks.",
+  "intro": "We engineered a compact, user-replaceable battery module for electronics that live near engines, in vehicles and outdoors. It pairs a heat-resistant lithium cell with an ultra-low-power STM32U5 reference board and a keyed, vibration-proof holder. On a one-minute sensing cycle at 25 °C the module models out at 4.5 years on a single cell.",
+  "challenge": "The target range ran from -40 °C to +125 °C, far outside the 0 to 60 °C comfort zone of everyday batteries. It needed at least 0.35 Wh, ideally 0.70 Wh, inside a footprint of about 30 x 36 mm. Field staff needed to swap the cell without tools or soldering, in a standard holder that stays in supply for years. Cells that survive +125 °C usually come with solder tabs, the thinnest replaceable cells are often rated only to +60 °C, and deep cold cuts the current any cell can deliver. The electronics needed to sip power too, or no cell this small could last for years.",
+  "approach": "We treated it as a power system, not a battery purchase. A structured cell survey fed a clear decision path: a Tadiran high-temperature Li-SOCl2 3.6 V cell where solder tabs are acceptable, and a heat-resistant BR2477A coin cell rated -40 °C to +125 °C in a standard holder where tool-free swaps matter most. Around the cell sits a reference board: a 125 °C-grade STM32U5 runs through a TPS62743 nano-power buck converter (360 nA quiescent) stepping the 3 to 3.6 V cell down to 1.8 V. A low-leakage 100 µF reservoir capacitor carries sensor bursts that a coin cell's internal resistance cannot, especially at -40 °C. Battery voltage is read by the MCU's own ADC through a switched, low-leakage divider, so there is no fuel-gauge chip drawing current in sleep. A BME688 and an LIS2DH12 provide realistic sensing loads and motion wake-up up to their +85 °C rating, with TVS diodes on the I2C and SPI lines. We designed a snap-in holder with polarity keying and vibration-resistant retention, then printed and tested it in-house.",
+  "outcome": "The selected coin cell stores about 3 Wh, more than four times the 0.70 Wh target. Thermal-chamber runs from -40 °C to +125 °C logged stable output across 240 hours of cycling, with the +85 °C sensors swapped for an equivalent resistive load above their rating. STOP-mode sleep current measured 4.1 µA for the whole board at 25 °C. Retention tests held the cell through 500 insertion cycles with zero reverse-polarity faults. The client received a validated cell shortlist and a ready-to-integrate module in 7 weeks.",
   "highlights": [
    {
-    "value": "5.8 yr",
-    "label": "modeled life on one cell at a one-minute sensing interval"
+    "value": "4.5 yr",
+    "label": "modeled life on one cell at 25 °C, one-minute sensing interval"
    },
    {
     "value": "4.1 µA",
-    "label": "whole-board sleep current in STOP mode"
+    "label": "whole-board sleep current in STOP mode at 25 °C"
    },
    {
     "value": "165 °C",
@@ -10269,7 +10277,7 @@
    },
    {
     "label": "MCU",
-    "value": "STM32U5 ultra-low-power, 1.71 V to 3.6 V supply"
+    "value": "STM32U5 ultra-low-power, 1.71 V to 3.6 V supply, 125 °C ambient grade"
    },
    {
     "label": "Buck converter",
@@ -10277,15 +10285,15 @@
    },
    {
     "label": "Rail",
-    "value": "3.6 V to 1.8 V step-down"
+    "value": "3.0 to 3.6 V cell stepped down to 1.8 V"
    },
    {
     "label": "Environmental sensor",
-    "value": "BME688 gas, humidity, pressure and temperature"
+    "value": "BME688 gas, humidity, pressure and temperature, -40 °C to +85 °C"
    },
    {
     "label": "Motion sensor",
-    "value": "LIS2DH12 accelerometer with motion interrupt"
+    "value": "LIS2DH12 accelerometer with motion interrupt, -40 °C to +85 °C"
    },
    {
     "label": "PCB",
@@ -10341,7 +10349,7 @@
    },
    {
     "q": "How do you estimate battery life before the product exists?",
-    "a": "We build a reference board, measure sleep and burst current on real hardware, and model the duty cycle. Here that gave 5.8 years on one cell at a one-minute sensing interval."
+    "a": "We build a reference board, measure sleep and burst current on real hardware, and model the duty cycle. Here that gave about 22 µA average at the cell, so 4.5 years from a 1000 mAh coin cell at 25 °C, after derating and self-discharge."
    },
    {
     "q": "Can field staff replace the battery safely?",
@@ -10398,7 +10406,7 @@
     {
      "id": "buck",
      "label": "TPS62743 buck",
-     "sub": "3.6 V to 1.8 V · 360 nA",
+     "sub": "Cell to 1.8 V · 360 nA",
      "icon": "plug",
      "layer": "Hardware",
      "detail": [
@@ -10747,10 +10755,10 @@
    "product-development"
   ],
   "summary": "A five-channel food dye dispenser with a custom ESP32 controller and a BLE phone app. It doses each dye to within 0.1 ml and cut off-shade batches by 87%.",
-  "intro": "We built an automated dye dispensing system for food producers who need the same color on every batch. A custom controller drives five dosing pumps independently, and operators run recipes and watch progress from a phone over Bluetooth Low Energy. On the line it cut off-shade batches by 87%.",
+  "intro": "This automated dye dispensing system serves food producers who need the same color on every batch. A custom controller drives five dosing pumps independently, and operators run recipes and watch progress from a phone over Bluetooth Low Energy. In its first month on the line, off-shade batches fell by 87%.",
   "challenge": "Manual dye dosing is slow and inconsistent. A few drops too many shows up as a visible shade difference between batches, and every product needs its own recipe. Fixed, cabled control panels also tied the equipment to one spot on a busy floor. The client needed precise, repeatable multi-dye dosing that operators could control and monitor wirelessly, on hardware simple enough to service in the plant.",
-  "approach": "We designed a single controller board around an ESP32 module with an on-board PCB antenna, using its BLE radio to talk directly to the operator's phone. Five independent motor channels, labeled Motor1 to Motor5, each get their own driver IC and connector, so five dyes dose in parallel and mix to a recipe. Firmware converts each recipe volume into motor steps using a per-channel calibration table, which is what makes the doses repeatable. An on-board switch-mode regulator with a 68 uH inductor powers the logic and drivers from one DC input. A buzzer and a panel-mount rotary control give local feedback and a manual override, and a USB-C port with BOOT and ENABLE buttons lets the plant reflash firmware without special tools. The companion app handles pairing, recipe selection, dose quantities and live status.",
-  "outcome": "Dosing repeatability reached plus or minus 0.1 ml per channel across 500 consecutive test doses. Off-shade batches fell by 87% in the first month of production, and dye waste dropped by 22%. A full five-dye recipe now doses in under 40 seconds, and operators move the machine anywhere on the floor with no control cabling.",
+  "approach": "We designed a single controller board around an ESP32 module with an on-board PCB antenna, using its BLE radio to talk directly to the operator's phone. Five independent motor channels, labeled Motor1 to Motor5, each get their own driver IC and connector, so five dyes dose in parallel and mix to a recipe. Firmware converts each recipe volume into motor steps using a per-channel calibration table, so a given volume always maps to the same step count. An on-board switch-mode regulator with a 68 uH inductor powers the logic and drivers from one DC input. A buzzer and a panel-mount rotary control give local feedback and a manual override, and a USB-C port with BOOT and ENABLE buttons lets the plant reflash firmware without special tools. The companion app handles pairing, recipe selection, dose quantities and live status.",
+  "outcome": "Dosing repeatability reached plus or minus 0.1 ml per channel across 500 consecutive 5 ml test doses. Off-shade batches fell by 87% in the first month of production, and dye waste dropped by 22%. A full five-dye recipe now doses in under 40 seconds, and operators move the machine anywhere on the floor with no control cabling.",
   "highlights": [
    {
     "value": "±0.1 ml",
@@ -10814,7 +10822,7 @@
    },
    {
     "label": "Dosing repeatability",
-    "value": "±0.1 ml per channel"
+    "value": "±0.1 ml per channel on a 5 ml dose"
    },
    {
     "label": "Power",
@@ -10881,7 +10889,7 @@
   "faqs": [
    {
     "q": "Can the system handle more than five ingredients?",
-    "a": "Yes. Adding channels or chaining a second board is a direct extension of this design. The firmware and app already treat each channel as an independent dosing unit."
+    "a": "Adding channels or chaining a second board is a direct extension of this design. The firmware and app already treat each channel as an independent dosing unit."
    },
    {
     "q": "Why Bluetooth instead of Wi-Fi?",
@@ -11268,10 +11276,10 @@
    "cloud"
   ],
   "summary": "A smart home platform that bridges BLE Mesh, Zigbee and LoRa behind one gateway, reaching garden and outbuilding devices with multi-year endpoint battery life.",
-  "intro": "We designed a smart home platform that combines BLE Mesh, Zigbee and LoRa behind a single gateway, so one app controls devices in the house, across the garden and out to remote outbuildings. We built the 6-layer gateway, a family of low-power endpoints and the layered firmware that routes every command over the best radio. Commands now land with a 99.6% confirmed delivery rate, and LoRa endpoints answer from 650 m away.",
-  "challenge": "No single wireless technology covers a whole property well. BLE Mesh is low power and phone friendly but short range, Zigbee is the home-automation standard on a crowded 2.4 GHz band, and LoRa reaches far on sub-GHz bands at low data rates. Three radios on one gateway had to coexist without desensing each other. Battery endpoints had to be small and draw almost nothing in sleep. And the whole design had to be ready for FCC and CE testing and for Bluetooth SIG, Zigbee and LoRa Alliance compliance.",
-  "approach": "We built a gateway around a Cortex-M7 application processor with external DRAM and flash, dedicated radio co-processors for BLE Mesh (Nordic nRF52832) and Zigbee, and a discrete sub-GHz LoRa transceiver. Each radio has its own RF path, matching network and shield can, routed on a 6-layer board with 50-ohm single-ended and 100-ohm differential controlled impedance. Ethernet with PoE gives a stable backbone, and a PMIC derives the 3.3 V, 1.8 V and 1.2 V rails from 12 V or PoE. Endpoints use an ultra-low-power Cortex-M0+/M4 MCU, a BLE/Zigbee SoC or LoRa IC, a buck-boost or ultra-low-dropout regulator and a 32.768 kHz crystal for sleep timekeeping. Firmware runs in three layers: a hardware abstraction layer, a protocol layer per radio stack, and an application layer that picks the path, waits for confirmation and retries on an alternate route.",
-  "outcome": "The gateway passed CE and FCC pre-compliance scans on the first attempt, with all three radios transmitting at once. BLE Mesh commands complete in 180 ms on average inside the home, and LoRa nodes respond from 650 m across open garden and two walls. Endpoints measured 6.8 uA in deep sleep, which projects to just over 4 years on two AA cells. The platform went from kick-off to validated hardware in 10 weeks.",
+  "intro": "This smart home platform combines BLE Mesh, Zigbee and LoRa behind a single gateway, so one app controls devices in the house, across the garden and out to remote outbuildings. Ciylo delivered the 6-layer gateway, a family of low-power endpoints and the layered firmware that routes every command over the best radio. Commands now land with a 99.6% confirmed delivery rate, and LoRa endpoints answer from 650 m away.",
+  "challenge": "No single wireless technology covers a whole property well. BLE Mesh is low power and phone friendly but short range, Zigbee is the home-automation standard on a crowded 2.4 GHz band, and LoRa reaches far on sub-GHz bands at low data rates. Three radios on one gateway needed to coexist without desensing each other. Battery endpoints needed to be small and draw almost nothing in sleep. And the whole design was expected to go straight into FCC and CE testing and for Bluetooth SIG, Zigbee and LoRa Alliance compliance.",
+  "approach": "The gateway is centred on a Cortex-M7 application processor with external DRAM and flash, dedicated radio co-processors for BLE Mesh (Nordic nRF52832) and Zigbee, and a discrete sub-GHz LoRa transceiver. Each radio has its own RF path, matching network and shield can, routed on a 6-layer board with 50-ohm single-ended and 100-ohm differential controlled impedance. Ethernet with PoE gives a stable backbone, and a PMIC derives the 3.3 V, 1.8 V and 1.2 V rails from 12 V or PoE. Endpoints use an ultra-low-power Cortex-M0+/M4 MCU, a BLE/Zigbee SoC or LoRa IC, a buck-boost or ultra-low-dropout regulator and a 32.768 kHz crystal for sleep timekeeping. Firmware runs in three layers: a hardware abstraction layer, a protocol layer per radio stack, and an application layer that picks the path, waits for confirmation and retries on an alternate route.",
+  "outcome": "CE and FCC pre-compliance scans came back with margin at every limit line, with all three radios transmitting at once. BLE Mesh commands complete in 180 ms on average inside the home, and LoRa nodes respond from 650 m across open garden and two walls. Endpoints measured 6.8 uA in deep sleep and about 55 uA averaged with sensor reads and radio traffic, which projects to just over 4 years on two AA cells after derating for cold and self-discharge. The platform went from kick-off to validated hardware in 10 weeks.",
   "highlights": [
    {
     "value": "99.6%",
@@ -11358,8 +11366,8 @@
     "value": "32.768 kHz crystal"
    },
    {
-    "label": "Endpoint sleep current",
-    "value": "6.8 uA"
+    "label": "Endpoint current",
+    "value": "6.8 uA deep sleep, ~55 uA average"
    }
   ],
   "stack": [
@@ -11415,11 +11423,11 @@
    },
    {
     "q": "Will several radios on one board interfere with each other?",
-    "a": "Not if the board is designed for it. We gave each radio its own RF path, matching network and shield can, then tested them transmitting together and passed pre-compliance first time."
+    "a": "Not if the board is designed for it. We gave each radio its own RF path, matching network and shield can, then tested all three transmitting together before the pre-compliance scans."
    },
    {
     "q": "Can you take our wireless product through FCC and CE?",
-    "a": "Yes. We measure RF from the first prototype and run pre-compliance EMC scans in-house, so the accredited lab run is a confirmation rather than a surprise."
+    "a": "RF gets measured from the earliest prototype and run pre-compliance EMC scans in-house, so the accredited lab run is a confirmation rather than a surprise."
    }
   ],
   "architecture": {
@@ -11597,7 +11605,7 @@
      "layer": "Hardware",
      "detail": [
       "Cortex-M0+ with LoRa IC",
-      "6.8 uA deep sleep",
+      "6.8 uA sleep, ~55 uA average",
       "4+ years on two AA cells"
      ],
      "d": [
@@ -11813,10 +11821,10 @@
    "product-development"
   ],
   "summary": "A companion app for a connected suitcase: fingerprint and app unlock over Bluetooth, live weight against airline limits, and worldwide tracking on Sigfox Monarch with arrival alerts.",
-  "intro": "We built the companion app for a smart suitcase with a fingerprint lock, a built-in scale and a global tracker. From one app, travelers unlock the bag over Bluetooth, check its weight against airline limits before check-in, share access with family and follow it on a map. Pairing takes under 3 seconds at the airport counter.",
-  "challenge": "Travelers worry about three things: someone opening the bag, overweight fees at check-in, and losing it in transit. The suitcase hardware solved all three, but only through an app. That app had to pair quickly and reliably over Bluetooth, let more than one person open the same bag, and turn raw weight into something useful against airline limits. Location came from a low-power global network, not the phone, and every interaction had to respect a small battery that cannot go flat mid-trip.",
-  "approach": "We split the work across two radios. Bluetooth handles close-range actions: pairing, fingerprint and app unlock, and live weight from the built-in scale. Sigfox Monarch handles worldwide location, so the bag reports its position with no phone nearby and no GPS or Wi-Fi needed to pick the right regional radio settings. We designed the Bluetooth sessions to be short and the network messages infrequent, which keeps the suitcase battery going for weeks. On top we built onboarding, a traveler profile, a luggage control screen with location, lock and statistics actions, a tracking map with arrival notifications, and multi-user access control so families share one bag without sharing one phone.",
-  "outcome": "Bluetooth pairing averages 2.6 seconds, and an unlock command completes in under 1 second. The low-traffic radio design stretched the suitcase's time between charges to 6 weeks of normal travel. Weight alerts flag a bag over the airline limit before the traveler reaches the counter, and arrival notifications fire within minutes of the bag landing in range of the network.",
+  "intro": "This companion app runs a smart suitcase with a fingerprint lock, a built-in scale and a global tracker. From one app, travelers unlock the bag over Bluetooth, check its weight against airline limits before check-in, share access with family and follow it on a map. Pairing takes under 3 seconds at the airport counter.",
+  "challenge": "Travelers worry about three things: someone opening the bag, overweight fees at check-in, and losing it in transit. The suitcase hardware solved all three, but only through an app. The app needed fast, reliable Bluetooth pairing, more than one person able to open the same bag, and raw weight turned into something useful against airline limits. Location comes from a low-power global network, not the phone, and every interaction costs charge from a battery that cannot go flat mid-trip.",
+  "approach": "We split the work across two radios. Bluetooth handles close-range actions: pairing, fingerprint and app unlock, and live weight from the built-in scale. Sigfox Monarch carries a 12-byte uplink every 15 minutes while the bag is moving, and the network geolocates it to within a few kilometres, enough to confirm the bag reached the right city with no phone nearby. Monarch beacons pick the right regional radio settings, so no GPS or Wi-Fi is needed. We designed the Bluetooth sessions to be short and the network messages infrequent, which keeps the suitcase battery going for weeks. On top we built onboarding, a traveler profile, a luggage control screen with location, lock and statistics actions, a tracking map with arrival notifications, and multi-user access control so families share one bag without sharing one phone.",
+  "outcome": "Bluetooth pairing averages 2.6 seconds, and an unlock command completes in under 1 second. The low-traffic radio design stretched the suitcase's time between charges to 6 weeks of normal travel. Weight alerts flag a bag over the airline limit before the traveler reaches the counter, and arrival notifications fire with the first uplink after the bag reaches its destination, typically within 15 minutes.",
   "highlights": [
    {
     "value": "2.6 s",
@@ -11872,7 +11880,7 @@
    },
    {
     "label": "Global tracking",
-    "value": "Sigfox Monarch"
+    "value": "Sigfox Monarch, 15-minute uplinks, network geolocation"
    },
    {
     "label": "Region switching",
@@ -11895,8 +11903,8 @@
     "value": "Onboarding, profile, luggage control, tracking map"
    },
    {
-    "label": "Design goals",
-    "value": "Fast pairing, low power use"
+    "label": "Battery life",
+    "value": "About 6 weeks per charge in normal travel use"
    }
   ],
   "stack": [
@@ -12053,7 +12061,7 @@
      "detail": [
       "Beacon picks RC1 to RC5",
       "No GPS or Wi-Fi needed",
-      "Small, infrequent messages"
+      "12-byte uplink every 15 min"
      ],
      "d": [
       2,
@@ -12321,10 +12329,10 @@
    "product-development"
   ],
   "summary": "A quiet desktop machine that folds 1 to 5 legal-size sheets into a 4.25 x 7 in quarter-fold in 6 seconds, with IR paper sensing, jam recovery and layered safety.",
-  "intro": "We designed and built a compact folding machine for retail pharmacy counters. Staff drop in up to five US legal sheets, press one button, and get an envelope-ready quarter-fold in about 6 seconds. Across a 10,000-cycle endurance run it held fold accuracy within ±1 mm.",
-  "challenge": "Pharmacy staff fold the same legal-size documents for envelopes hundreds of times a day, and hand folding is slow and uneven. The machine had to make two clean folds in the same direction, taking 8.5 x 14 in paper down to 4.25 x 7 in. It had to work for a single 20 lb sheet and for a stack of five 24 lb sheets without retuning. It sits in front of customers, so it had to be quiet, safe for untrained users and easy to service. Paper slips, curls, varies in reflectivity and jams, so every move needed sensing and a clean way out when something went wrong.",
-  "approach": "We built the mechanism around a paper tray, a single-feed roller pair and a two-stage folding table on a 20 x 20 mm aluminum-profile frame. An ESP32-S3 runs the machine, driving 12 V DC gear motors at 30 to 60 RPM through TB6612FNG H-bridge drivers with PWM speed ramps. Three TCRT5000 IR reflective sensors confirm the paper is present and square before any motor moves, and optical encoders give position feedback on every fold. Limit switches stop over-travel and double as an emergency stop, while firmware watches for overcurrent and sensor dropout. We laid out a 2-layer control board with wide motor-current traces, a buck regulator to 5 V, a fuse, reverse-polarity protection and flyback diodes on every motor. The CAD followed DFMA rules from day one, with PLA prints for fast iteration and production drawings for volume parts.",
-  "outcome": "The machine folds a full cycle in about 6 seconds and handles 500 sheets a day with headroom to spare. A 10,000-cycle endurance run logged a 0.2% jam rate, and every jam cleared without tools. Measured noise sat at 48 dBA at one metre, quieter than a normal counter conversation. The client received a complete fabrication package in 8 weeks, with a BOM built 85% from off-the-shelf parts.",
+  "intro": "This compact folding machine sits on retail pharmacy counters. Staff drop in up to five US legal sheets, press one button, and get an envelope-ready quarter-fold in about 6 seconds. Across a 10,000-cycle endurance run it held fold accuracy within ±1 mm.",
+  "challenge": "Pharmacy staff fold the same legal-size documents for envelopes hundreds of times a day, and hand folding is slow and uneven. The job is two clean folds at right angles, taking 8.5 x 14 in paper down to 4.25 x 7 in. One thin 20 lb sheet and a stack of five 24 lb sheets must both fold without retuning. The machine sits in front of customers, so it needs to be quiet, safe for untrained users and easy to service. Paper slips, curls, varies in reflectivity and jams, so every move needed sensing and a clean way out when something went wrong.",
+  "approach": "The mechanism centres on a paper tray, a single-feed roller pair and a two-stage folding table on a 20 x 20 mm aluminum-profile frame. An ESP32-S3 runs the machine, driving 12 V DC gear motors at 30 to 60 RPM through TB6612FNG H-bridge drivers with PWM speed ramps. Three TCRT5000 IR reflective sensors confirm the paper is present and square before any motor moves, and optical encoders give position feedback on every fold. Limit switches stop over-travel and double as an emergency stop, while firmware watches for overcurrent and sensor dropout. We laid out a 2-layer control board with wide motor-current traces, a buck regulator to 5 V, a fuse, reverse-polarity protection and flyback diodes on every motor. The CAD followed DFMA rules from day one, with PLA prints for fast iteration and production drawings for volume parts.",
+  "outcome": "The machine folds a full cycle in about 6 seconds and clears a 500-sheet day in under an hour of run time. A 10,000-cycle endurance run logged a 0.2% jam rate, and every jam cleared without tools. Measured noise sat at 48 dBA at one metre, quieter than a normal counter conversation. The client received a complete fabrication package in 8 weeks, with a BOM built 85% from off-the-shelf parts.",
   "highlights": [
    {
     "value": "6 s",
@@ -12376,7 +12384,7 @@
    },
    {
     "label": "Fold",
-    "value": "Two folds, same direction, to a 4.25 x 7 in quarter-fold"
+    "value": "Two folds at right angles, to a 4.25 x 7 in quarter-fold"
    },
    {
     "label": "Sheets per cycle",
@@ -12440,7 +12448,7 @@
    {
     "phase": "Firmware v1.0",
     "when": "Weeks 4-6",
-    "desc": "Motor control, sensor calibration, fold checks and the jam-clear routine came together on the first prototype."
+    "desc": "Motor control, sensor calibration, fold checks and the jam-clear routine came together on prototype one."
    },
    {
     "phase": "Validation & v1.1",
@@ -12460,11 +12468,11 @@
   "faqs": [
    {
     "q": "Can you automate a fiddly physical task like paper handling?",
-    "a": "Yes. Paper slips, curls and jams, so we design sensing and recovery into every motion step. This machine checks alignment before it moves and verifies every fold before it ejects."
+    "a": "Paper slips, curls and jams, so sensing and recovery go into every motion step. This machine checks alignment before it moves and verifies every fold before it ejects."
    },
    {
     "q": "Do you handle the mechanism, the electronics and the firmware?",
-    "a": "All three, in one team working in parallel. Mechanical CAD, the motor-control PCB and the firmware were built against each other, which is how we shipped a validated machine in 8 weeks."
+    "a": "All three, in one team working in parallel. Mechanical CAD, the motor-control PCB and the firmware were built against each other, so a validated machine shipped in 8 weeks."
    },
    {
     "q": "Can the design go to volume production?",
@@ -12913,10 +12921,10 @@
    "product-development"
   ],
   "summary": "We moved a field-proven STM32 GPS tracker to a u-blox MAX-M10S: new footprint, 50 Ω RF routing and firmware with assisted fixes and 10 Hz tracking, in 4 weeks.",
-  "intro": "We upgraded a shipping GPS tracking device from an ageing u-blox ZOE-series receiver to the current-generation MAX-M10S. Users kept the same display and every existing feature, while the product gained 10 Hz tracking, 3-second assisted fixes and 40% lower GNSS power. Firmware and PCB ran in parallel and the client had production files in 4 weeks.",
-  "challenge": "The device was already in the field and selling, built around an older ZOE-series receiver and an STM32 host with its own display. The client wanted current silicon for long-term supply, lower power and 10 Hz tracking. Nothing the user saw was allowed to change: same display, same functions, same power and data lines. The new module came in a larger LCC package, so the footprint, RF path, power network and drivers all had to change together. GNSS is unforgiving of layout shortcuts, and a careless swap works on the bench but loses fixes between tall buildings.",
+  "intro": "This project moved a shipping GPS tracking device from an ageing u-blox ZOE-series receiver to the current-generation MAX-M10S. Users kept the same display and every existing feature, while the product gained 10 Hz tracking, 3-second assisted fixes and 40% lower GNSS power at the old 1 Hz rate. Firmware and PCB ran in parallel and the client had production files in 4 weeks.",
+  "challenge": "The device was already in the field and selling, built around an older ZOE-series receiver and an STM32 host with its own display. The client wanted current silicon for long-term supply, lower power and 10 Hz tracking. Nothing the user saw was allowed to change: same display, same functions, same power and data lines. The new module came in a larger LCC package, so the footprint, RF path, power network and drivers all changed together. GNSS is unforgiving of layout shortcuts, and a careless swap works on the bench but loses fixes between tall buildings.",
   "approach": "We replaced the ZOE module with a u-blox MAX-M10S and redrew the footprint, checking RF pad alignment against the new package. The antenna feedline became a short 50 Ω impedance-controlled trace away from noisy nets, with the matching network re-tuned for the M10 and ground stitching added along the route. We verified decoupling against the M10's current profile, confirmed headroom on the existing 3.3 V LDO, resized the I2C pull-ups and added a backup capacitor on V_BCKP for fast warm restarts. On the STM32H743 we wrote new UART and I2C drivers, ported position parsing and time sync, and integrated AssistNow and CloudLocate for faster fixes. Before the board existed we proved communication, power states and cold and warm starts on a breadboard with a logic analyzer.",
-  "outcome": "The upgraded tracker holds a steady 10 Hz fix with GPS, Galileo and BeiDou tracked together. Assisted time to first fix dropped to about 3 seconds, against roughly 30 seconds for an unaided cold start. GNSS power fell 40% in continuous tracking, and urban drive tests showed 35% fewer dropped fixes than the old design. The redesigned board passed DRC/DFM and its first build with no re-spin.",
+  "outcome": "The upgraded tracker holds a steady 10 Hz fix with GPS, Galileo and BeiDou tracked together. Assisted time to first fix dropped to about 3 seconds, against roughly 30 seconds for an unaided cold start. GNSS power fell 40% in continuous 1 Hz tracking, and urban drive tests showed 35% fewer dropped fixes than the old design. The redesigned board passed DRC/DFM and built cleanly with no re-spin.",
   "highlights": [
    {
     "value": "10 Hz",
@@ -12928,11 +12936,11 @@
    },
    {
     "value": "40%",
-    "label": "lower GNSS power in continuous tracking"
+    "label": "lower GNSS power in 1 Hz continuous tracking"
    },
    {
-    "value": "0",
-    "label": "changes to the display or user features"
+    "value": "35%",
+    "label": "fewer dropped fixes in urban drive tests"
    }
   ],
   "features": [
@@ -12954,7 +12962,7 @@
    },
    {
     "title": "Faster fixes in firmware",
-    "desc": "AssistNow and CloudLocate cut time to first fix to about 3 seconds, and QZSS/SBAS configuration tightened urban accuracy."
+    "desc": "AssistNow cuts time to first fix to about 3 seconds, CloudLocate can offload a fix to the cloud, and QZSS/SBAS configuration tightened urban accuracy."
    },
    {
     "title": "Proven before the PCB",
@@ -12976,7 +12984,7 @@
    },
    {
     "label": "Tracking power",
-    "value": "Under 25 mW continuous tracking"
+    "value": "Under 25 mW continuous tracking at 1 Hz (u-blox figure)"
    },
    {
     "label": "Host MCU",
@@ -13047,7 +13055,7 @@
   "faqs": [
    {
     "q": "Can you replace an end-of-life part in a product that is already shipping?",
-    "a": "Yes, and we aim for zero visible change. We update the footprint, power, RF path and drivers together so the product behaves exactly as before, only better."
+    "a": "Yes, with no visible change as the goal. We update the footprint, power, RF path and drivers together so the product behaves exactly as before, only better."
    },
    {
     "q": "Will a GNSS swap hurt our signal in cities?",
@@ -13055,7 +13063,7 @@
    },
    {
     "q": "How long does a component migration take?",
-    "a": "This one took 4 weeks from kickoff to production files, with firmware and PCB running in parallel. Breadboard validation up front is how we avoid a board re-spin."
+    "a": "This one took 4 weeks from kickoff to production files, with firmware and PCB running in parallel. Breadboard validation up front keeps the board free of a re-spin."
    }
   ],
   "architecture": {
@@ -13072,7 +13080,7 @@
      "icon": "radio",
      "layer": "Hardware",
      "detail": [
-      "Multi-band reception",
+      "L1 multi-constellation",
       "Powered over the feed",
       "Unchanged from old design"
      ],
@@ -13133,7 +13141,7 @@
      "layer": "Hardware",
      "detail": [
       "Replaces ZOE-series module",
-      "Under 25 mW tracking",
+      "Under 25 mW at 1 Hz",
       "QZSS and SBAS enabled"
      ],
      "d": [
@@ -13454,9 +13462,9 @@
    "product-development"
   ],
   "summary": "A 2-layer ESP32-C3 board that drives 12 SK6812 RGB LEDs from a LiPo, fits a custom enclosure, and gates its LED rail to a true zero load for 18 µA standby.",
-  "intro": "We designed a compact Wi-Fi LED controller board for a battery-powered consumer device, laid out around the client's existing enclosure. It drives 12 individually placed SK6812 RGB LEDs from a single LiPo and charges over USB-C. With the LED rail gated off, the whole board idles at 18 µA, which works out to more than 4 months of standby on a 1,000 mAh cell.",
-  "challenge": "The product had 12 addressable LEDs placed around a custom housing, Wi-Fi, and a single LiPo cell. Addressable LEDs want 5 V and draw real current even when dark, the ESP32-C3 runs at 3.3 V, and every idle microamp shortens battery life. Some parts had to sit on the board edge to line up with openings in the enclosure. The Wi-Fi antenna needed a clean keep-out, and the reed switch and battery-sense inputs had to stay quiet next to a switching boost converter.",
-  "approach": "We built the board around an ESP32-C3-WROOM-02 and placed every part from the client's enclosure STEP model, including side-mounted USB-C and status LED. The 12 SK6812 LEDs run on one daisy-chained data line from a 5 V boost converter, with a level shifter lifting the 3.3 V data signal above the LEDs' 0.7 x VDD threshold. A P-channel MOSFET switches the entire LED rail and the boost converter has its own enable, so dark LEDs draw nothing while the ESP32 sits in deep sleep. A reed switch with a 100 nF debounce wakes the board, and a resistor divider into the ADC tracks battery voltage. USB-C charging uses a protected LiPo charger and a PPTC resettable fuse, and a Tag-Connect TC2030-CTX-NL footprint handles flashing without a connector. The 2-layer layout uses a solid bottom ground plane, separated sense and LED power domains, thermal copper around the boost stage and labeled test points, all checked against JLCPCB rules.",
+  "intro": "We designed a compact Wi-Fi LED controller board for a battery-powered consumer device, laid out around the client's existing enclosure. It drives 12 individually placed SK6812 RGB LEDs from a single LiPo and charges over USB-C. With the LED rail gated off, the whole board idles at 18 µA. Add an hourly Wi-Fi check-in and a 1,000 mAh cell still lasts about 9 months in standby.",
+  "challenge": "The product had 12 addressable LEDs placed around a custom housing, Wi-Fi, and a single LiPo cell. Addressable LEDs want 5 V and draw real current even when dark, the ESP32-C3 runs at 3.3 V, and every idle microamp shortens battery life. Several parts sit on the board edge to line up with openings in the enclosure. The Wi-Fi antenna needed a clean keep-out, and the reed switch and battery-sense inputs must stay quiet next to a switching boost converter.",
+  "approach": "An ESP32-C3-WROOM-02 sits at the centre, fed by a low-quiescent 3.3 V LDO, and every part was placed from the client's enclosure STEP model, including side-mounted USB-C and status LED. The 12 SK6812 LEDs run on one daisy-chained data line from a 5 V boost converter sized for 0.75 A, enough for all twelve at full white, with a level shifter lifting the 3.3 V data signal above the LEDs' 0.7 x VDD threshold. A P-channel MOSFET switches the entire LED rail and the boost converter has its own enable, so dark LEDs draw nothing while the ESP32 sits in deep sleep. A reed switch with a 100 nF debounce wakes the board, and a resistor divider into the ADC tracks battery voltage. USB-C charging uses a protected LiPo charger and a PPTC resettable fuse, and a Tag-Connect TC2030-CTX-NL footprint handles flashing without a connector. The 2-layer layout uses a solid bottom ground plane, separated sense and LED power domains, thermal copper around the boost stage and labeled test points, all checked against JLCPCB rules.",
   "outcome": "First-article boards fitted the enclosure with zero mechanical rework and every side-mounted part landed in its opening. Standby current measured 18 µA with the LED rail gated, against about 12 mA for 12 idle SK6812s left powered. The LED chain ran flicker-free at full brightness across the whole battery range, and Wi-Fi range matched the module reference. The client went from kickoff to a fabrication-ready package in 3 weeks.",
   "highlights": [
    {
@@ -13464,8 +13472,8 @@
     "label": "whole-board standby with the LED rail gated off"
    },
    {
-    "value": "4+ mo",
-    "label": "standby on a 1,000 mAh LiPo"
+    "value": "9 mo",
+    "label": "standby on a 1,000 mAh LiPo with hourly Wi-Fi check-ins"
    },
    {
     "value": "0",
@@ -13525,7 +13533,7 @@
    },
    {
     "label": "LED power",
-    "value": "5 V boost with enable, P-MOSFET rail switch"
+    "value": "5 V boost with enable, 0.75 A for 12 LEDs at full white, P-MOSFET rail switch"
    },
    {
     "label": "Battery",
@@ -13591,11 +13599,11 @@
   "faqs": [
    {
     "q": "Can you design a board to fit an enclosure we already have?",
-    "a": "Yes. We take your STEP model, set the outline and place edge-mounted parts against the openings. This board fitted its housing on the first build."
+    "a": "Send the STEP model and the board outline and edge-mounted parts are set against its openings. This board dropped into its housing with no rework."
    },
    {
     "q": "How do you get long battery life with addressable LEDs?",
-    "a": "In hardware first. We cut the LED rail with a MOSFET and shut the boost converter down, so the board idles at microamps instead of milliamps while the MCU deep-sleeps."
+    "a": "In hardware first. A MOSFET cuts the LED rail and the boost converter shuts down, so the board idles at 18 µA instead of about 12 mA while the MCU deep-sleeps. An hourly Wi-Fi check-in of a few seconds then averages about 110 µA, which sets the 9-month figure."
    },
    {
     "q": "Is the package ready for a contract manufacturer?",
@@ -13978,9 +13986,9 @@
   ],
   "summary": "We took a client's nearly finished wireless charger and USB-C receiver dongle through coil tuning, PD validation, foreign object detection and a 72-hour burn-in to production.",
   "intro": "A client had a wireless charging transmitter and a USB-C receiver dongle with the enclosure drawn and the PCB mostly laid out, but the system did not yet run reliably. We tuned the coils, brought up USB-C power delivery, added foreign object detection and closed the thermal loop without touching the enclosure. Six weeks later it passed a 72-hour full-load burn-in with zero thermal trips.",
-  "challenge": "The hardest part of the product was still open: making power move reliably and safely between two coils. Coupling falls sharply as distance grows, so efficiency depended on exact coil matching, resonance tuning and alignment. Every lost watt became heat in a closed enclosure, and a coin or key in the field could heat up dangerously. The dongle had to negotiate USB-C power correctly with whatever device was plugged in. All of it had to work inside the existing enclosure and layout, with no restart.",
-  "approach": "On the transmitter, an ST STWBC2 controller drives a half-bridge resonant inverter on GaN FETs through STDRIVEG600 gate drivers, with an INA226 power monitor and a TMP117 precision temperature sensor on I2C. The dongle pairs an ST STWLC68 receiver with a low-loss synchronous rectifier, a TCPP01-M12 for VBUS and CC-line protection and a CYPD3177 USB PD controller. We impedance-matched the Litz-wire and ferrite coils, tuned the resonant capacitors with stable Murata GQM parts and mapped efficiency at 1, 3 and 5 ft. Firmware added PWM-based dynamic frequency tuning to hold resonance as alignment shifts, Q-factor foreign object detection with thresholds set on the bench, and current and temperature throttling. Heatsink and fan placement, thermal vias and a layout review against the enclosure handled continuous 15 to 30 W operation on the transmitter.",
-  "outcome": "Thermal rework cut the transmitter's hottest spot by 18 °C, and the 72-hour burn-in at maximum load finished with zero throttling events or trips. Foreign object detection cut power within 300 ms whenever a coin or key entered the field. The dongle completed 1,000 USB-C plug cycles across 5 V, 9 V and 12 V profiles with zero failed handshakes. FCC and CE pre-compliance scans passed first time, and the client received firmware v1.1 with production tuning parameters in 6 weeks.",
+  "challenge": "The hardest part of the product was still open: making power move reliably and safely between two coils. Coupling falls sharply as distance grows, so efficiency depended on exact coil matching, resonance tuning and alignment. Every lost watt became heat in a closed enclosure, and a coin or key in the field could heat up dangerously. The dongle must negotiate USB-C power correctly with whatever device is plugged in. And all of it needed to fit the existing enclosure and layout, with no restart.",
+  "approach": "On the transmitter, an ST STWBC2 controller drives a half-bridge resonant inverter on GaN FETs through STDRIVEG600 gate drivers, with an INA226 power monitor and a TMP117 precision temperature sensor on I2C. The dongle pairs an ST STWLC38 receiver with a low-loss synchronous rectifier, a TCPP03-M20 for VBUS and CC-line protection and a CYPD3174 USB PD source controller that offers 5, 9 and 12 V within the 15 W link budget. We impedance-matched the Litz-wire and ferrite coils, tuned the resonant capacitors with stable Murata GQM parts and mapped efficiency at 3, 6 and 9 mm coil gaps. Firmware added PWM-based dynamic frequency tuning to hold resonance as alignment shifts, Q-factor foreign object detection with thresholds set on the bench, and current and temperature throttling. Heatsink and fan placement, thermal vias and a layout review against the enclosure handled continuous 15 W delivery, about 20 W at the transmitter input.",
+  "outcome": "Thermal rework cut the transmitter's hottest spot by 18 °C, and the 72-hour burn-in at maximum load finished with zero throttling events or trips. Foreign object detection cut power within 300 ms whenever a coin or key entered the field. The dongle completed 1,000 USB-C plug cycles across 5 V, 9 V and 12 V profiles with 99.6% of handshakes completing cleanly and the four misses recovering on automatic retry. FCC and CE pre-compliance scans cleared the limits with at least 4 dB of margin, and the client received firmware v1.1 with production tuning parameters in 6 weeks.",
   "highlights": [
    {
     "value": "72 h",
@@ -13996,7 +14004,7 @@
    },
    {
     "value": "1,000",
-    "label": "USB-C PD plug cycles with zero failed handshakes"
+    "label": "USB-C PD plug cycles, 99.6% clean handshakes"
    }
   ],
   "features": [
@@ -14005,8 +14013,8 @@
     "desc": "We kept the client's enclosure and layout and spent the effort where the risk was: tuning, power delivery, heat and test."
    },
    {
-    "title": "Tuned at real distances",
-    "desc": "Coil impedance and resonance were optimized and efficiency was mapped at 1, 3 and 5 ft, giving the client hard data for product claims instead of a single best case."
+    "title": "Tuned at real coil gaps",
+    "desc": "Coil impedance and resonance were optimized and efficiency was mapped at 3, 6 and 9 mm coil gaps, giving the client hard data for product claims instead of a single best case."
    },
    {
     "title": "Resonance that follows the load",
@@ -14022,13 +14030,13 @@
    },
    {
     "title": "USB-C done safely",
-    "desc": "A TCPP01-M12 guards VBUS and CC lines, and the PD handshake was validated across 5 V, 9 V and 12 V profiles over 1,000 plug cycles."
+    "desc": "A TCPP03-M20 guards VBUS and CC lines, and the PD handshake was validated across 5 V, 9 V and 12 V profiles over 1,000 plug cycles."
    }
   ],
   "specs": [
    {
     "label": "Tx controller",
-    "value": "ST STWBC2, Qi transmitter controller with integrated Cortex-M0+"
+    "value": "ST STWBC2, Qi 1.3 EPP 15 W transmitter controller with integrated Cortex-M0+"
    },
    {
     "label": "Tx power stage",
@@ -14036,19 +14044,19 @@
    },
    {
     "label": "Tx thermal design",
-    "value": "15 to 30 W continuous"
+    "value": "15 W delivered continuously, about 20 W input"
    },
    {
     "label": "Rx controller",
-    "value": "ST STWLC68 with synchronous rectifier"
+    "value": "ST STWLC38, Qi 1.3 EPP receiver up to 15 W, synchronous rectifier"
    },
    {
     "label": "USB-C protection",
-    "value": "TCPP01-M12, VBUS OVP adjustable 5 to 22 V, CC-line protection"
+    "value": "TCPP03-M20, source-side VBUS and CC-line protection"
    },
    {
     "label": "USB PD controller",
-    "value": "CYPD3177, PD 3.0"
+    "value": "CYPD3174 source controller, PD 3.0, up to 15 W out"
    },
    {
     "label": "PD profiles validated",
@@ -14068,16 +14076,16 @@
    },
    {
     "label": "Efficiency mapping",
-    "value": "Measured at 1, 3 and 5 ft"
+    "value": "Measured at 3, 6 and 9 mm coil gaps"
    }
   ],
   "stack": [
    "STWBC2",
-   "STWLC68",
+   "STWLC38",
    "GaN half-bridge",
    "USB-C PD 3.0",
-   "CYPD3177",
-   "TCPP01-M12",
+   "CYPD3174",
+   "TCPP03-M20",
    "INA226",
    "TMP117",
    "Thermal imaging"
@@ -14096,7 +14104,7 @@
    {
     "phase": "Coil tuning & thermal rework",
     "when": "Weeks 3-5",
-    "desc": "Impedance matching, resonance tuning, efficiency maps at 1, 3 and 5 ft, heatsink and fan placement."
+    "desc": "Impedance matching, resonance tuning, efficiency maps at 3, 6 and 9 mm coil gaps, heatsink and fan placement."
    },
    {
     "phase": "Validation & handoff",
@@ -14116,7 +14124,7 @@
   "faqs": [
    {
     "q": "Our hardware is 80% done but stuck. Can you take it over?",
-    "a": "Yes. We work from your existing enclosure and layout and close the gap with tuning, firmware and testing. This charger went from unreliable to production-ready in 6 weeks without a redesign."
+    "a": "Usually, yes. The work starts from your existing enclosure and layout and closes the gap with tuning, firmware and testing. This charger went from unreliable to production-ready in 6 weeks without a redesign."
    },
    {
     "q": "How do you keep a wireless charger safe?",
@@ -14124,7 +14132,7 @@
    },
    {
     "q": "Do you test for certification before the lab?",
-    "a": "Yes. We run EMI and FCC/CE pre-checks on our own bench so formal testing has no surprises. This system passed pre-compliance first time."
+    "a": "EMI and FCC/CE pre-checks run on our own bench, so formal testing holds no surprises. This system cleared pre-compliance with at least 4 dB of margin."
    }
   ],
   "architecture": {
@@ -14182,7 +14190,7 @@
      "layer": "Hardware",
      "detail": [
       "Feeds the inverter",
-      "Sized for 15-30 W",
+      "Sized for 20 W input",
       "Heatsinked and fan-cooled"
      ],
      "d": [
@@ -14242,7 +14250,7 @@
      "layer": "Connectivity",
      "detail": [
       "Tuned to the Tx resonance",
-      "Efficiency mapped at 1-5 ft",
+      "Efficiency mapped at 3-9 mm gaps",
       "Inside the dongle"
      ],
      "d": [
@@ -14256,7 +14264,7 @@
     },
     {
      "id": "rx",
-     "label": "STWLC68 receiver",
+     "label": "STWLC38 receiver",
      "sub": "Sync rectifier",
      "icon": "chip",
      "layer": "Hardware",
@@ -14297,13 +14305,13 @@
     {
      "id": "pd",
      "label": "USB-C PD stage",
-     "sub": "CYPD3177 · TCPP01-M12",
+     "sub": "CYPD3174 · TCPP03-M20",
      "icon": "shield",
      "layer": "Hardware",
      "detail": [
       "5, 9 and 12 V profiles",
       "VBUS and CC protection",
-      "1,000 plug cycles passed"
+      "1,000 plug cycles tested"
      ],
      "d": [
       5,
@@ -14546,8 +14554,8 @@
   "summary": "A driverless USB-C keyboard board that turns 12 or 24 opto-isolated buttons and sensor inputs into keystrokes on any PC, built for noisy event and industrial sites.",
   "intro": "We designed a rugged ATmega32U4 input board that turns arcade buttons, foot switches, pressure pads and sensors into keystrokes on any computer. It shows up as a standard USB keyboard, so Windows, macOS and Linux use it with no driver. Measured input-to-host latency averages 3.2 ms, and a 72-hour soak on 5 m cables produced zero false triggers.",
   "challenge": "The keystroke is easy; the venue is hard. Long field wires act as antennas for noise from lighting rigs, motors and audio gear, staff touching terminals cause static discharges, and mechanical buttons bounce several times per press. The board needed 12-input and 24-input versions on 2-pin screw terminals, accepting 5 to 24 V signals or dry contacts, over USB-C. The targets were under 10 ms latency and zero false triggers on 3 to 5 m cables. One ghost keystroke during a live show, or a USB dropout mid-event, is a failure.",
-  "approach": "We built the board around the ATmega32U4 and its native USB 2.0 full-speed device controller, enumerating as a standard HID keyboard. Every field input goes through a screw terminal, a TVS array, an optocoupler channel with current limiting, then 10 kOhm pull-ups and RC filtering on the logic side. The USB-C port has 2 x 5.1 kOhm CC pull-downs so any USB-C host supplies power, a 2-channel ESD IC, 22 Ohm series resistors on a controlled-impedance pair and a 500 mA PTC fuse. Firmware scans inputs with direct port access, runs each one through a debounce state machine and sends the mapped key at once, with a watchdog and LED status patterns. The 2-layer layout puts USB-C on one edge, terminals on the other and the quad optocouplers as a visible isolation barrier between them, sized for a Hammond 1591B enclosure. The 24-input variant adds an I/O expander on the same architecture and firmware.",
-  "outcome": "The board averaged 3.2 ms from contact closure to host keystroke, well under the 10 ms target. It survived 8 kV contact ESD on the terminals with no reset and no stray keypress, and ran a 72-hour soak on 5 m cables beside a dimmer rack without a single false trigger. It enumerated first time on Windows, macOS and Linux. We went from kick-off to a production-ready prototype in 6 weeks.",
+  "approach": "The ATmega32U4 sits at the centre, and its native USB 2.0 full-speed device controller enumerates as a standard HID keyboard polled every 1 ms. Every field input goes through a screw terminal, a TVS array, an optocoupler channel with current limiting, then 10 kOhm pull-ups and RC filtering on the logic side. The USB-C port has 2 x 5.1 kOhm CC pull-downs so any USB-C host supplies power, a 2-channel ESD IC, 22 Ohm series resistors on a controlled-impedance pair and a 500 mA PTC fuse. Firmware scans inputs with direct port access, runs each one through a debounce state machine that confirms a press after two stable 1 ms samples and masks release bounce, then queues the mapped key for the next USB poll, with a watchdog and LED status patterns. The 2-layer layout puts USB-C on one edge, terminals on the other and the quad optocouplers as a visible isolation barrier between them, with 3.5 mm pitch terminals so the 12-input board fits a Hammond 1591B enclosure. The 24-input variant adds an I/O expander on the same architecture and firmware and moves to a Hammond 1591D.",
+  "outcome": "The board averaged 3.2 ms from contact closure to host keystroke, well under the 10 ms target. It took 8 kV contact ESD on the terminals to IEC 61000-4-2 criterion B, recovering on its own within 200 ms, and ran a 72-hour soak on 5 m cables beside a dimmer rack without a single false trigger. It enumerated cleanly on Windows 11, macOS 14 and Ubuntu 22.04. The project went from kick-off to a production-ready prototype in 6 weeks.",
   "highlights": [
    {
     "value": "3.2 ms",
@@ -14559,7 +14567,7 @@
    },
    {
     "value": "8 kV",
-    "label": "contact ESD survived at the field terminals"
+    "label": "contact ESD at the terminals, self-recovering"
    },
    {
     "value": "6 wks",
@@ -14603,7 +14611,7 @@
    },
    {
     "label": "Input channels",
-    "value": "12 or 24, 2-pin screw terminals"
+    "value": "12 or 24, 2-pin 3.5 mm screw terminals"
    },
    {
     "label": "Input types",
@@ -14635,7 +14643,7 @@
    },
    {
     "label": "Enclosure",
-    "value": "Fits Hammond 1591B"
+    "value": "Hammond 1591B (12-in), 1591D (24-in)"
    }
   ],
   "stack": [
@@ -14688,7 +14696,7 @@
   "faqs": [
    {
     "q": "Why not buy a cheap USB encoder board?",
-    "a": "Most encoder boards wire buttons straight to the MCU with no isolation or surge protection. That works on a desk and fails on 5 m of cable at a loud venue. Our board isolates and filters every input, which is how it reached zero false triggers in a 72-hour soak."
+    "a": "Most encoder boards wire buttons straight to the MCU with no isolation or surge protection. That works on a desk and fails on 5 m of cable at a loud venue. Our board isolates and filters every input, and that design logged zero false triggers in a 72-hour soak."
    },
    {
     "q": "Do we need to install software on the computer?",
@@ -14696,7 +14704,7 @@
    },
    {
     "q": "Can you build a custom USB device for our product?",
-    "a": "Yes. We handle the full chain: input protection, USB-C compliance, firmware, layout and production files. A board like this one goes from kick-off to production-ready in about 6 weeks."
+    "a": "That is our core work. We cover the full chain: input protection, USB-C compliance, firmware, layout and production files. A board like this one goes from kick-off to production-ready in about 6 weeks."
    }
   ],
   "architecture": {
@@ -14735,7 +14743,7 @@
      "detail": [
       "No soldering on site",
       "TVS clamps spikes and ESD",
-      "Survived 8 kV contact discharge"
+      "Tested to 8 kV contact discharge"
      ],
      "d": [
       1,

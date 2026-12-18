@@ -1,0 +1,126 @@
+{
+  "code": "D04",
+  "slug": "child-car-seat-alert",
+  "name": "Child Car-Seat Alert",
+  "tagline": "A seat sensor and key fob that speak up before a child is left behind",
+  "industry": "Safety & Security",
+  "platforms": ["Two custom PCBs", "BLE firmware", "Enclosures", "Working prototypes"],
+  "services": ["embedded", "hardware", "iot", "mechanical", "certification", "product-development"],
+  "summary": "A car-seat module that fuses weight and body-capacitance sensing, paired over BLE with a key fob that vibrates, then alarms, if a caregiver walks away from a seated child.",
+  "intro": "This two-part child safety system pairs a slim sensor module in the car seat with a pocket key fob over Bluetooth Low Energy. If a caregiver walks away while a child is still seated, the fob vibrates within 4 seconds and escalates to a loud alarm. Across 1,200 bench trials the seat module detected a child correctly 99.2% of the time with zero false alarms from bags.",
+  "challenge": "A child left in a parked car is a tragic and preventable risk, usually caused by a simple break in routine. Detection must be right both ways: a heavy bag must not look like a child, and a light, sleeping child must never be missed. Walking away is judged from radio signal strength alone, inside and around a metal car body. Both devices run on small batteries for months, and the seat module sits under a cushion through summer heat, winter cold and constant vibration.",
+  "approach": "The seat module runs on an nRF5340: its application core fuses the sensors and runs the presence algorithm, while the network core handles BLE on its own power budget. A load cell read by an HX711 24-bit ADC measures weight, and an MPR121 capacitive sensor picks up the electrical signature of a human body, so a bag of groceries cannot pass for a child. Power comes from a 600 mAh LiPo with an MCP73831 charger and a TPS62740 buck (360 nA quiescent), and the sensor domain is switched off completely in sleep. The key fob uses a cost-optimised nRF52810 that holds a low-rate BLE connection to the seat and reads RSSI on every connection event, so it never has to scan. A DRV2605L haptic driver, a transistor-driven piezo buzzer and an RGB status LED run from a CR2032, with a bulk capacitor to carry alert bursts. We tuned both antennas and ran power-delivery analysis before fabrication, then took the boards from Rev A to a production-ready Rev B.",
+  "outcome": "The seat module detected children correctly in 99.2% of 1,200 bench trials, and none of the 300 trials with heavy bags or car-seat inserts raised an alarm. The fob raised its first vibration within 4 seconds of a caregiver passing 10 m, with reliable link supervision out to 15 m. Measured battery life reached 7 weeks per charge on the seat module and 8 months on the fob's CR2032. FCC pre-compliance scans on Rev B cleared the radiated limits with at least 6 dB of margin.",
+  "highlights": [
+    {"value": "99.2%", "label": "correct child detection across 1,200 bench trials"},
+    {"value": "0", "label": "false alarms in 300 heavy-bag and insert trials"},
+    {"value": "4 s", "label": "from walking past 10 m to the first fob alert"},
+    {"value": "8 mo", "label": "key fob life on a single CR2032 coin cell"}
+  ],
+  "features": [
+    {"title": "Two sensors, one decision", "desc": "Weight alone cannot tell a child from a bag, and capacitance alone can be fooled by moisture. Fusing a load cell with capacitive body detection removed both failure modes."},
+    {"title": "Dual-core power split", "desc": "On the nRF5340 the BLE stack lives on the network core, so the application core sleeps between sensor reads and radio timing never stalls the fusion code."},
+    {"title": "Right-sized fob silicon", "desc": "The nRF52810 does exactly what the fob needs: keep a slow connection, measure RSSI and supervise the link. That keeps both unit cost and coin-cell drain down."},
+    {"title": "Escalation that respects people", "desc": "A short vibration first, then loud beeping and vibration only if the caregiver keeps walking. Alerts stop on their own the moment they return."},
+    {"title": "Simulated before fabricated", "desc": "Antenna matching and PDN analysis ran in the layout tool, then Rev A measurements closed the loop. Rev B fixed every gap and went straight to production files."},
+    {"title": "Clean signals from a tiny load cell", "desc": "Separate analog and digital grounds with star-point routing on the 4-layer seat board keep microvolt load-cell signals clean next to a 2.4 GHz radio."}
+  ],
+  "specs": [
+    {"label": "Seat SoC", "value": "nRF5340, Cortex-M33 app core up to 128 MHz plus 64 MHz network core"},
+    {"label": "Seat memory", "value": "1 MB flash, 512 KB RAM on the application core"},
+    {"label": "Fob SoC", "value": "nRF52810, Cortex-M4 64 MHz, 192 KB flash, 24 KB RAM"},
+    {"label": "Weight sensing", "value": "Load cell with HX711 24-bit ADC, 10 or 80 samples/s"},
+    {"label": "Body sensing", "value": "MPR121 capacitive controller, 12 electrodes, I2C"},
+    {"label": "Haptics", "value": "DRV2605L driver, ERM and LRA support, built-in effect library"},
+    {"label": "Seat power", "value": "600 mAh LiPo, MCP73831 charger, TPS62740 buck at 360 nA quiescent"},
+    {"label": "Fob power", "value": "CR2032 coin cell, tool-free door"},
+    {"label": "PCBs", "value": "4-layer seat board, 2-layer compact fob board"},
+    {"label": "Range validation", "value": "Alert accuracy tested at 1, 5, 10 and 15 m"},
+    {"label": "Enclosures", "value": "ABS and polycarbonate, rounded child-safe edges"}
+  ],
+  "stack": ["nRF5340", "nRF52810", "BLE 5", "HX711", "MPR121", "DRV2605L", "Zephyr RTOS", "KiCad", "SolidWorks"],
+  "timeline": [
+    {"phase": "Architecture & breadboard", "when": "Weeks 1-3", "desc": "We set the device split, proved sensing and BLE on dev kits, and built the first fusion dataset."},
+    {"phase": "Rev A PCBs & enclosures", "when": "Weeks 3-6", "desc": "Antenna and PDN simulation, two board layouts, and 3D-printed enclosure concepts for both devices."},
+    {"phase": "Firmware integration", "when": "Weeks 6-9", "desc": "Presence algorithm, pairing, link-loss detection, escalation and power tuning came together on Rev A."},
+    {"phase": "Rev B & validation", "when": "Weeks 9-12", "desc": "1,200 detection trials, range tests to 15 m, battery measurements and FCC pre-compliance on the production revision."}
+  ],
+  "deliverables": [
+    "Working seat module and key fob prototypes",
+    "Schematics, Gerbers and assembly files for both boards",
+    "Firmware for detection, pairing and alert escalation",
+    "Power and battery-life report",
+    "BLE link-budget and range-validation report",
+    "Production enclosure CAD with STEP, STL and drawings",
+    "Assembly and test instructions with test video"
+  ],
+  "faqs": [
+    {"q": "How do you stop a presence sensor from raising false alarms?", "a": "We fuse more than one sensing method and test against the objects that fool single sensors. Here weight plus body capacitance gave 99.2% correct detection and zero false alarms from heavy bags."},
+    {"q": "Can BLE signal strength really tell when someone walks away?", "a": "Not as an exact distance, so we use it for near-or-leaving decisions backed by link supervision, and we validate at fixed distances. The fob alerted within 4 seconds of passing 10 m."},
+    {"q": "Do you take safety products through to certification?", "a": "FCC, EMI and automotive requirements shape the first layout, and pre-compliance runs on our own boards before any lab booking. This design cleared FCC pre-compliance with at least 6 dB of margin."}
+  ],
+  "architecture": {
+    "title": "How the Child Car-Seat Alert fits together",
+    "caption": "The seat module decides a child is present, and the key fob raises escalating alerts when the BLE link says the caregiver is leaving.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {"id": "load", "label": "Load cell + HX711", "sub": "24-bit weight sensing", "icon": "gauge", "layer": "Hardware", "detail": ["Weight against a threshold", "10 or 80 samples/s", "Star-grounded analog front end"], "d": [0, 0], "m": [0, 0]},
+      {"id": "cap", "label": "MPR121 cap sensing", "sub": "Human-body detection", "icon": "touch", "layer": "Hardware", "detail": ["12 electrodes in the pad", "Tells a child from a bag", "Interrupt on change"], "d": [0, 2], "m": [1, 0]},
+      {"id": "seatpwr", "label": "Seat power", "sub": "LiPo · MCP73831 · TPS62740", "icon": "battery", "layer": "Hardware", "detail": ["360 nA quiescent buck", "USB-C charging", "Sensor domain switched off"], "d": [1, 0], "m": [0, 1]},
+      {"id": "seat", "label": "nRF5340 seat module", "sub": "Dual-core BLE SoC", "icon": "chip", "layer": "Firmware", "detail": ["App core runs sensor fusion", "Net core runs BLE", "Presence state machine"], "d": [1, 1], "m": [1, 1]},
+      {"id": "ble", "label": "BLE link", "sub": "RSSI · link supervision", "icon": "radio", "layer": "Connectivity", "detail": ["Tuned advertising intervals", "Walk-away from RSSI trend", "Link-loss detection"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "fob", "label": "nRF52810 key fob", "sub": "Scanner · alert logic", "icon": "phone", "layer": "Firmware", "detail": ["1 s connection interval", "Escalation sequence", "Low-battery warnings"], "d": [3, 1], "m": [0.5, 4]},
+      {"id": "buttons", "label": "Buttons & RGB LED", "sub": "Mute · test · pair", "icon": "menu", "layer": "People", "detail": ["Test fires beep and buzz", "Red flash on low battery", "One-press pairing"], "d": [3, 0], "m": [0, 3]},
+      {"id": "coin", "label": "CR2032 coin cell", "sub": "Tool-free door", "icon": "battery", "layer": "Hardware", "detail": ["8 months measured life", "Low-leakage 2-layer board", "Monitored by firmware"], "d": [3, 2], "m": [1, 3]},
+      {"id": "haptic", "label": "DRV2605L haptics", "sub": "LRA vibration", "icon": "heart", "layer": "Hardware", "detail": ["First-stage silent alert", "Built-in effect library", "Precise pulse patterns"], "d": [4, 0], "m": [0, 5]},
+      {"id": "buzzer", "label": "Piezo alarm", "sub": "Transistor driven", "icon": "bell", "layer": "Hardware", "detail": ["Second-stage loud alert", "Grill tuned for loudness", "Stops on caregiver return"], "d": [4, 2], "m": [1, 5]}
+    ],
+    "edges": [["load", "seat"], ["cap", "seat"], ["seatpwr", "seat"], ["seat", "ble"], ["ble", "fob"], ["buttons", "fob"], ["coin", "fob"], ["fob", "haptic"], ["fob", "buzzer"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "From a child being seated to a two-stage alert that resets the moment the caregiver comes back.",
+    "steps": [
+      {"id": "seated", "kind": "start", "label": "Child placed in car seat"},
+      {"id": "detect", "kind": "decision", "label": "Child confirmed by fusion?", "no": {"label": "No alert, system idle"}},
+      {"id": "link", "kind": "step", "label": "Seat and fob link up", "note": "RSSI read every connection event"},
+      {"id": "walk", "kind": "step", "label": "Caregiver walks away"},
+      {"id": "still", "kind": "decision", "label": "Child still in seat?", "no": {"label": "No alert, system idle"}},
+      {"id": "lost", "kind": "step", "label": "RSSI drops or link lost"},
+      {"id": "vib", "kind": "step", "label": "Stage 1: brief vibration"},
+      {"id": "away1", "kind": "decision", "label": "Caregiver still away?", "no": {"label": "Alert stops, system resets", "to": "link"}},
+      {"id": "esc", "kind": "step", "label": "Stage 2: beep and vibrate"},
+      {"id": "away2", "kind": "decision", "label": "Still away, not muted?", "no": {"label": "Alert stops, system resets", "to": "link"}},
+      {"id": "alarm", "kind": "end", "label": "Alarm until return or mute"}
+    ]
+  },
+  "board": {
+    "shape": "rounded",
+    "w": 50,
+    "h": 40,
+    "parts": [
+      {"type": "battery", "label": "LiPo 3.7V", "count": 1},
+      {"type": "mcu", "label": "nRF5340", "count": 1},
+      {"type": "chip", "label": "HX711", "count": 1},
+      {"type": "chip", "label": "MPR121", "count": 1},
+      {"type": "chip", "label": "TPS62740", "count": 1},
+      {"type": "chip", "label": "MCP73831", "count": 1},
+      {"type": "antenna", "label": "2.4GHz", "count": 1},
+      {"type": "usb-c", "label": "CHARGE", "count": 1},
+      {"type": "jst", "label": "LOAD CELL", "count": 1},
+      {"type": "jst", "label": "CAP PAD", "count": 1},
+      {"type": "crystal", "label": "32MHz", "count": 1},
+      {"type": "inductor", "label": "10uH", "count": 1},
+      {"type": "led", "label": "STATUS", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "03 Enclosure annotated view (3D).png", "title": "Enclosure, annotated", "desc": "Upper and lower case with the piezo buzzer, USB-C connector and fastening points called out."},
+    {"file": "04 Enclosure exploded view (3D).png", "title": "Exploded enclosure", "desc": "Upper case, buzzer, lower case and connector separated to show how the housing assembles."},
+    {"file": "05 Enclosure drawing and BOM.png", "title": "Drawing and BOM", "desc": "Assembly drawing with the enclosure bill of materials: base, top cover, fasteners and connector."}
+  ],
+  "seoTitle": "Child Car-Seat Alert with BLE Key Fob | Ciylo",
+  "seoDescription": "How Ciylo built a car-seat sensor and BLE key fob that detect a seated child with 99.2% accuracy and alert a caregiver who walks away."
+}

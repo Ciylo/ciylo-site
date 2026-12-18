@@ -2,14 +2,14 @@
 // project code) and writes the job lists for the 3D renderer and the image
 // recolouring script.
 //
-// Usage: node scripts/hw-render/build-data.mjs <contentDir> <jobsDir>
+// Usage: node scripts/hw-render/build-data.mjs [contentDir=content/hardware] [jobsDir=.hw-jobs]
 //   then: node scripts/hw-render/render.mjs <jobsDir>/render.json
 //         ~/.venvs/default/bin/python scripts/hw-render/treat_images.py <jobsDir>/images.json
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { hwStyle } from "../../src/data/hardware-style.ts";
 
-const [contentDir, jobsDir] = process.argv.slice(2);
+const [contentDir = "content/hardware", jobsDir = ".hw-jobs"] = process.argv.slice(2);
 mkdirSync(jobsDir, { recursive: true });
 
 const PORT = "port";
@@ -65,12 +65,14 @@ for (const code of ORDER) {
   const style = hwStyle[code];
   const dir = `public/images/work/${c.slug}`;
   const spec = { ...c.board, seed: c.slug };
-  for (const [name, view, w, h] of [
-    ["cover", "hero", 1400, 880],
-    ["board-top", "top", 1200, 900],
-    ["board-detail", "detail", 1200, 900],
+  for (const [name, view, w, h, mode] of [
+    ["cover", "hero", 1400, 880, "board"],
+    ["board-top", "top", 1200, 900, "board"],
+    ["board-detail", "detail", 1200, 900, "board"],
+    ["product", "product", 1200, 900, "assembled"],
+    ["exploded", "product", 1200, 900, "exploded"],
   ])
-    render.push({ out: `${dir}/${name}.webp`, spec, style, view, w, h });
+    render.push({ out: `${dir}/${name}.webp`, spec, style, view, w, h, mode });
 
   const gallery = [];
   (c.gallery ?? []).forEach((g, i) => {

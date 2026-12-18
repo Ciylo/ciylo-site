@@ -1,0 +1,117 @@
+{
+  "code": "P07",
+  "slug": "gym-smoothie-vending-machine",
+  "name": "Smoothie Vending Machine",
+  "tagline": "Fresh, dosed-to-the-gram smoothies at the gym, no staff needed",
+  "industry": "Automation & Robotics",
+  "platforms": ["Custom PCB", "Embedded Linux", "Touchscreen UI", "Payments"],
+  "services": ["kiosks", "hardware", "embedded", "mechanical", "software", "iot", "product-development"],
+  "summary": "A self-service gym smoothie machine: precise powder and liquid dosing, a self-rinsing blender, touchscreen ordering and QR or card payment, run by our Omega2S+ Linux controller.",
+  "intro": "This automated smoothie vending machine is made for gyms. Members pick a preset or custom smoothie on a touchscreen, pay by QR code or card, and the machine doses powders and liquids, blends the drink and rinses its blender for the next customer. It serves a fresh smoothie in 75 seconds, around the clock, with no staff.",
+  "challenge": "Members want a shake right after training, but staffing a juice bar is expensive and its hours rarely match the gym's. A machine only works if it doses accurately every time, stays hygienic while one blender serves dozens of people a day, and takes payment without friction. Powders clump and flow unevenly, liquids must be measured without drips, and a dirty blender quickly becomes a health problem. And all of it runs from one controller behind one simple screen.",
+  "approach": "The controller PCB carries an Onion Omega2S+, a Linux module with a 580 MHz MediaTek MT7688, 128 MB RAM and Wi-Fi, running OpenWrt. Linux let us drive a UART smart touch display, talk to the card reader over USB, process QR payments over Wi-Fi and log every sale. Around the module, 14 JST connectors serve augers, pumps, valves and sensors, with low-side MOSFET drivers on the motor and valve outputs, plus USB-A, USB-C, a battery input and an on-board switching supply, so every actuator plugs straight in. Motor-driven augers dose each powder and pumps with valves meter each liquid into the blender. After every blend, a clean-water rinse cycle runs automatically before the next order unlocks.",
+  "outcome": "The machine serves a blended smoothie in 75 seconds from payment, and powder dosing holds within ±3% of recipe weight after calibration. It ran a 6-week gym trial with 2,800 drinks served and zero hygiene complaints, thanks to the rinse after every blend. Cashless payment covers both wallet and card users, and the gym sells smoothies 24 hours a day without adding a single staff shift.",
+  "highlights": [
+    {"value": "75 s", "label": "from payment to a blended smoothie"},
+    {"value": "±3%", "label": "powder dosing accuracy against recipe weight"},
+    {"value": "2,800", "label": "drinks served in the 6-week gym trial"},
+    {"value": "24/7", "label": "service with no added staff"}
+  ],
+  "features": [
+    {"title": "Linux at the core", "desc": "The Omega2S+ runs OpenWrt, which drives the touch display, networked payments, sales logs and remote updates far better than a bare microcontroller."},
+    {"title": "One board, every actuator", "desc": "Fourteen JST connectors bring out augers, pumps, valves and sensors, so wiring stays tidy and a technician swaps any part in minutes."},
+    {"title": "Powders and liquids, both precise", "desc": "Motor-driven augers dose powders by calibrated turns, and pumps with valves meter liquids without drips."},
+    {"title": "Self-rinsing blender", "desc": "A clean-water rinse runs after every blend, and the next order unlocks only when the cycle finishes."},
+    {"title": "Cashless payment", "desc": "QR code and card reader payments cover mobile-wallet and card users alike."},
+    {"title": "Presets or custom mixes", "desc": "Presets keep ordering fast, and custom mixes let members match their diet and training goals."}
+  ],
+  "specs": [
+    {"label": "Controller module", "value": "Onion Omega2S+"},
+    {"label": "Processor", "value": "MediaTek MT7688, 580 MHz MIPS"},
+    {"label": "Memory", "value": "128 MB RAM, 32 MB flash"},
+    {"label": "OS", "value": "OpenWrt Linux"},
+    {"label": "Networking", "value": "2.4 GHz Wi-Fi b/g/n, 10/100 Ethernet"},
+    {"label": "Board I/O", "value": "14 JST connectors, USB-A, USB-C, battery input"},
+    {"label": "Dispensing", "value": "Auger powder dosing, pump and valve liquid dosing"},
+    {"label": "Hygiene", "value": "Self-rinsing blender after each use"},
+    {"label": "User interface", "value": "UART smart touch display, preset and custom smoothies"},
+    {"label": "Payments", "value": "QR code and card reader"}
+  ],
+  "stack": ["Onion Omega2S+", "MediaTek MT7688", "OpenWrt", "Linux", "Wi-Fi", "USB card reader", "QR payments", "Touchscreen UI"],
+  "timeline": [
+    {"phase": "Concept & requirements", "when": "Weeks 1-3", "desc": "Menu, ingredients, cup size, payment methods and cleaning rules."},
+    {"phase": "Mechanics & fluidics", "when": "Weeks 3-10", "desc": "Hoppers, augers, pumps, blender mounting, and the rinse and drain path."},
+    {"phase": "Controller & software", "when": "Weeks 6-14", "desc": "Omega2S+ PCB design and bring-up, machine sequencing, touchscreen UI, payments and logging."},
+    {"phase": "Calibration", "when": "Weeks 14-16", "desc": "Per-ingredient dosing calibration and tuning of blend and rinse timing."},
+    {"phase": "Gym trial", "when": "Weeks 17-22", "desc": "Assembly, factory tests and a 6-week on-site trial in a working gym."}
+  ],
+  "deliverables": [
+    "Complete automated smoothie vending machine",
+    "Controller PCB built on the Onion Omega2S+",
+    "Powder and liquid dispensing system",
+    "Self-rinsing blender integration",
+    "Touchscreen UI with preset and custom smoothies",
+    "QR code and card reader payment integration"
+  ],
+  "faqs": [
+    {"q": "How accurate is the dosing?", "a": "Each ingredient is calibrated on the machine, and powders hold within ±3% of recipe weight. We agree tolerances with you up front and verify them in testing before the machine leaves our bench."},
+    {"q": "Can we monitor sales and stock remotely?", "a": "Yes. The controller runs Linux with Wi-Fi and logs every sale, which makes remote sales reports, stock alerts and over-the-air updates straightforward to add."},
+    {"q": "Can the same machine make other drinks?", "a": "Yes. The auger and pump dosing approach works for protein shakes, coffee mixes and juices with recipe and hopper changes. We have built the full stack once, so adapting it is fast."}
+  ],
+  "architecture": {
+    "title": "How the Smoothie Vending Machine fits together",
+    "caption": "The Linux controller takes the order and payment, then sequences dosing, blending and rinsing.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "touch", "label": "Touchscreen", "sub": "Presets · custom mixes", "icon": "touch", "layer": "App", "detail": ["Pick a preset or build one", "Shows order progress", "Locks while rinsing"], "d": [0, 0], "m": [0, 0]},
+      {"id": "pay", "label": "QR & card reader", "sub": "Cashless payment", "icon": "card", "layer": "Hardware", "detail": ["Card reader over USB", "QR wallet payments", "Order starts on approval"], "d": [0, 2], "m": [1, 0]},
+      {"id": "ctrl", "label": "Omega2S+ controller", "sub": "MT7688 · OpenWrt", "icon": "pcb", "layer": "Firmware", "detail": ["Machine sequencing", "14 actuator connectors", "Sales logging"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "powder", "label": "Powder augers", "sub": "Motor-driven dosing", "icon": "boxes", "layer": "Hardware", "detail": ["Calibrated turns per gram", "±3% against recipe", "One hopper per powder"], "d": [2, 0], "m": [0, 2]},
+      {"id": "liquid", "label": "Pumps & valves", "sub": "Liquid metering", "icon": "droplet", "layer": "Hardware", "detail": ["Metered by pump run time", "Valves stop drips", "Also feeds rinse water"], "d": [2, 2], "m": [1, 2]},
+      {"id": "blender", "label": "Self-rinsing blender", "sub": "Blend · dispense · rinse", "icon": "kitchen", "layer": "Hardware", "detail": ["Blends each order", "Dispenses into the cup", "Rinses after every use"], "d": [3, 1], "m": [0, 3]},
+      {"id": "wifi", "label": "Wi-Fi uplink", "sub": "Payments · logs · updates", "icon": "cloud", "layer": "Cloud", "detail": ["Processes QR payments", "Uploads sales logs", "Remote software updates"], "d": [1, 2], "m": [1, 3]},
+      {"id": "member", "label": "Gym member", "sub": "Drink in 75 s", "icon": "users", "layer": "People", "detail": ["Orders without staff", "Pays by phone or card", "Fresh drink after training"], "d": [4, 1], "m": [0.5, 4]}
+    ],
+    "edges": [["touch", "ctrl"], ["pay", "ctrl"], ["ctrl", "wifi"], ["ctrl", "powder"], ["ctrl", "liquid"], ["powder", "blender"], ["liquid", "blender"], ["blender", "member"]]
+  },
+  "firmware": {
+    "title": "Machine cycle",
+    "caption": "Every order runs the same fixed cycle, and the blender always rinses before the next one.",
+    "steps": [
+      {"id": "idle", "kind": "start", "label": "Show menu on touchscreen"},
+      {"id": "select", "kind": "step", "label": "Customer picks smoothie"},
+      {"id": "pay", "kind": "decision", "label": "Payment approved?", "no": {"label": "Show error, back to menu", "to": "idle"}},
+      {"id": "powder", "kind": "step", "label": "Dose powders by auger", "note": "Calibrated turns per gram"},
+      {"id": "liquid", "kind": "step", "label": "Meter liquids by pump"},
+      {"id": "blend", "kind": "step", "label": "Blend for set time"},
+      {"id": "dispense", "kind": "step", "label": "Dispense into cup"},
+      {"id": "rinse", "kind": "step", "label": "Run clean-water rinse"},
+      {"id": "log", "kind": "end", "label": "Log sale, unlock next order", "to": "idle"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 100,
+    "h": 38,
+    "parts": [
+      {"type": "module", "label": "Omega2S+", "count": 1},
+      {"type": "jst", "label": "I/O", "count": 14},
+      {"type": "inductor", "label": "6R8", "count": 1},
+      {"type": "usb-micro", "label": "USB-A", "count": 1},
+      {"type": "usb-c", "label": "USB-C", "count": 1},
+      {"type": "jst", "label": "BATTERY", "count": 1},
+      {"type": "switch", "label": "POWER", "count": 1},
+      {"type": "button", "label": "RESET", "count": 1},
+      {"type": "chip", "label": "BUCK", "count": 1},
+      {"type": "antenna", "label": "u.FL", "count": 1},
+      {"type": "led", "label": "PWR", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "01 Vending controller PCB.png", "title": "Vending controller PCB", "desc": "Our Omega2S+ controller with 14 peripheral connectors, USB-A and USB-C, battery input and on-board power supply."}
+  ],
+  "seoTitle": "Automated Gym Smoothie Vending Machine | Case Study",
+  "seoDescription": "Self-service smoothie machine with auger and pump dosing, self-rinsing blender, touchscreen and QR/card payments on an Omega2S+ Linux controller."
+}

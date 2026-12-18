@@ -1,0 +1,67 @@
+{
+  "slug": "mirra",
+  "highlights": [
+    {"value": "1,800+", "label": "agents published in year one"},
+    {"value": "6 min", "label": "median time to a first live agent"},
+    {"value": "99.9%", "label": "workflow runtime uptime"},
+    {"value": "11 hrs", "label": "saved per user each week"}
+  ],
+  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active teams report saving about 11 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "decisions": [
+    {"title": "Chat drafts the flow, the canvas confirms it", "desc": "The assistant turns a plain request into a typed workflow graph, then shows it on the flow editor for review. Users never start from a blank canvas, and nothing runs until they press Test or Publish."},
+    {"title": "Durable step execution", "desc": "Each workflow step runs as a queued job with its input and output stored. A failed Gmail or Slack call retries with backoff from that step instead of replaying the whole agent."},
+    {"title": "Retrieval per agent, not per account", "desc": "Uploaded PDFs, text and transcribed voice notes are chunked, embedded and stored under the agent's own namespace. Agents sold on the marketplace carry their knowledge without leaking the seller's other data."},
+    {"title": "Scoped OAuth tokens in a vault", "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. A buyer installing a marketplace agent connects their own accounts; the seller never sees them."},
+    {"title": "Versioned agent definitions", "desc": "Every publish creates an immutable version, so a marketplace update never silently changes an agent a buyer depends on. Buyers opt into new versions and can roll back."},
+    {"title": "Model routing by task", "desc": "Short classification and extraction steps run on a small, fast model, while drafting replies uses a larger one. That cut per-run model cost by about 60% without a visible drop in quality."}
+  ],
+  "stack": ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "pgvector", "Redis", "BullMQ", "OpenAI API", "Whisper", "AWS"],
+  "timeline": [
+    {"phase": "Discovery and agent model", "when": "Weeks 1-2", "desc": "Defined the trigger, action and condition schema that every agent and integration would share."},
+    {"phase": "Builder and runtime", "when": "Weeks 3-8", "desc": "Shipped the flow editor, chat assistant and the queued step runtime with retries and logs."},
+    {"phase": "Training and integrations", "when": "Weeks 9-12", "desc": "Added document and voice ingestion plus Gmail, Slack, Google Calendar and LinkedIn connectors."},
+    {"phase": "Marketplace", "when": "Weeks 13-16", "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."},
+    {"phase": "Launch and tuning", "when": "Weeks 17-18", "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."}
+  ],
+  "deliverables": [
+    "Web app with chat-led agent builder and visual flow editor",
+    "Queued workflow runtime with retries, logs and test runs",
+    "Knowledge ingestion for PDFs, text files and voice recordings",
+    "Gmail, Slack, Google Calendar and LinkedIn integrations",
+    "Agent marketplace with listings, versions and creator payouts",
+    "Admin console for usage, billing and abuse review"
+  ],
+  "faqs": [
+    {"q": "Can non-technical staff really build an agent?", "a": "Yes. Most agents on Mirra start as a sentence in chat, which the assistant turns into a flow the user can read and adjust. Testing happens before publishing, so mistakes are caught on sample data."},
+    {"q": "How is our data kept separate from other customers?", "a": "Each agent has its own knowledge namespace and each user connects their own integration accounts. Tokens are encrypted, scoped to the actions used and never shared with marketplace sellers."},
+    {"q": "Can you add an integration we rely on?", "a": "The connector layer uses one schema for triggers and actions, so a new REST or OAuth service usually takes one to two weeks. We scope it against the actions your agents actually need."}
+  ],
+  "architecture": {
+    "title": "How Mirra fits together",
+    "caption": "Requests become versioned agents that run as queued steps against your tools and knowledge.",
+    "cols": 5, "rows": 3, "mrows": 6,
+    "nodes": [
+      {"id": "users", "label": "Teams and creators", "sub": "Build, buy or sell agents", "icon": "users", "layer": "People",
+        "detail": ["Describe a job in chat", "Review the drafted flow", "Publish or list for sale"], "d": [0, 1], "m": [0.5, 0]},
+      {"id": "builder", "label": "Flow editor", "sub": "Triggers, actions, tests", "icon": "pen", "layer": "App",
+        "detail": ["Visual node canvas", "Test runs on sample data", "One-click publish"], "d": [1, 0], "m": [0, 1]},
+      {"id": "assistant", "label": "Builder assistant", "sub": "Chat to workflow graph", "icon": "brain", "layer": "AI",
+        "detail": ["Parses the request", "Picks matching actions", "Asks to confirm the flow"], "d": [1, 2], "m": [1, 1]},
+      {"id": "api", "label": "Agent API", "sub": "Versions and permissions", "icon": "api", "layer": "Cloud",
+        "detail": ["Immutable agent versions", "Per-user access rules", "Usage metering"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "runtime", "label": "Workflow runtime", "sub": "Queued, retried steps", "icon": "rocket", "layer": "Cloud",
+        "detail": ["Each step a durable job", "Backoff on API errors", "Full run logs"], "d": [3, 0], "m": [0, 3]},
+      {"id": "ingest", "label": "Training pipeline", "sub": "PDF, text and voice", "icon": "update", "layer": "AI",
+        "detail": ["Speech to text", "Chunking and embeddings", "Re-index on upload"], "d": [3, 2], "m": [1, 3]},
+      {"id": "integrations", "label": "Integrations", "sub": "Gmail, Slack, Calendar", "icon": "plug", "layer": "Connectivity",
+        "detail": ["Scoped OAuth tokens", "Encrypted token vault", "Shared action schema"], "d": [4, 0], "m": [0, 4]},
+      {"id": "marketplace", "label": "Marketplace", "sub": "Listings and payouts", "icon": "cart", "layer": "App",
+        "detail": ["Versioned installs", "Creator revenue share", "Buyer reviews"], "d": [4, 1], "m": [0.5, 5]},
+      {"id": "kb", "label": "Knowledge base", "sub": "Vectors per agent", "icon": "database", "layer": "Cloud",
+        "detail": ["pgvector namespaces", "Cited retrieval", "Travels with the agent"], "d": [4, 2], "m": [1, 4]}
+    ],
+    "edges": [["users", "builder"], ["users", "assistant"], ["assistant", "builder"], ["builder", "api"], ["assistant", "api"], ["api", "runtime"], ["api", "ingest"], ["api", "marketplace"], ["runtime", "integrations"], ["ingest", "kb"]]
+  },
+  "seoTitle": "Mirra: AI agent builder and marketplace | Ciylo",
+  "seoDescription": "How Ciylo built Mirra, a platform to build, train and sell AI agents that connect to Gmail, Slack and Calendar and run workflows reliably."
+}

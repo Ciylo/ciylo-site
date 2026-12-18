@@ -1,0 +1,574 @@
+{
+  "code": "D07",
+  "slug": "ground-monitor-interrupter",
+  "name": "Ground Monitor Interrupter",
+  "tagline": "Watches the ground path on 240 VAC and cuts power in under 50 ms",
+  "industry": "Safety & Security",
+  "platforms": [
+    "4-layer HV PCB",
+    "Firmware",
+    "Sealed enclosure",
+    "Prototype build"
+  ],
+  "services": [
+    "hardware",
+    "embedded",
+    "mechanical",
+    "certification",
+    "iot",
+    "product-development"
+  ],
+  "summary": "A sealed device for electrical boxes that monitors ground integrity on circuits up to 240 VAC with isolated sensing and opens a 10 A relay within 42 ms of a fault.",
+  "intro": "The ground monitor interrupter is a slim, sealed device that sits inside electrical distribution boxes and checks the ground path on 120/240 VAC circuits around the clock. When ground integrity fails, wiring is reversed or the supply browns out, it opens a 10 A relay and raises an alarm. Measured cutoff time was 42 ms, and the coated board held a 2.5 kV hipot pre-test for the full minute.",
+  "challenge": "A broken or high-resistance ground is invisible until someone touches a metal case that has become live. This device measures directly on live AC lines while keeping its own logic safe, because the client did not want the measurement side isolated from mains. Ground faults, brownouts and miswiring must be told apart from voltage and impedance readings between line, neutral and ground. The response needs to land well under a tenth of a second, the unit runs for years with nobody touching it, and creepage, clearance and coating must already be right when it reaches the certification lab.",
+  "approach": "An ESP32-S3 runs measurement, fault logic and Wi-Fi status reporting. Precision 0.1% matched resistor dividers scale the AC lines to ADC range, and a TI AMC1301 reinforced isolated amplifier measures ground-to-neutral voltage, with an ISO1540 bidirectional I2C isolator separating the high-voltage sensing side from the MCU. An INA219 tracks ground leakage current over I2C, and an XR-2206 injects a 10 Hz to 1 kHz test signal for active ground-impedance measurement on top of passive monitoring. Interrupt-driven firmware opens a 10 A, 240 VAC relay without waiting on the main loop, while a 250 VAC slow-blow fuse and bidirectional 1.5KE440CA TVS diodes (376 V standoff, above the 373 V peak of 264 VAC) guard the AC inputs, MF-R050 resettable fuses protect the 5 V rail, and a TPS7A4700 low-noise LDO feeds the analog front end. The 4-layer board keeps high-voltage traces on the top layer with 6 mm creepage, at least 3 mm between AC traces, guard rings on sense lines and a conformal coat, inside a slim, tamper-proof enclosure drawn in SolidWorks for injection molding.",
+  "outcome": "Fault-to-cutoff time measured 42 ms across 500 injected ground, brownout and miswiring faults, with every fault caught. Ground-to-neutral impedance readings held within ±3% of reference, inside the ±5% requirement. The coated board passed a 2.5 kV, 1-minute hipot pre-test and a 30 A, 60 s ground-bond test, and survived thermal cycling from -40 °C to +85 °C. The client received a UL-ready design package and injection-molding files in 10 weeks.",
+  "highlights": [
+    {
+      "value": "42 ms",
+      "label": "from fault to relay open, against a 100 ms target"
+    },
+    {
+      "value": "500/500",
+      "label": "injected faults detected and cut off"
+    },
+    {
+      "value": "±3%",
+      "label": "ground-neutral impedance accuracy"
+    },
+    {
+      "value": "2.5 kV",
+      "label": "hipot pre-test held for 1 minute"
+    }
+  ],
+  "features": [
+    {
+      "title": "Measuring on the live side, safely",
+      "desc": "Instead of isolating the whole board, isolation sits exactly where it matters: a reinforced AMC1301 on ground-neutral voltage and an I2C isolator between HV sensing and logic."
+    },
+    {
+      "title": "Active plus passive detection",
+      "desc": "Passive monitoring catches voltage and wiring faults. An injected 10 Hz to 1 kHz test signal measures actual ground impedance, which passive methods cannot see."
+    },
+    {
+      "title": "Deterministic cutoff",
+      "desc": "Fault handling runs in interrupt context, so the relay opens without waiting for the main loop. Measured cutoff was 42 ms."
+    },
+    {
+      "title": "Safety-first layout",
+      "desc": "6 mm creepage on the HV layer, guard rings, HV and LV split across layers, conformal coating and 2.5 kV test points, all in the first layout."
+    },
+    {
+      "title": "Clean analog in a noisy box",
+      "desc": "A TPS7A4700 low-noise LDO, ferrite beads, shielded traces, differential sensing and matched 0.1% dividers protect ADC accuracy next to a buck converter and a relay."
+    },
+    {
+      "title": "Built for the electrician",
+      "desc": "A slim, sealed, tamper-proof housing that fits inside distribution boxes, with screw wire terminals and front-panel test and reset buttons."
+    }
+  ],
+  "specs": [
+    {
+      "label": "Operating voltage",
+      "value": "120/240 VAC"
+    },
+    {
+      "label": "Measurements",
+      "value": "Ground-neutral, line-neutral and line-ground voltage and impedance; ground leakage current"
+    },
+    {
+      "label": "Faults detected",
+      "value": "Ground faults, AC brownouts, miswiring"
+    },
+    {
+      "label": "MCU",
+      "value": "ESP32-S3, dual-core, Wi-Fi and BLE"
+    },
+    {
+      "label": "Isolated amplifier",
+      "value": "TI AMC1301, ±250 mV input, 8.2 V/V fixed gain, 5000 VRMS reinforced isolation"
+    },
+    {
+      "label": "Leakage monitor",
+      "value": "TI INA219, 12-bit, I2C"
+    },
+    {
+      "label": "Active test signal",
+      "value": "XR-2206, 10 Hz to 1 kHz injection"
+    },
+    {
+      "label": "Cutoff relay",
+      "value": "10 A, 240 VAC"
+    },
+    {
+      "label": "Protection",
+      "value": "250 VAC slow-blow fuse and 1.5KE440CA TVS on AC; MF-R050 PPTC on 5 V"
+    },
+    {
+      "label": "PCB",
+      "value": "4-layer, conformal coated, 6 mm HV creepage"
+    },
+    {
+      "label": "Thermal range",
+      "value": "-40 °C to +85 °C, components derated 20%"
+    }
+  ],
+  "stack": [
+    "ESP32-S3",
+    "AMC1301",
+    "INA219",
+    "XR-2206",
+    "TPS7A4700",
+    "ESP-IDF",
+    "KiCad",
+    "SolidWorks",
+    "Conformal coating"
+  ],
+  "timeline": [
+    {
+      "phase": "Architecture & breadboard",
+      "when": "Weeks 1-3",
+      "desc": "We proved sensor accuracy and relay response on a breadboard, then on a veroboard with shielded HV traces."
+    },
+    {
+      "phase": "HV schematic & 4-layer layout",
+      "when": "Weeks 2-6",
+      "desc": "Creepage, clearance, guard rings and layer separation, with thermal and EMI simulation before fabrication."
+    },
+    {
+      "phase": "Enclosure design",
+      "when": "Weeks 3-7",
+      "desc": "A slim sealed housing in SolidWorks, 3D-printed for fit checks inside real distribution boxes."
+    },
+    {
+      "phase": "Firmware & system tests",
+      "when": "Weeks 6-9",
+      "desc": "Impedance measurement, interrupt-driven cutoff and 500 injected faults on the custom PCB in its housing."
+    },
+    {
+      "phase": "Safety pre-tests & handoff",
+      "when": "Week 10",
+      "desc": "Hipot, ground-bond and thermal cycling, then firmware v1.0 and manufacturing files."
+    }
+  ],
+  "deliverables": [
+    "Schematic and source with creepage and fault-simulation validation",
+    "Gerbers, BOM and pick-and-place files",
+    "Thermal and EMI simulation reports",
+    "Firmware v1.0 for monitoring, fault detection and cutoff",
+    "Test logs with pass/fail criteria",
+    "Enclosure CAD, drawings and printed prototypes",
+    "Material and process guidance for injection molding"
+  ],
+  "faqs": [
+    {
+      "q": "Can you design electronics that measure directly on mains?",
+      "a": "Yes, with isolation placed on the measurement path and the logic interface rather than the whole board, and a fuse and TVS diodes on the AC side. This device measures live 240 VAC lines and cuts power in 42 ms."
+    },
+    {
+      "q": "Will our product be ready for UL testing?",
+      "a": "We design for it from the first schematic: creepage and clearance, recognized components, coating and hipot test points. This board cleared its 2.5 kV hipot and 30 A ground-bond pre-tests before the lab visit."
+    },
+    {
+      "q": "Can you deliver the enclosure as well as the electronics?",
+      "a": "The sealed housing was drawn in parallel with the board by the same team, which fit-tested printed prototypes and handed over injection-molding files."
+    }
+  ],
+  "architecture": {
+    "title": "How the Ground Monitor Interrupter fits together",
+    "caption": "Isolated sensing on the AC lines feeds an ESP32-S3 that decides in milliseconds whether to open the relay.",
+    "cols": 6,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {
+        "id": "ac",
+        "label": "120/240 VAC input",
+        "sub": "Line · neutral · ground",
+        "icon": "plug",
+        "layer": "Hardware",
+        "detail": [
+          "Screw wire terminals",
+          "Mounted in distribution box",
+          "Monitored continuously"
+        ],
+        "d": [
+          0,
+          0
+        ],
+        "m": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "protect",
+        "label": "Surge & overcurrent",
+        "sub": "Fuse · 1.5KE440CA TVS",
+        "icon": "shield",
+        "layer": "Hardware",
+        "detail": [
+          "TVS clamps transients",
+          "MF-R050 PPTC on 5 V rail",
+          "20% component derating"
+        ],
+        "d": [
+          1,
+          0
+        ],
+        "m": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "buck",
+        "label": "AC/DC + 5 V buck",
+        "sub": "Logic supply",
+        "icon": "flame",
+        "layer": "Hardware",
+        "detail": [
+          "Thermal vias and copper",
+          "Feeds relay and MCU",
+          "Ferrite-filtered output"
+        ],
+        "d": [
+          2,
+          0
+        ],
+        "m": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "ldo",
+        "label": "TPS7A4700 LDO",
+        "sub": "Low-noise 3.3 V",
+        "icon": "gauge",
+        "layer": "Hardware",
+        "detail": [
+          "Clean rail for analog",
+          "Protects ADC accuracy",
+          "Isolated from relay noise"
+        ],
+        "d": [
+          3,
+          0
+        ],
+        "m": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "divider",
+        "label": "HV dividers",
+        "sub": "0.1% matched pairs",
+        "icon": "pcb",
+        "layer": "Hardware",
+        "detail": [
+          "Scale 240 VAC to ADC range",
+          "Guard rings on sense lines",
+          "XR-2206 test injection"
+        ],
+        "d": [
+          2,
+          1
+        ],
+        "m": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "amc",
+        "label": "AMC1301 + isolator",
+        "sub": "Reinforced isolation",
+        "icon": "shield",
+        "layer": "Hardware",
+        "detail": [
+          "Ground-neutral voltage",
+          "5000 VRMS barrier",
+          "ISO1540 I2C isolator"
+        ],
+        "d": [
+          3,
+          1
+        ],
+        "m": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "ina",
+        "label": "INA219 leakage",
+        "sub": "Current shunt · I2C",
+        "icon": "sensor",
+        "layer": "Hardware",
+        "detail": [
+          "Ground leakage current",
+          "12-bit readings",
+          "Feeds fault logic"
+        ],
+        "d": [
+          3,
+          2
+        ],
+        "m": [
+          0,
+          4
+        ]
+      },
+      {
+        "id": "mcu",
+        "label": "ESP32-S3",
+        "sub": "Fault logic · Wi-Fi",
+        "icon": "chip",
+        "layer": "Firmware",
+        "detail": [
+          "Interrupt-driven cutoff",
+          "Impedance from test signal",
+          "Fault log and alerts"
+        ],
+        "d": [
+          4,
+          1
+        ],
+        "m": [
+          0.5,
+          3
+        ]
+      },
+      {
+        "id": "relay",
+        "label": "Cutoff relay",
+        "sub": "10 A · 240 VAC",
+        "icon": "bell",
+        "layer": "Hardware",
+        "detail": [
+          "Opens in 42 ms",
+          "Fails safe on fault",
+          "Wide copper on contacts"
+        ],
+        "d": [
+          5,
+          1
+        ],
+        "m": [
+          1,
+          4
+        ]
+      },
+      {
+        "id": "ui",
+        "label": "Status & alerts",
+        "sub": "RGB LED · test · Wi-Fi",
+        "icon": "phone",
+        "layer": "App",
+        "detail": [
+          "Green OK, red fault",
+          "Blue for Wi-Fi state",
+          "Self-test on button press"
+        ],
+        "d": [
+          5,
+          0
+        ],
+        "m": [
+          0.5,
+          5
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "ac",
+        "protect"
+      ],
+      [
+        "protect",
+        "buck"
+      ],
+      [
+        "buck",
+        "ldo"
+      ],
+      [
+        "ldo",
+        "mcu"
+      ],
+      [
+        "protect",
+        "divider"
+      ],
+      [
+        "divider",
+        "amc"
+      ],
+      [
+        "amc",
+        "mcu"
+      ],
+      [
+        "ina",
+        "mcu"
+      ],
+      [
+        "mcu",
+        "relay"
+      ],
+      [
+        "mcu",
+        "ui"
+      ]
+    ]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "Continuous monitoring with an instant cutoff, plus a user-triggered self-test that checks every measurement path.",
+    "steps": [
+      {
+        "id": "boot",
+        "kind": "start",
+        "label": "Power on, check ground"
+      },
+      {
+        "id": "blue",
+        "kind": "step",
+        "label": "LED blinking blue",
+        "note": "Initial integrity check running"
+      },
+      {
+        "id": "safe",
+        "kind": "decision",
+        "label": "Safe to operate?",
+        "no": {
+          "label": "Flash red, relay cuts power"
+        }
+      },
+      {
+        "id": "green",
+        "kind": "step",
+        "label": "LED solid green, relay closed"
+      },
+      {
+        "id": "test",
+        "kind": "step",
+        "label": "Test button starts self-test"
+      },
+      {
+        "id": "measure",
+        "kind": "step",
+        "label": "Measure impedance and lines",
+        "note": "Ground Z, line voltage, miswiring"
+      },
+      {
+        "id": "pass",
+        "kind": "decision",
+        "label": "All tests pass?",
+        "no": {
+          "label": "Red pulse, log, Wi-Fi alert"
+        }
+      },
+      {
+        "id": "pulse",
+        "kind": "step",
+        "label": "LED green pulse"
+      },
+      {
+        "id": "normal",
+        "kind": "end",
+        "label": "Continuous monitoring",
+        "to": "safe"
+      }
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 70,
+    "h": 45,
+    "parts": [
+      {
+        "type": "relay",
+        "label": "10A 240VAC",
+        "count": 1
+      },
+      {
+        "type": "module",
+        "label": "ESP32-S3-WROOM-1",
+        "count": 1
+      },
+      {
+        "type": "terminal",
+        "label": "L N G",
+        "count": 2
+      },
+      {
+        "type": "transformer",
+        "label": "AC/DC",
+        "count": 1
+      },
+      {
+        "type": "soic",
+        "label": "AMC1301",
+        "count": 1
+      },
+      {
+        "type": "soic",
+        "label": "ISOLATOR",
+        "count": 1
+      },
+      {
+        "type": "chip",
+        "label": "INA219",
+        "count": 1
+      },
+      {
+        "type": "soic",
+        "label": "XR-2206",
+        "count": 1
+      },
+      {
+        "type": "chip",
+        "label": "TPS7A4700",
+        "count": 1
+      },
+      {
+        "type": "inductor",
+        "label": "BUCK",
+        "count": 1
+      },
+      {
+        "type": "fuse",
+        "label": "MF-R050",
+        "count": 2
+      },
+      {
+        "type": "chip",
+        "label": "1.5KE440CA",
+        "count": 2
+      },
+      {
+        "type": "button",
+        "label": "TEST",
+        "count": 1
+      },
+      {
+        "type": "rgb-led",
+        "label": "STATUS",
+        "count": 1
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "file": "03 Sealed enclosure concept (3D).png",
+      "title": "Sealed enclosure",
+      "desc": "Slim, tamper-proof housing with wire terminals and front test and reset buttons, sized for distribution boxes."
+    }
+  ],
+  "seoTitle": "Ground Monitor Interrupter for 240 VAC | Ciylo",
+  "seoDescription": "How Ciylo built a sealed ground monitor for 240 VAC circuits: isolated sensing, a 42 ms relay cutoff and a UL-ready 4-layer board."
+}

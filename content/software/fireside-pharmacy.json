@@ -1,0 +1,69 @@
+{
+  "slug": "fireside-pharmacy",
+  "highlights": [
+    { "value": "94%", "label": "Scripts read with no edits" },
+    { "value": "45 s", "label": "To submit a new Rx" },
+    { "value": "62%", "label": "Refills ordered in-app" },
+    { "value": "4.8/5", "label": "App store rating" }
+  ],
+  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 94% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
+  "decisions": [
+    { "title": "Two-stage extraction", "desc": "A vision model first locates the regions of the prescription, then a second pass reads patient, prescriber and drug fields into a fixed schema. Splitting the job made every error traceable to one stage." },
+    { "title": "Drug name matching", "desc": "Extracted drug names are matched against a medication database on name, strength and form with fuzzy search. Weak matches go to the pharmacist instead of being guessed." },
+    { "title": "Confidence per field", "desc": "Each extracted field carries its own confidence score. Pharmacists check only the highlighted fields, which keeps human review to a few seconds per script." },
+    { "title": "Order status as events", "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, so they never disagree." },
+    { "title": "Short-lived prescription images", "desc": "Images are encrypted at rest, served only through signed URLs that expire in minutes and purged after verification. Every access is logged for HIPAA audits." },
+    { "title": "Shared mobile codebase", "desc": "The iOS and Android apps share one React Native codebase and the same API validation rules as the web portal. A fix to the refill flow ships to every platform in one release." }
+  ],
+  "stack": ["React Native", "Next.js", "NestJS", "PostgreSQL", "AWS S3", "AWS Textract", "OpenAI", "Stripe", "Firebase Cloud Messaging"],
+  "timeline": [
+    { "phase": "Pharmacy workflow mapping", "when": "Weeks 1-2", "desc": "Sat with pharmacy staff to map how new, refill and transfer requests are handled today." },
+    { "phase": "AI extraction pipeline", "when": "Weeks 3-6", "desc": "Built and tested extraction on a set of real, de-identified handwritten scripts." },
+    { "phase": "Patient apps", "when": "Weeks 5-10", "desc": "Shipped upload, refill, transfer, checkout and tracking flows on iOS, Android and web." },
+    { "phase": "Pharmacist review and integration", "when": "Weeks 11-12", "desc": "Added the review console and connected verified orders to the pharmacy system." },
+    { "phase": "Pilot and launch", "when": "Weeks 13-14", "desc": "Ran a pilot with existing patients, fixed friction points and released to both stores." }
+  ],
+  "deliverables": [
+    "iOS and Android patient apps",
+    "Patient web portal",
+    "AI prescription extraction service",
+    "Pharmacist review console",
+    "Refill, transfer and checkout flows",
+    "Real-time order tracking with push alerts"
+  ],
+  "faqs": [
+    { "q": "What happens if the AI misreads a prescription?", "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist confirms every script before it moves to filling." },
+    { "q": "Does it work with our pharmacy management system?", "a": "Verified orders export to the pharmacy system through its API or a structured file drop. Status changes flow back, so patients see progress without staff retyping anything." },
+    { "q": "How is patient data protected?", "a": "Data is encrypted in transit and at rest, images expire after verification and every access is logged. The setup follows HIPAA safeguards on a cloud account covered by a BAA." }
+  ],
+  "architecture": {
+    "title": "How Fireside Pharmacy fits together",
+    "caption": "Patients upload or reorder in the apps, AI turns photos into structured scripts, and pharmacists verify before anything is filled.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "app", "label": "Patient mobile apps", "sub": "iOS and Android", "icon": "phone", "layer": "App",
+        "detail": ["Photo upload of scripts", "Refills in two taps", "Live order tracking"], "d": [0, 0], "m": [0, 0] },
+      { "id": "web", "label": "Patient web portal", "sub": "Same flows on desktop", "icon": "dashboard", "layer": "App",
+        "detail": ["New Rx and transfers", "Order history", "Checkout"], "d": [0, 2], "m": [1, 0] },
+      { "id": "api", "label": "Orders API", "sub": "Rx, refills, transfers", "icon": "api", "layer": "Cloud",
+        "detail": ["Shared validation rules", "Payment capture", "Role-based access"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "store", "label": "Encrypted image store", "sub": "Signed, expiring URLs", "icon": "shield", "layer": "Cloud",
+        "detail": ["Encrypted at rest", "Links expire in minutes", "Purged after review"], "d": [2, 0], "m": [0, 2] },
+      { "id": "ai", "label": "Rx extraction", "sub": "Vision plus field parsing", "icon": "brain", "layer": "AI",
+        "detail": ["Region detection", "Fixed field schema", "Confidence per field"], "d": [3, 0], "m": [0, 3] },
+      { "id": "review", "label": "Pharmacist review", "sub": "Checks flagged fields", "icon": "users", "layer": "People",
+        "detail": ["Only low-confidence fields", "Drug database matches", "Approve or correct"], "d": [4, 0], "m": [0, 4] },
+      { "id": "events", "label": "Order event log", "sub": "One source of status", "icon": "database", "layer": "Cloud",
+        "detail": ["Five explicit states", "Append-only events", "Audit trail"], "d": [2, 2], "m": [1, 2] },
+      { "id": "push", "label": "Push notifications", "sub": "Status to the patient", "icon": "bell", "layer": "Connectivity",
+        "detail": ["Verified and filled", "Out for delivery", "Refill reminders"], "d": [3, 2], "m": [1, 3] },
+      { "id": "pms", "label": "Pharmacy system", "sub": "Fills verified orders", "icon": "hospital", "layer": "Cloud",
+        "detail": ["API or file export", "Status flows back", "No retyping"], "d": [4, 2], "m": [1, 4] }
+    ],
+    "edges": [["app", "api"], ["web", "api"], ["api", "store"], ["store", "ai"], ["ai", "review"], ["api", "events"], ["events", "push"], ["review", "pms"]]
+  },
+  "seoTitle": "Fireside Pharmacy: AI prescription app case study",
+  "seoDescription": "How Ciylo built Fireside Pharmacy's patient apps with AI that reads handwritten prescriptions, plus refills, transfers and live order tracking."
+}

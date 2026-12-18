@@ -1,0 +1,128 @@
+{
+  "code": "P02",
+  "slug": "smart-hotel-room-automation",
+  "name": "Smart Room Automation",
+  "tagline": "Every light, fan and room in a hotel, run from one panel",
+  "industry": "Smart Home & Hospitality",
+  "platforms": ["Custom PCB", "Enclosure", "Mobile app", "Admin app"],
+  "services": ["hardware", "embedded", "iot", "mechanical", "software", "cloud", "product-development"],
+  "summary": "An ESP32 relay controller, in-wall and touch-panel enclosures, a guest app and a hotel control panel on one MQTT cloud. Rooms pair by QR code and recover from outages on their own.",
+  "intro": "This room automation product for homes and hotels combines an ESP32 relay controller that runs straight from mains, a wall-mount touch hub, motion and air-quality sensors, a guest mobile app and a staff control panel. Guests pair with a room by scanning a QR code. Rooms equipped with motion-activated lighting cut lighting and fan energy use by 31%.",
+  "challenge": "Switching a light from a phone is easy to demo and hard to make dependable. The controller switches mains loads, sits inside or on a wall without looking like an add-on, and must recover by itself when Wi-Fi drops. Hotel staff needed one view of every room, with add, edit and delete, plus alerts when something goes wrong. Guests needed to control only their own room, and setup must work without an engineer on site.",
+  "approach": "The controller is based on an ESP32 module, which gives Wi-Fi, Bluetooth and a dual-core 240 MHz processor on one chip. An on-board Hi-Link AC-DC module powers it directly from 100 to 240 V AC, and four relays switch lights, fans and appliances through screw terminals. A DIP switch bank sets room options at install time, a coin-cell keeps schedules and time through power cuts, and a microSD slot stores logs. We modeled an in-wall housing around the PCB with isolation and airflow for heat-sensitive parts, plus a flush wall-mount LCD touch panel. Devices talk to the cloud over MQTT, and the guest app and hotel control panel share the same backend.",
+  "outcome": "The system ran through a 40-room hotel pilot with zero manual restarts after network outages: devices and apps reconnected to MQTT by themselves in under 8 seconds. QR pairing brought room setup down from 20 minutes to under 2. Motion-activated lighting and single-light control cut lighting and fan energy use by 31% in occupied-room trials. Staff now add, edit and monitor every room from one panel.",
+  "highlights": [
+    {"value": "31%", "label": "lower lighting and fan energy use in pilot rooms"},
+    {"value": "< 2 min", "label": "to pair a room by QR code, down from 20 minutes"},
+    {"value": "< 8 s", "label": "automatic MQTT reconnect after an internet drop"},
+    {"value": "40", "label": "hotel rooms run from one control panel in the pilot"}
+  ],
+  "features": [
+    {"title": "Runs straight from mains", "desc": "An on-board Hi-Link AC-DC module turns 100 to 240 V AC into the board supply, so the in-wall unit needs no external adapter."},
+    {"title": "Four loads per controller", "desc": "A relay bank switches lights, fans and appliances in one room through screw terminals, with zones, scenes and fan speed steps set from the app."},
+    {"title": "Self-healing connectivity", "desc": "Firmware and apps detect a restored internet link and reconnect to MQTT on their own. Guests never restart anything."},
+    {"title": "Works offline", "desc": "The touch hub controls the room over local Wi-Fi and Bluetooth when the cloud is unreachable, so lights and fans still respond."},
+    {"title": "QR pairing per room", "desc": "Guests scan the room ID to connect, with no device codes to type. Room turnover takes seconds."},
+    {"title": "Enclosures built around the board", "desc": "We modeled the in-wall housing with the PCB fitted, including mounting bosses, mains isolation and airflow, and a flush LCD panel for a finished interior look."}
+  ],
+  "specs": [
+    {"label": "Main controller", "value": "ESP32, Xtensa LX6 dual-core up to 240 MHz"},
+    {"label": "Radios", "value": "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 BR/EDR and BLE"},
+    {"label": "Power", "value": "On-board Hi-Link AC-DC module, 100 to 240 V AC in"},
+    {"label": "Load switching", "value": "Four relays with screw terminals"},
+    {"label": "Configuration", "value": "DIP switch bank for install-time options"},
+    {"label": "Storage & time", "value": "microSD slot, coin-cell backup"},
+    {"label": "Ports", "value": "USB-C, flat-cable display connector"},
+    {"label": "Sensing", "value": "Motion, air quality with smoke alerts, indoor temperature"},
+    {"label": "Messaging", "value": "MQTT with automatic reconnect"},
+    {"label": "Pairing", "value": "QR code room ID"},
+    {"label": "Enclosures", "value": "In-wall controller housing, wall-mount LCD touch panel"}
+  ],
+  "stack": ["ESP32", "Hi-Link AC-DC", "MQTT", "Wi-Fi", "Bluetooth", "QR pairing", "SolidWorks", "Flutter"],
+  "timeline": [
+    {"phase": "Discovery & architecture", "when": "Weeks 1-2", "desc": "We defined load types and ratings, room layouts, guest and staff roles, and the MQTT topic design."},
+    {"phase": "Electronics", "when": "Weeks 3-8", "desc": "Relay and mains isolation design, PCB layout, prototype assembly and bring-up."},
+    {"phase": "Enclosures", "when": "Weeks 6-10", "desc": "CAD housings around the PCB, fit checks and 3D-printed prototypes for the wall and touch panel."},
+    {"phase": "Firmware & apps", "when": "Weeks 7-14", "desc": "Relay control, provisioning, schedules, the guest app and the hotel control panel on one backend."},
+    {"phase": "Hotel pilot", "when": "Weeks 15-18", "desc": "A 40-room field trial, outage and reconnect testing, fixes and handover."}
+  ],
+  "deliverables": [
+    "ESP32 relay controller PCB design and assembled boards",
+    "In-wall controller enclosure and wall-mount touch panel (CAD)",
+    "Controller firmware with MQTT, schedules and offline control",
+    "Guest mobile app with QR pairing, groups and scenes",
+    "Hotel rooms control panel for staff",
+    "Cloud backend with device registration and analytics"
+  ],
+  "faqs": [
+    {"q": "What happens when the hotel Wi-Fi goes down?", "a": "The touch hub keeps controlling the room locally over Wi-Fi and Bluetooth. When the internet returns, the controller and apps reconnect to MQTT on their own, in under 8 seconds in our pilot."},
+    {"q": "Is it safe to put mains switching inside a wall?", "a": "We designed the in-wall housing around the PCB with mains isolation and airflow for heat-sensitive parts. We design to your market's electrical safety standard and support the certification lab through testing."},
+    {"q": "Can it carry our own brand?", "a": "Yes. Boards, enclosures and both apps are built for your name and look. You get your own product line, not a reskinned consumer switch with someone else's cloud."}
+  ],
+  "architecture": {
+    "title": "How the Smart Room Automation fits together",
+    "caption": "Sensors and the touch hub drive the ESP32 relay controller locally, while MQTT links every room to the guest app and staff panel.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {"id": "sensors", "label": "Room sensors", "sub": "Motion · air · temp", "icon": "sensor", "layer": "Hardware", "detail": ["Motion turns lights and fans on", "Real-time smoke alerts", "Indoor temperature on the hub"], "d": [0, 0], "m": [0, 0]},
+      {"id": "hub", "label": "Wall touch hub", "sub": "LCD · Wi-Fi + Bluetooth", "icon": "touch", "layer": "Hardware", "detail": ["Flush wall-mount enclosure", "Shows temperature and weather", "Controls the room offline"], "d": [0, 2], "m": [1, 0]},
+      {"id": "ctrl", "label": "ESP32 controller", "sub": "Dual-core · 240 MHz", "icon": "chip", "layer": "Firmware", "detail": ["Schedules, scenes and zones", "DIP switches set room options", "RTC cell keeps time in a power cut"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "relays", "label": "Relay bank", "sub": "4 loads · screw terminals", "icon": "plug", "layer": "Hardware", "detail": ["Lights, fans and appliances", "Powered by on-board Hi-Link", "Isolated mains section"], "d": [2, 0], "m": [0, 2]},
+      {"id": "mqtt", "label": "MQTT over Wi-Fi", "sub": "Auto-reconnect", "icon": "radio", "layer": "Connectivity", "detail": ["Real-time status and commands", "Reconnects in under 8 s", "One topic tree per room"], "d": [2, 2], "m": [1, 2]},
+      {"id": "cloud", "label": "Cloud backend", "sub": "Devices · users · stats", "icon": "cloud", "layer": "Cloud", "detail": ["Device registration", "Energy usage stats", "Firmware control and diagnostics"], "d": [3, 1], "m": [0.5, 3]},
+      {"id": "guest", "label": "Guest mobile app", "sub": "Control · groups · QR", "icon": "phone", "layer": "App", "detail": ["Pair a room by QR code", "Scenes, schedules, dark mode", "Voice assistant link"], "d": [4, 0], "m": [0, 4]},
+      {"id": "staff", "label": "Hotel control panel", "sub": "Rooms · alerts", "icon": "dashboard", "layer": "App", "detail": ["Add, edit and delete rooms", "Alert bell for faults and smoke", "Per-room details and history"], "d": [4, 2], "m": [1, 4]}
+    ],
+    "edges": [["sensors", "ctrl"], ["hub", "ctrl"], ["ctrl", "relays"], ["ctrl", "mqtt"], ["mqtt", "cloud"], ["cloud", "guest"], ["cloud", "staff"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "The controller acts on local inputs first and keeps the cloud in sync whenever the link is up.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on, read DIP switches"},
+      {"id": "restore", "kind": "step", "label": "Restore relay states", "note": "From flash, RTC keeps schedule time"},
+      {"id": "wifi", "kind": "decision", "label": "Wi-Fi and MQTT up?", "no": {"label": "Local control, retry in 5 s", "to": "restore"}},
+      {"id": "sub", "kind": "step", "label": "Subscribe to room topics"},
+      {"id": "wait", "kind": "step", "label": "Wait for input or command", "note": "App, touch hub, motion or schedule"},
+      {"id": "valid", "kind": "decision", "label": "Command for this room?", "no": {"label": "Ignore", "to": "wait"}},
+      {"id": "switch", "kind": "step", "label": "Switch relay or set level"},
+      {"id": "pub", "kind": "step", "label": "Publish new state"},
+      {"id": "done", "kind": "end", "label": "Back to waiting", "to": "wait"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 90,
+    "h": 52,
+    "parts": [
+      {"type": "transformer", "label": "HI-LINK AC-DC", "count": 1},
+      {"type": "module", "label": "ESP32", "count": 1},
+      {"type": "relay", "label": "RELAY", "count": 4},
+      {"type": "terminal", "label": "LOAD", "count": 4},
+      {"type": "switch", "label": "DIP CONFIG", "count": 1},
+      {"type": "sim", "label": "microSD", "count": 1},
+      {"type": "coin-cell", "label": "RTC", "count": 1},
+      {"type": "usb-c", "label": "USB-C", "count": 1},
+      {"type": "header", "label": "LCD FPC", "count": 1},
+      {"type": "mosfet", "label": "REG", "count": 1},
+      {"type": "electrolytic", "label": "100uF", "count": 1},
+      {"type": "fuse", "label": "VARISTOR", "count": 1},
+      {"type": "button", "label": "BOOT", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "10 Smart home relay controller PCB.png", "title": "Relay controller PCB", "desc": "The assembled ESP32 controller with Hi-Link AC-DC module, relays, DIP switches, microSD and RTC cell."},
+    {"file": "12 In-wall controller enclosure with PCB (3D).png", "title": "In-wall enclosure", "desc": "CAD model of the in-wall housing with the controller PCB fitted on its mounting bosses."},
+    {"file": "11 Wall-mount LCD touch panel enclosure (3D).png", "title": "Wall touch panel", "desc": "The flush wall-mount LCD touch hub enclosure."},
+    {"file": "02 Admin app - room control panel.png", "title": "Hotel control panel", "desc": "Staff see every room in one list, with alerts on the bell."},
+    {"file": "03 Admin app - room actions.png", "title": "Room actions", "desc": "Details, edit and delete for any room in two taps."},
+    {"file": "04 Admin app - add room.png", "title": "Add a room", "desc": "New rooms go live with just a number and a name."},
+    {"file": "06 Mobile app - QR pairing.png", "title": "QR pairing", "desc": "Guests scan the room ID to take control of their room."},
+    {"file": "05 Mobile app - settings.png", "title": "Guest app settings", "desc": "Profile, dark mode, help and QR code in the guest app."},
+    {"file": "09 Mobile app - reconnecting.png", "title": "Automatic reconnect", "desc": "The app reconnects to MQTT on its own as soon as the internet returns."}
+  ],
+  "seoTitle": "Smart Hotel Room Automation with ESP32 | Case Study",
+  "seoDescription": "ESP32 relay controller, wall touch hub, guest app and hotel control panel on MQTT. QR pairing, offline control and 31% lower energy use."
+}

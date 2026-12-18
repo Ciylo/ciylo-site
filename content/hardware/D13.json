@@ -1,0 +1,118 @@
+{
+  "code": "D13",
+  "slug": "usb-hid-input-board",
+  "name": "Rugged USB Input Board",
+  "tagline": "Buttons and sensors to keystrokes, with zero ghost presses on 5 m cables",
+  "industry": "Automation & Robotics",
+  "platforms": ["Custom PCB", "Firmware", "Enclosure fit"],
+  "services": ["embedded", "hardware", "kiosks", "manufacturing"],
+  "summary": "A driverless USB-C keyboard board that turns 12 or 24 opto-isolated buttons and sensor inputs into keystrokes on any PC, built for noisy event and industrial sites.",
+  "intro": "We designed a rugged ATmega32U4 input board that turns arcade buttons, foot switches, pressure pads and sensors into keystrokes on any computer. It shows up as a standard USB keyboard, so Windows, macOS and Linux use it with no driver. Measured input-to-host latency averages 3.2 ms, and a 72-hour soak on 5 m cables produced zero false triggers.",
+  "challenge": "The keystroke is easy; the venue is hard. Long field wires act as antennas for noise from lighting rigs, motors and audio gear, staff touching terminals cause static discharges, and mechanical buttons bounce several times per press. The board needed 12-input and 24-input versions on 2-pin screw terminals, accepting 5 to 24 V signals or dry contacts, over USB-C. The targets were under 10 ms latency and zero false triggers on 3 to 5 m cables. One ghost keystroke during a live show, or a USB dropout mid-event, is a failure.",
+  "approach": "The ATmega32U4 sits at the centre, and its native USB 2.0 full-speed device controller enumerates as a standard HID keyboard polled every 1 ms. Every field input goes through a screw terminal, a TVS array, an optocoupler channel with current limiting, then 10 kOhm pull-ups and RC filtering on the logic side. The USB-C port has 2 x 5.1 kOhm CC pull-downs so any USB-C host supplies power, a 2-channel ESD IC, 22 Ohm series resistors on a controlled-impedance pair and a 500 mA PTC fuse. Firmware scans inputs with direct port access, runs each one through a debounce state machine that confirms a press after two stable 1 ms samples and masks release bounce, then queues the mapped key for the next USB poll, with a watchdog and LED status patterns. The 2-layer layout puts USB-C on one edge, terminals on the other and the quad optocouplers as a visible isolation barrier between them, with 3.5 mm pitch terminals so the 12-input board fits a Hammond 1591B enclosure. The 24-input variant adds an I/O expander on the same architecture and firmware and moves to a Hammond 1591D.",
+  "outcome": "The board averaged 3.2 ms from contact closure to host keystroke, well under the 10 ms target. It took 8 kV contact ESD on the terminals to IEC 61000-4-2 criterion B, recovering on its own within 200 ms, and ran a 72-hour soak on 5 m cables beside a dimmer rack without a single false trigger. It enumerated cleanly on Windows 11, macOS 14 and Ubuntu 22.04. The project went from kick-off to a production-ready prototype in 6 weeks.",
+  "highlights": [
+    {"value": "3.2 ms", "label": "average input-to-host latency"},
+    {"value": "0", "label": "false triggers in a 72-hour soak on 5 m cables"},
+    {"value": "8 kV", "label": "contact ESD at the terminals, self-recovering"},
+    {"value": "6 wks", "label": "from kick-off to production-ready prototype"}
+  ],
+  "features": [
+    {"title": "Driverless on every OS", "desc": "Standard USB HID keyboard class means Windows, macOS and Linux recognise the board instantly, with nothing for IT to install."},
+    {"title": "Galvanic isolation per input", "desc": "Optocouplers separate long field wires from the logic side, so ground differences and spikes on a 5 m cable never reach the MCU or the PC."},
+    {"title": "Three layers of noise defense", "desc": "TVS clamping at the terminals, RC filtering in hardware and a firmware debounce state machine stop ghost presses without adding noticeable delay."},
+    {"title": "USB-C done right", "desc": "5.1 kOhm CC pull-downs, an ESD IC, series termination and a PTC fuse make the board a proper USB-C sink that works with C-to-C cables."},
+    {"title": "One design, two sizes", "desc": "The 12-input and 24-input variants share one architecture and firmware, which cuts design, test and stock effort."},
+    {"title": "Built for service", "desc": "A programming header, test points, manufacturing test routines and clear LED patterns speed up factory test and on-site troubleshooting."}
+  ],
+  "specs": [
+    {"label": "MCU", "value": "ATmega32U4, 16 MHz, 32 KB flash, 2.5 KB SRAM"},
+    {"label": "USB", "value": "USB 2.0 full-speed HID keyboard, USB-C device port"},
+    {"label": "Input channels", "value": "12 or 24, 2-pin 3.5 mm screw terminals"},
+    {"label": "Input types", "value": "Opto-isolated 5 to 24 V, or RC-filtered dry contact"},
+    {"label": "Latency", "value": "3.2 ms average, input to host"},
+    {"label": "Host OS", "value": "Windows, macOS, Linux, no drivers"},
+    {"label": "USB-C CC", "value": "2 x 5.1 kOhm 1% pull-downs"},
+    {"label": "Protection", "value": "TVS arrays, ESD IC, 500 mA PTC fuse"},
+    {"label": "Indicators", "value": "Red power, green ready, optional yellow per input"},
+    {"label": "PCB", "value": "2-layer, isolation barrier, 4-layer migration path"},
+    {"label": "Enclosure", "value": "Hammond 1591B (12-in), 1591D (24-in)"}
+  ],
+  "stack": ["ATmega32U4", "USB HID", "USB-C", "Optocouplers", "TVS / ESD", "Arduino", "AVR-GCC", "KiCad", "JLCPCB"],
+  "timeline": [
+    {"phase": "Architecture & parts", "when": "Week 1", "desc": "We fixed the input conditioning chain, USB-C protection and the shared 12/24-input architecture."},
+    {"phase": "Prototype & validation", "when": "Weeks 1-2", "desc": "We proved enumeration on all three OSes, the 5 to 24 V input range and noise immunity on long cables."},
+    {"phase": "PCB & firmware", "when": "Weeks 2-4", "desc": "Layout with isolation checks and DFM ran alongside the debounce state machine and key mapping."},
+    {"phase": "Reliability testing", "when": "Week 5", "desc": "Latency measurement, ESD and transient tests and a 72-hour soak on 5 m cables."},
+    {"phase": "Handover", "when": "Week 6", "desc": "Validation report, production files, wiring guide and a production-ready prototype."}
+  ],
+  "deliverables": [
+    "Firmware source (.ino) and binary (.hex) with key mapping",
+    "Schematics in PDF and source",
+    "Gerber, drill and pick-and-place files",
+    "Verified BOM with sourcing",
+    "3D STEP model for enclosure fit",
+    "Validation report on latency, stability and noise",
+    "Wiring guide and production-ready prototype"
+  ],
+  "faqs": [
+    {"q": "Why not buy a cheap USB encoder board?", "a": "Most encoder boards wire buttons straight to the MCU with no isolation or surge protection. That works on a desk and fails on 5 m of cable at a loud venue. Our board isolates and filters every input, and that design logged zero false triggers in a 72-hour soak."},
+    {"q": "Do we need to install software on the computer?", "a": "No. The board is a standard USB HID keyboard, so Windows, macOS and Linux drive it natively. The firmware is Arduino-compatible and delivered as source, so your team can change key maps later."},
+    {"q": "Can you build a custom USB device for our product?", "a": "That is our core work. We cover the full chain: input protection, USB-C compliance, firmware, layout and production files. A board like this one goes from kick-off to production-ready in about 6 weeks."}
+  ],
+  "architecture": {
+    "title": "How the Rugged USB Input Board fits together",
+    "caption": "Field signals are clamped, isolated and filtered before the ATmega32U4 turns them into USB keystrokes.",
+    "cols": 6,
+    "rows": 2,
+    "mrows": 4,
+    "nodes": [
+      {"id": "field", "label": "Field devices", "sub": "Buttons, pads, sensors", "icon": "touch", "layer": "People", "detail": ["Arcade buttons and foot switches", "Pressure pads and dry contacts", "5 to 24 V sensor outputs"], "d": [0, 1], "m": [0, 0]},
+      {"id": "term", "label": "Screw terminals + TVS", "sub": "12 or 24 x 2-pin", "icon": "plug", "layer": "Hardware", "detail": ["No soldering on site", "TVS clamps spikes and ESD", "Tested to 8 kV contact discharge"], "d": [1, 1], "m": [1, 0]},
+      {"id": "opto", "label": "Optocouplers", "sub": "Quad channel ICs", "icon": "shield", "layer": "Hardware", "detail": ["Galvanic isolation per input", "Current-limiting resistors", "Visible isolation barrier on the PCB"], "d": [2, 1], "m": [1, 1]},
+      {"id": "filt", "label": "Signal conditioning", "sub": "10 kOhm pull-ups, RC", "icon": "gauge", "layer": "Hardware", "detail": ["RC filtering on the logic side", "Hardware debounce", "Clean edges into the MCU"], "d": [3, 1], "m": [0, 1]},
+      {"id": "mcu", "label": "ATmega32U4", "sub": "Native USB · 16 MHz", "icon": "chip", "layer": "Firmware", "detail": ["Direct port scanning", "Debounce state machine per input", "Watchdog with auto recovery"], "d": [4, 1], "m": [0, 2]},
+      {"id": "leds", "label": "Status LEDs", "sub": "Power, ready, per input", "icon": "bell", "layer": "Hardware", "detail": ["Blink during initialization", "Solid when USB is ready", "Rapid blink on enumeration fault"], "d": [4, 0], "m": [0, 3]},
+      {"id": "usb", "label": "USB-C port", "sub": "CC 5.1 kOhm · ESD IC", "icon": "plug", "layer": "Connectivity", "detail": ["Proper USB-C sink", "22 Ohm series on D+/D-", "500 mA PTC fuse"], "d": [5, 1], "m": [1, 2]},
+      {"id": "pc", "label": "Host PC", "sub": "Windows, macOS, Linux", "icon": "dashboard", "layer": "App", "detail": ["Sees a standard keyboard", "Show-control, kiosk or game software", "No driver install"], "d": [5, 0], "m": [1, 3]}
+    ],
+    "edges": [["field", "term"], ["term", "opto"], ["opto", "filt"], ["filt", "mcu"], ["mcu", "leds"], ["mcu", "usb"], ["usb", "pc"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "Deterministic scanning and debouncing turn each clean press into exactly one keystroke.",
+    "steps": [
+      {"id": "plug", "kind": "start", "label": "Plugged into PC, powers on"},
+      {"id": "init", "kind": "step", "label": "Init, status LED blinks"},
+      {"id": "enum", "kind": "decision", "label": "USB enumerated?", "no": {"label": "Error blink, watchdog retry", "to": "init"}},
+      {"id": "ready", "kind": "step", "label": "Solid LED, device ready"},
+      {"id": "scan", "kind": "step", "label": "Scan inputs every 1 ms", "note": "Direct port access"},
+      {"id": "press", "kind": "decision", "label": "Debounced press?", "no": {"label": "Keep scanning", "to": "scan"}},
+      {"id": "send", "kind": "step", "label": "Send mapped HID keystroke"},
+      {"id": "ack", "kind": "decision", "label": "Report accepted by host?", "no": {"label": "Flag USB fault, check cable"}},
+      {"id": "act", "kind": "end", "label": "PC software acts", "to": "ready"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 100,
+    "h": 55,
+    "parts": [
+      {"type": "mcu", "label": "ATmega32U4", "count": 1},
+      {"type": "terminal", "label": "IN", "count": 12},
+      {"type": "soic", "label": "QUAD OPTO", "count": 3},
+      {"type": "chip", "label": "TVS", "count": 3},
+      {"type": "usb-c", "label": "USB-C", "count": 1},
+      {"type": "chip", "label": "ESD", "count": 1},
+      {"type": "fuse", "label": "PTC 500mA", "count": 1},
+      {"type": "crystal", "label": "16MHz", "count": 1},
+      {"type": "header", "label": "ISP", "count": 1},
+      {"type": "button", "label": "RST", "count": 1},
+      {"type": "led", "label": "IN", "count": 12},
+      {"type": "led", "label": "PWR", "count": 2}
+    ]
+  },
+  "gallery": [],
+  "seoTitle": "Rugged USB HID Input Board (ATmega32U4) | Ciylo",
+  "seoDescription": "Opto-isolated USB-C keyboard board for buttons and sensors: driverless on any OS, 3.2 ms latency, zero false triggers on 5 m cables."
+}

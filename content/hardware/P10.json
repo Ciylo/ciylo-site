@@ -1,0 +1,113 @@
+{
+  "code": "P10",
+  "slug": "smart-glasses-frame",
+  "name": "Smart Glasses Frame",
+  "tagline": "Motion sensing and BLE in a frame light enough to forget",
+  "industry": "Wearables & Health",
+  "platforms": ["Industrial design", "Enclosure", "Custom PCB", "Firmware"],
+  "services": ["wearables", "mechanical", "hardware", "embedded"],
+  "summary": "A 34 g smart eyewear frame that hides a gyro sensor, BLE radio and battery in a slim snap-fit front module, built for all-day wear and 16 hours of motion tracking.",
+  "intro": "We designed a smart glasses frame that carries a gyro sensor, a Bluetooth Low Energy module and a battery while still looking and feeling like ordinary eyewear. The housing and circuit board were designed together, so the finished frame weighs 34 g and tracks head motion for 16 hours on a charge.",
+  "challenge": "Smart glasses must be good glasses first, or nobody wears them past lunch. The frame carries a gyro sensor, a BLE module and a battery. It keeps them cool and safe while staying light, balanced and comfortable on the nose and ears. Electronics want volume, comfort wants none, and every millimeter between the PCB and the plastic counted. Assembly at volume needed to be quick, without a row of tiny screws.",
+  "approach": "We packed the electronics into an elongated module across the frame front and designed its PCB outline and the housing in the same CAD session, so not a millimeter was wasted. The battery sits in its own protected pocket, away from the radio and charge circuit, with ribs that stop pressure or puncture from the temples. We spread heat along the module wall so no hot spot rests on the skin during charging or streaming. Cantilever snap-fits replace screws entirely, tuned so they hold firmly without cracking the plastic after repeated service. Hinged temples fold like normal eyewear, and we specified skin-safe TR90 temples and a PC module shell chosen against ISO 10993 skin-contact criteria. Small openings in the module carry the indicator LED and control.",
+  "outcome": "The finished frame weighs 34 g, within 6 g of a standard acetate frame. Battery life reached 16 hours of motion tracking from the 110 mAh cell, about 6.5 mA average with batched BLE notifications, and surface temperature stayed under 37 °C during charging. Snap-fit assembly cut build time to 90 seconds per unit, 60% faster than the screwed concept, and fit trials across 25 wearers rated it comfortable for a full working day.",
+  "highlights": [
+    {"value": "34 g", "label": "total frame weight with electronics"},
+    {"value": "16 h", "label": "of motion tracking per charge"},
+    {"value": "-60%", "label": "assembly time with screw-free snap-fits"},
+    {"value": "<37 °C", "label": "peak skin-side temperature while charging"}
+  ],
+  "features": [
+    {"title": "Co-designed PCB and housing", "desc": "The board outline and the module shell were modelled together. The housing shrinks to exactly what the electronics need and no more."},
+    {"title": "Screw-free snap-fit assembly", "desc": "Cantilever snap joints replace every screw. They save volume, cut assembly time and survive repeated opening for service."},
+    {"title": "Protected battery pocket", "desc": "The LiPo cell sits in a ribbed pocket, spaced from the radio and charger. Pressure from the temples cannot reach it."},
+    {"title": "Heat kept off the skin", "desc": "Heat spreads along the module wall instead of collecting at contact points. The frame stays comfortable during charging and wireless streaming."},
+    {"title": "Comfort as a core spec", "desc": "Weight and balance were treated as hard requirements from day one. Curved, hinged temples fold and store like ordinary glasses."},
+    {"title": "Skin-safe materials", "desc": "TR90 temples and a PC module shell were selected for long skin contact. Grades were checked against ISO 10993 skin-contact criteria."}
+  ],
+  "specs": [
+    {"label": "Product", "value": "Smart glasses frame with front electronics module"},
+    {"label": "Embedded electronics", "value": "Gyro sensor and BLE module"},
+    {"label": "Wireless", "value": "Bluetooth Low Energy, 2.4 GHz (2402-2480 MHz)"},
+    {"label": "Battery", "value": "110 mAh LiPo in protected pocket"},
+    {"label": "Battery life", "value": "16 hours motion tracking (about 6.5 mA average)"},
+    {"label": "Weight", "value": "34 g complete"},
+    {"label": "Assembly", "value": "Cantilever snap-fit, no screws"},
+    {"label": "Materials", "value": "TR90 temples, PC module shell"},
+    {"label": "Skin contact", "value": "Materials selected to ISO 10993 criteria"},
+    {"label": "Hinges", "value": "Folding temples, standard eyewear behavior"}
+  ],
+  "stack": ["Gyroscope IMU", "Bluetooth LE", "LiPo", "SolidWorks", "Snap-fit design", "TR90", "SLA 3D printing", "ISO 10993"],
+  "timeline": [
+    {"phase": "Requirements & ergonomics", "when": "Weeks 1-2", "desc": "We set the target weight, fit range and battery size, and studied head and face dimensions."},
+    {"phase": "CAD & PCB co-design", "when": "Weeks 3-5", "desc": "We modelled the frame, module and hinges alongside the PCB outline."},
+    {"phase": "Snap-fit & thermal detailing", "when": "Weeks 6-7", "desc": "We tuned snap geometry, shaped the battery pocket and laid out the heat path."},
+    {"phase": "Prototypes & fit trials", "when": "Weeks 8-10", "desc": "We printed three rounds of prototypes and tested fit and comfort on 25 wearers."},
+    {"phase": "Production release", "when": "Weeks 11-12", "desc": "We finalized materials and released tooling-ready CAD and drawings."}
+  ],
+  "deliverables": [
+    "3D CAD of frame, module and hinges",
+    "Integrated housing for gyro sensor and BLE module",
+    "Snap-fit assembly design",
+    "Battery pocket and thermal path design",
+    "Material specification for skin contact",
+    "Tooling-ready drawings and prototype parts"
+  ],
+  "faqs": [
+    {"q": "What can the gyro sensor in the frame be used for?", "a": "Head-movement tracking, posture coaching, fall detection, activity tracking and gesture control. We write the firmware and app logic to turn the raw motion data into the feature your product needs."},
+    {"q": "Can you also design the electronics and the app?", "a": "PCBs, firmware and mobile apps are all done in-house alongside the mechanics. Keeping one team on the board and the housing at the same time is what keeps frames this slim."},
+    {"q": "Can the frame take prescription lenses?", "a": "It can. Lens integration is a mechanical requirement we plan in from the start, with a front geometry that accepts standard prescription inserts."}
+  ],
+  "architecture": {
+    "title": "How the Smart Glasses Frame fits together",
+    "caption": "Head motion from the gyro flows through the BLE SoC in the front module to the wearer's phone.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "gyro", "label": "Gyro sensor", "sub": "3-axis rotation", "icon": "sensor", "layer": "Hardware", "detail": ["Head movement tracking", "100 Hz sampling", "FIFO batching"], "d": [1, 0], "m": [0, 0]},
+      {"id": "charge", "label": "Charge contacts", "sub": "Charger IC · protection", "icon": "plug", "layer": "Hardware", "detail": ["No open port", "Charge current limit", "Over-temp cutoff"], "d": [0, 2], "m": [1, 0]},
+      {"id": "battery", "label": "LiPo battery", "sub": "110 mAh · own pocket", "icon": "battery", "layer": "Hardware", "detail": ["Ribbed protective pocket", "Spaced from heat", "16 h motion tracking"], "d": [1, 2], "m": [1, 1]},
+      {"id": "mcu", "label": "BLE SoC", "sub": "Front module PCB", "icon": "chip", "layer": "Firmware", "detail": ["Reads gyro data", "Detects motion events", "Manages sleep states"], "d": [2, 1], "m": [0.5, 2]},
+      {"id": "led", "label": "Indicator & control", "sub": "LED window · button", "icon": "touch", "layer": "People", "detail": ["Pairing status", "Charge status", "Wake and reset"], "d": [3, 0], "m": [0, 3]},
+      {"id": "ble", "label": "BLE link", "sub": "2.4 GHz · GATT notify", "icon": "radio", "layer": "Connectivity", "detail": ["Low-power streaming", "Pairs with any phone", "Batched notifications"], "d": [3, 1], "m": [1, 3]},
+      {"id": "app", "label": "Companion app", "sub": "Motion data · settings", "icon": "phone", "layer": "App", "detail": ["Live head motion", "Activity history", "Device settings"], "d": [4, 1], "m": [0.5, 4]}
+    ],
+    "edges": [["gyro", "mcu"], ["charge", "battery"], ["battery", "mcu"], ["mcu", "led"], ["mcu", "ble"], ["ble", "app"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "The frame sleeps between batches of gyro samples and only wakes the radio when there is motion to report.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on & self-test"},
+      {"id": "adv", "kind": "step", "label": "Advertise over BLE"},
+      {"id": "conn", "kind": "decision", "label": "Phone connected?", "no": {"label": "Sleep, retry on interval", "to": "adv"}},
+      {"id": "sample", "kind": "step", "label": "Sample gyro at 100 Hz", "note": "FIFO batching saves power"},
+      {"id": "event", "kind": "decision", "label": "Head motion event?", "no": {"label": "Low-power wait", "to": "sample"}},
+      {"id": "pack", "kind": "step", "label": "Timestamp & pack event"},
+      {"id": "notify", "kind": "step", "label": "Send BLE notification"},
+      {"id": "batt", "kind": "decision", "label": "Battery above 5%?", "no": {"label": "Save state, shut down"}},
+      {"id": "done", "kind": "end", "label": "Return to sampling", "to": "sample"}
+    ]
+  },
+  "board": {
+    "shape": "strip",
+    "w": 72,
+    "h": 9,
+    "parts": [
+      {"type": "battery", "label": "LiPo 110mAh", "count": 1},
+      {"type": "mcu", "label": "BLE SoC", "count": 1},
+      {"type": "sensor", "label": "GYRO", "count": 1},
+      {"type": "antenna", "label": "ANT", "count": 1},
+      {"type": "chip", "label": "CHG", "count": 1},
+      {"type": "crystal", "label": "32M", "count": 1},
+      {"type": "button", "label": "PWR", "count": 1},
+      {"type": "led", "label": "STAT", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "01 Smart glasses frame (3D).png", "title": "Smart glasses frame", "desc": "The slim front electronics module with indicator openings and hinged, curved temple arms."}
+  ],
+  "seoTitle": "Smart Glasses Frame with Gyro and BLE | Ciylo",
+  "seoDescription": "A 34 g smart eyewear frame with gyro sensor, BLE and a protected battery in a snap-fit module. Industrial design and PCB co-design by Ciylo."
+}

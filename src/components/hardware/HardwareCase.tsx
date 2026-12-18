@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { CaseStudy } from "@/data/work";
 import { work } from "@/data/work";
 import { getService } from "@/data/services";
-import { reviews, formatBudget, type Review } from "@/data/reviews";
+import { reviews, type Review } from "@/data/reviews";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Img } from "@/components/ui/Img";
 import { Button } from "@/components/ui/Button";
 import { CoverParallax } from "@/components/work/CoverParallax";
 import { WorkCard } from "@/components/work/WorkCard";
-import { FlowDiagram } from "@/components/diagram/FlowDiagram";
+import { ResultsBand, ArchitectureSection, DecisionsSection, TimelineSection, OutcomeSection, FaqSection } from "@/components/work/CaseSections";
 import { Board3D } from "./Board3D";
 import { FirmwareFlow } from "./FirmwareFlow";
 import { cn } from "@/lib/cn";
@@ -142,37 +142,20 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      {/* Results */}
-      {c.highlights && (
-        <section className="bg-ink-900 py-16 text-white">
-          <div className="wrap flex flex-col gap-8">
-            <p className="kicker text-ink-300">Results</p>
-            <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {c.highlights.map((h) => (
-                <RevealItem key={h.label} className="flex flex-col gap-2 border-l border-ink-700 pl-5">
-                  <span className="text-[clamp(34px,3.8vw,48px)] leading-none font-semibold tracking-[-0.02em]" style={{ color: c.accent }}>
-                    {h.value}
-                  </span>
-                  <span className="text-sm leading-snug text-ink-300">{h.label}</span>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-      )}
+      {c.highlights && <ResultsBand items={c.highlights} accent={c.accent} />}
 
       {/* 3D board + specs */}
       <section className="bg-white py-20">
         <div className="wrap grid items-start gap-10 lg:grid-cols-[7fr_5fr]">
           <Reveal className="flex flex-col gap-4">
             <div className="flex items-end justify-between gap-4">
-              <SplitHeading text="The board, in 3D" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
+              <SplitHeading text="The product, in 3D" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
               <span className="font-mono text-[12px] text-ink-500">
                 {hw.board.w} × {hw.board.h} mm
               </span>
             </div>
-            <Board3D spec={hw.board} code={hw.code} poster={hw.topView} name={c.name} />
-            <p className="text-sm text-ink-500">Interactive model of the main PCB, generated from the layout&apos;s part list. Colours are this product&apos;s production soldermask.</p>
+            <Board3D spec={hw.board} code={hw.code} poster={hw.explodedView} name={c.name} />
+            <p className="text-sm text-ink-500">Interactive model of the enclosure and main PCB, generated from the layout&apos;s part list. Switch between the assembled product, the exploded stack and the bare board.</p>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-4">
             <p className="kicker text-teal-700">Key specifications</p>
@@ -188,15 +171,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      {/* Architecture */}
-      <section className="bg-ink-900 py-20 text-white">
-        <div className="wrap flex flex-col gap-8">
-          <p className="kicker text-ink-300">System architecture</p>
-          <Reveal>
-            <FlowDiagram diagram={hw.architecture} />
-          </Reveal>
-        </div>
-      </section>
+      <ArchitectureSection diagram={hw.architecture} />
 
       {/* Firmware flow */}
       <section className="border-t border-ink-800 bg-ink-900 py-20 text-white">
@@ -210,33 +185,32 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      {/* Engineering decisions */}
-      <section className="bg-ink-50 py-20">
-        <div className="wrap flex flex-col gap-10">
-          <div className="flex max-w-[720px] flex-col gap-3">
-            <p className="kicker text-teal-700">Engineering decisions</p>
-            <SplitHeading text="The calls that shaped the product" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
-          </div>
-          <RevealGroup className="grid gap-px overflow-hidden rounded-[18px] border border-ink-150 bg-ink-150 sm:grid-cols-2 lg:grid-cols-3">
-            {c.features.map((f, i) => (
-              <RevealItem key={f.title} className="flex flex-col gap-3 bg-white p-6">
-                <span className="font-mono text-[12px] text-ink-500">{String(i + 1).padStart(2, "0")}</span>
-                <strong className="text-[17px] leading-snug font-semibold">{f.title}</strong>
-                <span className="text-[15px] leading-relaxed text-ink-600">{f.desc}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <DecisionsSection items={c.features} />
 
       {/* Gallery: renders, recoloured photos, blueprints, app screens */}
       <section className="bg-white py-20">
         <div className="wrap flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SplitHeading text="Inside the build" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
-            <p className="font-mono text-[12px] text-ink-500">{hw.gallery.length + 1} {hw.gallery.length ? "views" : "view"}</p>
+            <p className="font-mono text-[12px] text-ink-500">{hw.gallery.length + 3} views</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
+            {[
+              { src: hw.productView, title: "Assembled product", desc: "Enclosure with the board inside, as it ships." },
+              { src: hw.explodedView, title: "Exploded view", desc: "Lid, main PCB and base tray, pulled apart." },
+            ].map((g) => (
+              <Reveal key={g.src}>
+                <figure className="flex flex-col gap-3">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-ink-850">
+                    <Img src={g.src} alt={`${c.name}: ${g.title.toLowerCase()}`} sizes="(min-width: 640px) 560px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                  </div>
+                  <figcaption className="flex flex-col gap-1 px-1">
+                    <strong className="text-[15px]">{g.title}</strong>
+                    <span className="text-sm text-ink-500">{g.desc}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
             <Reveal className="sm:col-span-2">
               <figure className="flex flex-col gap-3">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] bg-ink-850">
@@ -271,94 +245,9 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="bg-ink-50 py-20">
-        <div className="wrap flex flex-col gap-10">
-          <div className="flex max-w-[720px] flex-col gap-3">
-            <p className="kicker text-teal-700">How it was delivered</p>
-            <SplitHeading text="From first sketch to working units" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
-          </div>
-          <RevealGroup className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {hw.timeline.map((t, i) => (
-              <RevealItem key={t.phase} className="flex flex-col gap-2 border-t-2 pt-4" style={{ borderColor: i === hw.timeline.length - 1 ? c.accent : "var(--color-ink-900)" }}>
-                <span className="font-mono text-[12px] text-ink-500">{t.when}</span>
-                <strong className="text-[16px] leading-snug font-semibold">{t.phase}</strong>
-                <span className="text-[14px] leading-relaxed text-ink-600">{t.desc}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Outcome + review + deliverables */}
-      <section className="bg-white py-20">
-        <div className="wrap grid gap-12 lg:grid-cols-[7fr_5fr]">
-          <div className="flex flex-col gap-8">
-            <Reveal className="flex flex-col gap-3">
-              <p className="kicker text-teal-700">The outcome</p>
-              <p className="text-[clamp(19px,2vw,24px)] leading-[1.5] text-pretty text-ink-800">{hw.outcome}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <figure className="flex flex-col gap-4 rounded-[18px] border border-ink-150 bg-ink-50 p-6 sm:p-8">
-                <span className="flex gap-0.5 text-ink-900" role="img" aria-label="5 out of 5 stars">
-                  {"★★★★★"}
-                </span>
-                <blockquote className="text-[17px] leading-relaxed text-ink-800">“{review.quote}”</blockquote>
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-150 pt-4 text-sm text-ink-500">
-                  <span>Verified review from a client on a similar build · {review.project}</span>
-                  <span className="font-mono text-[12px]">Budget {formatBudget(review.budget)}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          </div>
-          <Reveal delay={0.15} className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-              <p className="kicker text-teal-700">What the client received</p>
-              <ul className="flex flex-col divide-y divide-ink-150 border-y border-ink-150">
-                {hw.deliverables.map((d) => (
-                  <li key={d} className="flex gap-3 py-3 text-[15px] text-ink-700">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: c.accent }} />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-3">
-              <p className="kicker text-teal-700">Built with</p>
-              <div className="flex flex-wrap gap-2">
-                {hw.stack.map((s) => (
-                  <span key={s} className="rounded-md border border-ink-150 bg-ink-50 px-2.5 py-1 font-mono text-[12px] text-ink-700">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-ink-50 py-20">
-        <div className="wrap grid gap-10 lg:grid-cols-[4fr_8fr]">
-          <div className="flex flex-col gap-3">
-            <p className="kicker text-teal-700">Questions clients ask</p>
-            <SplitHeading text="Building something similar?" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
-          </div>
-          <div className="flex flex-col divide-y divide-ink-150 border-y border-ink-150">
-            {hw.faqs.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[17px] font-medium">
-                  {f.q}
-                  <span aria-hidden className="mt-1 font-mono text-ink-500 transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 max-w-[640px] text-[15px] leading-relaxed text-ink-600">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TimelineSection items={hw.timeline} accent={c.accent} title="From first sketch to working units" />
+      <OutcomeSection outcome={hw.outcome} review={review} deliverables={hw.deliverables} stack={hw.stack} accent={c.accent} />
+      <FaqSection faqs={hw.faqs} />
 
       {related.length > 0 && (
         <section className="bg-white py-20">

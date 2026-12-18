@@ -1,0 +1,125 @@
+{
+  "code": "D02",
+  "slug": "pharmacy-paper-folding-machine",
+  "name": "Pharmacy Paper Folder",
+  "tagline": "One button turns legal sheets into envelope-ready quarter-folds",
+  "industry": "Automation & Robotics",
+  "platforms": ["Custom PCB", "Firmware", "Mechanism CAD", "Prototype build"],
+  "services": ["mechanical", "hardware", "embedded", "robotics", "product-development"],
+  "summary": "A quiet desktop machine that folds 1 to 5 legal-size sheets into a 4.25 x 7 in quarter-fold in 6 seconds, with IR paper sensing, jam recovery and layered safety.",
+  "intro": "This compact folding machine sits on retail pharmacy counters. Staff drop in up to five US legal sheets, press one button, and get an envelope-ready quarter-fold in about 6 seconds. Across a 10,000-cycle endurance run it held fold accuracy within ±1 mm.",
+  "challenge": "Pharmacy staff fold the same legal-size documents for envelopes hundreds of times a day, and hand folding is slow and uneven. The job is two clean folds at right angles, taking 8.5 x 14 in paper down to 4.25 x 7 in. One thin 20 lb sheet and a stack of five 24 lb sheets must both fold without retuning. The machine sits in front of customers, so it needs to be quiet, safe for untrained users and easy to service. Paper slips, curls, varies in reflectivity and jams, so every move needed sensing and a clean way out when something went wrong.",
+  "approach": "The mechanism centres on a paper tray, a single-feed roller pair and a two-stage folding table on a 20 x 20 mm aluminum-profile frame. An ESP32-S3 runs the machine, driving 12 V DC gear motors at 30 to 60 RPM through TB6612FNG H-bridge drivers with PWM speed ramps. Three TCRT5000 IR reflective sensors confirm the paper is present and square before any motor moves, and optical encoders give position feedback on every fold. Limit switches stop over-travel and double as an emergency stop, while firmware watches for overcurrent and sensor dropout. We laid out a 2-layer control board with wide motor-current traces, a buck regulator to 5 V, a fuse, reverse-polarity protection and flyback diodes on every motor. The CAD followed DFMA rules from day one, with PLA prints for fast iteration and production drawings for volume parts.",
+  "outcome": "The machine folds a full cycle in about 6 seconds and clears a 500-sheet day in under an hour of run time. A 10,000-cycle endurance run logged a 0.2% jam rate, and every jam cleared without tools. Measured noise sat at 48 dBA at one metre, quieter than a normal counter conversation. The client received a complete fabrication package in 8 weeks, with a BOM built 85% from off-the-shelf parts.",
+  "highlights": [
+    {"value": "6 s", "label": "per two-fold cycle, tray to tray"},
+    {"value": "±1 mm", "label": "fold accuracy held over 10,000 cycles"},
+    {"value": "0.2%", "label": "jam rate across the endurance run"},
+    {"value": "48 dBA", "label": "at one metre, quiet enough for a pharmacy counter"}
+  ],
+  "features": [
+    {"title": "Sense before you move", "desc": "Three IR sensors confirm the sheets are present and square before any motor turns. That single rule removed most crooked folds and jams in testing."},
+    {"title": "Reflectance compensation", "desc": "Firmware calibrates the IR threshold against each document, so printed, coloured and stacked sheets detect as reliably as blank paper."},
+    {"title": "Quiet geared drive", "desc": "Low-RPM 12 V gear motors with PWM ramps give smooth, strong folds and soft starts and stops. No fast, rattling mechanisms on a customer counter."},
+    {"title": "Layered safety", "desc": "Limit switches cut over-travel and act as an emergency stop. Overcurrent and sensor-dropout checks, flyback diodes, a fuse and reverse-polarity protection back them up."},
+    {"title": "Clean jam recovery", "desc": "Every fold is checked. On a failure the machine stops, lights the error LED and waits for the jam to be cleared instead of forcing the motors."},
+    {"title": "Built for service and scale", "desc": "Aluminum profiles, standard motors and drivers, and DFMA CAD make the machine cheap to repair and ready for volume manufacturing."}
+  ],
+  "specs": [
+    {"label": "Paper size", "value": "8.5 x 14 in US legal; tray for 8.5 x 11 in letter"},
+    {"label": "Fold", "value": "Two folds at right angles, to a 4.25 x 7 in quarter-fold"},
+    {"label": "Sheets per cycle", "value": "1 to 5 sheets, 20 to 24 lb bond"},
+    {"label": "Daily capacity", "value": "500 sheets per day"},
+    {"label": "Controller", "value": "ESP32-S3, dual-core, Wi-Fi and BLE for diagnostics"},
+    {"label": "Motors", "value": "12 V DC gear motors, 30 to 60 RPM"},
+    {"label": "Motor drivers", "value": "TB6612FNG dual H-bridge, 1.2 A continuous, 3.2 A peak per channel"},
+    {"label": "Paper sensors", "value": "TCRT5000 IR reflective, about 2.5 mm peak sensing distance"},
+    {"label": "Power", "value": "12 V 2 A adapter, buck regulated to 5 V and 3.3 V"},
+    {"label": "Main PCB", "value": "2-layer control board with heavy motor-current traces"},
+    {"label": "Frame", "value": "20 x 20 mm aluminum profiles, PLA prototype parts"}
+  ],
+  "stack": ["ESP32-S3", "TB6612FNG", "TCRT5000", "12 V DC gear motors", "Optical encoders", "ESP-IDF", "KiCad", "SolidWorks", "DFMA"],
+  "timeline": [
+    {"phase": "Discovery & architecture", "when": "Weeks 1-2", "desc": "We mapped the fold sequence, picked motors and sensors, and ran torque tests on 1 and 5 sheet stacks."},
+    {"phase": "Mechanism & PCB design", "when": "Weeks 2-4", "desc": "CAD, schematic and 2-layer layout ran in parallel, with printed parts on the bench by week 4."},
+    {"phase": "Firmware v1.0", "when": "Weeks 4-6", "desc": "Motor control, sensor calibration, fold checks and the jam-clear routine came together on prototype one."},
+    {"phase": "Validation & v1.1", "when": "Weeks 6-8", "desc": "A 10,000-cycle endurance run, noise and thermal tests, then usability fixes and the final release."}
+  ],
+  "deliverables": [
+    "Schematic, Gerber and pick-and-place files",
+    "BOM with sourcing links and unit cost",
+    "Full DFMA CAD model with assembly drawings",
+    "Firmware v1.0 and v1.1",
+    "Test report: fold accuracy, cycle time, jam rate, noise",
+    "Step-by-step assembly guide",
+    "Working prototype"
+  ],
+  "faqs": [
+    {"q": "Can you automate a fiddly physical task like paper handling?", "a": "Paper slips, curls and jams, so sensing and recovery go into every motion step. This machine checks alignment before it moves and verifies every fold before it ejects."},
+    {"q": "Do you handle the mechanism, the electronics and the firmware?", "a": "All three, in one team working in parallel. Mechanical CAD, the motor-control PCB and the firmware were built against each other, so a validated machine shipped in 8 weeks."},
+    {"q": "Can the design go to volume production?", "a": "It was drawn to DFMA rules from the start. You get manufacturing drawings, a costed BOM and process suggestions, so the next 100 units come from the same files as the prototype."}
+  ],
+  "architecture": {
+    "title": "How the Pharmacy Paper Folder fits together",
+    "caption": "Sensors and safety inputs feed the ESP32-S3, which drives the fold motors and checks every move against encoder feedback.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      {"id": "ir", "label": "IR paper sensors", "sub": "3 x TCRT5000", "icon": "sensor", "layer": "Hardware", "detail": ["Detect insertion, alignment and exit", "Redundant pair checks squareness", "Auto-calibrated for reflectance"], "d": [0, 0], "m": [0, 0]},
+      {"id": "limits", "label": "Limit switches", "sub": "Over-travel · E-stop", "icon": "shield", "layer": "Hardware", "detail": ["Stop the table at end of travel", "Hardwired emergency stop", "Read on interrupt"], "d": [1, 0], "m": [1, 0]},
+      {"id": "ui", "label": "Start button & LED", "sub": "Ready · folding · error", "icon": "touch", "layer": "People", "detail": ["Single-button operation", "Three-state status LED", "No training needed"], "d": [0, 1], "m": [0, 1]},
+      {"id": "power", "label": "12 V power stage", "sub": "Buck to 5 V · fused", "icon": "plug", "layer": "Hardware", "detail": ["12 V 2 A adapter input", "Fuse and reverse-polarity guard", "Flyback diodes on motors"], "d": [1, 2], "m": [1, 1]},
+      {"id": "mcu", "label": "ESP32-S3 controller", "sub": "Dual-core · Wi-Fi/BLE", "icon": "chip", "layer": "Firmware", "detail": ["Interrupt-driven state machine", "PWM speed ramps", "Overcurrent and dropout checks"], "d": [1, 1], "m": [0.5, 2]},
+      {"id": "diag", "label": "Diagnostics link", "sub": "Wi-Fi · BLE", "icon": "radio", "layer": "Connectivity", "detail": ["Cycle and jam counters", "Service log readout", "Firmware updates"], "d": [2, 0], "m": [0, 3]},
+      {"id": "driver", "label": "H-bridge drivers", "sub": "TB6612FNG", "icon": "pcb", "layer": "Hardware", "detail": ["Forward, reverse and brake", "PWM speed control", "3.2 A peak per channel"], "d": [2, 1], "m": [1, 3]},
+      {"id": "encoders", "label": "Optical encoders", "sub": "Position feedback", "icon": "gauge", "layer": "Hardware", "detail": ["Closed-loop fold position", "Detect stalls and slips", "Confirm each fold completed"], "d": [2, 2], "m": [0, 4]},
+      {"id": "motors", "label": "12 V gear motors", "sub": "30-60 RPM", "icon": "wrench", "layer": "Hardware", "detail": ["Feed roller drive", "First and second fold axes", "High torque, low noise"], "d": [3, 1], "m": [1, 4]},
+      {"id": "mech", "label": "Folding table", "sub": "Tray · rollers · eject", "icon": "boxes", "layer": "Hardware", "detail": ["Single-feed roller pair", "Two-stage fold table", "20 x 20 mm aluminum frame"], "d": [4, 1], "m": [0.5, 5]}
+    ],
+    "edges": [["ir", "mcu"], ["limits", "mcu"], ["ui", "mcu"], ["power", "mcu"], ["mcu", "diag"], ["mcu", "driver"], ["driver", "motors"], ["motors", "mech"], ["motors", "encoders"], ["encoders", "mcu"]]
+  },
+  "firmware": {
+    "title": "Firmware flow",
+    "caption": "One fold cycle, from paper in the tray to a checked, ejected quarter-fold, with a jam-clear loop.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on & self-test"},
+      {"id": "idle", "kind": "step", "label": "Sleep, wake on paper sensor", "note": "Status LED shows ready"},
+      {"id": "insert", "kind": "step", "label": "Paper detected in tray"},
+      {"id": "button", "kind": "decision", "label": "Start button pressed?", "no": {"label": "Wait in ready state", "to": "idle"}},
+      {"id": "align", "kind": "decision", "label": "Sheets aligned on IR?", "no": {"label": "Re-seat paper", "to": "insert"}},
+      {"id": "fold1", "kind": "step", "label": "First fold, long edge", "note": "8.5 x 14 in to 4.25 x 14 in"},
+      {"id": "fold2", "kind": "step", "label": "Second fold, across length", "note": "4.25 x 14 in to 4.25 x 7 in"},
+      {"id": "check", "kind": "decision", "label": "Fold successful?", "no": {"label": "Error LED, clear jam", "to": "insert"}},
+      {"id": "eject", "kind": "step", "label": "Eject folded document"},
+      {"id": "done", "kind": "end", "label": "Ready for next sheet", "to": "idle"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 100,
+    "h": 70,
+    "parts": [
+      {"type": "module", "label": "ESP32-S3-WROOM-1", "count": 1},
+      {"type": "chip", "label": "TB6612FNG", "count": 2},
+      {"type": "chip", "label": "5V BUCK", "count": 1},
+      {"type": "terminal", "label": "12V IN", "count": 1},
+      {"type": "terminal", "label": "MOTOR", "count": 3},
+      {"type": "jst", "label": "IR SENSE", "count": 3},
+      {"type": "jst", "label": "LIMIT", "count": 2},
+      {"type": "jst", "label": "ENCODER", "count": 2},
+      {"type": "electrolytic", "label": "470uF 25V", "count": 2},
+      {"type": "inductor", "label": "22uH", "count": 1},
+      {"type": "fuse", "label": "F1", "count": 1},
+      {"type": "button", "label": "START", "count": 1},
+      {"type": "rgb-led", "label": "STATUS", "count": 1},
+      {"type": "usb-c", "label": "DEBUG", "count": 1}
+    ]
+  },
+  "gallery": [
+    {"file": "04 Folding mechanism concept (3D).png", "title": "Folding mechanism", "desc": "Paper tray, single-feed roller pair, two-stage folding table and fold motors on an aluminum frame."},
+    {"file": "03 Two-fold sequence.png", "title": "Two-fold sequence", "desc": "A legal sheet folds to 4.25 x 14 in, then to a 4.25 x 7 in envelope-ready quarter-fold."}
+  ],
+  "seoTitle": "Pharmacy Paper Folding Machine | Ciylo Case Study",
+  "seoDescription": "How Ciylo built a quiet one-button machine that folds legal sheets into envelope-ready quarters in 6 seconds, with IR sensing and jam recovery."
+}

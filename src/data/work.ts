@@ -5,6 +5,8 @@
  */
 import type { HardwareDetail } from "./hardware";
 import { hardwareWork } from "./hardware";
+import type { Diagram } from "./diagrams";
+import softwareExtra from "./software.json";
 
 export type Industry =
   | "Healthcare"
@@ -51,6 +53,20 @@ export type CaseStudy = {
   /** Software platform or physical product (hardware case studies carry `hw`) */
   kind?: "software" | "hardware";
   hw?: HardwareDetail;
+  sw?: SoftwareDetail;
+};
+
+/** Extra depth for software case studies (content/software/<slug>.json, built into software.json). */
+export type SoftwareDetail = {
+  outcome: string;
+  decisions: { title: string; desc: string }[];
+  stack: string[];
+  timeline: { phase: string; when: string; desc: string }[];
+  deliverables: string[];
+  faqs: { q: string; a: string }[];
+  architecture: Diagram;
+  seoTitle: string;
+  seoDescription: string;
 };
 
 const w = (slug: string, file: string) => `/images/work/${slug}/${file}.webp`;
@@ -441,7 +457,28 @@ const software: CaseStudy[] = [
  * All case studies. Hardware and software alternate so the grid reads as one
  * engineering company, not two lists glued together.
  */
-const sw = software.map((c) => ({ ...c, kind: "software" as const }));
+type SwRaw = Omit<SoftwareDetail, "architecture"> & { highlights: { value: string; label: string }[]; architecture: Omit<Diagram, "id"> };
+const extra = softwareExtra as unknown as Record<string, SwRaw>;
+const sw = software.map((c) => {
+  const x = extra[c.slug];
+  if (!x) return { ...c, kind: "software" as const };
+  return {
+    ...c,
+    kind: "software" as const,
+    highlights: c.highlights ?? x.highlights,
+    sw: {
+      outcome: x.outcome,
+      decisions: x.decisions,
+      stack: x.stack,
+      timeline: x.timeline,
+      deliverables: x.deliverables,
+      faqs: x.faqs,
+      architecture: { id: `${c.slug}-architecture`, ...x.architecture },
+      seoTitle: x.seoTitle,
+      seoDescription: x.seoDescription,
+    },
+  };
+});
 export const work: CaseStudy[] = (() => {
   const out: CaseStudy[] = [];
   const hw = [...hardwareWork];

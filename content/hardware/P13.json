@@ -1,0 +1,115 @@
+{
+  "code": "P13",
+  "slug": "rugged-field-control-enclosures",
+  "name": "Rugged Field Enclosures",
+  "tagline": "Control units that install in minutes and survive years outdoors",
+  "industry": "Industrial & Outdoor",
+  "platforms": ["Enclosure", "Mechanical design", "Custom PCB"],
+  "services": ["mechanical", "hardware", "iot", "manufacturing"],
+  "summary": "A family of IP66 weatherproof enclosures for field and central control units in solar, battery and mains versions, with sealed sensor and valve ports and 40% faster installs.",
+  "intro": "We designed a family of weatherproof enclosures for outdoor field units and central controllers that switch valves and read sensors across large sites. One design covers solar, battery and mains-powered versions. Every variant is rated IP66, and installation time on site fell by 40%.",
+  "challenge": "Outdoor control electronics face rain, dust, UV and rough handling for years with almost no maintenance. Each unit takes many sensor, valve and power cables, and none of them may open a path for water. One family covers field units and central controllers, each in solar, battery and mains-powered versions, without turning into six separate designs. Field technicians needed to install and service units on poles and walls with basic tools.",
+  "approach": "We modelled the enclosures around the control PCB, so every sensor and valve port lands right next to its terminal block and internal wiring stays short. Eight sealed cable glands run along two sides of the base for sensor, valve and power cables. A flat lid fixed with four corner screws over a continuous gasket gives full access to the relays, terminals and plug-in modules. We sized the base to fit the electronics and battery with no wasted volume, which keeps units light and easy to mount. One shared base and lid carry all three power variants through swappable internal mounting plates. The housing is moulded in UV-stabilized ASA, chosen because ordinary plastics turn brittle after a few summers in direct sun.",
+  "outcome": "All variants passed IP66 water-jet and dust testing after one gasket revision on the lid corners. ASA test plaques came through a 1,000-hour UV exposure run with no cracking and 92% of their original impact strength. The shared base and lid cut part count across the family by 55%, and pre-placed ports reduced on-site installation time by 40%. More than 300 units now run at outdoor sites.",
+  "highlights": [
+    {"value": "IP66", "label": "water and dust rating across all variants"},
+    {"value": "1,000 h", "label": "UV exposure, no cracking, 92% impact strength kept"},
+    {"value": "-40%", "label": "on-site installation time"},
+    {"value": "300+", "label": "units deployed outdoors"}
+  ],
+  "features": [
+    {"title": "Ports placed with the PCB", "desc": "Sensor and valve ports sit directly next to their terminal blocks. Internal wiring is short and field wiring is hard to get wrong."},
+    {"title": "Eight sealed cable glands", "desc": "Gland entries along two sides let many cables in while keeping water and dust out. Technicians can add or replace a cable in the field."},
+    {"title": "One family, three power sources", "desc": "A shared base and lid carry solar, battery and mains variants through swappable internal plates. Sites with and without grid power use the same housing."},
+    {"title": "Screw-down, gasketed lid", "desc": "Four corner screws compress a continuous gasket. Removing the lid exposes the relays, terminals and modules for service with a standard screwdriver."},
+    {"title": "Right-sized for mounting", "desc": "The base is sized exactly for the board, power parts and battery. Smaller units ship cheaper and mount easily on poles and walls."},
+    {"title": "UV-stabilized ASA housing", "desc": "ASA resists sunlight that makes ordinary plastics brittle. Test plaques kept 92% of their impact strength after 1,000 hours of UV exposure."}
+  ],
+  "specs": [
+    {"label": "Unit types", "value": "Field units and central control units"},
+    {"label": "Power variants", "value": "Solar, battery and utility (mains)"},
+    {"label": "Ingress protection", "value": "IP66, dust-tight and water-jet proof"},
+    {"label": "Cable entries", "value": "8 sealed glands on two sides"},
+    {"label": "Ports", "value": "Integrated sensor, valve and power entries"},
+    {"label": "Lid", "value": "Flat cover, 4 corner screws, continuous gasket"},
+    {"label": "Material", "value": "UV-stabilized ASA"},
+    {"label": "UV durability", "value": "1,000 h exposure, no cracking, 92% impact strength retained"},
+    {"label": "Internal electronics", "value": "Control PCB with relays, terminal blocks, plug-in modules"}
+  ],
+  "stack": ["SolidWorks", "ASA", "Cable glands", "EPDM gasket", "IEC 60529", "Relay control", "LoRa", "Solar power"],
+  "timeline": [
+    {"phase": "Requirements & site review", "when": "Weeks 1-2", "desc": "We fixed mounting, cable counts, power options and PCB size for every unit type."},
+    {"phase": "Layout & sizing", "when": "Weeks 3-4", "desc": "We placed the board, battery and power parts and sized the base around them."},
+    {"phase": "CAD & sealing", "when": "Weeks 5-7", "desc": "We modelled the base, lid, gland ports, gasket and mounting features for all variants, and started the 1,000-hour UV run on ASA plaques."},
+    {"phase": "Prototypes & testing", "when": "Weeks 8-10", "desc": "Prototypes went through IP66 tests, a lid gasket revision and installs walked through with technicians."},
+    {"phase": "Production release", "when": "Week 11", "desc": "With the UV run complete, we released manufacturing drawings and an installation guide."}
+  ],
+  "deliverables": [
+    "3D CAD for field and central unit enclosures",
+    "Sensor, valve and power port layout",
+    "Solar, battery and mains housing variants",
+    "Gasket and gland sealing design",
+    "Material specification for UV and impact resistance",
+    "Manufacturing drawings and installation guide"
+  ],
+  "faqs": [
+    {"q": "What IP rating can you design to?", "a": "This family passed IP66. We set the target with you, IP65, IP66 or IP67, and design the gasket, lid fixing and glands to meet it, then verify it on prototypes."},
+    {"q": "Can the units run on solar power?", "a": "They can. Solar-powered versions are part of this family, and we design the solar charging electronics in-house too, including MPPT chargers."},
+    {"q": "Is a custom enclosure worth it over an off-the-shelf box?", "a": "Often a modified standard box is the cheapest answer, and we will tell you when it is. When you need integrated ports, PCB mounting and several power variants, a purpose-built family pays for itself in install time and site visits."}
+  ],
+  "architecture": {
+    "title": "How the Rugged Field Enclosures fit together",
+    "caption": "Field units read sensors and switch valves locally, then report to a central controller that coordinates the whole site.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      {"id": "sensors", "label": "Field sensors", "sub": "Through sealed glands", "icon": "sensor", "layer": "Hardware", "detail": ["Soil and line sensors", "Short internal wiring", "Ports next to terminals"], "d": [0, 0], "m": [0, 0]},
+      {"id": "power", "label": "Power variant", "sub": "Solar · battery · mains", "icon": "sun", "layer": "Hardware", "detail": ["Shared base and lid", "Swappable mount plate", "Works off-grid"], "d": [0, 2], "m": [1, 0]},
+      {"id": "field", "label": "Field unit", "sub": "Control PCB · IP66 box", "icon": "pcb", "layer": "Firmware", "detail": ["Reads sensors", "Drives valve relays", "Gasketed service lid"], "d": [1, 1], "m": [0.5, 1]},
+      {"id": "valves", "label": "Valve relays", "sub": "Four relay channels", "icon": "droplet", "layer": "Hardware", "detail": ["Switch field valves", "Terminal-block wiring", "Fused outputs"], "d": [2, 0], "m": [0, 2]},
+      {"id": "radio", "label": "Radio module", "sub": "Plug-in LoRa link", "icon": "radio", "layer": "Connectivity", "detail": ["Long-range link", "Plug-in for easy swap", "Low power"], "d": [2, 1], "m": [1, 2]},
+      {"id": "central", "label": "Central controller", "sub": "Same enclosure family", "icon": "factory", "layer": "Hardware", "detail": ["Coordinates field units", "Schedules runs", "Mains or solar powered"], "d": [3, 1], "m": [0.5, 3]},
+      {"id": "dash", "label": "Site dashboard", "sub": "Status · alarms", "icon": "dashboard", "layer": "Cloud", "detail": ["Unit health", "Valve run history", "Fault alerts"], "d": [4, 1], "m": [0.5, 4]}
+    ],
+    "edges": [["sensors", "field"], ["power", "field"], ["field", "valves"], ["field", "radio"], ["radio", "central"], ["central", "dash"]]
+  },
+  "firmware": {
+    "title": "Field unit control flow",
+    "caption": "Each field unit wakes on schedule, checks its sensors, asks the central controller and runs valves only when conditions are right.",
+    "steps": [
+      {"id": "boot", "kind": "start", "label": "Power on & self-test"},
+      {"id": "src", "kind": "step", "label": "Detect power source", "note": "Solar, battery or mains"},
+      {"id": "wait", "kind": "step", "label": "Low-power wait for schedule"},
+      {"id": "read", "kind": "step", "label": "Read field sensors"},
+      {"id": "need", "kind": "decision", "label": "Valve run needed?", "no": {"label": "Back to wait", "to": "wait"}},
+      {"id": "ok", "kind": "decision", "label": "Central unit approves?", "no": {"label": "Hold valves, log reason", "to": "wait"}},
+      {"id": "open", "kind": "step", "label": "Energize valve relays"},
+      {"id": "flow", "kind": "decision", "label": "Line readings normal?", "no": {"label": "Close valves, raise alarm"}},
+      {"id": "report", "kind": "step", "label": "Report run to central unit"},
+      {"id": "done", "kind": "end", "label": "Close valves, sleep", "to": "wait"}
+    ]
+  },
+  "board": {
+    "shape": "rect",
+    "w": 120,
+    "h": 100,
+    "parts": [
+      {"type": "relay", "label": "RLY", "count": 4},
+      {"type": "terminal", "label": "VALVE", "count": 4},
+      {"type": "terminal", "label": "SENS", "count": 2},
+      {"type": "module", "label": "LoRa", "count": 1},
+      {"type": "module", "label": "MCU", "count": 1},
+      {"type": "chip", "label": "PMIC", "count": 1},
+      {"type": "inductor", "label": "DC-DC", "count": 1},
+      {"type": "electrolytic", "label": "470uF", "count": 1},
+      {"type": "fuse", "label": "F1", "count": 1},
+      {"type": "led", "label": "STAT", "count": 2}
+    ]
+  },
+  "gallery": [
+    {"file": "01 Weatherproof enclosure with PCB (3D).png", "title": "Field control enclosure", "desc": "Screw-down lid, control PCB with relays, terminal blocks and plug-in modules, and eight sealed cable glands."}
+  ],
+  "seoTitle": "Rugged Outdoor Control Enclosures | Ciylo Case Study",
+  "seoDescription": "IP66 weatherproof enclosures for field and central control units in solar, battery and mains versions, with sealed sensor and valve ports. By Ciylo."
+}
