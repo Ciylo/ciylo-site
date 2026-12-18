@@ -108,40 +108,7 @@ export const ciylotronTraits = [
 export const inDiscipline = (p: Ciylotron, d: string) => p.discipline === d || !!p.also?.some((x) => x === d);
 
 /**
- * Senior advisors (confirmed by Kaif 2026-12-18). They work under NDA with their
- * employers, so no names or photos are published. Not counted in site.teamSize.
+ * Senior advisors (confirmed by Kaif 2026-12-18): 2 hardware, 2 software, 10+ years each.
+ * Under NDA with their employers, so only the count is shown. Not counted in site.teamSize.
  */
-export const advisors = [
-  {
-    area: "Hardware",
-    title: "Senior Hardware Advisor",
-    years: "15+ years",
-    focus: "Power electronics and mixed-signal design. Reviews schematics, power trees and layouts before every board release.",
-    skills: ["Power design", "Mixed-signal", "DFM"],
-    icon: "cpu",
-  },
-  {
-    area: "Hardware",
-    title: "Senior Firmware & RF Advisor",
-    years: "12+ years",
-    focus: "Low-power firmware architecture, RF bring-up and getting products ready for FCC and CE testing.",
-    skills: ["Embedded C", "BLE & LoRa", "Certification"],
-    icon: "radio",
-  },
-  {
-    area: "Software",
-    title: "Senior Software Architect",
-    years: "14+ years",
-    focus: "Cloud architecture, data models and scale reviews for SaaS and IoT back ends.",
-    skills: ["Distributed systems", "Cloud", "Security"],
-    icon: "server",
-  },
-  {
-    area: "Software",
-    title: "Senior Mobile & Platform Advisor",
-    years: "11+ years",
-    focus: "Mobile architecture, release engineering and performance for apps that ship to the stores.",
-    skills: ["iOS & Android", "CI/CD", "Performance"],
-    icon: "smartphone",
-  },
-] as const;
+export const advisorCount = 4;
