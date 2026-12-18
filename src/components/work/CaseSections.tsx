@@ -116,7 +116,7 @@ export function OutcomeSection({
                 </span>
                 <blockquote className="text-[17px] leading-relaxed text-ink-800">“{review.quote}”</blockquote>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-150 pt-4 text-sm text-ink-500">
-                  <span>Client review from a similar build · {review.project}</span>
+                  <span>Client review · {review.project}</span>
                   <span className="font-mono text-[12px]">Budget {formatBudget(review.budget)}</span>
                 </figcaption>
               </figure>

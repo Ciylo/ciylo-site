@@ -14,23 +14,9 @@ import { Board3D } from "./Board3D";
 import { FirmwareFlow } from "./FirmwareFlow";
 import { cn } from "@/lib/cn";
 
-/** Pick the client review that best matches this project's disciplines. */
-export function matchReview(c: CaseStudy): Review {
-  const hw = c.hw!;
-  const want = new Set<Review["tags"][number]>(["pcb"]);
-  if (c.services.includes("embedded") || c.services.includes("iot")) want.add("firmware");
-  if (hw.tech.some((t) => ["BLE", "Wi-Fi", "LoRa", "Zigbee", "Cellular LTE-M"].includes(t))) want.add("iot");
-  if (hw.tech.includes("Motor control") || c.services.includes("robotics") || c.services.includes("kiosks")) want.add("machines");
-  if (c.industry === "Wearables & Health") want.add("wearable");
-  if (hw.tech.includes("GNSS")) want.add("gps");
-  if (c.services.includes("mechanical")) want.add("mechanical");
-  // deterministic spread so neighbouring projects don't all show the same quote
-  const h = [...c.slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const scored = reviews
-    .filter((r) => r.quote.length > 60)
-    .map((r, i) => ({ r, s: r.tags.filter((t) => want.has(t)).length * 10 + ((h + i * 7) % 9) }));
-  scored.sort((a, b) => b.s - a.s);
-  return scored[0].r;
+/** The client review for this exact project, if one exists. Never borrowed from another build. */
+export function matchReview(c: CaseStudy): Review | undefined {
+  return reviews.find((r) => r.caseSlug === c.slug);
 }
 
 const mcuOf = (c: CaseStudy) =>
