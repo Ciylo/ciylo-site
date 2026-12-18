@@ -119,7 +119,7 @@ export default function ServicesPage() {
           <div className="flex max-w-[680px] flex-col gap-3 pb-4">
             <p className="kicker text-teal-700">All services</p>
             <SplitHeading
-              text={`${services.length} disciplines, one roadmap.`}
+              text="Every discipline, one roadmap."
               className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
             />
             <p className="text-base leading-relaxed text-ink-500">

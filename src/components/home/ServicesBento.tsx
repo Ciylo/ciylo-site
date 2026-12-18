@@ -174,10 +174,6 @@ export function ServicesBento() {
                 (s) => s.id !== "product-development",
               ).length;
               const r = n % 3;
-              const total =
-                filter === "All"
-                  ? services.length
-                  : services.filter((s) => s.group === filter).length;
               return (
                 <motion.div
                   key={"cta-" + filter}
@@ -209,10 +205,8 @@ export function ServicesBento() {
                       </span>
                       <span className="text-xl font-bold tracking-[-0.02em]">
                         {filter === "All"
-                          ? "See all " + total + " services"
+                          ? "See all services"
                           : "Explore " +
-                            total +
-                            " " +
                             filterLabel(filter).toLowerCase() +
                             " services"}
                       </span>
