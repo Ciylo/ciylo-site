@@ -88,6 +88,28 @@ export const proofPoints = [
   { value: "2", label: "US partner companies for technical support" },
 ] as const;
 
+/** US partner companies (confirmed by Kaif 2026-12-18). Logos are each company's own, from their websites. */
+export const partners = [
+  {
+    name: "ChipMango",
+    url: "https://chipmango.com",
+    host: "chipmango.com",
+    logo: "/partners/chipmango.webp",
+    w: 271,
+    h: 58,
+    desc: "Semiconductor training, tools and engineering support, from concept to tape-out.",
+  },
+  {
+    name: "Raising the Bar",
+    url: "https://www.rtbdata.us",
+    host: "rtbdata.us",
+    logo: "/partners/raising-the-bar.webp",
+    w: 351,
+    h: 445,
+    desc: "RTB Data & Consulting: assessment-data analytics and reporting that help US schools improve outcomes.",
+  },
+] as const;
+
 export type NavLink = { label: string; href: string; description?: string };
 
 export const nav = {

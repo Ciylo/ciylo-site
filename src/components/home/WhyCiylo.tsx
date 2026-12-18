@@ -3,6 +3,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { proofPoints, clientCountries } from "@/data/site";
 import { ClientsMap } from "./ClientsMap";
+import { Partners } from "./Partners";
 import { cn } from "@/lib/cn";
 
 const reasons = [
@@ -60,6 +61,9 @@ export function WhyCiylo() {
                 );
               })}
             </RevealGroup>
+            <Reveal>
+              <Partners />
+            </Reveal>
             <RevealGroup role="list" className="flex flex-col">
               {reasons.map((r, i) => (
                 <RevealItem

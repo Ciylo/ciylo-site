@@ -117,7 +117,6 @@ export function ServiceAccordion() {
                       >
                         {hero ? "End-to-end" : filterLabel(s.group)}
                       </span>
-                      <span className="hidden text-sm text-ink-500 sm:inline">{s.items.length} services</span>
                       <span
                         aria-hidden
                         className={cn(

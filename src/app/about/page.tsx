@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { SplitHeading } from "@/components/ui/SplitHeading";
+import { Partners } from "@/components/home/Partners";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Img } from "@/components/ui/Img";
 import { CountUp } from "@/components/ui/CountUp";
@@ -113,6 +114,9 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <Partners tone="light" className="pt-6" />
+          </Reveal>
         </div>
       </section>
 

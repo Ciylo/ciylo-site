@@ -3,8 +3,8 @@
  * port/0 - Company Profile/Images (Client reviews 1-4). Titles are the project
  * names as the client posted them. No personal names are published: quotes
  * refer to Ciylo or the Ciylo team, never to an individual.
- * Where the two report themes disagreed, the budget used is the one the
- * company-profile notes call correct (supplement vending: $5,000).
+ * Where the two report themes disagreed, Kaif picked the figure
+ * (supplement vending: $15,324, confirmed 2026-12-18).
  */
 export type Review = {
   id: string;
@@ -93,7 +93,7 @@ export const reviews: Review[] = [
     project: "Help build a supplement vending machine prototype",
     quote:
       "The Ciylo team is very diligent, creative and hard working. Their ability to problem solve and create solutions for work moving forward has enabled the success of our project now and for the future. I would recommend to anyone.",
-    budget: 5000,
+    budget: 15324,
     rating: 5,
     tags: ["machines", "prototype"],
   },
