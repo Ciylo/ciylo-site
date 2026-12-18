@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Partners } from "@/components/home/Partners";
+import { HonourRow } from "@/components/about/HonourRow";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Img } from "@/components/ui/Img";
 import { CountUp } from "@/components/ui/CountUp";
@@ -12,7 +13,6 @@ import { Traits } from "@/components/about/Traits";
 import { Moments } from "@/components/about/Moments";
 import { Studio } from "@/components/about/Studio";
 import { SocialStrip } from "@/components/about/SocialStrip";
-import { CiylotronCard } from "@/components/about/CiylotronCard";
 import { leadership, ciylotrons } from "@/data/team";
 import { recognitions } from "@/data/culture";
 import { site } from "@/data/site";
@@ -169,36 +169,29 @@ export default function AboutPage() {
 
       {/* Recognition */}
       <section className="overflow-hidden bg-teal-50 py-24">
-        <div className="wrap grid gap-12 lg:grid-cols-[5fr_7fr]">
-          <div className="flex flex-col gap-6">
-            <p className="kicker text-teal-800">Recognition & rituals</p>
-            <SplitHeading
-              text="Great work gets seen here."
-              className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
-            />
-            <RevealGroup className="flex flex-col gap-4">
+        <div className="wrap flex flex-col gap-10">
+          <div className="grid gap-8 lg:grid-cols-[4fr_8fr] lg:items-start">
+            <div className="flex flex-col gap-3">
+              <p className="kicker text-teal-800">Recognition & rituals</p>
+              <SplitHeading
+                text="Great work gets seen here."
+                className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]"
+              />
+            </div>
+            <RevealGroup className="grid gap-3 sm:grid-cols-3">
               {recognitions.map((r) => (
                 <RevealItem key={r.title} className="rounded-[20px] bg-white p-5">
                   <strong className="text-lg">{r.title}</strong>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{r.desc}</p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{r.desc}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
           </div>
-          <div className="flex flex-col gap-4">
-            <p className="kicker text-ink-500">Performers & Employees of the Month</p>
-            <RevealGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {honoured.map((p) => (
-                <RevealItem key={p.slug}>
-                  <div className="flex flex-col gap-2">
-                    <CiylotronCard p={p} compact />
-                    <p className="px-1 font-semibold text-[11px] leading-snug text-teal-800">{p.honours!.join(" · ")}</p>
-                  </div>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
+          <p className="kicker text-ink-500">Performers & Employees of the Month</p>
         </div>
+        <Reveal className="mt-4">
+          <HonourRow people={honoured} />
+        </Reveal>
       </section>
 
       {/* Life */}
