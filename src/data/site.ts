@@ -85,7 +85,7 @@ export const proofPoints = [
   { value: "HW + SW", label: "Hardware + software under one roof" },
   { value: `${site.teamSize}`, label: "Person team of Ciylotrons" },
   { value: `${clientCountries.length}`, label: "Countries with Ciylo clients" },
-  { value: "2", label: "International partner companies for technical support" },
+  { value: "2", label: "International partners for technical support" },
 ] as const;
 
 /** International partner companies (confirmed by Kaif 2026-12-18). Logos are each company's own, from their websites. */
