@@ -20,6 +20,8 @@ export type Ciylotron = {
   name: string;
   role: string;
   discipline: Discipline;
+  /** Extra filters this person also appears under (the card tag shows `discipline`) */
+  also?: Discipline[];
   /** Recognition from Ciylo's performer / employee of the month posts */
   honours?: string[];
   /** "cutout" (default): background removed, sits on the gradient. "photo": regular photo, fills the card. */
@@ -51,8 +53,8 @@ export const leadership: Leader[] = [
 export const ciylotrons: Ciylotron[] = [
   { slug: "hassan-ijaz", name: "Hassan Ijaz", role: "Embedded Systems Engineer", discipline: "Hardware", honours: ["Performer of the Month · Sep 2026"] },
   { slug: "suleman-zafar", name: "Suleman Zafar", role: "Hardware & PCB Engineer", discipline: "Hardware", image: "suleman-zafar-v2" },
-  { slug: "taimoor-hassan", name: "Taimoor Hassan", role: "Hardware Design Engineer", discipline: "Hardware" },
-  { slug: "muhammad-kaif", name: "Muhammad Kaif", role: "Embedded Systems Engineer/\nGTM", discipline: "Hardware", image: "muhammad-kaif-portrait-v2" },
+  { slug: "taimoor-hassan", name: "Taimoor Hassan", role: "Hardware Team Lead", discipline: "Hardware" },
+  { slug: "muhammad-kaif", name: "Muhammad Kaif", role: "Embedded Systems Engineer/\nGTM", discipline: "Hardware", also: ["Growth"], image: "muhammad-kaif-portrait-v2" },
   { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Nov 2026", "Performer of the Month · Aug 2026"] },
   { slug: "muhammad-faizan", name: "Muhammad Faizan", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Aug 2026"] },
   { slug: "asad-khalid", name: "Asad Khalid", role: "AI Developer", discipline: "AI", honours: ["Performer of the Month · Jun 2026"] },
@@ -101,3 +103,6 @@ export const ciylotronTraits = [
     desc: "From a nurse documenting a visit in minutes to a patient refilling a prescription from bed, we care about the change our work makes.",
   },
 ];
+
+/** True when a Ciylotron belongs under a discipline filter (main discipline or `also`). */
+export const inDiscipline = (p: Ciylotron, d: string) => p.discipline === d || !!p.also?.some((x) => x === d);

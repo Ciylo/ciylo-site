@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Img } from "@/components/ui/Img";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/data/services";
-import { ciylotrons } from "@/data/team";
+import { ciylotrons, inDiscipline } from "@/data/team";
 import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
@@ -55,7 +55,7 @@ export default function DivisionsPage() {
       />
       {divisions.map((d, i) => {
         const svc = services.filter((s) => (d.groups as readonly string[]).includes(s.group));
-        const people = ciylotrons.filter((p) => d.disciplines.includes(p.discipline));
+        const people = ciylotrons.filter((p) => d.disciplines.some((x) => inDiscipline(p, x)));
         return (
           <section key={d.id} id={d.id} className={cn("scroll-mt-24 py-24", d.dark ? "bg-ink-900 text-white" : "bg-white")}>
             <div className={cn("wrap grid items-center gap-12 lg:grid-cols-2", i % 2 === 1 && "lg:[&>*:first-child]:order-2")}>

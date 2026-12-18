@@ -2,20 +2,20 @@
 
 import { AnimatePresence, motion, LayoutGroup } from "motion/react";
 import { useState } from "react";
-import { ciylotrons, disciplines, type Discipline } from "@/data/team";
+import { ciylotrons, disciplines, inDiscipline, type Discipline } from "@/data/team";
 import { CiylotronCard } from "./CiylotronCard";
 import { cn } from "@/lib/cn";
 
 export function CiylotronGrid() {
   const [filter, setFilter] = useState<"All" | Discipline>("All");
-  const list = ciylotrons.filter((p) => filter === "All" || p.discipline === filter);
+  const list = ciylotrons.filter((p) => filter === "All" || inDiscipline(p, filter));
 
   return (
     <div className="flex flex-col gap-8">
       <LayoutGroup id="disc">
         <div role="tablist" aria-label="Filter Ciylotrons" className="flex flex-wrap gap-1 self-start rounded-full bg-ink-75 p-1">
           {(["All", ...disciplines] as const).map((d) => {
-            const count = d === "All" ? ciylotrons.length : ciylotrons.filter((p) => p.discipline === d).length;
+            const count = d === "All" ? ciylotrons.length : ciylotrons.filter((p) => inDiscipline(p, d)).length;
             return (
               <button
                 key={d}

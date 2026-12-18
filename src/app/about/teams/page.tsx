@@ -5,7 +5,7 @@ import { Moments } from "@/components/about/Moments";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Button } from "@/components/ui/Button";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { ciylotrons, disciplines } from "@/data/team";
+import { ciylotrons, disciplines, inDiscipline } from "@/data/team";
 import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
@@ -39,7 +39,7 @@ export default function TeamsPage() {
           {disciplines.map((d) => (
             <RevealItem key={d} className="rounded-[20px] bg-ink-50 p-5">
               <p className="kicker text-teal-700">{d}</p>
-              <p className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{ciylotrons.filter((p) => p.discipline === d).length}</p>
+              <p className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{ciylotrons.filter((p) => inDiscipline(p, d)).length}</p>
               <p className="mt-1 text-[13px] leading-snug text-ink-500">{blurbs[d]}</p>
             </RevealItem>
           ))}
