@@ -2,11 +2,11 @@
 import { partners } from "@/data/site";
 import { cn } from "@/lib/cn";
 
-/** US partner companies: logo, one line on what they do, link out. Cards are dark so the white logos read on any section. */
+/** International partner companies: logo, one line on what they do, link out. Cards are dark so the white logos read on any section. */
 export function Partners({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <p className={cn("kicker", tone === "dark" ? "text-ink-300" : "text-teal-700")}>US partners</p>
+      <p className={cn("kicker", tone === "dark" ? "text-ink-300" : "text-teal-700")}>International partners</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {partners.map((p) => (
           <li key={p.name}>
