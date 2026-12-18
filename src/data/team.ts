@@ -62,7 +62,7 @@ export const ciylotrons: Ciylotron[] = [
   { slug: "muhammad-abdullah", name: "Muhammad Abdullah", role: "Full Stack Developer", discipline: "Software", honours: ["Performer of the Month · Oct 2026", "Employee of the Month · Mar 2025"] },
   { slug: "huzaifa", name: "Huzaifa", role: "React Native Developer", discipline: "Software", honours: ["Performer of the Month · Jul 2026", "Employee of the Month · Oct 2025"] },
   { slug: "ashir-mehmood", name: "Ashir Mehmood", role: "Web Developer", discipline: "Software", honours: ["Performer of the Month · Sep 2026", "Employee of the Month · Feb 2025"] },
-  { slug: "zaid-tahir", name: "Zaid Tahir", role: "MERN Stack Developer", discipline: "Software", honours: ["Employee of the Month · Dec 2025"] },
+  { slug: "zaid-tahir", name: "Zaid Tahir", role: "MERN Stack Developer/\nGTM", discipline: "Software", also: ["Growth"], honours: ["Employee of the Month · Dec 2025"] },
   { slug: "mohsin-khan", name: "Mohsin Khan", role: "Software Engineer", discipline: "Software", honours: ["Employee of the Month · Jan 2026"] },
   { slug: "muhammad-ahmad", name: "Muhammad Ahmad", role: "MERN Stack Developer", discipline: "Software" },
   { slug: "abubakar-ahmed", name: "Abubakar Ahmed", role: "Full Stack Software Engineer", discipline: "Software", honours: ["Performer of the Month · Apr 2025"] },
@@ -106,3 +106,42 @@ export const ciylotronTraits = [
 
 /** True when a Ciylotron belongs under a discipline filter (main discipline or `also`). */
 export const inDiscipline = (p: Ciylotron, d: string) => p.discipline === d || !!p.also?.some((x) => x === d);
+
+/**
+ * Senior advisors (confirmed by Kaif 2026-12-18). They work under NDA with their
+ * employers, so no names or photos are published. Not counted in site.teamSize.
+ */
+export const advisors = [
+  {
+    area: "Hardware",
+    title: "Senior Hardware Advisor",
+    years: "15+ years",
+    focus: "Power electronics and mixed-signal design. Reviews schematics, power trees and layouts before every board release.",
+    skills: ["Power design", "Mixed-signal", "DFM"],
+    icon: "cpu",
+  },
+  {
+    area: "Hardware",
+    title: "Senior Firmware & RF Advisor",
+    years: "12+ years",
+    focus: "Low-power firmware architecture, RF bring-up and getting products ready for FCC and CE testing.",
+    skills: ["Embedded C", "BLE & LoRa", "Certification"],
+    icon: "radio",
+  },
+  {
+    area: "Software",
+    title: "Senior Software Architect",
+    years: "14+ years",
+    focus: "Cloud architecture, data models and scale reviews for SaaS and IoT back ends.",
+    skills: ["Distributed systems", "Cloud", "Security"],
+    icon: "server",
+  },
+  {
+    area: "Software",
+    title: "Senior Mobile & Platform Advisor",
+    years: "11+ years",
+    focus: "Mobile architecture, release engineering and performance for apps that ship to the stores.",
+    skills: ["iOS & Android", "CI/CD", "Performance"],
+    icon: "smartphone",
+  },
+] as const;
