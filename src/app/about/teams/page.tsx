@@ -47,10 +47,10 @@ export default function TeamsPage() {
             </RevealItem>
           ))}
           <RevealItem>
-            <a href="#advisors" className="group block h-full rounded-[20px] bg-ink-900 p-5 text-white transition-colors hover:bg-ink-800">
-              <p className="kicker text-teal-400">Advisors</p>
+            <a href="#advisors" className="group block h-full rounded-[20px] bg-ink-50 p-5 transition-colors hover:bg-ink-75">
+              <p className="kicker text-teal-700">Advisors</p>
               <p className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{advisors.length}</p>
-              <p className="mt-1 text-[13px] leading-snug text-ink-200">
+              <p className="mt-1 text-[13px] leading-snug text-ink-500">
                 Senior engineers with 10+ years each <span aria-hidden className="inline-block transition-transform group-hover:translate-y-0.5">↓</span>
               </p>
             </a>
