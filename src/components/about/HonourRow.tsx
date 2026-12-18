@@ -126,7 +126,7 @@ export function HonourRow({ people }: { people: Ciylotron[] }) {
         <div className="relative aspect-[4/5] overflow-hidden bg-ink-75">
           <Img
             src={`/images/team/${p.image ?? p.slug}.webp`}
-            alt={copy ? "" : `${p.name}, ${p.role} at Ciylo`}
+            alt={copy ? "" : `${p.name}, ${p.role.replace("\n", "")} at Ciylo`}
             sizes="188px"
             draggable={false}
             className={

@@ -23,7 +23,7 @@ export function CiylotronCard({
         >
           <Img
             src={`/images/team/${p.image ?? p.slug}.webp`}
-            alt={`${p.name}, ${p.role} at Ciylo`}
+            alt={`${p.name}, ${p.role.replace("\n", "")} at Ciylo`}
             sizes={
               compact
                 ? "220px"
@@ -63,7 +63,7 @@ export function CiylotronCard({
           >
             {p.name}
           </span>
-          <span className="text-[13px] text-ink-500">{p.role}</span>
+          <span className="text-[13px] whitespace-pre-line text-ink-500">{p.role}</span>
         </figcaption>
       </figure>
     </Tilt>
