@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { reviews, reviewTotals, formatBudget } from "@/data/reviews";
+import { reviews, formatBudget } from "@/data/reviews";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
@@ -26,20 +26,6 @@ export function Testimonials({ limit }: { limit?: number }) {
             <p className="kicker text-teal-700">Client reviews</p>
             <SplitHeading text="What clients say after the build." className="text-[clamp(30px,4vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em]" />
           </div>
-          <dl className="flex gap-8">
-            <div className="flex flex-col">
-              <dt className="font-mono text-[11px] tracking-wide text-ink-500 uppercase">Average</dt>
-              <dd className="text-[28px] font-semibold">{reviewTotals.average.toFixed(1)} / 5</dd>
-            </div>
-            <div className="flex flex-col">
-              <dt className="font-mono text-[11px] tracking-wide text-ink-500 uppercase">Reviews</dt>
-              <dd className="text-[28px] font-semibold">{reviewTotals.count}</dd>
-            </div>
-            <div className="flex flex-col">
-              <dt className="font-mono text-[11px] tracking-wide text-ink-500 uppercase">Reviewed budget</dt>
-              <dd className="text-[28px] font-semibold">${Math.round(reviewTotals.budget / 1000)}k+</dd>
-            </div>
-          </dl>
         </div>
         <RevealGroup className="columns-1 gap-4 md:columns-2 lg:columns-3 [&>*]:mb-4">
           {list.map((r) => (
@@ -61,7 +47,7 @@ export function Testimonials({ limit }: { limit?: number }) {
         </RevealGroup>
         {limit && (
           <Link href="/reviews" className="self-start border-b border-ink-900 pb-0.5 text-[15px] font-medium hover:text-teal-700">
-            Read all {reviewTotals.count} reviews →
+            Read all reviews →
           </Link>
         )}
       </div>
