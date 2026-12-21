@@ -18,15 +18,29 @@ const LETTERS: { ch: string; lift?: { y: number; r: number; at: number } }[] = [
   { ch: "O", lift: { y: -0.27, r: 7, at: 0.35 } },
 ];
 
-function Letter({ ch, lift, progress, still }: (typeof LETTERS)[number] & { progress: MotionValue<number>; still: boolean }) {
+/**
+ * Brand gradient (logo spark lime → brand teal → Prime cyan) across the whole word.
+ * Each letter is its own transformed box, so each one paints its slice of one wide
+ * gradient: background 5× the letter width, offset by the letter's position.
+ */
+const grad = (i: number) => ({
+  backgroundImage: "linear-gradient(100deg, #a5f31e 0%, #00c9a7 50%, #00abbc 100%)",
+  backgroundSize: `${LETTERS.length * 100}% 100%`,
+  backgroundPosition: `${(i / (LETTERS.length - 1)) * 100}% 0`,
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+});
+
+function Letter({ ch, lift, progress, still, i }: (typeof LETTERS)[number] & { progress: MotionValue<number>; still: boolean; i: number }) {
   const a = lift?.at ?? 0;
   const y = useTransform(progress, [a, 1], ["0em", `${lift?.y ?? 0}em`]);
   const rotate = useTransform(progress, [a, 1], [0, lift?.r ?? 0]);
-  if (!lift) return <span className="inline-block">{ch}</span>;
-  if (still) return <span className="inline-block origin-bottom" style={{ transform: `translateY(${lift.y}em) rotate(${lift.r}deg)` }}>{ch}</span>;
+  if (!lift) return <span className="inline-block" style={grad(i)}>{ch}</span>;
+  if (still) return <span className="inline-block origin-bottom" style={{ ...grad(i), transform: `translateY(${lift.y}em) rotate(${lift.r}deg)` }}>{ch}</span>;
   return (
     <motion.span className="inline-block origin-bottom" style={{ y, rotate }}>
-      <span className="wordmark-bob inline-block origin-bottom" style={{ animationDelay: `${a * 4}s` }}>
+      <span className="wordmark-bob inline-block origin-bottom" style={{ ...grad(i), animationDelay: `${a * 4}s` }}>
         {ch}
       </span>
     </motion.span>
@@ -41,9 +55,9 @@ export function FooterWordmark() {
 
   return (
     <div ref={ref} aria-hidden className="relative -mx-4 select-none overflow-hidden pt-[0.35em] text-center text-[clamp(88px,22vw,280px)]">
-      <p className="leading-[0.8] font-semibold tracking-[-0.02em] whitespace-nowrap text-ink-700">
-        {LETTERS.map((l) => (
-          <Letter key={l.ch} {...l} progress={progress} still={reduce} />
+      <p className="leading-[0.8] font-semibold tracking-[-0.02em] whitespace-nowrap">
+        {LETTERS.map((l, i) => (
+          <Letter key={l.ch} {...l} i={i} progress={progress} still={reduce} />
         ))}
       </p>
     </div>
