@@ -3,6 +3,7 @@ import { Logo } from "@/components/ui/Logo";
 import { site } from "@/data/site";
 import { serviceGroups } from "@/data/services";
 import { industryPages } from "@/data/industries";
+import { problems } from "@/data/problems";
 import { BackToTop } from "./BackToTop";
 import { SocialIcon } from "./SocialIcon";
 import { FooterWordmark } from "./FooterWordmark";
@@ -31,6 +32,13 @@ const columns = [
       { label: "Teams", href: "/about/teams" },
       { label: "Solutions", href: "/solutions" },
       { label: "How We Build", href: "/#process" },
+    ],
+  },
+  {
+    title: "Problems we've solved",
+    links: [
+      ...problems.slice(0, 6).map((p) => ({ label: p.label, href: `/problems/${p.slug}` })),
+      { label: "All stories", href: "/problems" },
     ],
   },
   {
@@ -64,7 +72,7 @@ export function Footer() {
               {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
             </p>
           </div>
-          <div className="grid flex-[2_1_520px] grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-7 text-sm">
+          <div className="grid flex-[2_1_620px] grid-cols-2 gap-7 text-sm sm:grid-cols-3 lg:grid-cols-5">
             {columns.map((c) => (
               <div key={c.title} className="flex flex-col gap-3">
                 <p className="kicker text-teal-500">{c.title}</p>

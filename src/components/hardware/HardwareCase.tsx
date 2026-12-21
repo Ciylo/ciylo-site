@@ -12,6 +12,7 @@ import { WorkCard } from "@/components/work/WorkCard";
 import { ResultsBand, ArchitectureSection, DecisionsSection, TimelineSection, OutcomeSection, FaqSection } from "@/components/work/CaseSections";
 import { Board3D } from "./Board3D";
 import { FirmwareFlow } from "./FirmwareFlow";
+import { ProblemSolved } from "@/components/problems/ProblemSolved";
 import { cn } from "@/lib/cn";
 
 /** The client review for this exact project, if one exists. Never borrowed from another build. */
@@ -127,6 +128,8 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
           </div>
         </div>
       </section>
+
+      <ProblemSolved slug={c.slug} />
 
       {c.highlights && <ResultsBand items={c.highlights} accent={c.accent} />}
 

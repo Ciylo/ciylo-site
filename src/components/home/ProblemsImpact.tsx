@@ -3,15 +3,12 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { Bug, CalendarCheck, Cpu, Eye, Merge, PenLine, Receipt, Sheet, ShieldCheck, Watch, type LucideIcon } from "lucide-react";
-import { problems, type Problem } from "@/data/problems";
+import { problems } from "@/data/problems";
+import { problemIcons } from "@/components/problems/icons";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
 
-const icons: Record<Problem["icon"], LucideIcon> = {
-  sheet: Sheet, pen: PenLine, rent: Receipt, merge: Merge, shield: ShieldCheck,
-  calendar: CalendarCheck, chip: Cpu, eye: Eye, watch: Watch, bug: Bug,
-};
+const icons = problemIcons;
 
 /** The four results we lead with, before anyone picks a problem. */
 const headline = [
@@ -144,6 +141,9 @@ export function ProblemsImpact() {
                 </div>
 
                 <div className="mt-auto flex flex-wrap items-center gap-2">
+                  <Link href={`/problems/${p.slug}`} className="mr-3 rounded-full bg-teal-500 px-4 py-1.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-teal-400">
+                    Read the full story →
+                  </Link>
                   <span className="text-sm text-ink-400">Where we did it:</span>
                   {p.cases.map((c) => (
                     <Link key={c.slug} href={`/work/${c.slug}`} className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-teal-500 hover:text-ink-900">

@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, caseStudy, faqPage } from "@/lib/schema";
 import { HardwareCase } from "@/components/hardware/HardwareCase";
+import { ProblemSolved } from "@/components/problems/ProblemSolved";
 import { ResultsBand, ArchitectureSection, DecisionsSection, TimelineSection, OutcomeSection, FaqSection } from "@/components/work/CaseSections";
 
 export function generateStaticParams() {
@@ -142,6 +143,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
         </div>
       </section>
+
+      <ProblemSolved slug={c.slug} />
 
       {c.highlights && <ResultsBand items={c.highlights} accent={c.accent} />}
 

@@ -57,12 +57,6 @@ export default function IndustriesPage() {
                     <span className="absolute bottom-4 left-5 text-2xl font-semibold tracking-[-0.02em] text-white">
                       {i.name}
                     </span>
-                    {i.work.length > 0 && (
-                      <span className="absolute top-4 right-4 rounded-full bg-teal-500 px-2.5 py-1 font-semibold text-[11px] text-ink-900">
-                        {i.work.length} case{" "}
-                        {i.work.length === 1 ? "study" : "studies"}
-                      </span>
-                    )}
                   </div>
                   <div className="flex flex-1 flex-col gap-2 p-6">
                     <p className="text-[15px] leading-relaxed text-ink-600">

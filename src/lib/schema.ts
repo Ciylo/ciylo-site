@@ -169,3 +169,21 @@ export function faqPage(faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+/** A "Problems we've solved" article. */
+export function problemArticle(a: { title: string; summary: string; slug: string; published: string; image?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: a.title,
+    description: a.summary,
+    url: abs(`/problems/${a.slug}`),
+    mainEntityOfPage: abs(`/problems/${a.slug}`),
+    datePublished: a.published,
+    dateModified: a.published,
+    ...(a.image ? { image: abs(a.image) } : {}),
+    author: { "@id": orgId },
+    publisher: { "@id": orgId },
+    inLanguage: "en",
+  };
+}
