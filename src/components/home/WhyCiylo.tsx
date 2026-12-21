@@ -18,7 +18,8 @@ export function WhyCiylo() {
     <section id="why" className="bg-ink-900 py-24 text-white">
       <div className="wrap flex flex-col gap-20">
         <div className="grid gap-14 lg:grid-cols-[5fr_7fr]">
-          <div className="flex flex-col gap-6">
+          {/* Heading and photo stay put while the reasons scroll past (same as Industries) */}
+          <div className="flex flex-col gap-6 lg:sticky lg:top-32 lg:self-start">
             <p className="kicker text-teal-500">Why Ciylo</p>
             <SplitHeading
               text="Partners invested in your product, not just vendors."
