@@ -1,7 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Suspense, useEffect } from "react";
 
 const HEADER_OFFSET = -96;
@@ -12,10 +12,11 @@ let lenis: Lenis | null = null;
  * the #hash target if there is one, otherwise the top. Lenis keeps its own
  * scroll target, so without this it would glide back to the previous page's
  * position after a cross-page link like /contact#form.
+ * Keyed on the pathname only: filters that change just the query string
+ * (e.g. /work?type=software) must keep the reader where they are.
  */
 function RouteScroll() {
   const pathname = usePathname();
-  const search = useSearchParams();
 
   useEffect(() => {
     const go = () => {
@@ -38,7 +39,7 @@ function RouteScroll() {
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
     };
-  }, [pathname, search]);
+  }, [pathname]);
 
   return null;
 }

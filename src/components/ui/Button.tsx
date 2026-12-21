@@ -30,7 +30,7 @@ const floodDotHover: Partial<Record<Variant, string>> = {
 
 type Props = Omit<ComponentProps<typeof Link>, "className"> & {
   variant?: Variant;
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "xl";
   dot?: boolean;
   arrow?: boolean;
   magnetic?: boolean;
@@ -56,17 +56,19 @@ export function Button({
       {...rest}
       className={cn(
         "group relative inline-flex items-center justify-center gap-2.5 rounded-full transition-[color,background-color,border-color] duration-200",
-        size === "lg" ? "px-7 py-4 text-base" : "px-5 py-3 text-[15px]",
+        size === "xl" ? "gap-3 px-10 py-5 text-[19px] !font-bold" : size === "lg" ? "px-7 py-4 text-base" : "px-5 py-3 text-[15px]",
         styles[variant],
         flood && floodStyles[variant],
         className,
       )}
     >
       {flood && (
-        <span className="relative size-2 shrink-0" aria-hidden>
+        <span className={cn("relative shrink-0", size === "xl" ? "size-2.5" : "size-2")} aria-hidden>
           <span
             className={cn(
-              "absolute inset-0 -z-10 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[56] group-focus-visible:scale-[56]",
+              // The dot must outgrow the button's full width to flood it edge to edge
+              "absolute inset-0 -z-10 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              size === "xl" ? "group-hover:scale-[110] group-focus-visible:scale-[110]" : "group-hover:scale-[80] group-focus-visible:scale-[80]",
               floodDot[variant],
             )}
           />

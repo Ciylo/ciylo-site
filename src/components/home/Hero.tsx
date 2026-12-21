@@ -41,18 +41,18 @@ export function Hero({ video }: { video?: string }) {
       </div>
 
       <div className="wrap flex flex-1 flex-col">
-        <div className="mx-auto my-auto flex max-w-[940px] flex-col items-center gap-6 text-center">
+        <div className="mx-auto my-auto flex max-w-[1120px] flex-col items-center gap-7 text-center">
           <SplitHeading
             as="h1"
             immediate
             delay={0.1}
             text="One team for the device, the data and the app."
-            className="text-[clamp(40px,7vw,72px)] leading-[1.05] font-medium tracking-[-0.02em]"
+            className="text-[clamp(44px,7.6vw,96px)] leading-[1.02] font-bold tracking-[-0.03em]"
           />
 
           <p
             style={{ "--hd": "0.45s" } as CSSProperties}
-            className="hero-in max-w-[640px] text-lg leading-relaxed text-pretty text-ink-100 [text-shadow:0_1px_12px_rgb(17_16_19/0.9)]"
+            className="hero-in max-w-[760px] text-[clamp(18px,1.7vw,23px)] leading-relaxed font-medium text-pretty text-ink-100 [text-shadow:0_1px_12px_rgb(17_16_19/0.9)]"
           >
             Ciylo turns ambitious ideas into products people can hold and use:
             circuit boards, firmware, AI models and the software on top, shipped
@@ -61,12 +61,12 @@ export function Hero({ video }: { video?: string }) {
 
           <div
             style={{ "--hd": "0.6s" } as CSSProperties}
-            className="hero-in flex flex-wrap justify-center gap-3"
+            className="hero-in mt-2 flex flex-wrap justify-center gap-4"
           >
-            <Button href="/contact" arrow flood>
+            <Button href="/contact" size="xl" flood>
               Get a free consultation
             </Button>
-            <Button href="#services" variant="ghost-dark" flood>
+            <Button href="#services" variant="ghost-dark" size="xl" flood>
               See what we build
             </Button>
           </div>
