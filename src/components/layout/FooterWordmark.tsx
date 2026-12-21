@@ -19,12 +19,14 @@ const LETTERS: { ch: string; lift?: { y: number; r: number; at: number } }[] = [
 ];
 
 /**
- * Brand gradient (logo spark lime → brand teal → Prime cyan) across the whole word.
- * Each letter is its own transformed box, so each one paints its slice of one wide
- * gradient: background 5× the letter width, offset by the letter's position.
+ * Brand gradient (logo spark lime → brand teal → Prime cyan), toned down for the dark
+ * footer, across the whole word. Each letter paints its slice of one wide gradient:
+ * background 5× the letter width, offset by the letter's position.
+ * The gradient sits on an inner span that never moves: background-clip:text on an
+ * element that is itself transformed/animated fails to paint in some browsers (Safari).
  */
 const grad = (i: number) => ({
-  backgroundImage: "linear-gradient(100deg, #a5f31e 0%, #00c9a7 50%, #00abbc 100%)",
+  backgroundImage: "linear-gradient(100deg, #6f9e2c 0%, #12927c 50%, #0f7584 100%)",
   backgroundSize: `${LETTERS.length * 100}% 100%`,
   backgroundPosition: `${(i / (LETTERS.length - 1)) * 100}% 0`,
   WebkitBackgroundClip: "text",
@@ -36,12 +38,13 @@ function Letter({ ch, lift, progress, still, i }: (typeof LETTERS)[number] & { p
   const a = lift?.at ?? 0;
   const y = useTransform(progress, [a, 1], ["0em", `${lift?.y ?? 0}em`]);
   const rotate = useTransform(progress, [a, 1], [0, lift?.r ?? 0]);
-  if (!lift) return <span className="inline-block" style={grad(i)}>{ch}</span>;
-  if (still) return <span className="inline-block origin-bottom" style={{ ...grad(i), transform: `translateY(${lift.y}em) rotate(${lift.r}deg)` }}>{ch}</span>;
+  const text = <span className="inline-block" style={grad(i)}>{ch}</span>;
+  if (!lift) return text;
+  if (still) return <span className="inline-block origin-bottom" style={{ transform: `translateY(${lift.y}em) rotate(${lift.r}deg)` }}>{text}</span>;
   return (
     <motion.span className="inline-block origin-bottom" style={{ y, rotate }}>
-      <span className="wordmark-bob inline-block origin-bottom" style={{ ...grad(i), animationDelay: `${a * 4}s` }}>
-        {ch}
+      <span className="wordmark-bob inline-block origin-bottom" style={{ animationDelay: `${a * 4}s` }}>
+        {text}
       </span>
     </motion.span>
   );
