@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Red_Hat_Display } from "next/font/google";
+import { Inter, Red_Hat_Display } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -11,17 +11,17 @@ import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
 
-// Red Hat Display site-wide (friendly, plain-reading sans), plus a mono for spec labels
+// Red Hat Display site-wide (friendly, plain-reading sans), plus Inter for small labels
 const sans = Red_Hat_Display({
   variable: "--font-sans-face",
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+// Labels and spec text (Tailwind's font-mono and .kicker). A plain sans, not a monospace.
+const mono = Inter({
   variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
