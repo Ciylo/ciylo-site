@@ -5,7 +5,7 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
 function Stars() {
   return (
-    <span className="font-mono text-[13px] tracking-[0.15em] text-ink-900" role="img" aria-label="5 out of 5 stars">
+    <span className="text-[16px] tracking-[0.12em] text-[#f5b301]" role="img" aria-label="5 out of 5 stars">
       ★★★★★
     </span>
   );

@@ -111,7 +111,7 @@ export function OutcomeSection({
           {review && (
             <Reveal delay={0.1}>
               <figure className="flex flex-col gap-4 rounded-[18px] border border-ink-150 bg-ink-50 p-6 sm:p-8">
-                <span className="flex gap-0.5 text-ink-900" role="img" aria-label="5 out of 5 stars">
+                <span className="flex gap-0.5 text-[#f5b301]" role="img" aria-label="5 out of 5 stars">
                   {"★★★★★"}
                 </span>
                 <blockquote className="text-[17px] leading-relaxed text-ink-800">“{review.quote}”</blockquote>
