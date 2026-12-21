@@ -11,7 +11,6 @@ const columns = [
   {
     title: "Services",
     links: [
-      { label: "Hardware Product Development", href: "/hardware" },
       ...serviceGroups.map((g) => ({ label: g.label, href: `/services#${g.id.toLowerCase()}` })),
       { label: "Product & MVP", href: "/services#product-development" },
     ],

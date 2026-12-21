@@ -11,7 +11,6 @@ const lastModified = new Date("2026-12-22");
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
-    "/hardware",
     "/services",
     "/work",
     "/reviews",

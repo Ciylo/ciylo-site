@@ -43,11 +43,6 @@ export function Hero({ video }: { video?: string }) {
 
       <div className="wrap flex flex-1 flex-col">
         <div className="mx-auto my-auto flex max-w-[1120px] flex-col items-center gap-7 text-center">
-          <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[14px] font-medium text-ink-100 backdrop-blur">
-            <span className="size-2 rounded-full bg-lime-400 shadow-[0_0_12px_2px_rgb(165_243_30/0.6)]" aria-hidden />
-            Hardware product development, sensor to cloud
-          </p>
-
           <SplitHeading
             as="h1"
             immediate

@@ -31,17 +31,7 @@ const picks = [
   "gym-smoothie-vending-machine",
 ];
 
-export function HardwareRail({
-  kicker = "Hardware we've built",
-  title = "Boards, devices and machines, out of the lab and into the field.",
-  intro = "Every one designed, laid out, coded and tested by Ciylotrons in Lahore. Open any project for the schematic-level story.",
-  id = "hardware-work",
-}: {
-  kicker?: string;
-  title?: string;
-  intro?: string;
-  id?: string;
-}) {
+export function HardwareRail() {
   const list = picks.map(getWork).filter((c): c is CaseStudy => c !== undefined);
   const rail = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
@@ -69,13 +59,13 @@ export function HardwareRail({
   };
 
   return (
-    <section id={id} className="relative overflow-hidden bg-ink-900 py-24 text-white">
+    <section id="hardware-work" className="relative overflow-hidden bg-ink-900 py-24 text-white">
       <div className="wrap flex flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[720px] flex-col gap-4">
-            <p className="kicker text-teal-400">{kicker}</p>
-            <h2 className="text-[clamp(30px,4.2vw,50px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance">{title}</h2>
-            <p className="max-w-[600px] text-[17px] leading-relaxed text-ink-300">{intro}</p>
+            <p className="kicker text-teal-400">Hardware we&apos;ve built</p>
+            <h2 className="text-[clamp(30px,4.2vw,50px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance">Boards, devices and machines, out of the lab and into the field.</h2>
+            <p className="max-w-[600px] text-[17px] leading-relaxed text-ink-300">Every one designed, laid out, coded and tested by Ciylotrons in Lahore. Open any project for the schematic-level story.</p>
           </div>
           <div className="flex items-center gap-3">
             <RailButton label="Previous projects" disabled={edge.start} onClick={() => step(-1)}>
