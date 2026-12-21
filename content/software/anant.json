@@ -1,0 +1,66 @@
+{
+  "slug": "anant",
+  "highlights": [
+    { "value": "Anon", "label": "Votes never exposed or sold" },
+    { "value": "Open", "label": "Every result auditable" },
+    { "value": "4", "label": "Discovery views, from trending to polarized" },
+    { "value": "Live", "label": "Opinion over time charts" }
+  ],
+  "outcome": "Anant is live at itsanant.com. People vote anonymously on politics, policy, elections, media and world affairs, and the results build a public, transparent record of what people actually think. Every result is open and auditable, so anyone can see the data, question it and cite it. Voter identities stay protected, because results only ever appear as aggregated group statistics.",
+  "decisions": [
+    { "title": "Aggregated results only", "desc": "Results are shown only as group statistics. Individual votes are never exposed or sold." },
+    { "title": "Encrypted accounts", "desc": "Accounts are encrypted, so voter identities stay protected even on a platform built around open data." },
+    { "title": "Every result open to scrutiny", "desc": "A poll only works if people trust it. Every result is auditable, so anyone can check the data behind it." },
+    { "title": "Analytics across every poll", "desc": "A dedicated system gives full visibility into voting stats and the data behind each poll, from overall results to how opinion shifts." },
+    { "title": "Opinion as a timeline", "desc": "Featured polls show how public opinion moves over the months as a live chart, not a single snapshot." },
+    { "title": "Discovery by consensus and division", "desc": "Polls are organized by topic, with views for trending, latest, high-consensus and most polarized questions. Creators can also launch their own polls." }
+  ],
+  "stack": ["Encrypted accounts", "Aggregated statistics", "Voting analytics", "Live time-series charts", "Topic and discovery filters", "Creator polls"],
+  "timeline": [
+    { "phase": "Shaping the idea", "when": "Before the build", "desc": "Turned the founder's idea, measuring the real consensus behind trending headlines, into a solution design." },
+    { "phase": "Platform and analytics", "when": "Build", "desc": "Built anonymous voting, the analytics system, discovery views and creator polls." },
+    { "phase": "Live", "when": "Launch", "desc": "Anant launched at itsanant.com with open, auditable results." }
+  ],
+  "deliverables": [
+    "Solution design from the founder's idea",
+    "Anonymous voting with encrypted accounts",
+    "Voting analytics system across every poll",
+    "Public, auditable results shown as aggregated statistics",
+    "Opinion over time charts for featured polls",
+    "Topic pages with trending, latest, high-consensus and most polarized views",
+    "Creator polls"
+  ],
+  "faqs": [
+    { "q": "Can anyone see how I voted?", "a": "No. Accounts are encrypted and results are shown only as aggregated group statistics. Individual votes are never exposed or sold." },
+    { "q": "How do I know the results are real?", "a": "Every result is open and auditable. Anyone can see the data behind a poll, question it and cite it." },
+    { "q": "Who can create polls?", "a": "Creators can launch polls on the topics that matter to them. Users discover them through topic pages and filters and vote on them." }
+  ],
+  "architecture": {
+    "title": "How Anant fits together",
+    "caption": "Votes come in anonymously, are stored apart from identities and only leave the system as aggregated, auditable statistics.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "voters", "label": "Voters", "sub": "Anonymous", "icon": "users", "layer": "People",
+        "detail": ["Vote on public questions", "Identity stays private", "Browse by topic"], "d": [0, 0], "m": [0, 0] },
+      { "id": "creators", "label": "Creators", "sub": "Launch their own polls", "icon": "pen", "layer": "People",
+        "detail": ["Pick their topics", "Publish polls", "Reach voters through discovery"], "d": [0, 2], "m": [1, 0] },
+      { "id": "app", "label": "Anant web app", "sub": "itsanant.com", "icon": "touch", "layer": "App",
+        "detail": ["Politics, policy, elections", "Media and world affairs", "Voting and browsing"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "accounts", "label": "Encrypted accounts", "sub": "Identities protected", "icon": "shield", "layer": "Cloud",
+        "detail": ["Accounts encrypted", "Kept apart from results", "Never exposed or sold"], "d": [2, 0], "m": [0, 2] },
+      { "id": "votes", "label": "Vote records", "sub": "Per poll", "icon": "database", "layer": "Cloud",
+        "detail": ["Every vote counted", "Feeds the analytics", "Open to audit"], "d": [2, 2], "m": [1, 2] },
+      { "id": "analytics", "label": "Voting analytics", "sub": "Aggregated statistics", "icon": "chart", "layer": "Cloud",
+        "detail": ["Group statistics only", "Shifts over time", "Data behind every poll"], "d": [3, 1], "m": [0.5, 3] },
+      { "id": "results", "label": "Public results", "sub": "Open and auditable", "icon": "dashboard", "layer": "App",
+        "detail": ["Anyone can check the data", "Citable results", "Opinion over time charts"], "d": [4, 0], "m": [0, 4] },
+      { "id": "discover", "label": "Discovery views", "sub": "Topics and filters", "icon": "menu", "layer": "App",
+        "detail": ["Trending and latest", "High-consensus", "Most polarized"], "d": [4, 2], "m": [1, 4] }
+    ],
+    "edges": [["voters", "app"], ["creators", "app"], ["app", "accounts"], ["app", "votes"], ["votes", "analytics"], ["analytics", "results"], ["analytics", "discover"]]
+  },
+  "seoTitle": "Anant: anonymous civic polling platform case study",
+  "seoDescription": "How Ciylo built Anant, a civic polling platform with anonymous voting, encrypted accounts, open auditable results and opinion over time charts."
+}

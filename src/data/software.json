@@ -3,126 +3,118 @@
   "slug": "ai-medik",
   "highlights": [
    {
-    "value": "86%",
-    "label": "Care level matches doctor"
+    "value": "SOAP",
+    "label": "Notes drafted from every call"
    },
    {
-    "value": "4 min",
-    "label": "Average symptom session"
+    "value": "PubMed",
+    "label": "Behind the doctor co-pilot"
    },
    {
-    "value": "90 s",
-    "label": "Visit summary ready"
+    "value": "DICOM",
+    "label": "Imaging inside the platform"
    },
    {
-    "value": "8,500",
-    "label": "Patients in year one"
+    "value": "Hourly",
+    "label": "Billing at the doctor's rate"
    }
   ],
-  "outcome": "AI Medik reached 8,500 patients in its first year, with a typical symptom session taking about four minutes. In a clinician review of 600 sessions, the suggested care level matched the doctor's call 86% of the time, and no red-flag case was routed below urgent care. Visit summaries are ready about 90 seconds after a consultation ends, so follow-ups start with full context instead of a reread of old notes.",
+  "outcome": "AI Medik is live. Patients book online consultations with doctors and specialists and are billed at the physician's hourly rate. Every consultation is transcribed, both sides get the key points at the end of the call, and SOAP notes are drafted so doctors don't write them up afterwards. Patients have an AI clinician for general health questions, and doctors have a co-pilot that draws on PubMed and can read DICOM images, so the platform handles much of the clinical work around a consultation, not just the booking.",
   "decisions": [
    {
-    "title": "Triage, not diagnosis",
-    "desc": "The model returns a care level and possible causes, never a prescription. A rules layer screens for red-flag symptoms first and escalates to urgent care whatever the model says."
+    "title": "Hourly billing per physician",
+    "desc": "Each session is billed at the physician's own hourly rate. Doctors and specialists set their value, and the platform handles the charge."
    },
    {
-    "title": "Structured symptom intake",
-    "desc": "Follow-up questions come from a clinical template (onset, severity, duration, history) rather than open chat. Structured answers made outputs reproducible and easy for doctors to audit."
+    "title": "Notes from the transcript",
+    "desc": "The transcript of each consultation feeds two outputs: key points for doctor and patient, and drafted SOAP notes. Doctors no longer write notes after the call."
    },
    {
-    "title": "Health profile as context",
-    "desc": "Lifestyle, lab and radiology details from the personal health profile reach the model as compact structured fields. Session quality rose without sending whole documents on every turn."
+    "title": "Guardrails on the patient AI",
+    "desc": "The AI clinician gives general guidance only and never diagnoses or prescribes. When a patient needs a doctor, it points them to one on the platform."
    },
    {
-    "title": "Transcription after the call",
-    "desc": "Consultation audio is transcribed and summarised in a background job once the call ends, through OpenAI's API under a BAA with zero data retention. The live video stays light, and the summary arrives in about 90 seconds."
+    "title": "Urgent symptoms go to emergency care",
+    "desc": "If a patient describes urgent symptoms, the assistant tells them to seek emergency care. It makes clear throughout that it does not replace medical advice, which keeps the product clear of legal complications."
    },
    {
-    "title": "Doctor-approved summaries",
-    "desc": "Summaries land as drafts in the doctor's inbox and reach the patient only after approval. No generated text enters a patient record unreviewed."
+    "title": "Co-pilot grounded in verified sources",
+    "desc": "A physician attaches a patient profile and the co-pilot helps with diagnosis using verified sources such as PubMed. The doctor never leaves the platform."
    },
    {
-    "title": "Video through a managed SFU",
-    "desc": "Remote consultations run on Twilio Video, a managed WebRTC service covered by Twilio's BAA, instead of peer-to-peer links. Calls hold up on weak mobile networks and can be recorded with patient consent."
+    "title": "Imaging beside the profile",
+    "desc": "Doctors open X-rays and scans as DICOM images in the platform. They can attach them to the AI for analysis together with the patient profile."
    }
   ],
   "stack": [
-   "React",
-   "React Native",
-   "Node.js",
-   "PostgreSQL",
-   "Redis",
-   "OpenAI API",
-   "Whisper API",
-   "Twilio Video",
-   "AWS"
+   "LLM",
+   "Speech-to-text transcription",
+   "PubMed",
+   "DICOM",
+   "Video calls"
   ],
   "timeline": [
    {
-    "phase": "Clinical scoping",
-    "when": "Weeks 1-3",
-    "desc": "Defined care levels, red-flag rules and the symptom templates with clinical advisors."
-   },
-   {
-    "phase": "AI session engine",
-    "when": "Weeks 4-8",
-    "desc": "Built guided symptom sessions, the rules layer and the personal health profile."
+    "phase": "Ideation with the founder",
+    "when": "Before the build",
+    "desc": "Worked through the idea with the founder and mapped where AI could help patients and doctors, well beyond booking and video calls."
    },
    {
     "phase": "Booking and consultations",
-    "when": "Weeks 6-11",
-    "desc": "Shipped specialist search, appointment booking and video visits on web and mobile."
+    "when": "Build",
+    "desc": "Built online booking with doctors and specialists, hourly billing and video consultations."
    },
    {
-    "phase": "Transcription and summaries",
-    "when": "Weeks 12-14",
-    "desc": "Added recording, transcription and the doctor approval flow for visit summaries."
+    "phase": "Clinical AI tools",
+    "when": "Build",
+    "desc": "Added transcription, summaries, SOAP notes, the AI clinician, the clinical co-pilot and DICOM imaging."
    },
    {
-    "phase": "Clinical validation and launch",
-    "when": "Weeks 15-16",
-    "desc": "Clinicians reviewed 600 test sessions before the public release."
+    "phase": "Live platform",
+    "when": "Launch",
+    "desc": "AI Medik went live for patients and the founder's network of doctors."
    }
   ],
   "deliverables": [
-   "Patient web, iOS and Android apps",
-   "Doctor portal with appointments, inbox and payments",
-   "AI symptom assessment with red-flag rules",
-   "Video consultation module",
-   "Transcription and visit summary pipeline",
-   "Personal health information profile"
+   "Doctor and patient booking platform with hourly billing",
+   "Online video consultations",
+   "Consultation transcription with key points for both sides",
+   "Automatic SOAP note drafts",
+   "AI clinician for patients with safety guardrails",
+   "AI clinical co-pilot for doctors using PubMed",
+   "DICOM image viewing with AI analysis"
   ],
   "faqs": [
    {
-    "q": "Does AI Medik replace a doctor?",
-    "a": "No. It gives a first assessment and a suggested care level, framed as guidance rather than a diagnosis, then hands the patient to a real clinician. Red-flag symptoms go straight to urgent care advice."
+    "q": "Does the AI clinician diagnose patients?",
+    "a": "No. It gives general guidance only and never diagnoses or prescribes. It points patients to a doctor on the platform when they need one, and to emergency care when they describe urgent symptoms."
    },
    {
-    "q": "How accurate is the symptom assessment?",
-    "a": "In a clinician review of 600 sessions, the suggested care level matched the doctor's judgement 86% of the time. When the two disagreed, the AI leaned toward more care, not less."
+    "q": "Where does the doctor co-pilot get its information?",
+    "a": "It works from the patient profile the physician attaches and from verified sources such as PubMed. Doctors can also attach DICOM images for analysis alongside the profile."
    },
    {
-    "q": "Can doctors manage their own schedule?",
-    "a": "Yes. Doctors set availability in the portal and patients book open slots directly. Calendar sync keeps outside commitments from creating clashes."
+    "q": "Do doctors still write notes after each call?",
+    "a": "No. Every consultation is transcribed and the platform drafts SOAP notes from it. Both the doctor and the patient also get the key points at the end of the call."
    }
   ],
   "architecture": {
    "title": "How AI Medik fits together",
-   "caption": "Symptom sessions pass safety rules before the model, consultations run over video, and both feed one health record.",
+   "caption": "Patients book and consult, each call becomes a transcript and SOAP notes, and doctors work with a co-pilot and imaging in the same place.",
    "cols": 5,
    "rows": 3,
-   "mrows": 5,
+   "mrows": 6,
    "nodes": [
     {
      "id": "patient",
-     "label": "Patient apps",
-     "sub": "Web, iOS and Android",
+     "label": "Patients",
+     "sub": "Book, consult, ask the AI",
      "icon": "phone",
-     "layer": "App",
+     "layer": "People",
      "detail": [
-      "Guided symptom sessions",
-      "Specialist booking",
-      "Health profile"
+      "Find a doctor",
+      "Book a session",
+      "Get the key points"
      ],
      "d": [
       0,
@@ -135,14 +127,14 @@
     },
     {
      "id": "doctor",
-     "label": "Doctor portal",
-     "sub": "Schedule, inbox, payments",
+     "label": "Doctors",
+     "sub": "Physicians and specialists",
      "icon": "hospital",
      "layer": "People",
      "detail": [
-      "Set availability",
-      "Approve summaries",
-      "Message patients"
+      "Set an hourly rate",
+      "Run consultations",
+      "Review notes"
      ],
      "d": [
       0,
@@ -154,15 +146,35 @@
      ]
     },
     {
-     "id": "api",
-     "label": "Care API",
-     "sub": "Sessions and appointments",
-     "icon": "api",
+     "id": "clinician",
+     "label": "AI clinician",
+     "sub": "General guidance only",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Never diagnoses",
+      "Points to a doctor",
+      "Urgent cases to emergency care"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "booking",
+     "label": "Booking and billing",
+     "sub": "Hourly physician rates",
+     "icon": "card",
      "layer": "Cloud",
      "detail": [
-      "Role-based access",
-      "Booking without clashes",
-      "Audit logging"
+      "Doctor availability",
+      "Session booking",
+      "Billed per hour"
      ],
      "d": [
       1,
@@ -174,78 +186,58 @@
      ]
     },
     {
-     "id": "rules",
-     "label": "Red-flag rules",
-     "sub": "Checked before the model",
-     "icon": "shield",
-     "layer": "Cloud",
+     "id": "dicom",
+     "label": "DICOM imaging",
+     "sub": "X-rays and scans",
+     "icon": "camera",
+     "layer": "App",
      "detail": [
-      "Urgent symptom list",
-      "Forced escalation",
-      "Versioned rule sets"
+      "Opens in the platform",
+      "Attach to the AI",
+      "Next to the profile"
      ],
      "d": [
-      2,
-      0
-     ],
-     "m": [
-      0,
+      1,
       2
-     ]
-    },
-    {
-     "id": "llm",
-     "label": "Symptom model",
-     "sub": "Care level and causes",
-     "icon": "brain",
-     "layer": "AI",
-     "detail": [
-      "Template-driven questions",
-      "Profile as context",
-      "No prescriptions"
-     ],
-     "d": [
-      3,
-      0
      ],
      "m": [
-      0,
-      3
+      1,
+      2
      ]
     },
     {
      "id": "video",
-     "label": "Video visits",
-     "sub": "Managed WebRTC",
-     "icon": "camera",
+     "label": "Consultation",
+     "sub": "Online video call",
+     "icon": "users",
      "layer": "Connectivity",
      "detail": [
-      "Works on weak networks",
-      "Consent-based recording",
-      "In-call chat"
+      "Doctor and patient",
+      "Inside the platform",
+      "Every call transcribed"
      ],
      "d": [
       2,
-      2
+      1
      ],
      "m": [
-      1,
-      2
+      0,
+      3
      ]
     },
     {
-     "id": "stt",
-     "label": "Transcription",
-     "sub": "Summary in about 90 s",
-     "icon": "pen",
+     "id": "copilot",
+     "label": "Clinical co-pilot",
+     "sub": "Diagnosis support",
+     "icon": "brain",
      "layer": "AI",
      "detail": [
-      "Runs after the call",
-      "Draft for the doctor",
-      "Shared on approval"
+      "Patient profile attached",
+      "Images attached",
+      "Verified sources"
      ],
      "d": [
-      3,
+      2,
       2
      ],
      "m": [
@@ -254,63 +246,404 @@
      ]
     },
     {
-     "id": "db",
-     "label": "Health record",
-     "sub": "Sessions, visits, labs",
+     "id": "transcript",
+     "label": "Transcription",
+     "sub": "Key points for both sides",
+     "icon": "pen",
+     "layer": "AI",
+     "detail": [
+      "Every consultation",
+      "Summary at call end",
+      "Shared with both"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "pubmed",
+     "label": "Verified sources",
+     "sub": "Such as PubMed",
      "icon": "database",
      "layer": "Cloud",
      "detail": [
-      "Encrypted at rest",
-      "Context for follow-ups",
-      "Patient-owned history"
+      "Medical literature",
+      "Grounds the answers",
+      "No leaving the app"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "soap",
+     "label": "SOAP notes",
+     "sub": "Drafted automatically",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "Subjective, objective",
+      "Assessment, plan",
+      "No write-up after"
      ],
      "d": [
       4,
       1
      ],
      "m": [
-      0.5,
-      4
+      0,
+      5
      ]
     }
    ],
    "edges": [
     [
      "patient",
-     "api"
+     "clinician"
+    ],
+    [
+     "patient",
+     "booking"
     ],
     [
      "doctor",
-     "api"
+     "booking"
     ],
     [
-     "api",
-     "rules"
+     "doctor",
+     "dicom"
     ],
     [
-     "rules",
-     "llm"
-    ],
-    [
-     "api",
+     "booking",
      "video"
     ],
     [
      "video",
-     "stt"
+     "transcript"
     ],
     [
-     "llm",
-     "db"
+     "transcript",
+     "soap"
     ],
     [
-     "stt",
-     "db"
+     "dicom",
+     "copilot"
+    ],
+    [
+     "copilot",
+     "pubmed"
     ]
    ]
   },
-  "seoTitle": "AI Medik: AI symptom triage and telehealth case study",
-  "seoDescription": "How Ciylo built AI Medik: guided AI symptom sessions with red-flag safety rules, video consultations and doctor-approved visit summaries."
+  "seoTitle": "AI Medik: AI telehealth booking platform | Ciylo",
+  "seoDescription": "How Ciylo built AI Medik: doctor booking with hourly billing, consultation transcripts and SOAP notes, a safe AI clinician and a PubMed co-pilot."
+ },
+ "anant": {
+  "slug": "anant",
+  "highlights": [
+   {
+    "value": "Anon",
+    "label": "Votes never exposed or sold"
+   },
+   {
+    "value": "Open",
+    "label": "Every result auditable"
+   },
+   {
+    "value": "4",
+    "label": "Discovery views, from trending to polarized"
+   },
+   {
+    "value": "Live",
+    "label": "Opinion over time charts"
+   }
+  ],
+  "outcome": "Anant is live at itsanant.com. People vote anonymously on politics, policy, elections, media and world affairs, and the results build a public, transparent record of what people actually think. Every result is open and auditable, so anyone can see the data, question it and cite it. Voter identities stay protected, because results only ever appear as aggregated group statistics.",
+  "decisions": [
+   {
+    "title": "Aggregated results only",
+    "desc": "Results are shown only as group statistics. Individual votes are never exposed or sold."
+   },
+   {
+    "title": "Encrypted accounts",
+    "desc": "Accounts are encrypted, so voter identities stay protected even on a platform built around open data."
+   },
+   {
+    "title": "Every result open to scrutiny",
+    "desc": "A poll only works if people trust it. Every result is auditable, so anyone can check the data behind it."
+   },
+   {
+    "title": "Analytics across every poll",
+    "desc": "A dedicated system gives full visibility into voting stats and the data behind each poll, from overall results to how opinion shifts."
+   },
+   {
+    "title": "Opinion as a timeline",
+    "desc": "Featured polls show how public opinion moves over the months as a live chart, not a single snapshot."
+   },
+   {
+    "title": "Discovery by consensus and division",
+    "desc": "Polls are organized by topic, with views for trending, latest, high-consensus and most polarized questions. Creators can also launch their own polls."
+   }
+  ],
+  "stack": [
+   "Encrypted accounts",
+   "Aggregated statistics",
+   "Voting analytics",
+   "Live time-series charts",
+   "Topic and discovery filters",
+   "Creator polls"
+  ],
+  "timeline": [
+   {
+    "phase": "Shaping the idea",
+    "when": "Before the build",
+    "desc": "Turned the founder's idea, measuring the real consensus behind trending headlines, into a solution design."
+   },
+   {
+    "phase": "Platform and analytics",
+    "when": "Build",
+    "desc": "Built anonymous voting, the analytics system, discovery views and creator polls."
+   },
+   {
+    "phase": "Live",
+    "when": "Launch",
+    "desc": "Anant launched at itsanant.com with open, auditable results."
+   }
+  ],
+  "deliverables": [
+   "Solution design from the founder's idea",
+   "Anonymous voting with encrypted accounts",
+   "Voting analytics system across every poll",
+   "Public, auditable results shown as aggregated statistics",
+   "Opinion over time charts for featured polls",
+   "Topic pages with trending, latest, high-consensus and most polarized views",
+   "Creator polls"
+  ],
+  "faqs": [
+   {
+    "q": "Can anyone see how I voted?",
+    "a": "No. Accounts are encrypted and results are shown only as aggregated group statistics. Individual votes are never exposed or sold."
+   },
+   {
+    "q": "How do I know the results are real?",
+    "a": "Every result is open and auditable. Anyone can see the data behind a poll, question it and cite it."
+   },
+   {
+    "q": "Who can create polls?",
+    "a": "Creators can launch polls on the topics that matter to them. Users discover them through topic pages and filters and vote on them."
+   }
+  ],
+  "architecture": {
+   "title": "How Anant fits together",
+   "caption": "Votes come in anonymously, are stored apart from identities and only leave the system as aggregated, auditable statistics.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "voters",
+     "label": "Voters",
+     "sub": "Anonymous",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Vote on public questions",
+      "Identity stays private",
+      "Browse by topic"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "creators",
+     "label": "Creators",
+     "sub": "Launch their own polls",
+     "icon": "pen",
+     "layer": "People",
+     "detail": [
+      "Pick their topics",
+      "Publish polls",
+      "Reach voters through discovery"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "app",
+     "label": "Anant web app",
+     "sub": "itsanant.com",
+     "icon": "touch",
+     "layer": "App",
+     "detail": [
+      "Politics, policy, elections",
+      "Media and world affairs",
+      "Voting and browsing"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "accounts",
+     "label": "Encrypted accounts",
+     "sub": "Identities protected",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Accounts encrypted",
+      "Kept apart from results",
+      "Never exposed or sold"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "votes",
+     "label": "Vote records",
+     "sub": "Per poll",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Every vote counted",
+      "Feeds the analytics",
+      "Open to audit"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "analytics",
+     "label": "Voting analytics",
+     "sub": "Aggregated statistics",
+     "icon": "chart",
+     "layer": "Cloud",
+     "detail": [
+      "Group statistics only",
+      "Shifts over time",
+      "Data behind every poll"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      0.5,
+      3
+     ]
+    },
+    {
+     "id": "results",
+     "label": "Public results",
+     "sub": "Open and auditable",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "Anyone can check the data",
+      "Citable results",
+      "Opinion over time charts"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "discover",
+     "label": "Discovery views",
+     "sub": "Topics and filters",
+     "icon": "menu",
+     "layer": "App",
+     "detail": [
+      "Trending and latest",
+      "High-consensus",
+      "Most polarized"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "voters",
+     "app"
+    ],
+    [
+     "creators",
+     "app"
+    ],
+    [
+     "app",
+     "accounts"
+    ],
+    [
+     "app",
+     "votes"
+    ],
+    [
+     "votes",
+     "analytics"
+    ],
+    [
+     "analytics",
+     "results"
+    ],
+    [
+     "analytics",
+     "discover"
+    ]
+   ]
+  },
+  "seoTitle": "Anant: anonymous civic polling platform case study",
+  "seoDescription": "How Ciylo built Anant, a civic polling platform with anonymous voting, encrypted accounts, open auditable results and opinion over time charts."
  },
  "callcom": {
   "slug": "callcom",
@@ -623,130 +956,487 @@
   "seoTitle": "Callcom: AI voice calling platform case study",
   "seoDescription": "How Ciylo built Callcom, an AI calling SaaS with sub-second voice agents, a rate-aware dialer and CRM sync that books meetings automatically."
  },
- "fireside-pharmacy": {
-  "slug": "fireside-pharmacy",
+ "chipmango-ai-agents": {
+  "slug": "chipmango-ai-agents",
   "highlights": [
    {
-    "value": "88%",
-    "label": "Scripts read with no edits"
+    "value": "16",
+    "label": "AI agents working as one team"
    },
    {
-    "value": "45 s",
-    "label": "To submit a new Rx"
+    "value": "MCP",
+    "label": "Sales tools connected"
    },
    {
-    "value": "62%",
-    "label": "Refills ordered in-app"
+    "value": "ClickUp",
+    "label": "Project management integration"
    },
    {
-    "value": "4.8/5",
-    "label": "App store rating"
+    "value": "In-house",
+    "label": "Runs ChipMango's sales pipeline"
    }
   ],
-  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 88% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
+  "outcome": "The system is in use in-house at ChipMango and is not public. ChipMango's sales team already uses it, with positive feedback, and it runs their sales pipeline. It is now being extended to their operational work. ChipMango has its own AI instead of paying for enterprise AI plans, and because the system was built for multiple companies, it can be offered to other chip design firms without changes.",
   "decisions": [
    {
-    "title": "Two-stage extraction",
-    "desc": "Amazon Textract reads the text and layout of the photo, then a model on Amazon Bedrock maps it into a fixed schema for patient, prescriber and drug. Both run inside the AWS BAA, and splitting the job made every error traceable to one stage."
+    "title": "Approval queue before anything leaves",
+    "desc": "Anything an agent wants to send out goes into an approval queue first. A person signs it off before it leaves the system."
    },
    {
-    "title": "Drug name matching",
-    "desc": "Extracted drug names are matched against a medication database on name, strength and form with fuzzy search. Weak matches go to the pharmacist instead of being guessed."
+    "title": "Visible work, not a black box",
+    "desc": "The team can see what each agent is working on and how it reached its output. Trust comes from being able to check."
    },
    {
-    "title": "Confidence per field",
-    "desc": "Each extracted field carries its own confidence score. Pharmacists check only the highlighted fields, which keeps human review to a few seconds per script."
+    "title": "Every action tracked",
+    "desc": "Every action, change and plan is recorded. The team can trace what changed, when, and which agent did it."
    },
    {
-    "title": "Order status as events",
-    "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, and push text carries status only, never a drug name."
+    "title": "A chip design pipeline with a feedback loop",
+    "desc": "One agent writes the system architecture document, the next writes the code and the next verifies it. When verification finds a problem, it reports back to the previous stage, which revises the architecture or the code."
    },
    {
-    "title": "Short-lived prescription images",
-    "desc": "Images are encrypted at rest and served only through signed URLs that expire in minutes. Once verified, the script is stored in the pharmacy system of record and the app's copy is purged, with every access logged for HIPAA audits."
+    "title": "Agents that hand work to each other",
+    "desc": "The output of one agent becomes the input of another. A meeting's action points, for example, are picked up by the project management agent and tracked in ClickUp."
    },
    {
-    "title": "Shared mobile codebase",
-    "desc": "The iOS and Android apps share one React Native codebase and the same API validation rules as the web portal. A fix to the refill flow ships to every platform in one release."
+    "title": "Built for many companies from day one",
+    "desc": "The knowledge base and other company-specific parts are kept open, and the architecture supports multiple companies. When ChipMango starts selling, nothing in the system needs to change."
    }
   ],
   "stack": [
-   "React Native",
-   "Next.js",
-   "NestJS",
-   "PostgreSQL",
-   "Amazon S3",
-   "Amazon Textract",
-   "Amazon Bedrock",
-   "Stripe",
-   "Firebase Cloud Messaging"
+   "LLM agents",
+   "MCP",
+   "ClickUp",
+   "Cadence EDA tools",
+   "Multi-tenant architecture"
   ],
   "timeline": [
    {
-    "phase": "Pharmacy workflow mapping",
-    "when": "Weeks 1-2",
-    "desc": "Sat with pharmacy staff to map how new, refill and transfer requests are handled today."
+    "phase": "Learning the work",
+    "when": "Before the build",
+    "desc": "Mapped ChipMango's complete work process before designing any agent."
    },
    {
-    "phase": "AI extraction pipeline",
-    "when": "Weeks 3-6",
-    "desc": "Built and tested extraction on a set of real, de-identified handwritten scripts."
+    "phase": "16 agents with guardrails",
+    "when": "Build",
+    "desc": "Built the agents for sales, chip design, meetings and project management, with the approval queue, visibility and tracking in place from the start."
    },
    {
-    "phase": "Patient apps",
-    "when": "Weeks 5-10",
-    "desc": "Shipped upload, refill, transfer, checkout and tracking flows on iOS, Android and web."
+    "phase": "Sales in production",
+    "when": "In use",
+    "desc": "ChipMango's sales team runs its pipeline on the system and reports positive feedback."
    },
    {
-    "phase": "Pharmacist review and integration",
-    "when": "Weeks 11-12",
-    "desc": "Added the review console and connected verified orders to the pharmacy system."
+    "phase": "Operations",
+    "when": "In progress",
+    "desc": "The system is being extended to ChipMango's operational work."
    },
    {
-    "phase": "Pilot and launch",
-    "when": "Weeks 13-14",
-    "desc": "Ran a pilot with existing patients, fixed friction points and released to both stores."
+    "phase": "Offer to other firms",
+    "when": "Next",
+    "desc": "ChipMango plans to offer the system to other tenants and chip design firms."
    }
   ],
   "deliverables": [
-   "iOS and Android patient apps",
-   "Patient web portal",
-   "AI prescription extraction service",
-   "Pharmacist review console",
-   "Refill, transfer and checkout flows",
-   "Real-time order tracking with push alerts"
+   "Multi-agent system with 16 agents",
+   "Business agents for research, emails and posts, connected through MCP",
+   "Chip design pipeline from architecture to code to verification, with EDA tool access",
+   "Meeting agent that extracts action points",
+   "Project management agent with a ClickUp integration",
+   "Approval queue, agent activity view and full action history",
+   "Multi-company architecture with an open knowledge base"
   ],
   "faqs": [
    {
-    "q": "What happens if the AI misreads a prescription?",
-    "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist verifies every script, contacting the prescriber where the law requires it. Controlled substances skip the photo flow and follow DEA rules."
+    "q": "Can an agent send something without a person seeing it?",
+    "a": "No. Anything an agent wants to send out waits in an approval queue until a person signs it off. Every action is also recorded, so the team can trace what each agent did."
    },
    {
-    "q": "Does it work with our pharmacy management system?",
-    "a": "Verified orders export to the pharmacy system through its API or a structured file drop. Status changes flow back, so patients see progress without staff retyping anything."
+    "q": "What happens when the chip design agents get something wrong?",
+    "a": "Verification is its own stage with its own agent. When it finds a problem, it reports back to the previous stage, which revises the architecture or the code, the way a real chip design team works."
    },
    {
-    "q": "How is patient data protected?",
-    "a": "Data is encrypted in transit and at rest, images expire after verification and every access is logged. The setup follows HIPAA safeguards on a cloud account covered by a BAA."
+    "q": "Can other companies use the system?",
+    "a": "It is in use in-house at ChipMango and not public yet. It was built for multiple companies from day one, and ChipMango plans to offer it to other chip design firms without changing the system."
    }
   ],
   "architecture": {
-   "title": "How Fireside Pharmacy fits together",
-   "caption": "Patients upload or reorder in the apps, AI turns photos into structured scripts, and pharmacists verify before anything is filled.",
+   "title": "How the ChipMango agents fit together",
+   "caption": "The team hands work to specialist agents, agents pass results to each other, and anything going out waits for human sign-off.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 6,
+   "nodes": [
+    {
+     "id": "team",
+     "label": "ChipMango team",
+     "sub": "Prompts and sign-off",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Gives agents their work",
+      "Sees what each agent does",
+      "Approves what goes out"
+     ],
+     "d": [
+      0,
+      1
+     ],
+     "m": [
+      0.5,
+      0
+     ]
+    },
+    {
+     "id": "biz",
+     "label": "Business agents",
+     "sub": "Sales process",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Research opportunities",
+      "Draft emails",
+      "Prepare posts"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "meet",
+     "label": "Meeting agent",
+     "sub": "Joins meetings",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Attends the meeting",
+      "Extracts action points",
+      "Hands them to the PM agent"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "chip",
+     "label": "Chip design agents",
+     "sub": "Architecture to verify",
+     "icon": "chip",
+     "layer": "AI",
+     "detail": [
+      "Architecture document",
+      "Code from the architecture",
+      "Verification feeds back"
+     ],
+     "d": [
+      1,
+      2
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "approve",
+     "label": "Approval queue",
+     "sub": "Human sign-off",
+     "icon": "shield",
+     "layer": "People",
+     "detail": [
+      "Holds outgoing work",
+      "A person approves it",
+      "Nothing leaves unseen"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "pm",
+     "label": "PM agent",
+     "sub": "Project management",
+     "icon": "menu",
+     "layer": "AI",
+     "detail": [
+      "Takes meeting action points",
+      "Creates and updates tasks",
+      "Works through ClickUp"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "eda",
+     "label": "EDA tools",
+     "sub": "Cadence and others",
+     "icon": "chip",
+     "layer": "Cloud",
+     "detail": [
+      "Used by design agents",
+      "Part of the pipeline",
+      "Same tools engineers use"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "mcp",
+     "label": "External tools",
+     "sub": "Connected through MCP",
+     "icon": "plug",
+     "layer": "Connectivity",
+     "detail": [
+      "Email sending",
+      "Post publishing",
+      "Research sources"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "clickup",
+     "label": "ClickUp",
+     "sub": "Tasks and projects",
+     "icon": "plug",
+     "layer": "Connectivity",
+     "detail": [
+      "Tasks from the PM agent",
+      "Project status",
+      "Shared with the team"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "log",
+     "label": "Activity log",
+     "sub": "Full tracking",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Every action and change",
+      "Every plan recorded",
+      "Which agent, and when"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      0.5,
+      5
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "team",
+     "biz"
+    ],
+    [
+     "team",
+     "meet"
+    ],
+    [
+     "team",
+     "chip"
+    ],
+    [
+     "biz",
+     "approve"
+    ],
+    [
+     "meet",
+     "pm"
+    ],
+    [
+     "chip",
+     "eda"
+    ],
+    [
+     "approve",
+     "mcp"
+    ],
+    [
+     "pm",
+     "clickup"
+    ],
+    [
+     "mcp",
+     "log"
+    ],
+    [
+     "clickup",
+     "log"
+    ],
+    [
+     "eda",
+     "log"
+    ]
+   ]
+  },
+  "seoTitle": "ChipMango AI Agent System: 16-agent case study",
+  "seoDescription": "How Ciylo built ChipMango's 16-agent AI system for sales, chip design, meetings and project management, with human sign-off and full tracking."
+ },
+ "chipmango": {
+  "slug": "chipmango",
+  "highlights": [
+   {
+    "value": "$1.9M",
+    "label": "Raised by ChipMango"
+   },
+   {
+    "value": "100+",
+    "label": "People at ChipMango today"
+   },
+   {
+    "value": "Browser",
+    "label": "Cadence EDA tools, no installs"
+   },
+   {
+    "value": "LTI",
+    "label": "Canvas and Moodle integration"
+   }
+  ],
+  "outcome": "The LMS became ChipMango's first product and the base the company grew from. ChipMango now has more than 100 people and recently raised over $1.9M. Students open Cadence EDA tools, including Innovus, in the browser inside their classroom, with nothing to install. ChipMango has since brought Ciylo more products to build, and Ciylo stays on as its sole development and support partner.",
+  "decisions": [
+   {
+    "title": "EDA tools on cloud machines",
+    "desc": "Working with Cadence, Ciylo installed their EDA tools, including Innovus, on cloud machines and opened them inside ChipMango classrooms from the browser. Universities no longer need lab machines with the software installed, and every student gets the same tools."
+   },
+   {
+    "title": "Multi-tenant from day one",
+    "desc": "Every institute runs on shared infrastructure on AWS, with its data kept separate. One platform serves many institutes without a separate install for each."
+   },
+   {
+    "title": "LTI instead of replacing the campus LMS",
+    "desc": "Institutes already on Canvas or Moodle bring ChipMango into the system they have through LTI. Nobody is asked to switch platforms to teach chip design."
+   },
+   {
+    "title": "Ready-made semiconductor modules",
+    "desc": "Chip design course content ships with the platform. Institutes can start teaching without building every module from scratch."
+   },
+   {
+    "title": "Grades and certificates without manual work",
+    "desc": "Quiz grades are tracked automatically, and a certificate is generated when a student completes a course. Instructors spend their time teaching, not on admin."
+   },
+   {
+    "title": "One team from screens to cloud",
+    "desc": "Ciylo designed the screens, built the platform and runs it end to end on AWS. Design, build and operations sit with the same team that keeps adding features after launch."
+   }
+  ],
+  "stack": [
+   "AWS",
+   "Cadence EDA tools",
+   "Cadence Innovus",
+   "Cloud machines",
+   "LTI",
+   "Canvas",
+   "Moodle",
+   "Multi-tenant architecture"
+  ],
+  "timeline": [
+   {
+    "phase": "Finding the gap",
+    "when": "Before the build",
+    "desc": "Plenty of LMS platforms existed, but none gave chip design courses access to EDA tools."
+   },
+   {
+    "phase": "LMS and cloud EDA",
+    "when": "Build",
+    "desc": "Built the multi-tenant LMS on AWS and put Cadence tools on cloud machines inside every classroom."
+   },
+   {
+    "phase": "Live at chipmango.com",
+    "when": "Launch",
+    "desc": "Institutes run classrooms, modules, quizzes, grades and certificates, with Canvas and Moodle connected through LTI."
+   },
+   {
+    "phase": "Growth and new products",
+    "when": "Since launch",
+    "desc": "Ciylo keeps adding features and modules while ChipMango grows and builds new products with the same partner."
+   }
+  ],
+  "deliverables": [
+   "Multi-tenant LMS for semiconductor and chip design education",
+   "Cadence EDA tools on cloud machines, opened in the browser",
+   "Classrooms, instructors and student enrollment",
+   "Ready-made semiconductor course modules",
+   "Quizzes, automatic grades and generated certificates",
+   "LTI integration with Canvas and Moodle",
+   "UI/UX design, AWS hosting and ongoing support"
+  ],
+  "faqs": [
+   {
+    "q": "Do students need to install EDA software?",
+    "a": "No. Cadence tools, including Innovus, run on cloud machines and open in the browser inside the classroom. Every student has the right tools without installing anything on their own device."
+   },
+   {
+    "q": "We already use Canvas or Moodle. Do we have to switch?",
+    "a": "No. ChipMango connects to Canvas and Moodle through LTI, so institutes bring it into the system they already use."
+   },
+   {
+    "q": "Is each institute's data kept separate?",
+    "a": "Yes. ChipMango is multi-tenant. Institutes share infrastructure on AWS, but each institute's data is kept separate."
+   }
+  ],
+  "architecture": {
+   "title": "How ChipMango fits together",
+   "caption": "Students and instructors reach ChipMango directly or through their campus LMS, and classrooms open Cadence tools running on cloud machines.",
    "cols": 5,
    "rows": 3,
    "mrows": 5,
    "nodes": [
     {
-     "id": "app",
-     "label": "Patient mobile apps",
-     "sub": "iOS and Android",
-     "icon": "phone",
-     "layer": "App",
+     "id": "people",
+     "label": "Students, instructors",
+     "sub": "Per institute",
+     "icon": "users",
+     "layer": "People",
      "detail": [
-      "Photo upload of scripts",
-      "Refills in two taps",
-      "Live order tracking"
+      "Instructors create classrooms",
+      "Students enroll and learn",
+      "Any device with a browser"
      ],
      "d": [
       0,
@@ -758,15 +1448,15 @@
      ]
     },
     {
-     "id": "web",
-     "label": "Patient web portal",
-     "sub": "Same flows on desktop",
-     "icon": "dashboard",
-     "layer": "App",
+     "id": "lti",
+     "label": "Canvas and Moodle",
+     "sub": "Connected through LTI",
+     "icon": "plug",
+     "layer": "Connectivity",
      "detail": [
-      "New Rx and transfers",
-      "Order history",
-      "Checkout"
+      "Keep the campus LMS",
+      "Launch ChipMango from it",
+      "No platform switch"
      ],
      "d": [
       0,
@@ -778,15 +1468,15 @@
      ]
     },
     {
-     "id": "api",
-     "label": "Orders API",
-     "sub": "Rx, refills, transfers",
-     "icon": "api",
-     "layer": "Cloud",
+     "id": "app",
+     "label": "ChipMango web app",
+     "sub": "chipmango.com",
+     "icon": "dashboard",
+     "layer": "App",
      "detail": [
-      "Shared validation rules",
-      "Payment capture",
-      "Role-based access"
+      "One place to run a course",
+      "Designed by Ciylo",
+      "Works in the browser"
      ],
      "d": [
       1,
@@ -798,15 +1488,15 @@
      ]
     },
     {
-     "id": "store",
-     "label": "Encrypted image store",
-     "sub": "Signed, expiring URLs",
-     "icon": "shield",
-     "layer": "Cloud",
+     "id": "class",
+     "label": "Classrooms, modules",
+     "sub": "Semiconductor courses",
+     "icon": "boxes",
+     "layer": "App",
      "detail": [
-      "Encrypted at rest",
-      "Links expire in minutes",
-      "Purged once filed"
+      "Ready-made chip design modules",
+      "Instructor-run classrooms",
+      "EDA tools inside the class"
      ],
      "d": [
       2,
@@ -818,35 +1508,55 @@
      ]
     },
     {
-     "id": "ai",
-     "label": "Rx extraction",
-     "sub": "Textract plus Bedrock",
-     "icon": "brain",
-     "layer": "AI",
+     "id": "grades",
+     "label": "Quizzes and grades",
+     "sub": "Plus certificates",
+     "icon": "chart",
+     "layer": "App",
      "detail": [
-      "Region detection",
-      "Fixed field schema",
-      "Confidence per field"
+      "Quizzes per course",
+      "Grades tracked automatically",
+      "Certificates on completion"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "core",
+     "label": "Multi-tenant core",
+     "sub": "Hosted on AWS",
+     "icon": "cloud",
+     "layer": "Cloud",
+     "detail": [
+      "Shared infrastructure",
+      "Institutes kept separate",
+      "Run end to end by Ciylo"
      ],
      "d": [
       3,
-      0
+      1
      ],
      "m": [
-      0,
+      0.5,
       3
      ]
     },
     {
-     "id": "review",
-     "label": "Pharmacist review",
-     "sub": "Checks flagged fields",
-     "icon": "users",
-     "layer": "People",
+     "id": "eda",
+     "label": "Cloud EDA machines",
+     "sub": "Cadence tools, Innovus",
+     "icon": "chip",
+     "layer": "Cloud",
      "detail": [
-      "Only low-confidence fields",
-      "Drug database matches",
-      "Approve or correct"
+      "Installed once in the cloud",
+      "Opened from the browser",
+      "No lab installs"
      ],
      "d": [
       4,
@@ -858,55 +1568,15 @@
      ]
     },
     {
-     "id": "events",
-     "label": "Order event log",
-     "sub": "One source of status",
+     "id": "data",
+     "label": "Tenant data",
+     "sub": "One space per institute",
      "icon": "database",
      "layer": "Cloud",
      "detail": [
-      "Five explicit states",
-      "Append-only events",
-      "Audit trail"
-     ],
-     "d": [
-      2,
-      2
-     ],
-     "m": [
-      1,
-      2
-     ]
-    },
-    {
-     "id": "push",
-     "label": "Push notifications",
-     "sub": "Status to the patient",
-     "icon": "bell",
-     "layer": "Connectivity",
-     "detail": [
-      "Status only, no drug names",
-      "Out for delivery",
-      "Refill reminders"
-     ],
-     "d": [
-      3,
-      2
-     ],
-     "m": [
-      1,
-      3
-     ]
-    },
-    {
-     "id": "pms",
-     "label": "Pharmacy system",
-     "sub": "Fills verified orders",
-     "icon": "hospital",
-     "layer": "Cloud",
-     "detail": [
-      "API or file export",
-      "Status flows back",
-      "No retyping"
+      "Classrooms and enrollments",
+      "Grades and certificates",
+      "Separated by institute"
      ],
      "d": [
       4,
@@ -920,41 +1590,400 @@
    ],
    "edges": [
     [
+     "people",
+     "app"
+    ],
+    [
+     "lti",
+     "app"
+    ],
+    [
      "app",
-     "api"
+     "class"
     ],
     [
-     "web",
-     "api"
+     "app",
+     "grades"
     ],
     [
-     "api",
-     "store"
+     "class",
+     "core"
     ],
     [
-     "store",
-     "ai"
+     "grades",
+     "core"
     ],
     [
-     "ai",
-     "review"
+     "core",
+     "eda"
     ],
     [
-     "api",
-     "events"
-    ],
-    [
-     "events",
-     "push"
-    ],
-    [
-     "review",
-     "pms"
+     "core",
+     "data"
     ]
    ]
   },
-  "seoTitle": "Fireside Pharmacy: AI prescription app case study",
-  "seoDescription": "How Ciylo built Fireside Pharmacy's patient apps with AI that reads handwritten prescriptions, plus refills, transfers and live order tracking."
+  "seoTitle": "ChipMango: LMS for chip design education case study",
+  "seoDescription": "How Ciylo built ChipMango, a multi-tenant LMS for semiconductor education with Cadence EDA tools in the browser and LTI for Canvas and Moodle."
+ },
+ "fireside-pharmacy": {
+  "slug": "fireside-pharmacy",
+  "highlights": [
+   {
+    "value": "$700k+",
+    "label": "In on-platform sales"
+   },
+   {
+    "value": "99.6%",
+    "label": "OCR accuracy on 1,300 prescriptions"
+   },
+   {
+    "value": "Owned",
+    "label": "PMS with no monthly fees"
+   },
+   {
+    "value": "HIPAA",
+    "label": "Aware AWS infrastructure"
+   }
+  ],
+  "outcome": "Fireside now owns its pharmacy management system outright and no longer pays a monthly fee for software that isn't theirs. Inventory, prescriptions, refills, transfers and orders sit in one place, so stock is no longer tracked separately. Customers order online and through the Fireside Rx apps they had been asking for, and sales grew sharply once online ordering went live. The platform has processed over $700k in on-platform sales, and Ciylo remains Fireside's sole development and support partner.",
+  "decisions": [
+   {
+    "title": "Security plan before any code",
+    "desc": "Moving prescriptions and patient records felt like a risk, so we started by showing exactly how patient health data would be protected and encrypted. The build began only once Fireside was confident in the plan."
+   },
+   {
+    "title": "The whole flow mapped first",
+    "desc": "We planned the system step by step, from prescription upload through pharmacist approval to order fulfilment. Pharmacist approval sits inside that flow, not beside it."
+   },
+   {
+    "title": "A safe migration path",
+    "desc": "A written migration plan set out how Fireside would move off its third-party PMS securely. The pharmacy kept running while it switched."
+   },
+   {
+    "title": "OCR checked against RxNorm",
+    "desc": "The OCR reads the doctor's handwriting and extracts medicine name, strength and quantity. RxNorm runs in the background to match each result to the correct drug."
+   },
+   {
+    "title": "Inventory inside the PMS",
+    "desc": "Stock and quantities live in the same system as prescriptions, refills, transfers and orders. That removed the separate inventory process Fireside used to run."
+   },
+   {
+    "title": "E-commerce built in",
+    "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on HIPAA-aware AWS infrastructure."
+   }
+  ],
+  "stack": [
+   "AWS (HIPAA-aware)",
+   "OCR",
+   "RxNorm",
+   "iOS",
+   "Android",
+   "Figma"
+  ],
+  "timeline": [
+   {
+    "phase": "Security, system and migration plans",
+    "when": "Before the build",
+    "desc": "Answered the security question and planned the system and the move from the old PMS before writing code."
+   },
+   {
+    "phase": "Product design",
+    "when": "Design",
+    "desc": "Designed every screen of the web platform and the Fireside Rx apps in Figma."
+   },
+   {
+    "phase": "Platform and apps",
+    "when": "Build",
+    "desc": "Built the PMS, the web platform and the iOS and Android apps, with inventory and online sales in one system."
+   },
+   {
+    "phase": "Online ordering live",
+    "when": "Launch",
+    "desc": "Fireside moved off its third-party PMS and customers started ordering online and in the apps."
+   },
+   {
+    "phase": "Ongoing partnership",
+    "when": "Since launch",
+    "desc": "Ciylo stayed on as Fireside's sole development and support partner."
+   }
+  ],
+  "deliverables": [
+   "Security measures for encrypted patient health data",
+   "System plan from prescription upload to fulfilment",
+   "Migration plan from the previous PMS",
+   "Complete designs in Figma",
+   "Pharmacy management system with inventory, refills, transfers and orders",
+   "Web platform with built-in e-commerce, plus Fireside Rx iOS and Android apps",
+   "Prescription OCR with RxNorm matching"
+  ],
+  "faqs": [
+   {
+    "q": "How accurate is the prescription reading?",
+    "a": "The OCR was tested against 1,300 prescriptions at 99.6% accuracy. It reads the doctor's handwriting, extracts medicine name, strength and quantity, and RxNorm matches each result to the correct drug."
+   },
+   {
+    "q": "How did Fireside move off its old system without risking patient data?",
+    "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on HIPAA-aware AWS infrastructure."
+   },
+   {
+    "q": "Who looks after the platform now?",
+    "a": "Ciylo is Fireside's sole development and support partner. We have stayed on since launch and keep adding to the platform."
+   }
+  ],
+  "architecture": {
+   "title": "How Fireside Pharmacy fits together",
+   "caption": "Patients upload and order, the OCR and RxNorm turn prescriptions into checked data, and pharmacists approve before orders are fulfilled.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 6,
+   "nodes": [
+    {
+     "id": "patient",
+     "label": "Patients",
+     "sub": "Web and Fireside Rx apps",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Prescription uploads",
+      "Refills and transfers",
+      "Online orders"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "staff",
+     "label": "Pharmacy team",
+     "sub": "Pharmacist and staff roles",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Separate roles",
+      "Approve prescriptions",
+      "Manage stock and orders"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "label": "Pharmacy platform",
+     "sub": "One PMS for everything",
+     "icon": "api",
+     "layer": "Cloud",
+     "detail": [
+      "Prescriptions and refills",
+      "Transfers in",
+      "Orders and sales"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "ocr",
+     "label": "Prescription OCR",
+     "sub": "Reads handwriting",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Medicine name",
+      "Strength",
+      "Quantity"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "aws",
+     "label": "HIPAA-aware AWS",
+     "sub": "Encrypted health data",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Patient data encrypted",
+      "Secure hosting",
+      "One platform"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "rxnorm",
+     "label": "RxNorm matching",
+     "sub": "Maps to the right drug",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Runs in the background",
+      "Checks every result",
+      "Standard drug names"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "shop",
+     "label": "Online store",
+     "sub": "E-commerce checkout",
+     "icon": "cart",
+     "layer": "App",
+     "detail": [
+      "Built into the PMS",
+      "Web and app orders",
+      "Same order pipeline"
+     ],
+     "d": [
+      2,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "approve",
+     "label": "Pharmacist approval",
+     "sub": "Before anything is filled",
+     "icon": "hospital",
+     "layer": "People",
+     "detail": [
+      "Reviews each prescription",
+      "Approves or rejects",
+      "Part of the core flow"
+     ],
+     "d": [
+      4,
+      0
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "inventory",
+     "label": "Inventory",
+     "sub": "Stock and quantities",
+     "icon": "boxes",
+     "layer": "Cloud",
+     "detail": [
+      "Inside the PMS",
+      "Quantity management",
+      "No separate tracking"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "orders",
+     "label": "Orders and fulfilment",
+     "sub": "Processing to dispatch",
+     "icon": "truck",
+     "layer": "Cloud",
+     "detail": [
+      "Order processing",
+      "Fulfilment",
+      "After pharmacist approval"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      0.5,
+      5
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "patient",
+     "api"
+    ],
+    [
+     "staff",
+     "api"
+    ],
+    [
+     "api",
+     "ocr"
+    ],
+    [
+     "api",
+     "aws"
+    ],
+    [
+     "ocr",
+     "rxnorm"
+    ],
+    [
+     "rxnorm",
+     "approve"
+    ],
+    [
+     "approve",
+     "orders"
+    ],
+    [
+     "api",
+     "shop"
+    ],
+    [
+     "shop",
+     "inventory"
+    ],
+    [
+     "inventory",
+     "orders"
+    ]
+   ]
+  },
+  "seoTitle": "Fireside Pharmacy: pharmacy management system | Ciylo",
+  "seoDescription": "How Ciylo built Fireside Pharmacy its own PMS with built-in e-commerce, prescription OCR at 99.6% accuracy and over $700k in on-platform sales."
  },
  "i-health": {
   "slug": "i-health",
@@ -1955,131 +2984,451 @@
   "seoTitle": "Keyper: rent now, pay later platform in Dubai | Ciylo",
   "seoDescription": "How Ciylo built features for Keyper's web and mobile apps: monthly card rent for tenants, cash-outs and portfolio insight for owners in Dubai."
  },
- "mirra": {
-  "slug": "mirra",
+ "medsynciq": {
+  "slug": "medsynciq",
   "highlights": [
    {
-    "value": "1,800+",
-    "label": "Agents published in year one"
+    "value": "4-level",
+    "label": "RxNorm medication matching"
    },
    {
-    "value": "6 min",
-    "label": "Median time to a first live agent"
+    "value": "EMPI",
+    "label": "Identity matching, fully audited"
    },
    {
-    "value": "99.9%",
-    "label": "Workflow runtime uptime"
+    "value": "BAA",
+    "label": "Signed, on HIPAA-aware AWS"
    },
    {
-    "value": "5 hrs",
-    "label": "Saved per active user weekly"
+    "value": "FHIR",
+    "label": "Aligned data models"
    }
   ],
-  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active users report saving about 5 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "outcome": "MedSyncIQ is in development. Patients upload their EHI exports from Epic and athenahealth, and the platform parses and normalizes everything, then merges it into one golden record. Anything uncertain goes back to the patient to confirm, and every merge is logged. An AI assistant answers questions from that verified record only, so patients get a complete picture of their health history that they can trust.",
   "decisions": [
    {
-    "title": "Chat drafts the flow, the canvas confirms it",
-    "desc": "The assistant turns a plain request into a typed workflow graph, then shows it on the flow editor for review. Users never start from a blank canvas, and nothing runs until they press Test or Publish."
+    "title": "Four-level medication cascade",
+    "desc": "The normalization engine is built on RxNorm and resolves messy drug strings through four levels. \"MTF 500mg BID with food\" in one export and \"METFORMIN HCL 500MG TAB\" in another resolve to the same drug."
    },
    {
-    "title": "Durable step execution",
-    "desc": "Each workflow step runs as a queued job with its input and output stored. A failed Gmail or Slack call retries with backoff from that step instead of replaying the whole agent."
+    "title": "EMPI identity matching",
+    "desc": "The same patient often appears as several people across systems. An EMPI layer recognizes them as one person before records are merged."
    },
    {
-    "title": "Retrieval per agent, not per account",
-    "desc": "Uploaded PDFs, text and transcribed voice notes are chunked, embedded and stored under the agent's own namespace. Agents sold on the marketplace carry their knowledge without leaking the seller's other data."
+    "title": "The patient confirms what is uncertain",
+    "desc": "Matches the system isn't sure about go to the patient to confirm instead of being guessed. Nothing uncertain is merged silently."
    },
    {
-    "title": "Scoped OAuth tokens in a vault",
-    "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. Gmail's restricted scopes passed Google's CASA security assessment. Buyers of a marketplace agent connect their own accounts, and the seller never sees them."
+    "title": "An audit trail for every merge",
+    "desc": "Every merge is recorded, so there is a full history of what was combined and why. The golden record can always be traced back to its sources."
    },
    {
-    "title": "Versioned agent definitions",
-    "desc": "Every publish creates an immutable version, so a marketplace update never silently changes an agent a buyer depends on. Buyers opt into new versions and can roll back."
+    "title": "AI inside the covered boundary",
+    "desc": "The platform runs on HIPAA-aware AWS infrastructure with a signed BAA, and the AI layer runs inside that boundary. That answered the objections to putting AI on health data."
    },
    {
-    "title": "Model routing by task",
-    "desc": "Short classification and extraction steps run on a small, fast model, while drafting replies uses a larger one. That cut per-run model cost by about 60% without a visible drop in quality."
+    "title": "AI limited to the verified record",
+    "desc": "The assistant reads only from the patient's own verified record and flags anything it isn't sure about instead of guessing. Data models are FHIR-aligned, so records follow the healthcare data standard."
    }
   ],
   "stack": [
-   "Next.js",
-   "Node.js",
-   "PostgreSQL",
-   "pgvector",
-   "Redis",
-   "BullMQ",
-   "OpenAI API",
-   "Whisper API",
-   "Stripe Connect",
-   "AWS"
+   "AWS (HIPAA-aware, signed BAA)",
+   "FHIR",
+   "RxNorm",
+   "EMPI",
+   "LLM",
+   "Epic EHI exports",
+   "athenahealth EHI exports"
   ],
   "timeline": [
    {
-    "phase": "Discovery and agent model",
-    "when": "Weeks 1-2",
-    "desc": "Defined the trigger, action and condition schema that every agent and integration would share."
+    "phase": "The founder's brief",
+    "when": "Before the build",
+    "desc": "A physician founder brought the problem of patient records scattered across hospitals and clinics in different formats."
    },
    {
-    "phase": "Builder and runtime",
-    "when": "Weeks 3-8",
-    "desc": "Shipped the flow editor, chat assistant and the queued step runtime with retries and logs."
+    "phase": "Technical and compliance plan",
+    "when": "Design",
+    "desc": "Planned parsing, normalization, merging and patient confirmation, on a HIPAA-aware AWS architecture with a signed BAA and FHIR-aligned models."
    },
    {
-    "phase": "Training and integrations",
-    "when": "Weeks 9-12",
-    "desc": "Added document and voice ingestion plus Gmail, Slack and Google Calendar connectors and LinkedIn post sharing."
-   },
-   {
-    "phase": "Marketplace",
-    "when": "Weeks 13-16",
-    "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."
-   },
-   {
-    "phase": "Hardening and release",
-    "when": "Weeks 17-18",
-    "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."
+    "phase": "Platform build",
+    "when": "In progress",
+    "desc": "Building the medication engine, identity matching, the golden record and the AI assistant."
    }
   ],
   "deliverables": [
-   "Web app with chat-led agent builder and visual flow editor",
-   "Queued workflow runtime with retries, logs and test runs",
-   "Knowledge ingestion for PDFs, text files and voice recordings",
-   "Gmail, Slack, Google Calendar and LinkedIn integrations",
-   "Agent marketplace with listings, versions and creator payouts",
-   "Admin console for usage, billing and abuse review"
+   "Technical plan for parsing, normalizing and merging EHR exports",
+   "HIPAA-aware AWS architecture with a signed BAA",
+   "FHIR-aligned data models",
+   "RxNorm medication normalization engine",
+   "EMPI identity matching with patient confirmation and audit trail",
+   "AI assistant over the patient's own record"
   ],
   "faqs": [
    {
-    "q": "Can non-technical staff really build an agent?",
-    "a": "Yes. Most agents on Mirra start as a sentence in chat, which the assistant turns into a flow the user can read and adjust. Testing happens before publishing, so mistakes are caught on sample data."
+    "q": "Which record formats does MedSyncIQ read?",
+    "a": "Patients upload their EHI exports from Epic and athenahealth. The platform parses each export, normalizes it and merges it into one record."
    },
    {
-    "q": "How is our data kept separate from other customers?",
-    "a": "Each agent has its own knowledge namespace and each user connects their own integration accounts. Tokens are encrypted, scoped to the actions used and never shared with marketplace sellers."
+    "q": "What happens when the system isn't sure two records match?",
+    "a": "It sends the match to the patient to confirm instead of guessing. Every merge is logged in an audit trail."
    },
    {
-    "q": "Can you add an integration we rely on?",
-    "a": "The connector layer uses one schema for triggers and actions, so a new REST or OAuth service usually takes one to two weeks. We scope it against the actions your agents actually need."
+    "q": "Is it safe to put AI on health records?",
+    "a": "The AI runs inside the covered boundary on HIPAA-aware AWS with a signed BAA. It reads only from the patient's own verified record and flags what it isn't sure about."
    }
   ],
   "architecture": {
-   "title": "How Mirra fits together",
-   "caption": "Requests become versioned agents that run as queued steps against your tools and knowledge.",
-   "cols": 5,
+   "title": "How MedSyncIQ fits together",
+   "caption": "Exports from different EHRs are parsed, normalized and matched into one golden record that the patient controls and can question.",
+   "cols": 6,
    "rows": 3,
    "mrows": 6,
    "nodes": [
     {
-     "id": "users",
-     "label": "Teams and creators",
-     "sub": "Build, buy or sell agents",
+     "id": "patient",
+     "label": "Patient",
+     "sub": "Owns and controls the data",
      "icon": "users",
      "layer": "People",
      "detail": [
-      "Describe a job in chat",
-      "Review the drafted flow",
-      "Publish or list for sale"
+      "Uploads exports",
+      "Confirms matches",
+      "Asks questions"
+     ],
+     "d": [
+      0,
+      1
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "exports",
+     "label": "EHI exports",
+     "sub": "Epic and athenahealth",
+     "icon": "plug",
+     "layer": "Connectivity",
+     "detail": [
+      "One file per system",
+      "Different formats",
+      "Uploaded by the patient"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "parse",
+     "label": "Parse and normalize",
+     "sub": "Reads each export format",
+     "icon": "code",
+     "layer": "Cloud",
+     "detail": [
+      "Format-aware parsing",
+      "Common structure",
+      "FHIR-aligned output"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "rxnorm",
+     "label": "Medication engine",
+     "sub": "RxNorm, four-level cascade",
+     "icon": "database",
+     "layer": "Cloud",
+     "detail": [
+      "Shorthand to drug",
+      "Full names and shorthand",
+      "One drug per medicine"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "empi",
+     "label": "Identity matching",
+     "sub": "EMPI across systems",
+     "icon": "shield",
+     "layer": "Cloud",
+     "detail": [
+      "Same patient, many IDs",
+      "Confident matches merge",
+      "Unsure ones held back"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "confirm",
+     "label": "Patient confirmation",
+     "sub": "Uncertain matches only",
+     "icon": "touch",
+     "layer": "People",
+     "detail": [
+      "No silent guessing",
+      "Patient decides",
+      "Then merged"
+     ],
+     "d": [
+      4,
+      2
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "record",
+     "label": "Golden record",
+     "sub": "One verified history",
+     "icon": "hospital",
+     "layer": "Cloud",
+     "detail": [
+      "All sources merged",
+      "HIPAA-aware AWS",
+      "Signed BAA"
+     ],
+     "d": [
+      5,
+      1
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "assistant",
+     "label": "AI assistant",
+     "sub": "Answers from own record",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Plain-English questions",
+      "Summaries on request",
+      "Flags what it's unsure of"
+     ],
+     "d": [
+      5,
+      0
+     ],
+     "m": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "audit",
+     "label": "Audit trail",
+     "sub": "Every merge logged",
+     "icon": "chart",
+     "layer": "Cloud",
+     "detail": [
+      "What was combined",
+      "And why",
+      "Traceable record"
+     ],
+     "d": [
+      5,
+      2
+     ],
+     "m": [
+      1,
+      5
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "patient",
+     "exports"
+    ],
+    [
+     "exports",
+     "parse"
+    ],
+    [
+     "parse",
+     "rxnorm"
+    ],
+    [
+     "parse",
+     "empi"
+    ],
+    [
+     "rxnorm",
+     "record"
+    ],
+    [
+     "empi",
+     "confirm"
+    ],
+    [
+     "confirm",
+     "record"
+    ],
+    [
+     "record",
+     "assistant"
+    ],
+    [
+     "record",
+     "audit"
+    ]
+   ]
+  },
+  "seoTitle": "MedSyncIQ: patient-controlled health record | Ciylo",
+  "seoDescription": "MedSyncIQ merges Epic and athenahealth EHI exports into one verified record with RxNorm drug matching, EMPI, an audit trail and a safe AI assistant."
+ },
+ "mirra": {
+  "slug": "mirra",
+  "highlights": [
+   {
+    "value": "300+",
+    "label": "Integrations, incl. Slack and Gmail"
+   },
+   {
+    "value": "Prompt",
+    "label": "To a complete AI workflow"
+   },
+   {
+    "value": "Figma",
+    "label": "Full product designed first"
+   },
+   {
+    "value": "Lean",
+    "label": "AI and infrastructure costs"
+   }
+  ],
+  "outcome": "Mirra was built and delivered, and it worked well. Users described the work they needed done, Mirra built the AI-powered workflow, and they only had to connect the relevant accounts across more than 300 integrations. After launch, several large enterprises entered the same space and could undercut it on price, so the founder decided to shelve the product. It remains a strong example of what we can build from a rough idea.",
+  "decisions": [
+   {
+    "title": "Shape the idea before the product",
+    "desc": "The founder arrived with an open idea: an AI system that does work for people. We worked through it together until it had a clear product, features and flow."
+   },
+   {
+    "title": "Prompt in, workflow out",
+    "desc": "Users enter a prompt or describe the work, and Mirra creates the workflow for them. Nobody has to assemble steps by hand."
+   },
+   {
+    "title": "Connect only what a workflow needs",
+    "desc": "Each workflow asks only for the accounts it uses, such as Gmail or Slack. Mirra handles everything after that."
+   },
+   {
+    "title": "Design before build",
+    "desc": "We designed the full product in Figma before building the platform. The founder saw the whole flow early, when changes were cheap."
+   },
+   {
+    "title": "Built for low running costs",
+    "desc": "We kept AI and infrastructure costs low by design. That let the founder justify a price point that worked for the business."
+   },
+   {
+    "title": "A marketplace for workflows",
+    "desc": "Users could publish the workflows they built and list them for others on the platform. Good workflows could be reused instead of rebuilt."
+   }
+  ],
+  "stack": [
+   "LLM",
+   "Slack",
+   "Gmail",
+   "300+ integrations",
+   "Figma"
+  ],
+  "timeline": [
+   {
+    "phase": "Ideation with the founder",
+    "when": "Before the build",
+    "desc": "Turned an open description into a clear product concept."
+   },
+   {
+    "phase": "Product design",
+    "when": "Design",
+    "desc": "Designed the full product in Figma."
+   },
+   {
+    "phase": "Platform build",
+    "when": "Build",
+    "desc": "Built prompt-to-workflow, account connections, integrations and the marketplace."
+   },
+   {
+    "phase": "Delivered",
+    "when": "Launch",
+    "desc": "Mirra launched and worked well."
+   },
+   {
+    "phase": "Shelved",
+    "when": "Since launch",
+    "desc": "Large enterprises entered the space on price, and the founder chose to shelve the product."
+   }
+  ],
+  "deliverables": [
+   "Product concept and flow from an early idea",
+   "Full product design in Figma",
+   "Prompt-to-workflow platform",
+   "300+ integrations, including Slack and Gmail",
+   "Workflow marketplace",
+   "Cost-efficient AI and infrastructure setup"
+  ],
+  "faqs": [
+   {
+    "q": "Can you build from an idea that isn't defined yet?",
+    "a": "Yes. Mirra started as an open idea with no defined product, features or flow. We worked through it with the founder, designed it in Figma and built the platform."
+   },
+   {
+    "q": "Is Mirra still live?",
+    "a": "No. It was built, delivered and worked well. After launch, several large enterprises entered the space and could undercut it on price, so the founder decided to shelve it."
+   },
+   {
+    "q": "How did you keep AI costs under control?",
+    "a": "We built the system to keep AI and infrastructure costs low from the start. That gave the founder room to set a price point that worked for the business."
+   }
+  ],
+  "architecture": {
+   "title": "How Mirra fits together",
+   "caption": "A plain-language prompt becomes an AI workflow that runs across the accounts the user connects.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "users",
+     "label": "Users",
+     "sub": "Describe the work",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Plain-language prompt",
+      "Connect accounts",
+      "Publish workflows"
      ],
      "d": [
       0,
@@ -2091,15 +3440,15 @@
      ]
     },
     {
-     "id": "builder",
-     "label": "Flow editor",
-     "sub": "Triggers, actions, tests",
+     "id": "prompt",
+     "label": "Prompt input",
+     "sub": "What to automate",
      "icon": "pen",
      "layer": "App",
      "detail": [
-      "Visual node canvas",
-      "Test runs on sample data",
-      "One-click publish"
+      "Describe a task",
+      "No setup steps",
+      "No code"
      ],
      "d": [
       1,
@@ -2111,15 +3460,15 @@
      ]
     },
     {
-     "id": "assistant",
-     "label": "Builder assistant",
-     "sub": "Chat to workflow graph",
-     "icon": "brain",
-     "layer": "AI",
+     "id": "connect",
+     "label": "Account connections",
+     "sub": "Only what a flow needs",
+     "icon": "plug",
+     "layer": "App",
      "detail": [
-      "Parses the request",
-      "Picks matching actions",
-      "Asks to confirm the flow"
+      "Gmail, Slack and more",
+      "Per workflow",
+      "Mirra handles the rest"
      ],
      "d": [
       1,
@@ -2131,15 +3480,297 @@
      ]
     },
     {
-     "id": "api",
-     "label": "Agent API",
-     "sub": "Versions and permissions",
-     "icon": "api",
+     "id": "builder",
+     "label": "Workflow builder",
+     "sub": "Prompt to AI workflow",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Reads the request",
+      "Builds the workflow",
+      "AI-powered steps"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "market",
+     "label": "Marketplace",
+     "sub": "Publish and share flows",
+     "icon": "cart",
+     "layer": "App",
+     "detail": [
+      "List a workflow",
+      "Reuse others' flows",
+      "Built by users"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "runner",
+     "label": "Workflow runs",
+     "sub": "Low-cost by design",
+     "icon": "rocket",
      "layer": "Cloud",
      "detail": [
-      "Immutable agent versions",
-      "Per-user access rules",
-      "Usage metering"
+      "Runs the workflow",
+      "Lean AI usage",
+      "Lean infrastructure"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "integrations",
+     "label": "300+ integrations",
+     "sub": "Including Slack and Gmail",
+     "icon": "api",
+     "layer": "Connectivity",
+     "detail": [
+      "Email",
+      "Team chat",
+      "Other business tools"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "users",
+     "prompt"
+    ],
+    [
+     "users",
+     "connect"
+    ],
+    [
+     "prompt",
+     "builder"
+    ],
+    [
+     "builder",
+     "market"
+    ],
+    [
+     "builder",
+     "runner"
+    ],
+    [
+     "connect",
+     "runner"
+    ],
+    [
+     "runner",
+     "integrations"
+    ]
+   ]
+  },
+  "seoTitle": "Mirra: prompt-to-workflow AI platform | Ciylo",
+  "seoDescription": "How Ciylo took Mirra from a rough idea to a delivered platform that turned a plain-language prompt into an AI workflow across 300+ integrations."
+ },
+ "rtbdata": {
+  "slug": "rtbdata",
+  "highlights": [
+   {
+    "value": "400+",
+    "label": "Schools served by RTB"
+   },
+   {
+    "value": "Minutes",
+    "label": "Per report, down from days"
+   },
+   {
+    "value": "PoC",
+    "label": "Proof of concept before the build"
+   },
+   {
+    "value": "Portal",
+    "label": "A login for every school"
+   }
+  ],
+  "outcome": "Reporting that used to take days of manual work now takes minutes. RTB's small team spends its time scaling the business and onboarding more schools, not compiling spreadsheets. Schools log in whenever they want to check grade performance and predictive analysis, instead of waiting for the next campus visit. RTB sees results across every school as they happen, numbers that used to exist only in spreadsheets and PowerPoint decks.",
+  "decisions": [
+   {
+    "title": "A plan for the formulas first",
+    "desc": "Before any commitment, RTB saw how its complex calculations would be rebuilt in the platform. The plan also covered how to keep them manageable as the formulas and data change every few years."
+   },
+   {
+    "title": "A safe migration plan",
+    "desc": "Existing data and reports had to move off spreadsheets without risk. The migration plan showed how they would move to the platform securely."
+   },
+   {
+    "title": "Calculations kept visible",
+    "desc": "The team can see how each number is worked out. Results match what RTB already trusts, and nothing is a black box."
+   },
+   {
+    "title": "Proof of concept before the full build",
+    "desc": "RTB tried a working preview of the finished solution before the full build started. Doubts came up early, when they were cheap to deal with."
+   },
+   {
+    "title": "Load once, report automatically",
+    "desc": "The team loads assessment data once, and the platform runs the calculations and produces the finished reports. Reports are no longer built by hand, one school at a time."
+   },
+   {
+    "title": "Schools invited by email",
+    "desc": "An admin adds a school by email, and the school logs in to see its own results and how it compares with state metrics. No more waiting for a spreadsheet in an inbox."
+   }
+  ],
+  "stack": [
+   "Excel data migration",
+   "Formula engine",
+   "Multi-school dashboards",
+   "Predictive report cards",
+   "Role-based school portal",
+   "Email invites"
+  ],
+  "timeline": [
+   {
+    "phase": "Plans for the hard parts",
+    "when": "Before the build",
+    "desc": "Showed RTB the formula plan, the migration plan and how calculations would stay visible."
+   },
+   {
+    "phase": "Working preview",
+    "when": "Proof of concept",
+    "desc": "Built a working preview of the finished solution so RTB could see it before committing."
+   },
+   {
+    "phase": "Platform build",
+    "when": "Build",
+    "desc": "Automated the flow from loading assessment data to the finished report, with dashboards, breakdowns and the school portal."
+   },
+   {
+    "phase": "Off spreadsheets",
+    "when": "Since the switch",
+    "desc": "The team works from live results across every school and spends its time onboarding more schools."
+   }
+  ],
+  "deliverables": [
+   "Formula plan and secure migration plan",
+   "Working proof of concept",
+   "Automated flow from assessment data to finished reports",
+   "Multi-school dashboard with at-risk counts and weakest subjects",
+   "Breakdowns by subject, demographics and learning gains, with student drill-down",
+   "Predictive report cards with state-style letter grades",
+   "School portal with an email invite flow"
+  ],
+  "faqs": [
+   {
+    "q": "Our formulas change every few years. Can the platform keep up?",
+    "a": "Yes. That was the first thing RTB saw: a plan for rebuilding the calculations in the platform and keeping them manageable as formulas and data change."
+   },
+   {
+    "q": "How do we know the numbers are right?",
+    "a": "The calculations are visible. The team can see how each number is worked out, so any result can be checked against what they already trust."
+   },
+   {
+    "q": "Do schools still wait for a visit to see results?",
+    "a": "No. An admin invites each school by email. The school logs in anytime to see its own results and how it compares with state metrics."
+   }
+  ],
+  "architecture": {
+   "title": "How RTBData fits together",
+   "caption": "Assessment data is loaded once, the formula engine runs RTB's calculations, and results flow to RTB's dashboard and each school's portal.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "team",
+     "label": "RTB team",
+     "sub": "Admins and analysts",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Loads data once",
+      "Invites schools by email",
+      "Works across all schools"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "results",
+     "label": "Assessment results",
+     "sub": "State and interim",
+     "icon": "boxes",
+     "layer": "Cloud",
+     "detail": [
+      "Per school, per period",
+      "Migrated from Excel",
+      "Moved over securely"
+     ],
+     "d": [
+      0,
+      2
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "load",
+     "label": "Data load",
+     "sub": "One step, not by hand",
+     "icon": "update",
+     "layer": "Cloud",
+     "detail": [
+      "No manual data entry",
+      "Replaces per-school files",
+      "Feeds every report"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "id": "engine",
+     "label": "Formula engine",
+     "sub": "RTB's own calculations",
+     "icon": "code",
+     "layer": "Cloud",
+     "detail": [
+      "Rebuilt from the spreadsheets",
+      "Manageable as formulas change",
+      "Every number traceable"
      ],
      "d": [
       2,
@@ -2151,15 +3782,15 @@
      ]
     },
     {
-     "id": "runtime",
-     "label": "Workflow runtime",
-     "sub": "Queued, retried steps",
-     "icon": "rocket",
-     "layer": "Cloud",
+     "id": "dash",
+     "label": "Multi-school dashboard",
+     "sub": "One view for RTB",
+     "icon": "dashboard",
+     "layer": "App",
      "detail": [
-      "Each step a durable job",
-      "Backoff on API errors",
-      "Full run logs"
+      "Grade level and at-risk counts",
+      "Weakest subject per period",
+      "Live across every school"
      ],
      "d": [
       3,
@@ -2171,15 +3802,15 @@
      ]
     },
     {
-     "id": "ingest",
-     "label": "Training pipeline",
-     "sub": "PDF, text and voice",
-     "icon": "update",
-     "layer": "AI",
+     "id": "reports",
+     "label": "Breakdowns, reports",
+     "sub": "Predictive report cards",
+     "icon": "chart",
+     "layer": "App",
      "detail": [
-      "Speech to text",
-      "Chunking and embeddings",
-      "Re-index on upload"
+      "Subject and demographics",
+      "Learning gains, drill-down",
+      "State-style letter grades"
      ],
      "d": [
       3,
@@ -2191,35 +3822,15 @@
      ]
     },
     {
-     "id": "integrations",
-     "label": "Integrations",
-     "sub": "Gmail, Slack, Calendar",
-     "icon": "plug",
-     "layer": "Connectivity",
-     "detail": [
-      "Scoped OAuth tokens",
-      "Encrypted token vault",
-      "Shared action schema"
-     ],
-     "d": [
-      4,
-      0
-     ],
-     "m": [
-      0,
-      4
-     ]
-    },
-    {
-     "id": "marketplace",
-     "label": "Marketplace",
-     "sub": "Listings and payouts",
-     "icon": "cart",
+     "id": "portal",
+     "label": "School portal",
+     "sub": "Invited by email",
+     "icon": "touch",
      "layer": "App",
      "detail": [
-      "Versioned installs",
-      "Creator revenue share",
-      "Buyer reviews"
+      "Own results anytime",
+      "Compared with state metrics",
+      "No waiting for a visit"
      ],
      "d": [
       4,
@@ -2227,75 +3838,284 @@
      ],
      "m": [
       0.5,
-      5
-     ]
-    },
-    {
-     "id": "kb",
-     "label": "Knowledge base",
-     "sub": "Vectors per agent",
-     "icon": "database",
-     "layer": "Cloud",
-     "detail": [
-      "pgvector namespaces",
-      "Cited retrieval",
-      "Travels with the agent"
-     ],
-     "d": [
-      4,
-      2
-     ],
-     "m": [
-      1,
       4
      ]
     }
    ],
    "edges": [
     [
-     "users",
-     "builder"
+     "team",
+     "load"
     ],
     [
-     "users",
-     "assistant"
+     "results",
+     "load"
     ],
     [
-     "assistant",
-     "builder"
+     "load",
+     "engine"
     ],
     [
-     "builder",
-     "api"
+     "engine",
+     "dash"
     ],
     [
-     "assistant",
-     "api"
+     "engine",
+     "reports"
     ],
     [
-     "api",
-     "runtime"
+     "dash",
+     "portal"
     ],
     [
-     "api",
-     "ingest"
-    ],
-    [
-     "api",
-     "marketplace"
-    ],
-    [
-     "runtime",
-     "integrations"
-    ],
-    [
-     "ingest",
-     "kb"
+     "reports",
+     "portal"
     ]
    ]
   },
-  "seoTitle": "Mirra: AI agent builder and marketplace | Ciylo",
-  "seoDescription": "How Ciylo built Mirra, a platform to build, train and sell AI agents that connect to Gmail, Slack and Calendar and run workflows reliably."
+  "seoTitle": "RTBData: school assessment data platform case study",
+  "seoDescription": "How Ciylo moved RTBData, an education data consultancy serving 400+ schools, from hand-built Excel files to a platform where reports take minutes."
+ },
+ "sdm-collective": {
+  "slug": "sdm-collective",
+  "highlights": [
+   {
+    "value": "1 week",
+    "label": "Rebuilt before launch"
+   },
+   {
+    "value": "Full",
+    "label": "Security audit of the prototype"
+   },
+   {
+    "value": "Live",
+    "label": "At sdmcollective.ch"
+   },
+   {
+    "value": "Owned",
+    "label": "Clean codebase handed over"
+   }
+  ],
+  "outcome": "SDM Collective launched on secure, production-ready code instead of its AI-generated prototype. The whole platform was audited, migrated and rebuilt within a one-week deadline before launch. It is now live at sdmcollective.ch and safe to put real users and real data on. The client owns a clean codebase it can maintain and grow.",
+  "decisions": [
+   {
+    "title": "Audit before touching code",
+    "desc": "The entire Lovable-built platform was audited first, and every vulnerability and issue was documented. The rebuild worked from a complete list, not guesses."
+   },
+   {
+    "title": "Rebuild instead of patching",
+    "desc": "AI-generated code carried many security holes and fragile parts. Rebuilding gave a codebase that can grow, instead of one that would have to be thrown away."
+   },
+   {
+    "title": "Migrate the platform, not start over",
+    "desc": "The existing platform was migrated into the new code, so the launch could go ahead on the planned date."
+   },
+   {
+    "title": "A codebase the client can keep",
+    "desc": "The handover was a clean, maintainable codebase that SDM Collective owns outright."
+   }
+  ],
+  "stack": [
+   "Lovable (original prototype)",
+   "Security audit",
+   "Platform migration",
+   "Production codebase"
+  ],
+  "timeline": [
+   {
+    "phase": "Security audit",
+    "when": "Before the build",
+    "desc": "Audited the Lovable-built platform and documented every vulnerability and issue."
+   },
+   {
+    "phase": "Migrate and rebuild",
+    "when": "Build",
+    "desc": "Migrated and rebuilt the whole platform in secure, production-ready code within one week."
+   },
+   {
+    "phase": "Live",
+    "when": "Launch",
+    "desc": "SDM Collective launched at sdmcollective.ch on the rebuilt platform."
+   }
+  ],
+  "deliverables": [
+   "Full security audit of the Lovable-built platform",
+   "Documented list of every vulnerability and issue found",
+   "Migration of the existing platform",
+   "Rebuild in secure, production-ready code",
+   "Handover of a maintainable codebase"
+  ],
+  "faqs": [
+   {
+    "q": "Can you fix an app we built with Lovable?",
+    "a": "Yes. Ciylo audits the whole app, documents every security and code issue, and rebuilds it into secure, maintainable production code. SDM Collective went through exactly that."
+   },
+   {
+    "q": "How fast can a rebuild happen before launch?",
+    "a": "SDM Collective's platform was audited, migrated and rebuilt within a one-week deadline before launch."
+   },
+   {
+    "q": "Do we own the rebuilt code?",
+    "a": "Yes. SDM Collective received a clean, secure codebase it owns and can maintain."
+   }
+  ],
+  "architecture": {
+   "title": "How the SDM Collective rebuild worked",
+   "caption": "The Lovable prototype was audited and migrated, then rebuilt in secure code and launched to real users.",
+   "cols": 4,
+   "rows": 2,
+   "mrows": 4,
+   "nodes": [
+    {
+     "id": "proto",
+     "label": "Lovable prototype",
+     "sub": "AI-generated codebase",
+     "icon": "code",
+     "layer": "App",
+     "detail": [
+      "Looked ready to launch",
+      "Many security holes",
+      "Fragile generated code"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0.5,
+      0
+     ]
+    },
+    {
+     "id": "audit",
+     "label": "Security audit",
+     "sub": "Whole platform",
+     "icon": "shield",
+     "layer": "People",
+     "detail": [
+      "Every vulnerability found",
+      "Every issue documented",
+      "Clear list for the rebuild"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "migrate",
+     "label": "Migration",
+     "sub": "Existing platform moved",
+     "icon": "update",
+     "layer": "Cloud",
+     "detail": [
+      "Platform carried across",
+      "Ready for the new code",
+      "Inside the one-week window"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "rebuild",
+     "label": "Secure rebuild",
+     "sub": "Production-ready code",
+     "icon": "wrench",
+     "layer": "Cloud",
+     "detail": [
+      "Vulnerabilities closed",
+      "Maintainable structure",
+      "Done within one week"
+     ],
+     "d": [
+      2,
+      0
+     ],
+     "m": [
+      0.5,
+      2
+     ]
+    },
+    {
+     "id": "live",
+     "label": "Live platform",
+     "sub": "sdmcollective.ch",
+     "icon": "rocket",
+     "layer": "App",
+     "detail": [
+      "French tutoring platform",
+      "Launched on time",
+      "Owned by the client"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "users",
+     "label": "Platform users",
+     "sub": "Real users, real data",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Safe to sign up",
+      "Data on secure code",
+      "Room to grow"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "proto",
+     "audit"
+    ],
+    [
+     "proto",
+     "migrate"
+    ],
+    [
+     "audit",
+     "rebuild"
+    ],
+    [
+     "migrate",
+     "rebuild"
+    ],
+    [
+     "rebuild",
+     "live"
+    ],
+    [
+     "live",
+     "users"
+    ]
+   ]
+  },
+  "seoTitle": "SDM Collective: Lovable app audit and rebuild",
+  "seoDescription": "How Ciylo audited SDM Collective's Lovable-built tutoring platform and rebuilt it in secure, production-ready code within a one-week deadline."
  },
  "splitmart": {
   "slug": "splitmart",
@@ -2337,7 +4157,7 @@
    },
    {
     "title": "AI drafts, trainers approve",
-    "desc": "The listing assistant generates titles, descriptions, bios and cover images from a few prompts. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."
+    "desc": "The listing assistant writes the listing and generates images from a short bio the trainer provides. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."
    },
    {
     "title": "Hosted video rooms",
@@ -2501,7 +4321,7 @@
      "layer": "AI",
      "detail": [
       "Titles and descriptions",
-      "Bios from a few prompts",
+      "Built from a short bio",
       "Trainer approves first"
      ],
      "d": [
@@ -2988,6 +4808,360 @@
   },
   "seoTitle": "Tarea: work-order platform for field teams | Ciylo",
   "seoDescription": "How Ciylo built Tarea, a work-order SaaS for facility and field teams with recurring tasks, photo proof, QR codes, task chat and analytics."
+ },
+ "trialbridge": {
+  "slug": "trialbridge",
+  "highlights": [
+   {
+    "value": "~30 min",
+    "label": "For AI to build a screener"
+   },
+   {
+    "value": "5 to 8",
+    "label": "Questions per eligibility screener"
+   },
+   {
+    "value": "72/24/2h",
+    "label": "Automatic SMS and email reminders"
+   },
+   {
+    "value": "1 click",
+    "label": "To book into calendar and CTMS"
+   }
+  ],
+  "outcome": "TrialBridge is live at thetrialbridge.com. Patients screen themselves or arrive through a physician referral, and coordinators see a confirmed appointment instead of a lead to chase. Booking writes straight to the clinic's calendar and CTMS, reminders go out at 72, 24 and 2 hours with no coordinator action, and diversity progress is visible at every step. Clinics fill their slots without chasing anyone, and patients get answers instead of silence.",
+  "decisions": [
+   {
+    "title": "One workflow, two entry points",
+    "desc": "Self-screened patients and physician referrals land in the same queue. Coordinators work one list instead of two."
+   },
+   {
+    "title": "An LLM reads the protocol",
+    "desc": "The clinic uploads its protocol and eligibility criteria, and an LLM turns them into a custom 5 to 8 question screener. Setup takes about 30 minutes."
+   },
+   {
+    "title": "Ranked by match score",
+    "desc": "The coordinator queue is sorted by how well each patient matches. The most likely candidates get contacted first."
+   },
+   {
+    "title": "Confirmed-only scheduling",
+    "desc": "A slot is filled only when a patient is confirmed. Clinics stop holding empty slots for no-shows."
+   },
+   {
+    "title": "Write-back, not another system",
+    "desc": "Bookings write straight to the clinic's calendar and CTMS. Coordinators keep the tools they already use."
+   },
+   {
+    "title": "Diversity tracked from onboarding",
+    "desc": "Diversity goals are set by condition and geography when the clinic onboards, tracked in real time, and turned into sponsor-ready FDA Diversity Action Plan reports automatically. It all runs on HIPAA-eligible AWS architecture set up by our team."
+   }
+  ],
+  "stack": [
+   "LLM",
+   "AWS (HIPAA-eligible)",
+   "CTMS",
+   "Calendar",
+   "SMS",
+   "Email"
+  ],
+  "timeline": [
+   {
+    "phase": "Patient and referral flows",
+    "when": "Build",
+    "desc": "Built the patient portal with plain-language eligibility and the physician referral and loop-in path."
+   },
+   {
+    "phase": "AI protocol parsing",
+    "when": "Build",
+    "desc": "Turned uploaded trial protocols into custom eligibility screeners."
+   },
+   {
+    "phase": "Coordinator tools",
+    "when": "Build",
+    "desc": "Added the ranked queue, one-click scheduling, calendar and CTMS write-back, reminders and diversity tracking."
+   },
+   {
+    "phase": "Live platform",
+    "when": "Launch",
+    "desc": "TrialBridge went live at thetrialbridge.com on HIPAA-eligible AWS."
+   }
+  ],
+  "deliverables": [
+   "Patient portal with plain-language eligibility matching",
+   "Physician referral and loop-in flow",
+   "AI protocol parsing into custom screeners",
+   "Ranked coordinator queue with one-click scheduling",
+   "Calendar and CTMS write-back with SMS and email reminders",
+   "FDA Diversity Action Plan tracking and reports",
+   "HIPAA-eligible AWS architecture"
+  ],
+  "faqs": [
+   {
+    "q": "Do clinics have to switch systems?",
+    "a": "No. Bookings write straight to the clinic's calendar and CTMS. Coordinators keep working in the tools they already have."
+   },
+   {
+    "q": "How long does it take to set up a new trial?",
+    "a": "The clinic uploads its eligibility criteria and diversity targets. AI builds a 5 to 8 question screener from the protocol in about 30 minutes."
+   },
+   {
+    "q": "What happens if a patient doesn't qualify?",
+    "a": "They see which trials they match and, where a trial doesn't match, why. They can also share a trial with their doctor, who can review it, discuss it and refer them."
+   }
+  ],
+  "architecture": {
+   "title": "How TrialBridge fits together",
+   "caption": "Protocols become screeners, patients and referrals meet in one ranked queue, and only confirmed visits reach the clinic's calendar.",
+   "cols": 5,
+   "rows": 3,
+   "mrows": 5,
+   "nodes": [
+    {
+     "id": "clinic",
+     "label": "Research clinic",
+     "sub": "Protocol and targets",
+     "icon": "hospital",
+     "layer": "People",
+     "detail": [
+      "Uploads the protocol",
+      "Eligibility criteria",
+      "Diversity targets"
+     ],
+     "d": [
+      0,
+      0
+     ],
+     "m": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "patient",
+     "label": "Patients",
+     "sub": "Self-screen any time",
+     "icon": "users",
+     "layer": "People",
+     "detail": [
+      "Plain-language profile",
+      "See matching trials",
+      "See why not"
+     ],
+     "d": [
+      0,
+      1
+     ],
+     "m": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "parser",
+     "label": "Protocol parser",
+     "sub": "LLM builds the screener",
+     "icon": "brain",
+     "layer": "AI",
+     "detail": [
+      "Reads the protocol",
+      "5 to 8 questions",
+      "About 30 minutes"
+     ],
+     "d": [
+      1,
+      0
+     ],
+     "m": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "portal",
+     "label": "Patient portal",
+     "sub": "Eligibility screening",
+     "icon": "phone",
+     "layer": "App",
+     "detail": [
+      "Custom screener",
+      "Trial matches",
+      "Share with a doctor"
+     ],
+     "d": [
+      1,
+      1
+     ],
+     "m": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "physician",
+     "label": "Physician",
+     "sub": "Review and refer",
+     "icon": "pen",
+     "layer": "People",
+     "detail": [
+      "Gets shared trials",
+      "Discusses with patient",
+      "Sends a referral"
+     ],
+     "d": [
+      1,
+      2
+     ],
+     "m": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "queue",
+     "label": "Coordinator queue",
+     "sub": "Ranked by match score",
+     "icon": "dashboard",
+     "layer": "App",
+     "detail": [
+      "Pre-qualified patients",
+      "Referrals in same list",
+      "Best matches first"
+     ],
+     "d": [
+      2,
+      1
+     ],
+     "m": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "diversity",
+     "label": "Diversity tracking",
+     "sub": "FDA DAP reports",
+     "icon": "chart",
+     "layer": "Cloud",
+     "detail": [
+      "By condition",
+      "By geography",
+      "Sponsor-ready reports"
+     ],
+     "d": [
+      3,
+      0
+     ],
+     "m": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "schedule",
+     "label": "Scheduling",
+     "sub": "Confirmed slots only",
+     "icon": "card",
+     "layer": "Cloud",
+     "detail": [
+      "One-click booking",
+      "No held slots",
+      "Confirmed patients"
+     ],
+     "d": [
+      3,
+      1
+     ],
+     "m": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "reminders",
+     "label": "Reminders",
+     "sub": "SMS and email",
+     "icon": "bell",
+     "layer": "Connectivity",
+     "detail": [
+      "72 hours before",
+      "24 hours before",
+      "2 hours before"
+     ],
+     "d": [
+      3,
+      2
+     ],
+     "m": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "ctms",
+     "label": "Calendar and CTMS",
+     "sub": "Written back directly",
+     "icon": "database",
+     "layer": "Connectivity",
+     "detail": [
+      "Clinic calendar",
+      "CTMS record",
+      "No new system"
+     ],
+     "d": [
+      4,
+      1
+     ],
+     "m": [
+      1,
+      4
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "clinic",
+     "parser"
+    ],
+    [
+     "parser",
+     "portal"
+    ],
+    [
+     "patient",
+     "portal"
+    ],
+    [
+     "portal",
+     "physician"
+    ],
+    [
+     "portal",
+     "queue"
+    ],
+    [
+     "physician",
+     "queue"
+    ],
+    [
+     "queue",
+     "diversity"
+    ],
+    [
+     "queue",
+     "schedule"
+    ],
+    [
+     "schedule",
+     "reminders"
+    ],
+    [
+     "schedule",
+     "ctms"
+    ]
+   ]
+  },
+  "seoTitle": "TrialBridge: clinical trial recruitment platform | Ciylo",
+  "seoDescription": "How Ciylo built TrialBridge: AI screeners from trial protocols, a ranked coordinator queue, confirmed-only booking with CTMS write-back and DAP tracking."
  },
  "verited": {
   "slug": "verited",

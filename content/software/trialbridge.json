@@ -1,0 +1,71 @@
+{
+  "slug": "trialbridge",
+  "highlights": [
+    { "value": "~30 min", "label": "For AI to build a screener" },
+    { "value": "5 to 8", "label": "Questions per eligibility screener" },
+    { "value": "72/24/2h", "label": "Automatic SMS and email reminders" },
+    { "value": "1 click", "label": "To book into calendar and CTMS" }
+  ],
+  "outcome": "TrialBridge is live at thetrialbridge.com. Patients screen themselves or arrive through a physician referral, and coordinators see a confirmed appointment instead of a lead to chase. Booking writes straight to the clinic's calendar and CTMS, reminders go out at 72, 24 and 2 hours with no coordinator action, and diversity progress is visible at every step. Clinics fill their slots without chasing anyone, and patients get answers instead of silence.",
+  "decisions": [
+    { "title": "One workflow, two entry points", "desc": "Self-screened patients and physician referrals land in the same queue. Coordinators work one list instead of two." },
+    { "title": "An LLM reads the protocol", "desc": "The clinic uploads its protocol and eligibility criteria, and an LLM turns them into a custom 5 to 8 question screener. Setup takes about 30 minutes." },
+    { "title": "Ranked by match score", "desc": "The coordinator queue is sorted by how well each patient matches. The most likely candidates get contacted first." },
+    { "title": "Confirmed-only scheduling", "desc": "A slot is filled only when a patient is confirmed. Clinics stop holding empty slots for no-shows." },
+    { "title": "Write-back, not another system", "desc": "Bookings write straight to the clinic's calendar and CTMS. Coordinators keep the tools they already use." },
+    { "title": "Diversity tracked from onboarding", "desc": "Diversity goals are set by condition and geography when the clinic onboards, tracked in real time, and turned into sponsor-ready FDA Diversity Action Plan reports automatically. It all runs on HIPAA-eligible AWS architecture set up by our team." }
+  ],
+  "stack": ["LLM", "AWS (HIPAA-eligible)", "CTMS", "Calendar", "SMS", "Email"],
+  "timeline": [
+    { "phase": "Patient and referral flows", "when": "Build", "desc": "Built the patient portal with plain-language eligibility and the physician referral and loop-in path." },
+    { "phase": "AI protocol parsing", "when": "Build", "desc": "Turned uploaded trial protocols into custom eligibility screeners." },
+    { "phase": "Coordinator tools", "when": "Build", "desc": "Added the ranked queue, one-click scheduling, calendar and CTMS write-back, reminders and diversity tracking." },
+    { "phase": "Live platform", "when": "Launch", "desc": "TrialBridge went live at thetrialbridge.com on HIPAA-eligible AWS." }
+  ],
+  "deliverables": [
+    "Patient portal with plain-language eligibility matching",
+    "Physician referral and loop-in flow",
+    "AI protocol parsing into custom screeners",
+    "Ranked coordinator queue with one-click scheduling",
+    "Calendar and CTMS write-back with SMS and email reminders",
+    "FDA Diversity Action Plan tracking and reports",
+    "HIPAA-eligible AWS architecture"
+  ],
+  "faqs": [
+    { "q": "Do clinics have to switch systems?", "a": "No. Bookings write straight to the clinic's calendar and CTMS. Coordinators keep working in the tools they already have." },
+    { "q": "How long does it take to set up a new trial?", "a": "The clinic uploads its eligibility criteria and diversity targets. AI builds a 5 to 8 question screener from the protocol in about 30 minutes." },
+    { "q": "What happens if a patient doesn't qualify?", "a": "They see which trials they match and, where a trial doesn't match, why. They can also share a trial with their doctor, who can review it, discuss it and refer them." }
+  ],
+  "architecture": {
+    "title": "How TrialBridge fits together",
+    "caption": "Protocols become screeners, patients and referrals meet in one ranked queue, and only confirmed visits reach the clinic's calendar.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "clinic", "label": "Research clinic", "sub": "Protocol and targets", "icon": "hospital", "layer": "People",
+        "detail": ["Uploads the protocol", "Eligibility criteria", "Diversity targets"], "d": [0, 0], "m": [0, 0] },
+      { "id": "patient", "label": "Patients", "sub": "Self-screen any time", "icon": "users", "layer": "People",
+        "detail": ["Plain-language profile", "See matching trials", "See why not"], "d": [0, 1], "m": [1, 0] },
+      { "id": "parser", "label": "Protocol parser", "sub": "LLM builds the screener", "icon": "brain", "layer": "AI",
+        "detail": ["Reads the protocol", "5 to 8 questions", "About 30 minutes"], "d": [1, 0], "m": [0, 1] },
+      { "id": "portal", "label": "Patient portal", "sub": "Eligibility screening", "icon": "phone", "layer": "App",
+        "detail": ["Custom screener", "Trial matches", "Share with a doctor"], "d": [1, 1], "m": [1, 1] },
+      { "id": "physician", "label": "Physician", "sub": "Review and refer", "icon": "pen", "layer": "People",
+        "detail": ["Gets shared trials", "Discusses with patient", "Sends a referral"], "d": [1, 2], "m": [0, 2] },
+      { "id": "queue", "label": "Coordinator queue", "sub": "Ranked by match score", "icon": "dashboard", "layer": "App",
+        "detail": ["Pre-qualified patients", "Referrals in same list", "Best matches first"], "d": [2, 1], "m": [1, 2] },
+      { "id": "diversity", "label": "Diversity tracking", "sub": "FDA DAP reports", "icon": "chart", "layer": "Cloud",
+        "detail": ["By condition", "By geography", "Sponsor-ready reports"], "d": [3, 0], "m": [0, 3] },
+      { "id": "schedule", "label": "Scheduling", "sub": "Confirmed slots only", "icon": "card", "layer": "Cloud",
+        "detail": ["One-click booking", "No held slots", "Confirmed patients"], "d": [3, 1], "m": [1, 3] },
+      { "id": "reminders", "label": "Reminders", "sub": "SMS and email", "icon": "bell", "layer": "Connectivity",
+        "detail": ["72 hours before", "24 hours before", "2 hours before"], "d": [3, 2], "m": [0, 4] },
+      { "id": "ctms", "label": "Calendar and CTMS", "sub": "Written back directly", "icon": "database", "layer": "Connectivity",
+        "detail": ["Clinic calendar", "CTMS record", "No new system"], "d": [4, 1], "m": [1, 4] }
+    ],
+    "edges": [["clinic", "parser"], ["parser", "portal"], ["patient", "portal"], ["portal", "physician"], ["portal", "queue"], ["physician", "queue"], ["queue", "diversity"], ["queue", "schedule"], ["schedule", "reminders"], ["schedule", "ctms"]]
+  },
+  "seoTitle": "TrialBridge: clinical trial recruitment platform | Ciylo",
+  "seoDescription": "How Ciylo built TrialBridge: AI screeners from trial protocols, a ranked coordinator queue, confirmed-only booking with CTMS write-back and DAP tracking."
+}

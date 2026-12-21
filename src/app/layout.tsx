@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Red_Hat_Display } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -11,9 +11,8 @@ import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
 
-// Neo-grotesk sans (Univers / Graphik family, as on teenage.engineering and particle.io)
-// plus a mono for spec labels, the sans + mono pairing those sites use
-const sans = Archivo({
+// Red Hat Display site-wide (friendly, plain-reading sans), plus a mono for spec labels
+const sans = Red_Hat_Display({
   variable: "--font-sans-face",
   subsets: ["latin"],
   display: "swap",

@@ -173,6 +173,25 @@ export function ServiceAccordion() {
                               </div>
                             )}
 
+                            {(s.proof || s.related) && (
+                              <div className="flex flex-col gap-3 rounded-[18px] bg-teal-50 p-5">
+                                <p className="kicker text-teal-700">{s.proof ? "Proof points" : "Related work"}</p>
+                                {s.proof && (
+                                  <ul className="flex flex-col gap-2.5">
+                                    {s.proof.map((pp) => (
+                                      <li key={pp.slug + pp.text} className="text-sm leading-relaxed text-ink-700">
+                                        <Link href={`/work/${pp.slug}`} className="font-bold text-ink-900 hover:text-teal-700">
+                                          {getWork(pp.slug)?.name ?? pp.slug}.
+                                        </Link>{" "}
+                                        {pp.text}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                                {s.related && <p className="text-sm leading-relaxed text-ink-700">{s.related}</p>}
+                              </div>
+                            )}
+
                             <div className="flex flex-col gap-3 border-t border-ink-100 pt-5">
                               <p className="kicker text-ink-500">Related case studies</p>
                               {related.length > 0 ? (

@@ -43,6 +43,7 @@
   --color-ink-50: #f7f7f9; /* alt surface */
 
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-card: 22px;

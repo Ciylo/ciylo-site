@@ -5,6 +5,7 @@ import { Studio } from "@/components/about/Studio";
 import { Offices } from "@/components/Offices";
 import { SocialStrip } from "@/components/about/SocialStrip";
 import { SplitHeading } from "@/components/ui/SplitHeading";
+import { FreeOffer } from "@/components/FreeOffer";
 import { site } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
@@ -27,7 +28,7 @@ export default function ContactPage() {
         kicker="Contact · Let's build"
         title="Let's build your idea."
         accent={["idea."]}
-        lead={`A board, a band, an app or all three. Tell us what you're building and a Ciylotron will reply within ${site.replyTime}.`}
+        lead={`A board, a band, an app or all three. The first consultation is free, and so is a proof of concept for software builds. Tell us what you're building and a Ciylotron will reply within ${site.replyTime}.`}
         aside={
           <div className="flex min-w-[280px] flex-col gap-3 rounded-[22px] border border-ink-700 bg-ink-850 p-6">
             <p className="kicker text-teal-500">Reach us directly</p>
@@ -44,6 +45,7 @@ export default function ContactPage() {
         }
       />
       <ContactSection id="form" heading="Tell us what you're building." />
+      <FreeOffer id="free-offer" />
       <section className="bg-white py-24">
         <div className="wrap flex flex-col gap-10">
           <div className="flex flex-col gap-3">

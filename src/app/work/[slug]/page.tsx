@@ -77,6 +77,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <Reveal immediate delay={0.25}>
                 <p className="text-[clamp(20px,2.4vw,28px)] leading-snug font-semibold text-ink-200">{c.tagline}</p>
               </Reveal>
+              {(c.status || c.url) && (
+                <Reveal immediate delay={0.3} className="flex flex-wrap items-center gap-3 text-sm">
+                  {c.status && (
+                    <span className="inline-flex items-center gap-2 rounded-full border border-ink-600 px-3.5 py-1.5 text-ink-200">
+                      <span className={cn("size-2 rounded-full", c.status === "Live" ? "bg-teal-500" : "bg-ink-400")} aria-hidden />
+                      {c.status}
+                    </span>
+                  )}
+                  {c.url && (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-ink-200 underline decoration-ink-600 underline-offset-4 hover:text-teal-400">
+                      {c.url.replace(/^https?:\/\//, "")} ↗
+                    </a>
+                  )}
+                </Reveal>
+              )}
             </div>
             <Reveal immediate delay={0.35} className="flex flex-wrap gap-2">
               {c.services.map((id) => {
@@ -162,7 +177,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               text="Inside the product"
               className="text-[clamp(28px,3.6vw,40px)] font-semibold tracking-[-0.02em]"
             />
-            <p className="text-sm text-ink-500">{c.screens.length} screens</p>
+            {c.screens.length > 0 && <p className="text-sm text-ink-500">{c.screens.length} screens</p>}
           </div>
           <div className={cn("grid gap-5", phoneScreens ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-2")}>
             {c.screens.map((s, i) => {
@@ -195,6 +210,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 </Reveal>
               );
             })}
+            {c.screens.length < 2 && (
+              <div className={cn("grid min-h-[220px] place-items-center rounded-[22px] border-2 border-dashed border-ink-150 p-8 text-center sm:col-span-2")}>
+                <p className="flex flex-col gap-1">
+                  <strong className="text-[15px]">More screens coming soon</strong>
+                  <span className="text-sm text-ink-500">Product screens for {c.name} are being prepared.</span>
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -250,10 +273,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-teal-500 p-8 text-ink-900 sm:p-10">
             <div className="flex flex-col gap-2">
               <p className="text-[clamp(24px,3vw,30px)] font-semibold tracking-[-0.02em]">Building something like {c.name}?</p>
-              <p className="text-base text-ink-900/80">Tell us about it. We reply within one working day.</p>
+              <p className="text-base text-ink-900/80">The first consultation is free, and so is a working proof of concept. We reply within one working day.</p>
             </div>
             <Button href="/contact" variant="dark" arrow>
-              Start a project
+              Get a free consultation
             </Button>
           </div>
         </div>

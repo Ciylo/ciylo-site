@@ -2,17 +2,15 @@ import { Img } from "@/components/ui/Img";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { proofPoints, clientCountries } from "@/data/site";
+import { differentiators } from "@/data/usp";
 import { ClientsMap } from "./ClientsMap";
 import { Partners } from "./Partners";
 import { cn } from "@/lib/cn";
 
+// The team's differentiators (src/data/usp.ts), plus edge AI, which the site already offered
 const reasons = [
-  { title: "Hardware and software in one room", desc: "PCB, firmware, cloud and app Ciylotrons agree the interfaces before anyone writes code." },
-  { title: "Built for sensitive data", desc: "Secure, compliance-minded systems shaped by years of building clinical and pharmacy platforms." },
+  ...differentiators.map((d) => ({ title: d.title, desc: `${d.desc} ${d.proof}` })),
   { title: "Edge-first AI", desc: "Models run on the device where it matters: faster, offline-capable and private." },
-  { title: "A transparent process", desc: "Six clear stages and progress you can check any time. No surprises." },
-  { title: "Clean, maintainable code", desc: "Documented firmware and software your team can extend and certify later." },
-  { title: "Here after launch", desc: "Maintenance, field updates and the next version of your product." },
 ];
 
 export function WhyCiylo() {

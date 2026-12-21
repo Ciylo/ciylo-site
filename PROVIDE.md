@@ -2,7 +2,7 @@
 
 A running list of assets, facts and decisions the site still needs. Tick items off as they come in. Placeholders on the live site are written in `[brackets]` so they're easy to find.
 
-_Last updated: 2 Dec 2026_
+_Last updated: 22 Dec 2026_
 
 ## 🔴 High priority (visible on the site now)
 
@@ -11,6 +11,15 @@ _Last updated: 2 Dec 2026_
 - [ ] **Confirm the open roles** on /careers are still open: Embedded Systems Engineer (1–3 yrs), Hardware Engineer / PCB Designer (2–3 yrs), SEO Expert (2–4 yrs). Add any new ones.
 - [ ] **Legal review of /privacy and /terms**: these are drafts. Fill in `[Date of legal review]` and `[jurisdiction to be confirmed]`.
 - [ ] **More socials** (optional): LinkedIn and Instagram are live. Send Facebook, X, GitHub, Clutch, Behance or YouTube links if you open those accounts.
+
+## 🟣 Portfolio update from the Services & Portfolio doc (22 Dec 2026)
+
+- [ ] **Product screens for the new case studies.** These pages show a placeholder cover and a "More screens coming soon" panel. Drop screens into `public/images/work/<slug>/` as `cover.webp` + `01.webp`, `02.webp`… and run `npm run images:manifest`:
+  - MedSyncIQ (`medsynciq`), RTBData (`rtbdata`), ChipMango AI Agent System (`chipmango-ai-agents`), SDM Collective (`sdm-collective`), Anant (`anant`)
+  - TrialBridge and ChipMango currently use a screenshot of their public homepage as the cover. Swap in real product screens when you have them.
+- [ ] **MangoCare app and portal screens**, once they exist. The case study shows the band render and the exploded view only.
+- [ ] **Confirm what can be public** (see the list in the hand-off message): Fireside's $700k sales figure, ChipMango's funding and team size, the Cadence partnership wording, MedSyncIQ details while it's in development, the ChipMango AI agents while they're in-house, and the SDM "Lovable vulnerabilities" story.
+- [ ] **Case-study PDFs**: the doc references PDFs (Fireside, AI Medik, Mirra, RTBData) and one-pagers for each problem. Send them if they should be downloadable from the site.
 
 ## 🟠 Content
 
@@ -37,6 +46,8 @@ Also useful:
 - [ ] Client logos for any new clients (SVG preferred).
 
 ## 🔵 Technical / accounts
+
+- [ ] **Book a Meeting feature** (planned): let visitors pick a time for the free consultation directly on the site. To add after the scheduling API is connected. Needs: which calendar/scheduling service (e.g. Google Calendar, Cal.com, Calendly), the API key in Vercel, and who hosts the meetings. Then the "Get a free consultation" buttons can open the booking flow instead of the contact form.
 
 - [ ] **Send form emails from the website** (so contact messages and job applications arrive straight in the inbox, instead of opening the visitor's mail app). Needed from the ciylo.com domain owner:
   1. **A company account at resend.com** (the free tier covers 3,000 emails a month), created with a company email rather than a personal one. Either add us to the team, or do steps 2–4 yourself.

@@ -1,0 +1,65 @@
+{
+  "slug": "rtbdata",
+  "highlights": [
+    { "value": "400+", "label": "Schools served by RTB" },
+    { "value": "Minutes", "label": "Per report, down from days" },
+    { "value": "PoC", "label": "Proof of concept before the build" },
+    { "value": "Portal", "label": "A login for every school" }
+  ],
+  "outcome": "Reporting that used to take days of manual work now takes minutes. RTB's small team spends its time scaling the business and onboarding more schools, not compiling spreadsheets. Schools log in whenever they want to check grade performance and predictive analysis, instead of waiting for the next campus visit. RTB sees results across every school as they happen, numbers that used to exist only in spreadsheets and PowerPoint decks.",
+  "decisions": [
+    { "title": "A plan for the formulas first", "desc": "Before any commitment, RTB saw how its complex calculations would be rebuilt in the platform. The plan also covered how to keep them manageable as the formulas and data change every few years." },
+    { "title": "A safe migration plan", "desc": "Existing data and reports had to move off spreadsheets without risk. The migration plan showed how they would move to the platform securely." },
+    { "title": "Calculations kept visible", "desc": "The team can see how each number is worked out. Results match what RTB already trusts, and nothing is a black box." },
+    { "title": "Proof of concept before the full build", "desc": "RTB tried a working preview of the finished solution before the full build started. Doubts came up early, when they were cheap to deal with." },
+    { "title": "Load once, report automatically", "desc": "The team loads assessment data once, and the platform runs the calculations and produces the finished reports. Reports are no longer built by hand, one school at a time." },
+    { "title": "Schools invited by email", "desc": "An admin adds a school by email, and the school logs in to see its own results and how it compares with state metrics. No more waiting for a spreadsheet in an inbox." }
+  ],
+  "stack": ["Excel data migration", "Formula engine", "Multi-school dashboards", "Predictive report cards", "Role-based school portal", "Email invites"],
+  "timeline": [
+    { "phase": "Plans for the hard parts", "when": "Before the build", "desc": "Showed RTB the formula plan, the migration plan and how calculations would stay visible." },
+    { "phase": "Working preview", "when": "Proof of concept", "desc": "Built a working preview of the finished solution so RTB could see it before committing." },
+    { "phase": "Platform build", "when": "Build", "desc": "Automated the flow from loading assessment data to the finished report, with dashboards, breakdowns and the school portal." },
+    { "phase": "Off spreadsheets", "when": "Since the switch", "desc": "The team works from live results across every school and spends its time onboarding more schools." }
+  ],
+  "deliverables": [
+    "Formula plan and secure migration plan",
+    "Working proof of concept",
+    "Automated flow from assessment data to finished reports",
+    "Multi-school dashboard with at-risk counts and weakest subjects",
+    "Breakdowns by subject, demographics and learning gains, with student drill-down",
+    "Predictive report cards with state-style letter grades",
+    "School portal with an email invite flow"
+  ],
+  "faqs": [
+    { "q": "Our formulas change every few years. Can the platform keep up?", "a": "Yes. That was the first thing RTB saw: a plan for rebuilding the calculations in the platform and keeping them manageable as formulas and data change." },
+    { "q": "How do we know the numbers are right?", "a": "The calculations are visible. The team can see how each number is worked out, so any result can be checked against what they already trust." },
+    { "q": "Do schools still wait for a visit to see results?", "a": "No. An admin invites each school by email. The school logs in anytime to see its own results and how it compares with state metrics." }
+  ],
+  "architecture": {
+    "title": "How RTBData fits together",
+    "caption": "Assessment data is loaded once, the formula engine runs RTB's calculations, and results flow to RTB's dashboard and each school's portal.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "team", "label": "RTB team", "sub": "Admins and analysts", "icon": "users", "layer": "People",
+        "detail": ["Loads data once", "Invites schools by email", "Works across all schools"], "d": [0, 0], "m": [0, 0] },
+      { "id": "results", "label": "Assessment results", "sub": "State and interim", "icon": "boxes", "layer": "Cloud",
+        "detail": ["Per school, per period", "Migrated from Excel", "Moved over securely"], "d": [0, 2], "m": [1, 0] },
+      { "id": "load", "label": "Data load", "sub": "One step, not by hand", "icon": "update", "layer": "Cloud",
+        "detail": ["No manual data entry", "Replaces per-school files", "Feeds every report"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "engine", "label": "Formula engine", "sub": "RTB's own calculations", "icon": "code", "layer": "Cloud",
+        "detail": ["Rebuilt from the spreadsheets", "Manageable as formulas change", "Every number traceable"], "d": [2, 1], "m": [0.5, 2] },
+      { "id": "dash", "label": "Multi-school dashboard", "sub": "One view for RTB", "icon": "dashboard", "layer": "App",
+        "detail": ["Grade level and at-risk counts", "Weakest subject per period", "Live across every school"], "d": [3, 0], "m": [0, 3] },
+      { "id": "reports", "label": "Breakdowns, reports", "sub": "Predictive report cards", "icon": "chart", "layer": "App",
+        "detail": ["Subject and demographics", "Learning gains, drill-down", "State-style letter grades"], "d": [3, 2], "m": [1, 3] },
+      { "id": "portal", "label": "School portal", "sub": "Invited by email", "icon": "touch", "layer": "App",
+        "detail": ["Own results anytime", "Compared with state metrics", "No waiting for a visit"], "d": [4, 1], "m": [0.5, 4] }
+    ],
+    "edges": [["team", "load"], ["results", "load"], ["load", "engine"], ["engine", "dash"], ["engine", "reports"], ["dash", "portal"], ["reports", "portal"]]
+  },
+  "seoTitle": "RTBData: school assessment data platform case study",
+  "seoDescription": "How Ciylo moved RTBData, an education data consultancy serving 400+ schools, from hand-built Excel files to a platform where reports take minutes."
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "chipmango",
+  "highlights": [
+    { "value": "$1.9M", "label": "Raised by ChipMango" },
+    { "value": "100+", "label": "People at ChipMango today" },
+    { "value": "Browser", "label": "Cadence EDA tools, no installs" },
+    { "value": "LTI", "label": "Canvas and Moodle integration" }
+  ],
+  "outcome": "The LMS became ChipMango's first product and the base the company grew from. ChipMango now has more than 100 people and recently raised over $1.9M. Students open Cadence EDA tools, including Innovus, in the browser inside their classroom, with nothing to install. ChipMango has since brought Ciylo more products to build, and Ciylo stays on as its sole development and support partner.",
+  "decisions": [
+    { "title": "EDA tools on cloud machines", "desc": "Working with Cadence, Ciylo installed their EDA tools, including Innovus, on cloud machines and opened them inside ChipMango classrooms from the browser. Universities no longer need lab machines with the software installed, and every student gets the same tools." },
+    { "title": "Multi-tenant from day one", "desc": "Every institute runs on shared infrastructure on AWS, with its data kept separate. One platform serves many institutes without a separate install for each." },
+    { "title": "LTI instead of replacing the campus LMS", "desc": "Institutes already on Canvas or Moodle bring ChipMango into the system they have through LTI. Nobody is asked to switch platforms to teach chip design." },
+    { "title": "Ready-made semiconductor modules", "desc": "Chip design course content ships with the platform. Institutes can start teaching without building every module from scratch." },
+    { "title": "Grades and certificates without manual work", "desc": "Quiz grades are tracked automatically, and a certificate is generated when a student completes a course. Instructors spend their time teaching, not on admin." },
+    { "title": "One team from screens to cloud", "desc": "Ciylo designed the screens, built the platform and runs it end to end on AWS. Design, build and operations sit with the same team that keeps adding features after launch." }
+  ],
+  "stack": ["AWS", "Cadence EDA tools", "Cadence Innovus", "Cloud machines", "LTI", "Canvas", "Moodle", "Multi-tenant architecture"],
+  "timeline": [
+    { "phase": "Finding the gap", "when": "Before the build", "desc": "Plenty of LMS platforms existed, but none gave chip design courses access to EDA tools." },
+    { "phase": "LMS and cloud EDA", "when": "Build", "desc": "Built the multi-tenant LMS on AWS and put Cadence tools on cloud machines inside every classroom." },
+    { "phase": "Live at chipmango.com", "when": "Launch", "desc": "Institutes run classrooms, modules, quizzes, grades and certificates, with Canvas and Moodle connected through LTI." },
+    { "phase": "Growth and new products", "when": "Since launch", "desc": "Ciylo keeps adding features and modules while ChipMango grows and builds new products with the same partner." }
+  ],
+  "deliverables": [
+    "Multi-tenant LMS for semiconductor and chip design education",
+    "Cadence EDA tools on cloud machines, opened in the browser",
+    "Classrooms, instructors and student enrollment",
+    "Ready-made semiconductor course modules",
+    "Quizzes, automatic grades and generated certificates",
+    "LTI integration with Canvas and Moodle",
+    "UI/UX design, AWS hosting and ongoing support"
+  ],
+  "faqs": [
+    { "q": "Do students need to install EDA software?", "a": "No. Cadence tools, including Innovus, run on cloud machines and open in the browser inside the classroom. Every student has the right tools without installing anything on their own device." },
+    { "q": "We already use Canvas or Moodle. Do we have to switch?", "a": "No. ChipMango connects to Canvas and Moodle through LTI, so institutes bring it into the system they already use." },
+    { "q": "Is each institute's data kept separate?", "a": "Yes. ChipMango is multi-tenant. Institutes share infrastructure on AWS, but each institute's data is kept separate." }
+  ],
+  "architecture": {
+    "title": "How ChipMango fits together",
+    "caption": "Students and instructors reach ChipMango directly or through their campus LMS, and classrooms open Cadence tools running on cloud machines.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
+    "nodes": [
+      { "id": "people", "label": "Students, instructors", "sub": "Per institute", "icon": "users", "layer": "People",
+        "detail": ["Instructors create classrooms", "Students enroll and learn", "Any device with a browser"], "d": [0, 0], "m": [0, 0] },
+      { "id": "lti", "label": "Canvas and Moodle", "sub": "Connected through LTI", "icon": "plug", "layer": "Connectivity",
+        "detail": ["Keep the campus LMS", "Launch ChipMango from it", "No platform switch"], "d": [0, 2], "m": [1, 0] },
+      { "id": "app", "label": "ChipMango web app", "sub": "chipmango.com", "icon": "dashboard", "layer": "App",
+        "detail": ["One place to run a course", "Designed by Ciylo", "Works in the browser"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "class", "label": "Classrooms, modules", "sub": "Semiconductor courses", "icon": "boxes", "layer": "App",
+        "detail": ["Ready-made chip design modules", "Instructor-run classrooms", "EDA tools inside the class"], "d": [2, 0], "m": [0, 2] },
+      { "id": "grades", "label": "Quizzes and grades", "sub": "Plus certificates", "icon": "chart", "layer": "App",
+        "detail": ["Quizzes per course", "Grades tracked automatically", "Certificates on completion"], "d": [2, 2], "m": [1, 2] },
+      { "id": "core", "label": "Multi-tenant core", "sub": "Hosted on AWS", "icon": "cloud", "layer": "Cloud",
+        "detail": ["Shared infrastructure", "Institutes kept separate", "Run end to end by Ciylo"], "d": [3, 1], "m": [0.5, 3] },
+      { "id": "eda", "label": "Cloud EDA machines", "sub": "Cadence tools, Innovus", "icon": "chip", "layer": "Cloud",
+        "detail": ["Installed once in the cloud", "Opened from the browser", "No lab installs"], "d": [4, 0], "m": [0, 4] },
+      { "id": "data", "label": "Tenant data", "sub": "One space per institute", "icon": "database", "layer": "Cloud",
+        "detail": ["Classrooms and enrollments", "Grades and certificates", "Separated by institute"], "d": [4, 2], "m": [1, 4] }
+    ],
+    "edges": [["people", "app"], ["lti", "app"], ["app", "class"], ["app", "grades"], ["class", "core"], ["grades", "core"], ["core", "eda"], ["core", "data"]]
+  },
+  "seoTitle": "ChipMango: LMS for chip design education case study",
+  "seoDescription": "How Ciylo built ChipMango, a multi-tenant LMS for semiconductor education with Cadence EDA tools in the browser and LTI for Canvas and Moodle."
+}

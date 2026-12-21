@@ -1,0 +1,58 @@
+{
+  "slug": "sdm-collective",
+  "highlights": [
+    { "value": "1 week", "label": "Rebuilt before launch" },
+    { "value": "Full", "label": "Security audit of the prototype" },
+    { "value": "Live", "label": "At sdmcollective.ch" },
+    { "value": "Owned", "label": "Clean codebase handed over" }
+  ],
+  "outcome": "SDM Collective launched on secure, production-ready code instead of its AI-generated prototype. The whole platform was audited, migrated and rebuilt within a one-week deadline before launch. It is now live at sdmcollective.ch and safe to put real users and real data on. The client owns a clean codebase it can maintain and grow.",
+  "decisions": [
+    { "title": "Audit before touching code", "desc": "The entire Lovable-built platform was audited first, and every vulnerability and issue was documented. The rebuild worked from a complete list, not guesses." },
+    { "title": "Rebuild instead of patching", "desc": "AI-generated code carried many security holes and fragile parts. Rebuilding gave a codebase that can grow, instead of one that would have to be thrown away." },
+    { "title": "Migrate the platform, not start over", "desc": "The existing platform was migrated into the new code, so the launch could go ahead on the planned date." },
+    { "title": "A codebase the client can keep", "desc": "The handover was a clean, maintainable codebase that SDM Collective owns outright." }
+  ],
+  "stack": ["Lovable (original prototype)", "Security audit", "Platform migration", "Production codebase"],
+  "timeline": [
+    { "phase": "Security audit", "when": "Before the build", "desc": "Audited the Lovable-built platform and documented every vulnerability and issue." },
+    { "phase": "Migrate and rebuild", "when": "Build", "desc": "Migrated and rebuilt the whole platform in secure, production-ready code within one week." },
+    { "phase": "Live", "when": "Launch", "desc": "SDM Collective launched at sdmcollective.ch on the rebuilt platform." }
+  ],
+  "deliverables": [
+    "Full security audit of the Lovable-built platform",
+    "Documented list of every vulnerability and issue found",
+    "Migration of the existing platform",
+    "Rebuild in secure, production-ready code",
+    "Handover of a maintainable codebase"
+  ],
+  "faqs": [
+    { "q": "Can you fix an app we built with Lovable?", "a": "Yes. Ciylo audits the whole app, documents every security and code issue, and rebuilds it into secure, maintainable production code. SDM Collective went through exactly that." },
+    { "q": "How fast can a rebuild happen before launch?", "a": "SDM Collective's platform was audited, migrated and rebuilt within a one-week deadline before launch." },
+    { "q": "Do we own the rebuilt code?", "a": "Yes. SDM Collective received a clean, secure codebase it owns and can maintain." }
+  ],
+  "architecture": {
+    "title": "How the SDM Collective rebuild worked",
+    "caption": "The Lovable prototype was audited and migrated, then rebuilt in secure code and launched to real users.",
+    "cols": 4,
+    "rows": 2,
+    "mrows": 4,
+    "nodes": [
+      { "id": "proto", "label": "Lovable prototype", "sub": "AI-generated codebase", "icon": "code", "layer": "App",
+        "detail": ["Looked ready to launch", "Many security holes", "Fragile generated code"], "d": [0, 0], "m": [0.5, 0] },
+      { "id": "audit", "label": "Security audit", "sub": "Whole platform", "icon": "shield", "layer": "People",
+        "detail": ["Every vulnerability found", "Every issue documented", "Clear list for the rebuild"], "d": [1, 0], "m": [0, 1] },
+      { "id": "migrate", "label": "Migration", "sub": "Existing platform moved", "icon": "update", "layer": "Cloud",
+        "detail": ["Platform carried across", "Ready for the new code", "Inside the one-week window"], "d": [1, 1], "m": [1, 1] },
+      { "id": "rebuild", "label": "Secure rebuild", "sub": "Production-ready code", "icon": "wrench", "layer": "Cloud",
+        "detail": ["Vulnerabilities closed", "Maintainable structure", "Done within one week"], "d": [2, 0], "m": [0.5, 2] },
+      { "id": "live", "label": "Live platform", "sub": "sdmcollective.ch", "icon": "rocket", "layer": "App",
+        "detail": ["French tutoring platform", "Launched on time", "Owned by the client"], "d": [3, 0], "m": [0, 3] },
+      { "id": "users", "label": "Platform users", "sub": "Real users, real data", "icon": "users", "layer": "People",
+        "detail": ["Safe to sign up", "Data on secure code", "Room to grow"], "d": [3, 1], "m": [1, 3] }
+    ],
+    "edges": [["proto", "audit"], ["proto", "migrate"], ["audit", "rebuild"], ["migrate", "rebuild"], ["rebuild", "live"], ["live", "users"]]
+  },
+  "seoTitle": "SDM Collective: Lovable app audit and rebuild",
+  "seoDescription": "How Ciylo audited SDM Collective's Lovable-built tutoring platform and rebuilt it in secure, production-ready code within a one-week deadline."
+}

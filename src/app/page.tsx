@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
+import { ProblemsImpact } from "@/components/home/ProblemsImpact";
+import { FreeOffer } from "@/components/FreeOffer";
 import { ServicesBento } from "@/components/home/ServicesBento";
 import { Lab } from "@/components/home/Lab";
 import { StackDiagram } from "@/components/home/StackDiagram";
@@ -29,7 +31,9 @@ export default function Home() {
     <>
       <Hero video={heroVideo} />
       <Statement />
+      <ProblemsImpact />
       <ServicesBento />
+      <FreeOffer />
       <StackDiagram />
       <Lab />
       <Process />

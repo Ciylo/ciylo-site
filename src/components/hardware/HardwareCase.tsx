@@ -40,7 +40,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
     { k: "Industry", v: c.industry },
     { k: "Core silicon", v: mcu ?? hw.stack[0] },
     { k: "Scope", v: c.platforms.join(" · ") },
-    { k: "Delivery", v: weeks ? `${weeks} weeks, kickoff to hand-off` : "Kickoff to hand-off" },
+    c.status ? { k: "Status", v: c.status } : { k: "Delivery", v: weeks ? `${weeks} weeks, kickoff to hand-off` : "Kickoff to hand-off" },
   ];
 
   return (
@@ -135,13 +135,26 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         <div className="wrap grid items-start gap-10 lg:grid-cols-[7fr_5fr]">
           <Reveal className="flex flex-col gap-4">
             <div className="flex items-end justify-between gap-4">
-              <SplitHeading text="The product, in 3D" className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
-              <span className="font-mono text-[12px] text-ink-500">
-                {hw.board.w} × {hw.board.h} mm
-              </span>
+              <SplitHeading text={hw.board ? "The product, in 3D" : "Inside the product"} className="text-[clamp(26px,3.2vw,36px)] font-semibold tracking-[-0.02em]" />
+              {hw.board && (
+                <span className="font-mono text-[12px] text-ink-500">
+                  {hw.board.w} × {hw.board.h} mm
+                </span>
+              )}
             </div>
-            <Board3D spec={hw.board} code={hw.code} poster={hw.explodedView} name={c.name} />
-            <p className="text-sm text-ink-500">Illustrative 3D model of the enclosure and main PCB, built from the project&apos;s key parts. Switch between the assembled product, the exploded stack and the bare board.</p>
+            {hw.board ? (
+              <>
+                <Board3D spec={hw.board} code={hw.code} poster={hw.explodedView} name={c.name} />
+                <p className="text-sm text-ink-500">Illustrative 3D model of the enclosure and main PCB, built from the project&apos;s key parts. Switch between the assembled product, the exploded stack and the bare board.</p>
+              </>
+            ) : (
+              <>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-ink-850">
+                  <Img src={hw.explodedView} alt={`${c.name}: exploded view`} sizes="(min-width: 1024px) 660px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                </div>
+                <p className="text-sm text-ink-500">Exploded view, rendered from the product&apos;s CAD model.</p>
+              </>
+            )}
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-4">
             <p className="kicker text-teal-700">Key specifications</p>
@@ -174,6 +187,7 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
       <DecisionsSection items={c.features} />
 
       {/* Gallery: renders, recoloured photos, blueprints, app screens */}
+      {hw.productView && hw.detailView && (
       <section className="bg-white py-20">
         <div className="wrap flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -231,6 +245,8 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
+      )}
+
       <TimelineSection items={hw.timeline} accent={c.accent} title="From first sketch to working units" />
       <OutcomeSection outcome={hw.outcome} review={review} deliverables={hw.deliverables} stack={hw.stack} accent={c.accent} />
       <FaqSection faqs={hw.faqs} />
@@ -265,10 +281,10 @@ export function HardwareCase({ c }: { c: CaseStudy }) {
           <div className="flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-ink-900 p-8 text-white sm:p-10">
             <div className="flex flex-col gap-2">
               <p className="text-[clamp(22px,2.8vw,28px)] font-semibold tracking-[-0.01em]">Have a product like the {c.name}?</p>
-              <p className="text-base text-ink-300">Send us your brief under NDA. An engineer replies within one working day with a first technical view.</p>
+              <p className="text-base text-ink-300">Send us your brief under NDA. The feasibility check, unit-cost estimate and spec draft are free. An engineer replies within one working day.</p>
             </div>
             <Button href="/contact" arrow>
-              Request a technical estimate
+              Get a free feasibility check
             </Button>
           </div>
         </div>

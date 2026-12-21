@@ -1,67 +1,65 @@
 {
   "slug": "mirra",
   "highlights": [
-    {"value": "1,800+", "label": "Agents published in year one"},
-    {"value": "6 min", "label": "Median time to a first live agent"},
-    {"value": "99.9%", "label": "Workflow runtime uptime"},
-    {"value": "5 hrs", "label": "Saved per active user weekly"}
+    { "value": "300+", "label": "Integrations, incl. Slack and Gmail" },
+    { "value": "Prompt", "label": "To a complete AI workflow" },
+    { "value": "Figma", "label": "Full product designed first" },
+    { "value": "Lean", "label": "AI and infrastructure costs" }
   ],
-  "outcome": "Within twelve months of launch, teams on Mirra had published more than 1,800 agents, and around 300 of them were listed on the marketplace. A new user goes from sign-up to a running agent in a median of 6 minutes, mostly by describing the job in chat and letting the builder draft the flow. Active users report saving about 5 hours a week on inbox triage, meeting scheduling and follow-ups. The runtime has held 99.9% uptime while executing roughly 400,000 workflow steps a month.",
+  "outcome": "Mirra was built and delivered, and it worked well. Users described the work they needed done, Mirra built the AI-powered workflow, and they only had to connect the relevant accounts across more than 300 integrations. After launch, several large enterprises entered the same space and could undercut it on price, so the founder decided to shelve the product. It remains a strong example of what we can build from a rough idea.",
   "decisions": [
-    {"title": "Chat drafts the flow, the canvas confirms it", "desc": "The assistant turns a plain request into a typed workflow graph, then shows it on the flow editor for review. Users never start from a blank canvas, and nothing runs until they press Test or Publish."},
-    {"title": "Durable step execution", "desc": "Each workflow step runs as a queued job with its input and output stored. A failed Gmail or Slack call retries with backoff from that step instead of replaying the whole agent."},
-    {"title": "Retrieval per agent, not per account", "desc": "Uploaded PDFs, text and transcribed voice notes are chunked, embedded and stored under the agent's own namespace. Agents sold on the marketplace carry their knowledge without leaking the seller's other data."},
-    {"title": "Scoped OAuth tokens in a vault", "desc": "Integration tokens are encrypted at rest and requested with the narrowest scopes each action needs. Gmail's restricted scopes passed Google's CASA security assessment. Buyers of a marketplace agent connect their own accounts, and the seller never sees them."},
-    {"title": "Versioned agent definitions", "desc": "Every publish creates an immutable version, so a marketplace update never silently changes an agent a buyer depends on. Buyers opt into new versions and can roll back."},
-    {"title": "Model routing by task", "desc": "Short classification and extraction steps run on a small, fast model, while drafting replies uses a larger one. That cut per-run model cost by about 60% without a visible drop in quality."}
+    { "title": "Shape the idea before the product", "desc": "The founder arrived with an open idea: an AI system that does work for people. We worked through it together until it had a clear product, features and flow." },
+    { "title": "Prompt in, workflow out", "desc": "Users enter a prompt or describe the work, and Mirra creates the workflow for them. Nobody has to assemble steps by hand." },
+    { "title": "Connect only what a workflow needs", "desc": "Each workflow asks only for the accounts it uses, such as Gmail or Slack. Mirra handles everything after that." },
+    { "title": "Design before build", "desc": "We designed the full product in Figma before building the platform. The founder saw the whole flow early, when changes were cheap." },
+    { "title": "Built for low running costs", "desc": "We kept AI and infrastructure costs low by design. That let the founder justify a price point that worked for the business." },
+    { "title": "A marketplace for workflows", "desc": "Users could publish the workflows they built and list them for others on the platform. Good workflows could be reused instead of rebuilt." }
   ],
-  "stack": ["Next.js", "Node.js", "PostgreSQL", "pgvector", "Redis", "BullMQ", "OpenAI API", "Whisper API", "Stripe Connect", "AWS"],
+  "stack": ["LLM", "Slack", "Gmail", "300+ integrations", "Figma"],
   "timeline": [
-    {"phase": "Discovery and agent model", "when": "Weeks 1-2", "desc": "Defined the trigger, action and condition schema that every agent and integration would share."},
-    {"phase": "Builder and runtime", "when": "Weeks 3-8", "desc": "Shipped the flow editor, chat assistant and the queued step runtime with retries and logs."},
-    {"phase": "Training and integrations", "when": "Weeks 9-12", "desc": "Added document and voice ingestion plus Gmail, Slack and Google Calendar connectors and LinkedIn post sharing."},
-    {"phase": "Marketplace", "when": "Weeks 13-16", "desc": "Built listings, payouts, versioned installs and per-buyer credential isolation."},
-    {"phase": "Hardening and release", "when": "Weeks 17-18", "desc": "Load-tested the runtime, tuned model routing and onboarded the first creator cohort."}
+    { "phase": "Ideation with the founder", "when": "Before the build", "desc": "Turned an open description into a clear product concept." },
+    { "phase": "Product design", "when": "Design", "desc": "Designed the full product in Figma." },
+    { "phase": "Platform build", "when": "Build", "desc": "Built prompt-to-workflow, account connections, integrations and the marketplace." },
+    { "phase": "Delivered", "when": "Launch", "desc": "Mirra launched and worked well." },
+    { "phase": "Shelved", "when": "Since launch", "desc": "Large enterprises entered the space on price, and the founder chose to shelve the product." }
   ],
   "deliverables": [
-    "Web app with chat-led agent builder and visual flow editor",
-    "Queued workflow runtime with retries, logs and test runs",
-    "Knowledge ingestion for PDFs, text files and voice recordings",
-    "Gmail, Slack, Google Calendar and LinkedIn integrations",
-    "Agent marketplace with listings, versions and creator payouts",
-    "Admin console for usage, billing and abuse review"
+    "Product concept and flow from an early idea",
+    "Full product design in Figma",
+    "Prompt-to-workflow platform",
+    "300+ integrations, including Slack and Gmail",
+    "Workflow marketplace",
+    "Cost-efficient AI and infrastructure setup"
   ],
   "faqs": [
-    {"q": "Can non-technical staff really build an agent?", "a": "Yes. Most agents on Mirra start as a sentence in chat, which the assistant turns into a flow the user can read and adjust. Testing happens before publishing, so mistakes are caught on sample data."},
-    {"q": "How is our data kept separate from other customers?", "a": "Each agent has its own knowledge namespace and each user connects their own integration accounts. Tokens are encrypted, scoped to the actions used and never shared with marketplace sellers."},
-    {"q": "Can you add an integration we rely on?", "a": "The connector layer uses one schema for triggers and actions, so a new REST or OAuth service usually takes one to two weeks. We scope it against the actions your agents actually need."}
+    { "q": "Can you build from an idea that isn't defined yet?", "a": "Yes. Mirra started as an open idea with no defined product, features or flow. We worked through it with the founder, designed it in Figma and built the platform." },
+    { "q": "Is Mirra still live?", "a": "No. It was built, delivered and worked well. After launch, several large enterprises entered the space and could undercut it on price, so the founder decided to shelve it." },
+    { "q": "How did you keep AI costs under control?", "a": "We built the system to keep AI and infrastructure costs low from the start. That gave the founder room to set a price point that worked for the business." }
   ],
   "architecture": {
     "title": "How Mirra fits together",
-    "caption": "Requests become versioned agents that run as queued steps against your tools and knowledge.",
-    "cols": 5, "rows": 3, "mrows": 6,
+    "caption": "A plain-language prompt becomes an AI workflow that runs across the accounts the user connects.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 5,
     "nodes": [
-      {"id": "users", "label": "Teams and creators", "sub": "Build, buy or sell agents", "icon": "users", "layer": "People",
-        "detail": ["Describe a job in chat", "Review the drafted flow", "Publish or list for sale"], "d": [0, 1], "m": [0.5, 0]},
-      {"id": "builder", "label": "Flow editor", "sub": "Triggers, actions, tests", "icon": "pen", "layer": "App",
-        "detail": ["Visual node canvas", "Test runs on sample data", "One-click publish"], "d": [1, 0], "m": [0, 1]},
-      {"id": "assistant", "label": "Builder assistant", "sub": "Chat to workflow graph", "icon": "brain", "layer": "AI",
-        "detail": ["Parses the request", "Picks matching actions", "Asks to confirm the flow"], "d": [1, 2], "m": [1, 1]},
-      {"id": "api", "label": "Agent API", "sub": "Versions and permissions", "icon": "api", "layer": "Cloud",
-        "detail": ["Immutable agent versions", "Per-user access rules", "Usage metering"], "d": [2, 1], "m": [0.5, 2]},
-      {"id": "runtime", "label": "Workflow runtime", "sub": "Queued, retried steps", "icon": "rocket", "layer": "Cloud",
-        "detail": ["Each step a durable job", "Backoff on API errors", "Full run logs"], "d": [3, 0], "m": [0, 3]},
-      {"id": "ingest", "label": "Training pipeline", "sub": "PDF, text and voice", "icon": "update", "layer": "AI",
-        "detail": ["Speech to text", "Chunking and embeddings", "Re-index on upload"], "d": [3, 2], "m": [1, 3]},
-      {"id": "integrations", "label": "Integrations", "sub": "Gmail, Slack, Calendar", "icon": "plug", "layer": "Connectivity",
-        "detail": ["Scoped OAuth tokens", "Encrypted token vault", "Shared action schema"], "d": [4, 0], "m": [0, 4]},
-      {"id": "marketplace", "label": "Marketplace", "sub": "Listings and payouts", "icon": "cart", "layer": "App",
-        "detail": ["Versioned installs", "Creator revenue share", "Buyer reviews"], "d": [4, 1], "m": [0.5, 5]},
-      {"id": "kb", "label": "Knowledge base", "sub": "Vectors per agent", "icon": "database", "layer": "Cloud",
-        "detail": ["pgvector namespaces", "Cited retrieval", "Travels with the agent"], "d": [4, 2], "m": [1, 4]}
+      { "id": "users", "label": "Users", "sub": "Describe the work", "icon": "users", "layer": "People",
+        "detail": ["Plain-language prompt", "Connect accounts", "Publish workflows"], "d": [0, 1], "m": [0.5, 0] },
+      { "id": "prompt", "label": "Prompt input", "sub": "What to automate", "icon": "pen", "layer": "App",
+        "detail": ["Describe a task", "No setup steps", "No code"], "d": [1, 0], "m": [0, 1] },
+      { "id": "connect", "label": "Account connections", "sub": "Only what a flow needs", "icon": "plug", "layer": "App",
+        "detail": ["Gmail, Slack and more", "Per workflow", "Mirra handles the rest"], "d": [1, 2], "m": [1, 1] },
+      { "id": "builder", "label": "Workflow builder", "sub": "Prompt to AI workflow", "icon": "brain", "layer": "AI",
+        "detail": ["Reads the request", "Builds the workflow", "AI-powered steps"], "d": [2, 0], "m": [0, 2] },
+      { "id": "market", "label": "Marketplace", "sub": "Publish and share flows", "icon": "cart", "layer": "App",
+        "detail": ["List a workflow", "Reuse others' flows", "Built by users"], "d": [3, 0], "m": [0, 3] },
+      { "id": "runner", "label": "Workflow runs", "sub": "Low-cost by design", "icon": "rocket", "layer": "Cloud",
+        "detail": ["Runs the workflow", "Lean AI usage", "Lean infrastructure"], "d": [3, 1], "m": [1, 3] },
+      { "id": "integrations", "label": "300+ integrations", "sub": "Including Slack and Gmail", "icon": "api", "layer": "Connectivity",
+        "detail": ["Email", "Team chat", "Other business tools"], "d": [4, 1], "m": [1, 4] }
     ],
-    "edges": [["users", "builder"], ["users", "assistant"], ["assistant", "builder"], ["builder", "api"], ["assistant", "api"], ["api", "runtime"], ["api", "ingest"], ["api", "marketplace"], ["runtime", "integrations"], ["ingest", "kb"]]
+    "edges": [["users", "prompt"], ["users", "connect"], ["prompt", "builder"], ["builder", "market"], ["builder", "runner"], ["connect", "runner"], ["runner", "integrations"]]
   },
-  "seoTitle": "Mirra: AI agent builder and marketplace | Ciylo",
-  "seoDescription": "How Ciylo built Mirra, a platform to build, train and sell AI agents that connect to Gmail, Slack and Calendar and run workflows reliably."
+  "seoTitle": "Mirra: prompt-to-workflow AI platform | Ciylo",
+  "seoDescription": "How Ciylo took Mirra from a rough idea to a delivered platform that turned a plain-language prompt into an AI workflow across 300+ integrations."
 }

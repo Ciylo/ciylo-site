@@ -34,10 +34,11 @@ export type HardwareDetail = {
   faqs: { q: string; a: string }[];
   architecture: Diagram;
   firmware: { title: string; caption: string; steps: FlowStep[]; /** Section label; defaults to "Firmware" */ kicker?: string };
-  board: BoardSpec;
-  topView: string;
-  detailView: string;
-  productView: string;
+  /** Procedural board for the live 3D viewer. Absent when the project has real CAD renders instead. */
+  board?: BoardSpec;
+  topView?: string;
+  detailView?: string;
+  productView?: string;
   explodedView: string;
   gallery: { src: string; title: string; desc: string; kind: "pcb" | "render" | "drawing" | "screen" }[];
   seoTitle: string;
@@ -119,3 +120,103 @@ export const hardwareWork: CaseStudy[] = (raw as unknown as Raw[]).map((r) => ({
     tech: r.tech,
   },
 }));
+
+/**
+ * MangoCare (for ChipMango), from the Services & Portfolio document. In development.
+ * Renders come from the real CAD model: cover.webp (assembled band) and exploded.webp.
+ */
+const mangocare: CaseStudy = {
+  slug: "mangocare",
+  name: "MangoCare",
+  tagline: "A health-monitoring wristband hospitals can afford to hand out",
+  industry: "Wearables & Health",
+  platforms: ["Wristband", "Mobile app", "Clinic portal"],
+  services: ["wearables", "hardware", "embedded", "mobile", "healthcare", "iot"],
+  summary:
+    "A wristband with ECG, continuous monitoring and fall detection, plus a Bluetooth app and a clinic portal. Designed from scratch to cut the cost per band to about half.",
+  intro:
+    "MangoCare is a health-monitoring wristband that hospitals and clinics will hand out to their patients, built for ChipMango. It comes with a companion mobile app for patients and physicians, and a web portal where hospitals, clinics and physicians manage their patients. One Ciylo team is building the band, the firmware, the app and the portal.",
+  challenge:
+    "ChipMango came to us with a basic spec: what the wristband should do, the target price per unit, and who the users would be. Hospitals and clinics buy the bands in volume. The quick route was an off-the-shelf band with the sensors built in and our firmware on top, but at that unit price the product would not be viable for customers buying in volume.",
+  approach:
+    "We ran a full research phase on the sensors, hardware options and costs, and turned the brief into a complete, detailed spec. Then we chose to design the hardware ourselves, from scratch. Our PCB and embedded engineers are building the band with ECG, continuous monitoring and fall detection; the same team is building the Bluetooth app and the clinic portal.",
+  features: [
+    { title: "ECG and continuous monitoring", desc: "ECG readings and continuous health monitoring from the wrist." },
+    { title: "Live readings over Bluetooth", desc: "The companion app connects to the band and shows the patient's readings in real time, to the patient and the physician." },
+    { title: "Fall detection and alerts", desc: "When a patient falls or a reading reaches a dangerous level, the physician, hospital staff and emergency contacts are alerted." },
+    { title: "Clinic portal", desc: "Clinics manage the bands they hand out, assign each patient to a physician and handle patient admin in one place." },
+    { title: "Built from scratch to cut cost", desc: "Our own hardware brings the cost per band down to about half of the off-the-shelf estimate." },
+  ],
+  highlights: [
+    { value: "~50%", label: "Of the off-the-shelf cost per band" },
+    { value: "ECG", label: "Plus continuous monitoring" },
+    { value: "BLE", label: "Live readings in the app" },
+    { value: "1 team", label: "Band, app and portal" },
+  ],
+  screens: [],
+  cover: img("mangocare", "cover"),
+  coverFit: "cover",
+  accent: "#e2793a",
+  stage: "dark",
+  featured: true,
+  kind: "hardware",
+  status: "In development",
+  hw: {
+    code: "MC",
+    outcome:
+      "MangoCare is in development. The research phase and the full spec are done, and the custom design brings the cost per band to about half of the estimate for buying the hardware directly, so the product stays affordable for hospitals and clinics that buy in volume. One team owns the device, the app and the portal, so there is no coordinating between separate vendors.",
+    specs: [
+      { label: "Sensing", value: "ECG (skin and side electrodes), continuous health monitoring" },
+      { label: "Safety", value: "Fall detection with alerts to physicians, staff and emergency contacts" },
+      { label: "Connectivity", value: "Bluetooth to the companion app" },
+      { label: "Power", value: "LiPo pouch cell, magnetic pogo-pin charging" },
+      { label: "Build", value: "Controller PCB, sensor flex PCB, sealed chassis and bottom lid, quick-release straps" },
+      { label: "Software", value: "Patient and physician app, clinic portal" },
+    ],
+    stack: ["Custom PCB", "Flex PCB", "Embedded firmware", "Bluetooth LE", "ECG", "iOS", "Android", "Web portal"],
+    timeline: [
+      { phase: "Research", when: "Done", desc: "Sensors, hardware options and costs researched against ChipMango's brief." },
+      { phase: "Spec", when: "Done", desc: "The brief turned into a complete, detailed spec." },
+      { phase: "Build or buy", when: "Done", desc: "Custom hardware chosen over an off-the-shelf band to halve the cost per unit." },
+      { phase: "Band, app and portal", when: "In progress", desc: "Hardware, firmware, Bluetooth app and clinic portal built by one team." },
+    ],
+    deliverables: ["Research and detailed spec", "Wristband hardware (controller and sensor flex PCBs)", "Embedded firmware", "Patient and physician mobile app", "Clinic portal", "CAD model and assembly guide"],
+    faqs: [
+      { q: "Why not buy an existing band and add software?", a: "That was the quicker route, but at that unit price the product would not be viable for hospitals handing out bands in volume. Designing our own hardware brings the cost per band to about half of the off-the-shelf estimate." },
+      { q: "Who gets alerted when something goes wrong?", a: "When a patient falls or a reading reaches a dangerous level, the system alerts the physician, the relevant hospital staff and the patient's emergency contacts." },
+      { q: "Do you build the app and portal too?", a: "Yes. The same team builds the band, its firmware, the Bluetooth app for patients and physicians, and the clinic portal." },
+    ],
+    architecture: {
+      id: "mangocare-architecture",
+      title: "How MangoCare fits together",
+      caption: "Readings flow from the wrist to the app over Bluetooth, and alerts reach the people who need them.",
+      cols: 4, rows: 2, mrows: 6,
+      nodes: [
+        { id: "band", label: "Wristband", sub: "ECG, monitoring, falls", icon: "heart", layer: "Hardware", detail: ["Skin and side ECG electrodes", "Fall detection", "LiPo with pogo charging"], d: [0, 0], m: [0, 0] },
+        { id: "fw", label: "Firmware", sub: "On the band", icon: "chip", layer: "Firmware", detail: ["Sensor sampling", "Event detection", "Bluetooth link"], d: [1, 0], m: [1, 0] },
+        { id: "app", label: "Mobile app", sub: "Patients and physicians", icon: "phone", layer: "App", detail: ["Live readings", "Bluetooth pairing", "Alerts"], d: [2, 0], m: [0, 2] },
+        { id: "portal", label: "Clinic portal", sub: "Devices and patients", icon: "hospital", layer: "App", detail: ["Assign bands", "Assign physicians", "Patient admin"], d: [3, 0], m: [1, 2] },
+        { id: "alerts", label: "Alerts", sub: "Falls, dangerous readings", icon: "bell", layer: "Cloud", detail: ["Physician", "Hospital staff", "Emergency contacts"], d: [2, 1], m: [0, 4] },
+        { id: "people", label: "Care team", sub: "Who gets notified", icon: "users", layer: "People", detail: ["Physicians", "Staff", "Family"], d: [3, 1], m: [1, 4] },
+      ],
+      edges: [["band", "fw"], ["fw", "app"], ["app", "portal"], ["app", "alerts"], ["alerts", "people"]],
+    },
+    firmware: {
+      kicker: "How it works",
+      title: "From the wrist to the care team",
+      caption: "What happens between a reading on the band and an alert to a physician.",
+      steps: [
+        { id: "s1", kind: "start", label: "Band on the wrist", note: "ECG and continuous monitoring" },
+        { id: "s2", kind: "step", label: "Readings stream over Bluetooth", note: "Live in the patient and physician app" },
+        { id: "s3", kind: "decision", label: "Fall, or a dangerous reading?", no: { label: "Keep monitoring", to: "s2" } },
+        { id: "s4", kind: "end", label: "Alert physician, staff and emergency contacts" },
+      ],
+    },
+    explodedView: img("mangocare", "exploded"),
+    gallery: [],
+    seoTitle: "MangoCare: ECG Wristband with Fall Detection | Ciylo",
+    seoDescription: "A health-monitoring wristband with ECG, fall detection, a Bluetooth app and clinic portal, designed from scratch to cut the cost per band to about half.",
+    tech: ["ECG", "BLE", "Fall detection"],
+  },
+};
+hardwareWork.unshift(mangocare);

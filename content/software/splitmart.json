@@ -12,7 +12,7 @@
     {"title": "Booking as a state machine", "desc": "Every booking moves through explicit states: requested, confirmed, active, completed or cancelled. Payments, reminders and reviews hang off those transitions, which kept edge cases like late cancellations predictable."},
     {"title": "Calendar sync without double booking", "desc": "Trainer Google Calendars sync through push notifications, and a slot is held with a short database lock at checkout. Two clients can never confirm the same hour."},
     {"title": "One codebase for both phones", "desc": "The iOS and Android apps share a single React Native codebase with the web app's API contracts. Features shipped to all three platforms in the same release."},
-    {"title": "AI drafts, trainers approve", "desc": "The listing assistant generates titles, descriptions, bios and cover images from a few prompts. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."},
+    {"title": "AI drafts, trainers approve", "desc": "The listing assistant writes the listing and generates images from a short bio the trainer provides. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."},
     {"title": "Hosted video rooms", "desc": "Consultations use a managed WebRTC service with rooms created per booking and expiring after the session. That avoided running media servers while keeping calls private to the two parties."}
   ],
   "stack": ["React Native", "Next.js", "Node.js", "PostgreSQL", "PostGIS", "Stripe Connect", "Twilio Video and SMS", "Firebase Cloud Messaging", "Google Calendar API", "OpenAI API"],
@@ -51,7 +51,7 @@
       {"id": "search", "label": "Geo search", "sub": "PostGIS radius queries", "icon": "database", "layer": "Cloud",
         "detail": ["Spatial index", "Filters by session type", "Under 80 ms responses"], "d": [2, 0], "m": [0, 2]},
       {"id": "ai", "label": "Listing assistant", "sub": "Text and image drafts", "icon": "brain", "layer": "AI",
-        "detail": ["Titles and descriptions", "Bios from a few prompts", "Trainer approves first"], "d": [2, 1], "m": [1, 2]},
+        "detail": ["Titles and descriptions", "Built from a short bio", "Trainer approves first"], "d": [2, 1], "m": [1, 2]},
       {"id": "booking", "label": "Booking engine", "sub": "State machine and holds", "icon": "card", "layer": "Cloud",
         "detail": ["Slot locks at checkout", "Funds held until session", "Cancellation rules"], "d": [2, 2], "m": [1, 3]},
       {"id": "calendar", "label": "Calendar sync", "sub": "Google Calendar push", "icon": "update", "layer": "Connectivity",

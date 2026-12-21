@@ -1,69 +1,72 @@
 {
   "slug": "fireside-pharmacy",
   "highlights": [
-    { "value": "88%", "label": "Scripts read with no edits" },
-    { "value": "45 s", "label": "To submit a new Rx" },
-    { "value": "62%", "label": "Refills ordered in-app" },
-    { "value": "4.8/5", "label": "App store rating" }
+    { "value": "$700k+", "label": "In on-platform sales" },
+    { "value": "99.6%", "label": "OCR accuracy on 1,300 prescriptions" },
+    { "value": "Owned", "label": "PMS with no monthly fees" },
+    { "value": "HIPAA", "label": "Aware AWS infrastructure" }
   ],
-  "outcome": "Six months after launch, 62% of Fireside refills arrive through the app instead of the phone line. The AI reads 88% of uploaded prescriptions with no pharmacist edits, and the rest are flagged field by field for a quick check. Patients submit a new prescription in about 45 seconds, and the apps hold a 4.8/5 rating across both stores.",
+  "outcome": "Fireside now owns its pharmacy management system outright and no longer pays a monthly fee for software that isn't theirs. Inventory, prescriptions, refills, transfers and orders sit in one place, so stock is no longer tracked separately. Customers order online and through the Fireside Rx apps they had been asking for, and sales grew sharply once online ordering went live. The platform has processed over $700k in on-platform sales, and Ciylo remains Fireside's sole development and support partner.",
   "decisions": [
-    { "title": "Two-stage extraction", "desc": "Amazon Textract reads the text and layout of the photo, then a model on Amazon Bedrock maps it into a fixed schema for patient, prescriber and drug. Both run inside the AWS BAA, and splitting the job made every error traceable to one stage." },
-    { "title": "Drug name matching", "desc": "Extracted drug names are matched against a medication database on name, strength and form with fuzzy search. Weak matches go to the pharmacist instead of being guessed." },
-    { "title": "Confidence per field", "desc": "Each extracted field carries its own confidence score. Pharmacists check only the highlighted fields, which keeps human review to a few seconds per script." },
-    { "title": "Order status as events", "desc": "Orders move through explicit states (received, verified, filled, out for delivery, delivered), each stored as an event. Push alerts and the tracking screen read the same log, and push text carries status only, never a drug name." },
-    { "title": "Short-lived prescription images", "desc": "Images are encrypted at rest and served only through signed URLs that expire in minutes. Once verified, the script is stored in the pharmacy system of record and the app's copy is purged, with every access logged for HIPAA audits." },
-    { "title": "Shared mobile codebase", "desc": "The iOS and Android apps share one React Native codebase and the same API validation rules as the web portal. A fix to the refill flow ships to every platform in one release." }
+    { "title": "Security plan before any code", "desc": "Moving prescriptions and patient records felt like a risk, so we started by showing exactly how patient health data would be protected and encrypted. The build began only once Fireside was confident in the plan." },
+    { "title": "The whole flow mapped first", "desc": "We planned the system step by step, from prescription upload through pharmacist approval to order fulfilment. Pharmacist approval sits inside that flow, not beside it." },
+    { "title": "A safe migration path", "desc": "A written migration plan set out how Fireside would move off its third-party PMS securely. The pharmacy kept running while it switched." },
+    { "title": "OCR checked against RxNorm", "desc": "The OCR reads the doctor's handwriting and extracts medicine name, strength and quantity. RxNorm runs in the background to match each result to the correct drug." },
+    { "title": "Inventory inside the PMS", "desc": "Stock and quantities live in the same system as prescriptions, refills, transfers and orders. That removed the separate inventory process Fireside used to run." },
+    { "title": "E-commerce built in", "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on HIPAA-aware AWS infrastructure." }
   ],
-  "stack": ["React Native", "Next.js", "NestJS", "PostgreSQL", "Amazon S3", "Amazon Textract", "Amazon Bedrock", "Stripe", "Firebase Cloud Messaging"],
+  "stack": ["AWS (HIPAA-aware)", "OCR", "RxNorm", "iOS", "Android", "Figma"],
   "timeline": [
-    { "phase": "Pharmacy workflow mapping", "when": "Weeks 1-2", "desc": "Sat with pharmacy staff to map how new, refill and transfer requests are handled today." },
-    { "phase": "AI extraction pipeline", "when": "Weeks 3-6", "desc": "Built and tested extraction on a set of real, de-identified handwritten scripts." },
-    { "phase": "Patient apps", "when": "Weeks 5-10", "desc": "Shipped upload, refill, transfer, checkout and tracking flows on iOS, Android and web." },
-    { "phase": "Pharmacist review and integration", "when": "Weeks 11-12", "desc": "Added the review console and connected verified orders to the pharmacy system." },
-    { "phase": "Pilot and launch", "when": "Weeks 13-14", "desc": "Ran a pilot with existing patients, fixed friction points and released to both stores." }
+    { "phase": "Security, system and migration plans", "when": "Before the build", "desc": "Answered the security question and planned the system and the move from the old PMS before writing code." },
+    { "phase": "Product design", "when": "Design", "desc": "Designed every screen of the web platform and the Fireside Rx apps in Figma." },
+    { "phase": "Platform and apps", "when": "Build", "desc": "Built the PMS, the web platform and the iOS and Android apps, with inventory and online sales in one system." },
+    { "phase": "Online ordering live", "when": "Launch", "desc": "Fireside moved off its third-party PMS and customers started ordering online and in the apps." },
+    { "phase": "Ongoing partnership", "when": "Since launch", "desc": "Ciylo stayed on as Fireside's sole development and support partner." }
   ],
   "deliverables": [
-    "iOS and Android patient apps",
-    "Patient web portal",
-    "AI prescription extraction service",
-    "Pharmacist review console",
-    "Refill, transfer and checkout flows",
-    "Real-time order tracking with push alerts"
+    "Security measures for encrypted patient health data",
+    "System plan from prescription upload to fulfilment",
+    "Migration plan from the previous PMS",
+    "Complete designs in Figma",
+    "Pharmacy management system with inventory, refills, transfers and orders",
+    "Web platform with built-in e-commerce, plus Fireside Rx iOS and Android apps",
+    "Prescription OCR with RxNorm matching"
   ],
   "faqs": [
-    { "q": "What happens if the AI misreads a prescription?", "a": "Nothing is filled from AI output alone. Low-confidence fields are highlighted, and a pharmacist verifies every script, contacting the prescriber where the law requires it. Controlled substances skip the photo flow and follow DEA rules." },
-    { "q": "Does it work with our pharmacy management system?", "a": "Verified orders export to the pharmacy system through its API or a structured file drop. Status changes flow back, so patients see progress without staff retyping anything." },
-    { "q": "How is patient data protected?", "a": "Data is encrypted in transit and at rest, images expire after verification and every access is logged. The setup follows HIPAA safeguards on a cloud account covered by a BAA." }
+    { "q": "How accurate is the prescription reading?", "a": "The OCR was tested against 1,300 prescriptions at 99.6% accuracy. It reads the doctor's handwriting, extracts medicine name, strength and quantity, and RxNorm matches each result to the correct drug." },
+    { "q": "How did Fireside move off its old system without risking patient data?", "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on HIPAA-aware AWS infrastructure." },
+    { "q": "Who looks after the platform now?", "a": "Ciylo is Fireside's sole development and support partner. We have stayed on since launch and keep adding to the platform." }
   ],
   "architecture": {
     "title": "How Fireside Pharmacy fits together",
-    "caption": "Patients upload or reorder in the apps, AI turns photos into structured scripts, and pharmacists verify before anything is filled.",
+    "caption": "Patients upload and order, the OCR and RxNorm turn prescriptions into checked data, and pharmacists approve before orders are fulfilled.",
     "cols": 5,
     "rows": 3,
-    "mrows": 5,
+    "mrows": 6,
     "nodes": [
-      { "id": "app", "label": "Patient mobile apps", "sub": "iOS and Android", "icon": "phone", "layer": "App",
-        "detail": ["Photo upload of scripts", "Refills in two taps", "Live order tracking"], "d": [0, 0], "m": [0, 0] },
-      { "id": "web", "label": "Patient web portal", "sub": "Same flows on desktop", "icon": "dashboard", "layer": "App",
-        "detail": ["New Rx and transfers", "Order history", "Checkout"], "d": [0, 2], "m": [1, 0] },
-      { "id": "api", "label": "Orders API", "sub": "Rx, refills, transfers", "icon": "api", "layer": "Cloud",
-        "detail": ["Shared validation rules", "Payment capture", "Role-based access"], "d": [1, 1], "m": [0.5, 1] },
-      { "id": "store", "label": "Encrypted image store", "sub": "Signed, expiring URLs", "icon": "shield", "layer": "Cloud",
-        "detail": ["Encrypted at rest", "Links expire in minutes", "Purged once filed"], "d": [2, 0], "m": [0, 2] },
-      { "id": "ai", "label": "Rx extraction", "sub": "Textract plus Bedrock", "icon": "brain", "layer": "AI",
-        "detail": ["Region detection", "Fixed field schema", "Confidence per field"], "d": [3, 0], "m": [0, 3] },
-      { "id": "review", "label": "Pharmacist review", "sub": "Checks flagged fields", "icon": "users", "layer": "People",
-        "detail": ["Only low-confidence fields", "Drug database matches", "Approve or correct"], "d": [4, 0], "m": [0, 4] },
-      { "id": "events", "label": "Order event log", "sub": "One source of status", "icon": "database", "layer": "Cloud",
-        "detail": ["Five explicit states", "Append-only events", "Audit trail"], "d": [2, 2], "m": [1, 2] },
-      { "id": "push", "label": "Push notifications", "sub": "Status to the patient", "icon": "bell", "layer": "Connectivity",
-        "detail": ["Status only, no drug names", "Out for delivery", "Refill reminders"], "d": [3, 2], "m": [1, 3] },
-      { "id": "pms", "label": "Pharmacy system", "sub": "Fills verified orders", "icon": "hospital", "layer": "Cloud",
-        "detail": ["API or file export", "Status flows back", "No retyping"], "d": [4, 2], "m": [1, 4] }
+      { "id": "patient", "label": "Patients", "sub": "Web and Fireside Rx apps", "icon": "phone", "layer": "App",
+        "detail": ["Prescription uploads", "Refills and transfers", "Online orders"], "d": [0, 0], "m": [0, 0] },
+      { "id": "staff", "label": "Pharmacy team", "sub": "Pharmacist and staff roles", "icon": "users", "layer": "People",
+        "detail": ["Separate roles", "Approve prescriptions", "Manage stock and orders"], "d": [0, 2], "m": [1, 0] },
+      { "id": "api", "label": "Pharmacy platform", "sub": "One PMS for everything", "icon": "api", "layer": "Cloud",
+        "detail": ["Prescriptions and refills", "Transfers in", "Orders and sales"], "d": [1, 1], "m": [0.5, 1] },
+      { "id": "ocr", "label": "Prescription OCR", "sub": "Reads handwriting", "icon": "brain", "layer": "AI",
+        "detail": ["Medicine name", "Strength", "Quantity"], "d": [2, 0], "m": [0, 2] },
+      { "id": "aws", "label": "HIPAA-aware AWS", "sub": "Encrypted health data", "icon": "shield", "layer": "Cloud",
+        "detail": ["Patient data encrypted", "Secure hosting", "One platform"], "d": [2, 1], "m": [1, 2] },
+      { "id": "rxnorm", "label": "RxNorm matching", "sub": "Maps to the right drug", "icon": "database", "layer": "Cloud",
+        "detail": ["Runs in the background", "Checks every result", "Standard drug names"], "d": [3, 0], "m": [0, 3] },
+      { "id": "shop", "label": "Online store", "sub": "E-commerce checkout", "icon": "cart", "layer": "App",
+        "detail": ["Built into the PMS", "Web and app orders", "Same order pipeline"], "d": [2, 2], "m": [1, 3] },
+      { "id": "approve", "label": "Pharmacist approval", "sub": "Before anything is filled", "icon": "hospital", "layer": "People",
+        "detail": ["Reviews each prescription", "Approves or rejects", "Part of the core flow"], "d": [4, 0], "m": [0, 4] },
+      { "id": "inventory", "label": "Inventory", "sub": "Stock and quantities", "icon": "boxes", "layer": "Cloud",
+        "detail": ["Inside the PMS", "Quantity management", "No separate tracking"], "d": [3, 2], "m": [1, 4] },
+      { "id": "orders", "label": "Orders and fulfilment", "sub": "Processing to dispatch", "icon": "truck", "layer": "Cloud",
+        "detail": ["Order processing", "Fulfilment", "After pharmacist approval"], "d": [4, 2], "m": [0.5, 5] }
     ],
-    "edges": [["app", "api"], ["web", "api"], ["api", "store"], ["store", "ai"], ["ai", "review"], ["api", "events"], ["events", "push"], ["review", "pms"]]
+    "edges": [["patient", "api"], ["staff", "api"], ["api", "ocr"], ["api", "aws"], ["ocr", "rxnorm"], ["rxnorm", "approve"], ["approve", "orders"], ["api", "shop"], ["shop", "inventory"], ["inventory", "orders"]]
   },
-  "seoTitle": "Fireside Pharmacy: AI prescription app case study",
-  "seoDescription": "How Ciylo built Fireside Pharmacy's patient apps with AI that reads handwritten prescriptions, plus refills, transfers and live order tracking."
+  "seoTitle": "Fireside Pharmacy: pharmacy management system | Ciylo",
+  "seoDescription": "How Ciylo built Fireside Pharmacy its own PMS with built-in e-commerce, prescription OCR at 99.6% accuracy and over $700k in on-platform sales."
 }

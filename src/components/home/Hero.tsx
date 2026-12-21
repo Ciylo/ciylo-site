@@ -17,7 +17,7 @@ export function Hero({ video }: { video?: string }) {
   const reduce = useReducedMotionSafe();
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink-900 pt-40 pb-14 text-white sm:pt-44">
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink-900 pt-32 pb-10 text-white sm:pt-36">
       {/* Background footage / poster, heavily darkened for 4.5:1+ text contrast */}
       <div aria-hidden className="absolute inset-0 -z-30">
         {video && !reduce ? (
@@ -40,8 +40,8 @@ export function Hero({ video }: { video?: string }) {
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-ink-900/80" />
       </div>
 
-      <div className="wrap">
-        <div className="mx-auto flex max-w-[940px] flex-col items-center gap-6 text-center">
+      <div className="wrap flex flex-1 flex-col">
+        <div className="mx-auto my-auto flex max-w-[940px] flex-col items-center gap-6 text-center">
           <SplitHeading
             as="h1"
             immediate
@@ -64,17 +64,17 @@ export function Hero({ video }: { video?: string }) {
             className="hero-in flex flex-wrap justify-center gap-3"
           >
             <Button href="/contact" arrow flood>
-              Start a project
+              Get a free consultation
             </Button>
             <Button href="#services" variant="ghost-dark" flood>
-              See what we build ↓
+              See what we build
             </Button>
           </div>
 
         </div>
 
         {/* Clients */}
-        <div className="mt-16 flex flex-col items-center gap-5">
+        <div className="mt-12 flex flex-col items-center gap-5">
           <p className="text-[13px] font-medium text-ink-300">
             Teams that trust us
           </p>

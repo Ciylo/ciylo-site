@@ -1,0 +1,72 @@
+{
+  "slug": "chipmango-ai-agents",
+  "highlights": [
+    { "value": "16", "label": "AI agents working as one team" },
+    { "value": "MCP", "label": "Sales tools connected" },
+    { "value": "ClickUp", "label": "Project management integration" },
+    { "value": "In-house", "label": "Runs ChipMango's sales pipeline" }
+  ],
+  "outcome": "The system is in use in-house at ChipMango and is not public. ChipMango's sales team already uses it, with positive feedback, and it runs their sales pipeline. It is now being extended to their operational work. ChipMango has its own AI instead of paying for enterprise AI plans, and because the system was built for multiple companies, it can be offered to other chip design firms without changes.",
+  "decisions": [
+    { "title": "Approval queue before anything leaves", "desc": "Anything an agent wants to send out goes into an approval queue first. A person signs it off before it leaves the system." },
+    { "title": "Visible work, not a black box", "desc": "The team can see what each agent is working on and how it reached its output. Trust comes from being able to check." },
+    { "title": "Every action tracked", "desc": "Every action, change and plan is recorded. The team can trace what changed, when, and which agent did it." },
+    { "title": "A chip design pipeline with a feedback loop", "desc": "One agent writes the system architecture document, the next writes the code and the next verifies it. When verification finds a problem, it reports back to the previous stage, which revises the architecture or the code." },
+    { "title": "Agents that hand work to each other", "desc": "The output of one agent becomes the input of another. A meeting's action points, for example, are picked up by the project management agent and tracked in ClickUp." },
+    { "title": "Built for many companies from day one", "desc": "The knowledge base and other company-specific parts are kept open, and the architecture supports multiple companies. When ChipMango starts selling, nothing in the system needs to change." }
+  ],
+  "stack": ["LLM agents", "MCP", "ClickUp", "Cadence EDA tools", "Multi-tenant architecture"],
+  "timeline": [
+    { "phase": "Learning the work", "when": "Before the build", "desc": "Mapped ChipMango's complete work process before designing any agent." },
+    { "phase": "16 agents with guardrails", "when": "Build", "desc": "Built the agents for sales, chip design, meetings and project management, with the approval queue, visibility and tracking in place from the start." },
+    { "phase": "Sales in production", "when": "In use", "desc": "ChipMango's sales team runs its pipeline on the system and reports positive feedback." },
+    { "phase": "Operations", "when": "In progress", "desc": "The system is being extended to ChipMango's operational work." },
+    { "phase": "Offer to other firms", "when": "Next", "desc": "ChipMango plans to offer the system to other tenants and chip design firms." }
+  ],
+  "deliverables": [
+    "Multi-agent system with 16 agents",
+    "Business agents for research, emails and posts, connected through MCP",
+    "Chip design pipeline from architecture to code to verification, with EDA tool access",
+    "Meeting agent that extracts action points",
+    "Project management agent with a ClickUp integration",
+    "Approval queue, agent activity view and full action history",
+    "Multi-company architecture with an open knowledge base"
+  ],
+  "faqs": [
+    { "q": "Can an agent send something without a person seeing it?", "a": "No. Anything an agent wants to send out waits in an approval queue until a person signs it off. Every action is also recorded, so the team can trace what each agent did." },
+    { "q": "What happens when the chip design agents get something wrong?", "a": "Verification is its own stage with its own agent. When it finds a problem, it reports back to the previous stage, which revises the architecture or the code, the way a real chip design team works." },
+    { "q": "Can other companies use the system?", "a": "It is in use in-house at ChipMango and not public yet. It was built for multiple companies from day one, and ChipMango plans to offer it to other chip design firms without changing the system." }
+  ],
+  "architecture": {
+    "title": "How the ChipMango agents fit together",
+    "caption": "The team hands work to specialist agents, agents pass results to each other, and anything going out waits for human sign-off.",
+    "cols": 5,
+    "rows": 3,
+    "mrows": 6,
+    "nodes": [
+      { "id": "team", "label": "ChipMango team", "sub": "Prompts and sign-off", "icon": "users", "layer": "People",
+        "detail": ["Gives agents their work", "Sees what each agent does", "Approves what goes out"], "d": [0, 1], "m": [0.5, 0] },
+      { "id": "biz", "label": "Business agents", "sub": "Sales process", "icon": "brain", "layer": "AI",
+        "detail": ["Research opportunities", "Draft emails", "Prepare posts"], "d": [1, 0], "m": [0, 1] },
+      { "id": "meet", "label": "Meeting agent", "sub": "Joins meetings", "icon": "brain", "layer": "AI",
+        "detail": ["Attends the meeting", "Extracts action points", "Hands them to the PM agent"], "d": [1, 1], "m": [1, 1] },
+      { "id": "chip", "label": "Chip design agents", "sub": "Architecture to verify", "icon": "chip", "layer": "AI",
+        "detail": ["Architecture document", "Code from the architecture", "Verification feeds back"], "d": [1, 2], "m": [0, 4] },
+      { "id": "approve", "label": "Approval queue", "sub": "Human sign-off", "icon": "shield", "layer": "People",
+        "detail": ["Holds outgoing work", "A person approves it", "Nothing leaves unseen"], "d": [2, 0], "m": [0, 2] },
+      { "id": "pm", "label": "PM agent", "sub": "Project management", "icon": "menu", "layer": "AI",
+        "detail": ["Takes meeting action points", "Creates and updates tasks", "Works through ClickUp"], "d": [2, 1], "m": [1, 2] },
+      { "id": "eda", "label": "EDA tools", "sub": "Cadence and others", "icon": "chip", "layer": "Cloud",
+        "detail": ["Used by design agents", "Part of the pipeline", "Same tools engineers use"], "d": [2, 2], "m": [1, 4] },
+      { "id": "mcp", "label": "External tools", "sub": "Connected through MCP", "icon": "plug", "layer": "Connectivity",
+        "detail": ["Email sending", "Post publishing", "Research sources"], "d": [3, 0], "m": [0, 3] },
+      { "id": "clickup", "label": "ClickUp", "sub": "Tasks and projects", "icon": "plug", "layer": "Connectivity",
+        "detail": ["Tasks from the PM agent", "Project status", "Shared with the team"], "d": [3, 1], "m": [1, 3] },
+      { "id": "log", "label": "Activity log", "sub": "Full tracking", "icon": "database", "layer": "Cloud",
+        "detail": ["Every action and change", "Every plan recorded", "Which agent, and when"], "d": [4, 1], "m": [0.5, 5] }
+    ],
+    "edges": [["team", "biz"], ["team", "meet"], ["team", "chip"], ["biz", "approve"], ["meet", "pm"], ["chip", "eda"], ["approve", "mcp"], ["pm", "clickup"], ["mcp", "log"], ["clickup", "log"], ["eda", "log"]]
+  },
+  "seoTitle": "ChipMango AI Agent System: 16-agent case study",
+  "seoDescription": "How Ciylo built ChipMango's 16-agent AI system for sales, chip design, meetings and project management, with human sign-off and full tracking."
+}

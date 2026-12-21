@@ -11,6 +11,7 @@ import { engagementModels, mvpPipeline, services } from "@/data/services";
 import { site } from "@/data/site";
 import { expertise } from "@/data/expertise";
 import { cn } from "@/lib/cn";
+import { FreeOffer } from "@/components/FreeOffer";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, serviceList } from "@/lib/schema";
 
@@ -114,6 +115,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <FreeOffer />
+
       <section className="bg-white pt-20 pb-24">
         <div className="wrap flex flex-col gap-4">
           <div className="flex max-w-[680px] flex-col gap-3 pb-4">
@@ -214,10 +217,10 @@ export default function ServicesPage() {
             <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-ink-900 p-8 text-white sm:p-10">
               <div className="relative flex flex-col gap-2">
                 <p className="text-[clamp(24px,3vw,30px)] font-semibold tracking-[-0.02em]">Not sure which layer you need?</p>
-                <p className="text-base text-ink-200">Book a short call and we&apos;ll map your idea from sensor to screen.</p>
+                <p className="text-base text-ink-200">The first call is free. We&apos;ll map your idea from sensor to screen, and software builds get a free proof of concept.</p>
               </div>
               <Button href="/contact" arrow className="relative">
-                Book a call
+                Get a free consultation
               </Button>
             </div>
           </Reveal>
