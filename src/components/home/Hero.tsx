@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import type { CSSProperties } from "react";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -42,35 +43,46 @@ export function Hero({ video }: { video?: string }) {
 
       <div className="wrap flex flex-1 flex-col">
         <div className="mx-auto my-auto flex max-w-[1120px] flex-col items-center gap-7 text-center">
+          <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[14px] font-medium text-ink-100 backdrop-blur">
+            <span className="size-2 rounded-full bg-lime-400 shadow-[0_0_12px_2px_rgb(165_243_30/0.6)]" aria-hidden />
+            Hardware product development, sensor to cloud
+          </p>
+
           <SplitHeading
             as="h1"
             immediate
             delay={0.1}
-            text="One team for the device, the data and the app."
-            className="text-[clamp(44px,7.6vw,96px)] leading-[1.02] font-bold tracking-[-0.03em]"
+            text="From schematic to shipped device."
+            className="text-[clamp(44px,7.6vw,100px)] leading-[1.0] font-bold tracking-[-0.035em]"
           />
 
           <p
             style={{ "--hd": "0.45s" } as CSSProperties}
-            className="hero-in max-w-[760px] text-[clamp(18px,1.7vw,23px)] leading-relaxed font-medium text-pretty text-ink-100 [text-shadow:0_1px_12px_rgb(17_16_19/0.9)]"
+            className="hero-in max-w-[780px] text-[clamp(18px,1.7vw,23px)] leading-relaxed font-medium text-pretty text-ink-100 [text-shadow:0_1px_12px_rgb(17_16_19/0.9)]"
           >
-            Ciylo turns ambitious ideas into products people can hold and use:
-            circuit boards, firmware, AI models and the software on top, shipped
-            together with no hand-offs.
+            Ciylo designs the circuit board, writes the firmware, shapes the enclosure
+            and builds the app and cloud it talks to. One team, from first sketch to
+            factory-ready files, with no hand-offs.
           </p>
 
           <div
             style={{ "--hd": "0.6s" } as CSSProperties}
             className="hero-in mt-2 flex flex-wrap justify-center gap-4"
           >
-            <Button href="/contact" size="xl" flood>
-              Get a free consultation
+            <Button href="/contact?service=hardware" size="xl" flood className="max-sm:!px-6 max-sm:!text-[17px]">
+              Get a free hardware head start
             </Button>
-            <Button href="#services" variant="ghost-dark" size="xl" flood>
-              See what we build
+            <Button href="#hardware-work" variant="ghost-dark" size="xl" flood className="max-sm:!px-6 max-sm:!text-[17px]">
+              See devices we&apos;ve built
             </Button>
           </div>
 
+          <p style={{ "--hd": "0.75s" } as CSSProperties} className="hero-in text-[15px] text-ink-200">
+            Building software only?{" "}
+            <Link href="/work?type=software" className="font-semibold text-white underline decoration-teal-500 decoration-2 underline-offset-4 hover:text-teal-300">
+              See our software work
+            </Link>
+          </p>
         </div>
 
         {/* Clients */}

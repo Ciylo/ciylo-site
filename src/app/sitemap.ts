@@ -6,11 +6,12 @@ import { solutions } from "@/data/solutions";
 import { expertise } from "@/data/expertise";
 
 /** Bump when site content changes meaningfully (used as <lastmod>). */
-const lastModified = new Date("2026-12-18");
+const lastModified = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
+    "/hardware",
     "/services",
     "/work",
     "/reviews",
