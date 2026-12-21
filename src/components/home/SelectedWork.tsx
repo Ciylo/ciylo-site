@@ -29,7 +29,7 @@ export function SelectedWork() {
 
         <div className="grid gap-5 lg:grid-cols-[7fr_5fr]">
           <Reveal className="h-full">
-            <WorkCard c={lead} size="lg" />
+            <WorkCard c={lead} size="lg" image={lead.hw?.explodedView} />
           </Reveal>
           <div className="grid gap-5">
             {side.map((c, i) => (

@@ -5,14 +5,16 @@ import { cn } from "@/lib/cn";
 import { Tilt } from "@/components/ui/Tilt";
 import type { CaseStudy } from "@/data/work";
 
-/** Case-study card. `size="lg"` for featured placements. */
+/** Case-study card. `size="lg"` for featured placements; `image` swaps in another render than the cover. */
 export function WorkCard({
   c,
   size = "md",
+  image,
   className,
 }: {
   c: CaseStudy;
   size?: "md" | "lg";
+  image?: string;
   className?: string;
 }) {
   const dark = c.stage === "dark";
@@ -36,7 +38,7 @@ export function WorkCard({
         >
           <ViewTransition name={`cover-${c.slug}`} share="morph" default="none">
           <Img
-            src={c.cover}
+            src={image ?? c.cover}
             alt={`${c.name}: ${c.tagline}`}
             sizes={
               size === "lg"
