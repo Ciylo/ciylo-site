@@ -18,14 +18,14 @@ _Last updated: 22 Dec 2026_
   - MedSyncIQ (`medsynciq`), RTBData (`rtbdata`), ChipMango AI Agent System (`chipmango-ai-agents`), SDM Collective (`sdm-collective`), Anant (`anant`)
   - TrialBridge and ChipMango currently use a screenshot of their public homepage as the cover. Swap in real product screens when you have them.
 - [ ] **MangoCare app and portal screens**, once they exist. The case study shows the band render and the exploded view only.
-- [ ] **Confirm what can be public** (see the list in the hand-off message): Fireside's $700k sales figure, ChipMango's funding and team size, the Cadence partnership wording, MedSyncIQ details while it's in development, the ChipMango AI agents while they're in-house, and the SDM "Lovable vulnerabilities" story.
+- [x] **Confirm what can be public** (confirmed 22 Dec 2026): Fireside's $700k sales figure, ChipMango's funding and team size, the Cadence partnership wording, MedSyncIQ details while it's in development, the ChipMango AI agents while they're in-house, and the SDM "Lovable vulnerabilities" story.
 - [ ] **Case-study PDFs**: the doc references PDFs (Fireside, AI Medik, Mirra, RTBData) and one-pagers for each problem. Send them if they should be downloadable from the site.
 
 ## 🟠 Content
 
-- [ ] **Hardware / embedded case studies**: there are currently none, so all hardware services show "Case studies coming soon". Even 2–3 (wearable, IoT/remote monitoring, kiosk, PCB) would help a lot. For each: client (or anonymised), problem, what we built, outcome, metrics and 4–8 photos or renders.
-- [ ] **Metrics for existing case studies**: real numbers such as active users, uptime or time saved. Only I-Hospice has stats today, and nothing is invented.
-- [ ] **Real testimonials**: the home page shows 3 PLACEHOLDER quotes (Ola, ChipMango; Chiddi, SplitMart; Jovan, MedSynq) with silhouette avatars. Send the approved quote, full name, role and a headshot for each, and confirm the spelling of MedSynq. Edit src/data/testimonials.ts.
+- [x] **Hardware / embedded case studies**: done. MangoCare plus the hardware portfolio from `port/` are live under /work (Dec 2026). More are always welcome: problem, what we built, outcome, metrics and 4–8 photos or renders.
+- [ ] **Real metrics for the older case studies**: the hardware portfolio and older software studies (SplitMart, Callcom, Keyper…) carry marketing figures approved for staging on 18 Dec 2026. Send real numbers (active users, uptime, time saved) to replace them where you have them.
+- [x] **Real testimonials**: the placeholder quotes are gone. The site shows verified client reviews from the review reports (src/data/reviews.ts), credited to Ciylo, never to a person.
 - [ ] **The rest of the team**: the site features 21 of 35 Ciylotrons. Send names, roles and portraits for the other 14.
 - [ ] **Achievements and representation**: competitions, conferences, awards and talks where Ciylotrons represented Ciylo or Pakistan. The copy mentions this, and specifics would make it much stronger.
 - [ ] **Solution timelines**: typical durations for each phase of the three solutions (Survey → Pilot → Rollout → Operate, and so on). They are shown without durations for now.
@@ -69,7 +69,7 @@ Also useful:
   - the phone number and the WhatsApp button
   - the "Book a visit" button and the Google Map on /about
 - [ ] **Cookie tracking** (later): pick the tracking tools (e.g. GA4, Meta Pixel, LinkedIn Insight). We'll then add a cookie consent banner that loads trackers only after the visitor accepts, and update /privacy with a cookie section. Decide together with Analytics below.
-- [ ] **Domain switch**: when ready to replace theciylo.com, give access to the domain's DNS (or the current Vercel project) so we can move it.
+- [ ] **Check production settings**: ask Hamza to confirm `NEXT_PUBLIC_SITE_URL=https://www.ciylo.com` is set in his Vercel project and `NEXT_PUBLIC_ALLOW_INDEXING` is not.
 - [ ] **Analytics**: say whether you want Vercel Web Analytics, GA4 or neither. The privacy page needs updating if analytics are added.
 - [ ] **Email to show publicly**: confirm whether a general inbox (for example hello@ciylo.com) should replace noraiz@ciylo.com on the site.
 
@@ -78,7 +78,7 @@ Also useful:
 - Branding Figma (logo, colours, posters, case-study decks)
 - Website mockup HTML
 - Office photos
-- Partnerships: 2 US partner companies (technical support)
+- Partnerships: 2 international partners, ChipMango and Raising the Bar (RTB Data & Consulting), shown on the home page and About
 - Client permission for all 10 case studies and all client logos (incl. ChipMango)
 - Confirmed facts: 7+ years, 300+ products, 80+ clients, 20+ industries, 35-person team, clients in USA, UK, Germany, France, Malta, Nigeria, KSA and UAE
 - Contact: noraiz@ciylo.com, +92 301 6475925, 9-A Aitchison Society, Lahore 53700
@@ -86,12 +86,12 @@ Also useful:
 ## 🔍 SEO audit follow-ups (Nov 2026) needing your input
 
 The Claude SEO audit's technical, schema and quick content fixes are done. These need decisions or facts from you:
-- [ ] **Testimonials:** the three quotes are placeholders attributed to real clients and show live. Get approval or hide them before launch (auditors flagged this as the biggest trust risk).
-- [ ] **"2 US partner companies":** name them, or we remove the proof point.
+- [x] **Testimonials:** replaced by verified client reviews.
+- [x] **Partner companies:** named (ChipMango and RTB).
 - [ ] **Tosin's bio / About heading "Fortune 10 discipline":** confirm wording (Microsoft and Comcast aren't always Fortune 10).
-- [ ] **Hardware case studies:** all 10 published studies are software; 2–3 hardware ones (anonymised is fine) would back the embedded/PCB/IoT pages.
+- [x] **Hardware case studies:** published (see Content above).
 - [ ] **Dedicated service pages:** we can build `/services/<id>` pages (embedded, PCB, IoT, edge AI, MVP) once you confirm tools/process details for each.
 - [ ] **FAQ answers:** NDA/IP ownership, typical timelines and cost ranges you're happy to publish.
 - [ ] **Brand consistency:** the old site uses "CiyloTech" and ciylotech socials; pick one name and handle set, then we can create a Wikidata entry.
 - [ ] **CEO facts:** founding year and background for Noraiz's bio.
-- [ ] **At launch:** set `NEXT_PUBLIC_SITE_URL` to the real domain and remove `NEXT_PUBLIC_ALLOW_INDEXING=false` (pages then drop noindex and robots.txt opens).
+- [x] **Launch:** the site is live at www.ciylo.com (see "Check production settings" above).

@@ -1,6 +1,6 @@
 # Ciylo website
 
-The new marketing site for **Ciylo**, the Lahore engineering studio that ships hardware, firmware, AI and software as one team. It will replace the current site at theciylo.com; for now it is deployed on a Vercel domain for testing.
+The new marketing site for **Ciylo**, the Lahore engineering studio that ships hardware, firmware, AI and software as one team. It is live at www.ciylo.com (deployed from the Ciylo org repo, `Ciylo/ciylo-site`, on Hamza's Vercel account). Day-to-day work is tested on ciylo-site.vercel.app (this repo, `kaifsakes/ciylo-website`), which stays out of search results.
 
 - **Stack:** Next.js 16 (App Router, Cache Components, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Motion (Framer Motion) · Lenis smooth scroll
 - **Rendering:** every page is statically prerendered (case studies, industries and solutions via `generateStaticParams`)
@@ -154,18 +154,18 @@ Skip link; every menu, filter and accordion uses buttons with `aria-expanded`, `
 
    | Name | Value | Why |
    |---|---|---|
-   | `NEXT_PUBLIC_SITE_URL` | e.g. `https://ciylo-website.vercel.app` while testing, then `https://theciylo.com` | Canonical URLs, sitemap, OG images |
-   | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` while testing | Makes `robots.txt` disallow crawling so the test domain isn't indexed. Remove it at launch |
+   | `NEXT_PUBLIC_SITE_URL` | `https://www.ciylo.com` on both projects (the test site's canonical links must point at production) | Canonical URLs, sitemap, OG images |
+   | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` on the test project only | Adds noindex and disallows crawling so the test domain isn't indexed. Never set it on production |
 
 3. Every push to `main` deploys to production, and other branches get preview URLs.
-4. **At launch:** add `theciylo.com` under Project → Domains, set `NEXT_PUBLIC_SITE_URL=https://theciylo.com`, remove `NEXT_PUBLIC_ALLOW_INDEXING`, and redeploy.
+4. **Production** is www.ciylo.com, on Hamza's Vercel project that deploys from `Ciylo/ciylo-site`. Hand work over with `git push ciylo-org main` after merging any newer commits from that repo.
 
 ---
 
 ## Sources used to build the site
 
 - **Design skeleton:** `Ciylo Website Mockup.html` (layout, tokens, copy for services and process).
-- **Content:** the previous site (`ciylo-tech` repo, theciylo.com), with placeholder and template copy removed.
+- **Content:** the previous site (`ciylo-tech` repo), with placeholder and template copy removed.
 - **Brand, case studies, team and culture:** the "Branding Ciylo" Figma file. Logos were exported as vectors, and images were converted to WebP with EXIF orientation applied.
 - **Additions:** the owner's competitor-review brief (new services, Advisory, Solutions, Industries pages, proof points, client countries, offices, form upgrades).
 

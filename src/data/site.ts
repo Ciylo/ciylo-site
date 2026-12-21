@@ -13,7 +13,7 @@ function normaliseUrl(raw: string | undefined, fallback: string) {
 export const site = {
   name: "Ciylo",
   legalName: "CIYLO (SMC-Private) Limited",
-  url: normaliseUrl(process.env.NEXT_PUBLIC_SITE_URL, "https://theciylo.com"),
+  url: normaliseUrl(process.env.NEXT_PUBLIC_SITE_URL, "https://www.ciylo.com"),
   tagline: "Hardware, firmware, AI and software, built by one team.",
   description:
     "Ciylo is a Lahore-based engineering studio that designs circuit boards, firmware, AI models and the web and mobile software on top, shipped together by one team.",
