@@ -160,7 +160,7 @@ export function Process() {
                     itemRefs.current[i] = el;
                   }}
                   data-i={i}
-                  className="relative flex flex-col justify-center gap-4 py-10 pl-8 sm:pl-10 lg:min-h-[56vh] lg:py-14"
+                  className="relative flex flex-col justify-center gap-4 py-10 pl-8 sm:pl-10 lg:min-h-[40vh] lg:py-10"
                 >
                   <span
                     aria-hidden

@@ -148,6 +148,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 text-[15px] font-medium lg:flex">
+          <TopLink href="/hardware" label="Hardware" active={pathname.startsWith("/hardware")} onEnter={() => setOpen(null)} />
           {btn("services", "Services")}
           <TopLink href="/work" label="Work" active={pathname.startsWith("/work")} onEnter={() => setOpen(null)} />
           {btn("solutions", "Solutions")}
@@ -412,6 +413,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
     { id: "about", label: "About", links: [{ href: "/about", label: "About Ciylo" }, ...nav.about] },
   ];
   const items = [
+    { href: "/hardware", label: "Hardware" },
     { href: "/work", label: "Work" },
     { href: "/careers", label: "Careers" },
     { href: "/contact", label: "Contact" },

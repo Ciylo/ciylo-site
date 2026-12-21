@@ -22,7 +22,7 @@ export function FreeOffer({ id = "free" }: { id?: string }) {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          {freeOffers.tracks.map((t) => (
+          {[...freeOffers.tracks].sort((a, b) => Number(b.id === "hardware") - Number(a.id === "hardware")).map((t) => (
             <div key={t.id} className="flex flex-col gap-6 rounded-[28px] border border-ink-150 bg-ink-50 p-6 sm:p-8">
               <div className="flex flex-col gap-1">
                 <span className="text-[14px] font-semibold tracking-wide text-ink-500 uppercase">{t.name}</span>
