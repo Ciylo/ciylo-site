@@ -6,7 +6,7 @@ import { TextLink } from "@/components/ui/Button";
 
 export function SelectedWork() {
   // Hardware and software side by side: lead + two beside it + three below
-  const pick = ["ultra-slim-health-band", "callcom", "smart-hotel-room-automation", "rfid-pallet-tracker", "fireside-pharmacy", "lorawan-fire-risk-monitoring"]
+  const pick = ["mangocare", "callcom", "smart-hotel-room-automation", "rfid-pallet-tracker", "fireside-pharmacy", "lorawan-fire-risk-monitoring"]
     .map(getWork)
     .filter((c) => c !== undefined);
   const [lead, ...rest] = pick;
