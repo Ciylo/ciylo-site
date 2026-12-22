@@ -79,18 +79,28 @@ export default async function ProblemArticle({ params }: PageProps<"/problems/[s
             <span className="pb-1 text-[17px] text-ink-700">{p.metric.label}</span>
           </div>
 
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-5">
             <h2 className="text-[28px] font-bold tracking-[-0.02em]">The problem</h2>
-            <p className="text-[18px] leading-[1.7] text-ink-700">{p.before}</p>
+            <p className="text-[18px] leading-[1.7] text-ink-700">{p.story.context}</p>
+            <Points heading="Before Ciylo" items={p.story.before} dot="bg-ink-300" />
           </section>
 
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-5">
             <h2 className="text-[28px] font-bold tracking-[-0.02em]">What we did</h2>
             <p className="text-[18px] leading-[1.7] text-ink-700">{p.did}</p>
+            <Points heading="Step by step" items={p.story.did} dot="bg-teal-500" />
           </section>
 
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-5">
             <h2 className="text-[28px] font-bold tracking-[-0.02em]">What changed</h2>
+            <dl className="grid gap-px overflow-hidden rounded-[20px] border border-ink-150 bg-ink-150 sm:grid-cols-3">
+              {p.story.impact.map((m) => (
+                <div key={m.label} className="flex flex-col gap-1.5 bg-white p-5">
+                  <dt className="order-2 text-[14px] leading-snug text-ink-500">{m.label}</dt>
+                  <dd className="text-[26px] leading-tight font-bold tracking-[-0.02em] text-teal-800">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
             <ul className="flex flex-col gap-3">
               {p.after.map((a) => (
                 <li key={a} className="flex gap-3 text-[18px] leading-relaxed text-ink-800">
@@ -196,5 +206,21 @@ export default async function ProblemArticle({ params }: PageProps<"/problems/[s
 
       <ContactSection heading="Tell us what's slowing you down." />
     </>
+  );
+}
+
+function Points({ heading, items, dot }: { heading: string; items: string[]; dot: string }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-[20px] bg-ink-50 p-6">
+      <h3 className="text-[15px] font-semibold text-ink-900">{heading}</h3>
+      <ul className="flex flex-col gap-2.5">
+        {items.map((t) => (
+          <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-ink-700">
+            <span className={`mt-[9px] size-1.5 shrink-0 rounded-full ${dot}`} aria-hidden />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
