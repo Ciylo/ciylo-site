@@ -2,8 +2,15 @@ import { Resend } from "resend";
 import { inquiryLabels } from "@/lib/contact";
 import { renderEmail } from "@/lib/email";
 
-// Where enquiries land. Defaults to the founder's mailbox, which info@ and careers@ forward to.
-const TEAM_INBOX = process.env.CONTACT_TO || "noraiz@ciylo.com";
+// Each enquiry type lands in its own role inbox (all GoDaddy aliases of noraiz@ciylo.com),
+// so the team can filter by address. CONTACT_TO overrides all of them, for testing.
+const INBOX: Record<string, string> = {
+  "new-project": "sales@ciylo.com",
+  advisory: "sales@ciylo.com",
+  partnership: "partner@ciylo.com",
+  careers: "careers@ciylo.com",
+  other: "info@ciylo.com",
+};
 const FROM_NO_REPLY = "Ciylo <no-reply@ciylo.com>";
 const FROM_WEBSITE = "Ciylo website <no-reply@ciylo.com>";
 
@@ -49,6 +56,7 @@ export async function POST(request: Request) {
   const stage = str(body.stage, 80);
   const nda = body.nda === true;
   const careers = inquiry === "careers";
+  const inbox = process.env.CONTACT_TO || INBOX[inquiry] || "info@ciylo.com";
 
   const subject = `[${inquiryLabel}] ${service ? `${service} · ` : ""}${name}`;
   const rows = [
@@ -66,7 +74,7 @@ export async function POST(request: Request) {
   // 1. The team copy. If this fails, tell the visitor so the lead isn't lost silently.
   const team = await resend.emails.send({
     from: FROM_WEBSITE,
-    to: [TEAM_INBOX],
+    to: [inbox],
     replyTo: email,
     subject,
     html: await renderEmail("team-notification", { subject, inquiryLabel, name, email, company, rows, message }),
@@ -82,7 +90,7 @@ export async function POST(request: Request) {
   const reply = await resend.emails.send({
     from: FROM_NO_REPLY,
     to: [email],
-    replyTo: TEAM_INBOX,
+    replyTo: inbox,
     subject: careers ? "Thanks for applying to Ciylo" : "Thanks for contacting Ciylo",
     html: await renderEmail(careers ? "reply-careers" : "reply-project", {
       firstName: firstName(name),

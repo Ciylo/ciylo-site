@@ -38,6 +38,18 @@ export default function ContactPage() {
             <a href={site.phoneHref} className="text-ink-200 hover:text-white">
               {site.phone}
             </a>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-ink-700 pt-3 text-sm">
+              {site.inboxes.map((i) => (
+                <div key={i.email} className="contents">
+                  <dt className="text-ink-300">{i.label}</dt>
+                  <dd>
+                    <a href={`mailto:${i.email}`} className="text-ink-100 hover:text-teal-400">
+                      {i.email}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="text-sm text-ink-300 hover:text-teal-400">
               {site.address.street}, {site.address.city} {site.address.postalCode} ↗
             </a>

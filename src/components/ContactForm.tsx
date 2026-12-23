@@ -41,25 +41,32 @@ function FormInner({ defaults }: { defaults: Defaults }) {
       return;
     }
     setPhoneError("");
+    const payload = {
+      inquiry,
+      service: serviceName,
+      industry: industry?.name ?? "",
+      name: String(f.get("name") ?? "").trim(),
+      email: String(f.get("email") ?? ""),
+      phone: `${parsed.formatInternational()} (${selected.name})`,
+      company: String(f.get("company") ?? ""),
+      stage: String(f.get("stage") ?? ""),
+      nda: f.get("nda") === "on",
+      message: String(f.get("message") ?? ""),
+      website: String(f.get("website") ?? ""),
+    };
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          inquiry,
-          service: serviceName,
-          industry: industry?.name ?? "",
-          name: f.get("name"),
-          email: f.get("email"),
-          phone: `${parsed.formatInternational()} (${selected.name})`,
-          company: f.get("company"),
-          stage: f.get("stage") ?? "",
-          nda: f.get("nda") === "on",
-          message: f.get("message"),
-          website: f.get("website"),
-        }),
+        body: JSON.stringify(payload),
       });
+      // 503 = email isn't configured on this deployment yet: fall back to the visitor's mail app.
+      if (res.status === 503) {
+        openMailApp(payload);
+        setStatus("idle");
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
@@ -260,6 +267,28 @@ function FormInner({ defaults }: { defaults: Defaults }) {
       </div>
     </form>
   );
+}
+
+function openMailApp(p: Record<string, string | boolean>) {
+  const label = inquiryTypes.find((i) => i.id === p.inquiry)?.label ?? String(p.inquiry);
+  const subject = `[${label}] ${p.service ? `${p.service} · ` : ""}${p.name || "Website enquiry"}`;
+  const body = [
+    `Inquiry type: ${label}`,
+    p.service ? `Service / solution: ${p.service}` : null,
+    p.industry ? `Industry: ${p.industry}` : null,
+    `Name: ${p.name}`,
+    `Email: ${p.email}`,
+    `Phone: ${p.phone}`,
+    p.company ? `Company: ${p.company}` : null,
+    p.stage ? `Project stage: ${p.stage}` : null,
+    p.nda ? "NDA: please send your mutual NDA before we share details" : null,
+    "",
+    String(p.message),
+  ]
+    .filter((l) => l !== null)
+    .join("\n");
+  const to = p.inquiry === "careers" ? site.careersEmail : site.email;
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function FormFromParams() {

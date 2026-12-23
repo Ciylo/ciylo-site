@@ -19,6 +19,13 @@ export const site = {
     "Ciylo is a Lahore-based engineering studio that designs circuit boards, firmware, AI models and the web and mobile software on top, shipped together by one team.",
   email: "info@ciylo.com",
   careersEmail: "careers@ciylo.com",
+  /** Role inboxes; all are GoDaddy aliases of noraiz@ciylo.com. */
+  inboxes: [
+    { label: "New projects", email: "sales@ciylo.com" },
+    { label: "Partnerships", email: "partner@ciylo.com" },
+    { label: "Existing clients", email: "support@ciylo.com" },
+    { label: "Careers", email: "careers@ciylo.com" },
+  ],
   phone: "+92 301 6475925",
   phoneHref: "tel:+923016475925",
   whatsappHref: "https://wa.me/923016475925",
