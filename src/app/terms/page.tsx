@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // client engagements are governed by their own signed agreements.
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="[Date of legal review]">
+    <LegalPage title="Terms of Service" updated="24 December 2026">
       <p>
         These terms govern your use of this website, operated by {site.legalName}. By using the site you agree to them.
       </p>

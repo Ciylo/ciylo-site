@@ -11,22 +11,21 @@ export const metadata: Metadata = {
 // NOTE: Draft for legal review (see PROVIDE.md). Describes how this website behaves today.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="[Date of legal review]">
+    <LegalPage title="Privacy Policy" updated="24 December 2026">
       <p>
         This policy explains how {site.legalName} (&quot;Ciylo&quot;, &quot;we&quot;) handles information when you visit
         this website or contact us.
       </p>
       <h2>Information you send us</h2>
       <p>
-        When you use our contact form, your email application opens with a pre-filled message addressed to {site.email}.
-        We receive only what you choose to send, such as your name, email address, phone number, company and project
-        details. We use it to reply to you, scope work and manage our relationship with you.
+        When you use our contact form, we receive what you enter, such as your name, email address, phone number, company
+        and project details. Our email provider delivers it to our team and sends you an automatic confirmation. We use it
+        to reply to you, scope work and manage our relationship with you.
       </p>
       <h2>Information collected automatically</h2>
       <p>
         Our hosting provider may record standard technical logs (such as IP address, browser type and pages requested) to
-        keep the site secure and reliable. This website does not use advertising cookies. [Update this section if
-        analytics are added.]
+        keep the site secure and reliable. This website does not use advertising cookies.
       </p>
       <h2>Sharing</h2>
       <p>
