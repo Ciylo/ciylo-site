@@ -1,0 +1,8 @@
+<%- include('layout-top', { title: 'Thanks for applying to Ciylo', preheader: 'Your application reached our team.' }) %>
+<h1 style="margin:0 0 16px;font-size:26px;line-height:1.2;font-weight:700;color:#111013;">Thanks for applying, <%= firstName %>.</h1>
+<p style="margin:0 0 16px;">Your application has reached the Ciylo team. We read every one, and if your experience fits an open or upcoming role, we will get in touch to set up a conversation.</p>
+<p style="margin:24px 0 8px;font-weight:700;color:#111013;">Help us read it well</p>
+<p style="margin:0 0 24px;">If you didn't include a link to your CV, portfolio, GitHub or past boards, reply to this email with it. Work you have actually built tells us the most.</p>
+<a href="<%= siteUrl %>/careers" style="display:inline-block;padding:14px 26px;background:#00c9a7;border-radius:999px;color:#111013;font-weight:700;text-decoration:none;">See open roles →</a>
+<p style="margin:28px 0 0;font-size:14px;color:#55545e;">Replies to this email go straight to the team.</p>
+<%- include('layout-bottom', { footerNote: 'You are getting this because you applied through ciylo.com.' }) %>

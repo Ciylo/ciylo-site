@@ -52,7 +52,7 @@ src/
                               WhyCiylo + ClientsMap, CiylotronsTeaser, Industries, ContactSection, JoinUsBand)
     services/, work/, about/, careers/
     ui/                       Primitives: Button, Reveal, SplitHeading, Magnetic, Marquee, CountUp, Spotlight, Img, Logo
-    ContactForm.tsx           Contact form (prefill via URL, opens email for now)
+    ContactForm.tsx           Contact form (prefill via URL, sends via /api/contact)
   data/                       ALL CONTENT LIVES HERE (see below)
   lib/                        cn(), image sizes, contact links, hydration-safe reduced-motion hook
 public/
@@ -143,7 +143,7 @@ Skip link; every menu, filter and accordion uses buttons with `aria-expanded`, `
 
 `src/components/ContactForm.tsx` has an inquiry type, service or solution, chips, and a required phone number with country code. It prefills from the URL; every "Get this service" button links to `/contact?inquiry=…&service=…#form` (see `contactHref` in `src/lib/contact.ts`).
 
-**Current behaviour:** on submit it opens the visitor's email app with a pre-filled message to `noraiz@ciylo.com`. To switch to real delivery with Resend, see `PROVIDE.md`.
+**Delivery:** on submit it posts to `src/app/api/contact/route.ts`, which sends two emails through Resend: the enquiry to the team (`CONTACT_TO`, default `noraiz@ciylo.com`) and an instant confirmation to the visitor from `no-reply@ciylo.com`. The HTML comes from EJS templates in `src/emails/` (`reply-project`, `reply-careers`, `team-notification`, plus a shared header and footer). Needs `RESEND_API_KEY` in Vercel and in `.env.local` for local testing; never commit it.
 
 ---
 

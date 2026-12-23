@@ -1,0 +1,13 @@
+<%- include('layout-top', { title: subject, preheader: inquiryLabel + ' from ' + name }) %>
+<p style="margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#007d69;">New website enquiry · <%= inquiryLabel %></p>
+<h1 style="margin:0 0 20px;font-size:24px;line-height:1.25;font-weight:700;color:#111013;"><%= name %><% if (company) { %> · <%= company %><% } %></h1>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;font-size:15px;">
+<% rows.forEach(function (r) { %>
+<tr><td valign="top" style="padding:7px 12px 7px 0;width:130px;color:#55545e;border-bottom:1px solid #f0f0f3;"><%= r.label %></td><td style="padding:7px 0;color:#111013;border-bottom:1px solid #f0f0f3;"><%= r.value %></td></tr>
+<% }) %>
+</table>
+<p style="margin:0 0 8px;font-weight:700;color:#111013;">Message</p>
+<div style="margin:0 0 24px;padding:16px;background:#f7f7f9;border-radius:12px;white-space:pre-wrap;color:#111013;"><%= message %></div>
+<a href="mailto:<%= email %>" style="display:inline-block;padding:12px 22px;background:#111013;border-radius:999px;color:#ffffff;font-weight:700;text-decoration:none;">Reply to <%= name %></a>
+<p style="margin:20px 0 0;font-size:13px;color:#55545e;">Hitting Reply also goes to <%= email %>. They already got an automatic confirmation.</p>
+<%- include('layout-bottom', {}) %>

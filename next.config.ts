@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // EJS email templates are read from disk by /api/contact.
+  outputFileTracingIncludes: {
+    "/api/contact": ["./src/emails/**/*"],
+  },
   partialPrefetching: true,
   async headers() {
     return [

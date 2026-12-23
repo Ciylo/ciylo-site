@@ -131,14 +131,14 @@ export default function CareersPage() {
           </div>
           <RolesBoard />
           <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent("Open application")}`}
+            href={`mailto:${site.careersEmail}?subject=${encodeURIComponent("Open application")}`}
             className="group flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-teal-50 p-7"
           >
             <span className="flex flex-col gap-1">
               <strong className="text-xl">Open application</strong>
               <span className="text-[15px] text-ink-600">Hardware, software, AI, design or growth: tell us what you&apos;re great at.</span>
             </span>
-            <span className="font-semibold text-teal-800 transition-transform group-hover:translate-x-1">{site.email} →</span>
+            <span className="font-semibold text-teal-800 transition-transform group-hover:translate-x-1">{site.careersEmail} →</span>
           </a>
         </div>
       </section>

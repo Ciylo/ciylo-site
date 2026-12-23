@@ -1,0 +1,15 @@
+<%- include('layout-top', { title: 'Thanks for contacting Ciylo', preheader: 'We have your message and will reply within ' + replyTime + '.' }) %>
+<h1 style="margin:0 0 16px;font-size:26px;line-height:1.2;font-weight:700;color:#111013;">Thanks, <%= firstName %>. We have your message.</h1>
+<p style="margin:0 0 16px;">Your <strong style="color:#111013;"><%= inquiryLabel.toLowerCase() %></strong> enquiry has reached our team in Lahore. Someone from the team will reply within <strong style="color:#111013;"><%= replyTime %></strong>.</p>
+<% if (nda) { %>
+<p style="margin:0 0 16px;padding:14px 16px;background:#e6faf6;border-radius:12px;color:#005a4b;">You asked for an NDA first. We will send our mutual NDA before you share any details.</p>
+<% } %>
+<p style="margin:24px 0 8px;font-weight:700;color:#111013;">What happens next</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+<tr><td valign="top" style="padding:0 12px 10px 0;color:#007d69;font-weight:700;">1</td><td style="padding:0 0 10px;">We read your message and pass it to the engineers who fit it best.</td></tr>
+<tr><td valign="top" style="padding:0 12px 10px 0;color:#007d69;font-weight:700;">2</td><td style="padding:0 0 10px;">We reply with any questions and a time to talk.</td></tr>
+</table>
+<p style="margin:0 0 24px;">In the meantime, see what we have built:</p>
+<a href="<%= siteUrl %>/work" style="display:inline-block;padding:14px 26px;background:#00c9a7;border-radius:999px;color:#111013;font-weight:700;text-decoration:none;">See our case studies →</a>
+<p style="margin:28px 0 0;font-size:14px;color:#55545e;">Want to add something? Reply to this email and it goes straight to the team. For anything urgent, call or WhatsApp <%= phone %>.</p>
+<%- include('layout-bottom', { footerNote: 'You are getting this because you contacted us through ciylo.com.' }) %>

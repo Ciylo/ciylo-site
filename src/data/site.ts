@@ -17,7 +17,8 @@ export const site = {
   tagline: "Hardware, firmware, AI and software, built by one team.",
   description:
     "Ciylo is a Lahore-based engineering studio that designs circuit boards, firmware, AI models and the web and mobile software on top, shipped together by one team.",
-  email: "noraiz@ciylo.com",
+  email: "info@ciylo.com",
+  careersEmail: "careers@ciylo.com",
   phone: "+92 301 6475925",
   phoneHref: "tel:+923016475925",
   whatsappHref: "https://wa.me/923016475925",

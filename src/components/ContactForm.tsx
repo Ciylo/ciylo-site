@@ -8,17 +8,9 @@ import { services } from "@/data/services";
 import { solutions } from "@/data/solutions";
 import { industryPages } from "@/data/industries";
 import { cn } from "@/lib/cn";
-import type { ContactDefaults } from "@/lib/contact";
+import { inquiryTypes, type ContactDefaults } from "@/lib/contact";
 import { countryOptions } from "@/lib/countries";
 import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/min";
-
-export const inquiryTypes = [
-  { id: "new-project", label: "New project" },
-  { id: "advisory", label: "Advisory (PMF, Due Diligence, Rescue)" },
-  { id: "careers", label: "Careers" },
-  { id: "partnership", label: "Partnership" },
-  { id: "other", label: "Other" },
-] as const;
 
 type Defaults = ContactDefaults;
 
@@ -28,7 +20,7 @@ function FormInner({ defaults }: { defaults: Defaults }) {
     defaults.inquiry ?? (defaults.service && advisoryIds.includes(defaults.service) ? "advisory" : "new-project");
   const [inquiry, setInquiry] = useState<string>(initialInquiry);
   const [service, setService] = useState<string>(defaults.service ?? defaults.solution ?? "");
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [country, setCountry] = useState<CountryCode>("PK");
   const [phoneError, setPhoneError] = useState("");
   const countries = countryOptions();
@@ -38,36 +30,42 @@ function FormInner({ defaults }: { defaults: Defaults }) {
   const serviceName =
     services.find((s) => s.id === service)?.name ?? solutions.find((s) => s.slug === service)?.name ?? "";
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const parsed = parsePhoneNumberFromString(String(f.get("phone") ?? ""), country);
     if (!parsed || !parsed.isValid()) {
       setPhoneError(`That doesn’t look like a valid ${selected.name} number.`);
-      e.currentTarget.querySelector<HTMLInputElement>("#phone")?.focus();
+      form.querySelector<HTMLInputElement>("#phone")?.focus();
       return;
     }
     setPhoneError("");
-    const name = String(f.get("name") ?? "").trim();
-    const inquiryLabel = inquiryTypes.find((i) => i.id === inquiry)?.label ?? inquiry;
-    const subject = `[${inquiryLabel}] ${serviceName ? `${serviceName} · ` : ""}${name || "Website enquiry"}`;
-    const body = [
-      `Inquiry type: ${inquiryLabel}`,
-      serviceName ? `Service / solution: ${serviceName}` : null,
-      industry ? `Industry: ${industry.name}` : null,
-      `Name: ${name}`,
-      `Email: ${f.get("email")}`,
-      `Phone: ${parsed.formatInternational()} (${selected.name})`,
-      f.get("company") ? `Company: ${f.get("company")}` : null,
-      f.get("stage") ? `Project stage: ${f.get("stage")}` : null,
-      f.get("nda") ? "NDA: please send your mutual NDA before we share details" : null,
-      "",
-      String(f.get("message") ?? ""),
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inquiry,
+          service: serviceName,
+          industry: industry?.name ?? "",
+          name: f.get("name"),
+          email: f.get("email"),
+          phone: `${parsed.formatInternational()} (${selected.name})`,
+          company: f.get("company"),
+          stage: f.get("stage") ?? "",
+          nda: f.get("nda") === "on",
+          message: f.get("message"),
+          website: f.get("website"),
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   }
 
   const input =
@@ -79,6 +77,8 @@ function FormInner({ defaults }: { defaults: Defaults }) {
       aria-label="Contact Ciylo"
       className="relative flex flex-col gap-5 rounded-[28px] bg-white p-6 shadow-pop sm:p-8"
     >
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Inquiry type *
@@ -226,26 +226,34 @@ function FormInner({ defaults }: { defaults: Defaults }) {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-teal-500 px-7 py-4 font-bold text-ink-900 transition-colors hover:bg-teal-400"
+          disabled={status === "sending"}
+          className="group inline-flex items-center gap-2.5 rounded-full bg-teal-500 px-7 py-4 font-bold text-ink-900 transition-colors hover:bg-teal-400 disabled:opacity-60"
         >
-          Send message
+          {status === "sending" ? "Sending…" : "Send message"}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">
             →
           </span>
         </button>
         <AnimatePresence>
-          {sent && (
+          {(status === "sent" || status === "error") && (
             <motion.p
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
               role="status"
-              className="text-sm text-teal-800"
+              className={cn("text-sm", status === "error" ? "text-red-600" : "text-teal-800")}
             >
-              Your email app should open with the message ready. Prefer to write directly?{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold underline">
-                {site.email}
-              </a>
+              {status === "sent" ? (
+                <>Thanks, your message is in. Check your inbox for our confirmation; we reply within {site.replyTime}.</>
+              ) : (
+                <>
+                  Something went wrong sending that. Please email us at{" "}
+                  <a href={`mailto:${site.email}`} className="font-semibold underline">
+                    {site.email}
+                  </a>
+                  .
+                </>
+              )}
             </motion.p>
           )}
         </AnimatePresence>
@@ -268,8 +276,8 @@ function FormFromParams() {
 
 /**
  * Contact form. Pre-fills from ?inquiry=&service=&solution=&industry=.
- * Opens the visitor's email client with a pre-filled message (no backend yet;
- * see PROVIDE.md for switching to Resend).
+ * Posts to /api/contact, which emails the team and sends the visitor an
+ * instant confirmation from no-reply@ciylo.com (Resend + EJS templates).
  */
 export function ContactForm({ defaults = {} }: { defaults?: Defaults }) {
   return (

@@ -49,20 +49,11 @@ Also useful:
 
 - [ ] **Book a Meeting feature** (planned): let visitors pick a time for the free consultation directly on the site. To add after the scheduling API is connected. Needs: which calendar/scheduling service (e.g. Google Calendar, Cal.com, Calendly), the API key in Vercel, and who hosts the meetings. Then the "Get a free consultation" buttons can open the booking flow instead of the contact form.
 
-- [ ] **Send form emails from the website** (so contact messages and job applications arrive straight in the inbox, instead of opening the visitor's mail app). Needed from the ciylo.com domain owner:
-  1. **A company account at resend.com** (the free tier covers 3,000 emails a month), created with a company email rather than a personal one. Either add us to the team, or do steps 2–4 yourself.
-  2. **Add `ciylo.com` as a domain in Resend, then add the 3 DNS records it shows** (one DKIM TXT at `resend._domainkey`, plus an MX and an SPF TXT on the `send` subdomain) in **GoDaddy → ciylo.com → DNS**. ciylo.com's DNS and mailboxes are both at GoDaddy (`domaincontrol.com` / `secureserver.net`).
-     - These are **new records only**. Don't change or delete the existing MX records or the root `v=spf1 include:secureserver.net -all` record, and don't add a second SPF record on the root. The current GoDaddy mailboxes keep working exactly as before.
-     - The domain's DMARC policy is `p=reject`, so mail is only delivered once Resend shows the domain as **Verified** (DKIM passing). Unverified sends would be rejected by recipients.
-  3. **An API key** (Resend → API Keys, "Sending access", limited to ciylo.com). Add it as `RESEND_API_KEY` in **both** Vercel projects (Hamza's production project for www.ciylo.com, and the dev project) under Settings → Environment Variables. Never send the key in chat or email.
-  4. **Addresses to use:**
-     - _From:_ the address emails come from, e.g. `website@ciylo.com`. It doesn't need a real mailbox. Replies go straight to the visitor.
-     - _Contact enquiries to:_ which inbox, e.g. `noraiz@ciylo.com` or a new `hello@ciylo.com`.
-     - _Job applications to:_ which inbox, e.g. `careers@ciylo.com` or `hr@ciylo.com`. Make sure that inbox exists in GoDaddy.
-  5. **Applications: decide the format.** /careers currently only has an "Open application" email link and no form. Should we add an application form with a CV upload (PDF, up to 5 MB, attached to the email)? CVs are personal data, so the privacy page will need a line on how long they are kept.
-  6. _(Optional)_ **Spam protection:** a hidden honeypot field and rate limiting need nothing from you. For stronger protection, create a free Cloudflare Turnstile widget for ciylo.com and send the site key. The secret key goes in Vercel as `TURNSTILE_SECRET_KEY`.
-
-  Once 1–4 are done, we'll switch the forms to send on the server, show a "sent" confirmation, and keep the mailto link as a fallback if sending fails.
+- [x] **Send form emails from the website** (done 2026-12-24): the form posts to `/api/contact`, which uses Resend (ciylo.com is verified there) to email the team at `CONTACT_TO` (default `noraiz@ciylo.com`, reply goes to the visitor) and send the visitor an instant confirmation from `no-reply@ciylo.com`. Templates are EJS files in `src/emails/`: one for project, advisory, partnership and other enquiries, one for careers, one for the team copy. A hidden honeypot field stops simple bots.
+  - [ ] **Hamza:** add `RESEND_API_KEY` in his Vercel project (Settings → Environment Variables), or the live form shows an error and points visitors to the email address. The dev project already has it.
+  - [ ] **Applications: decide the format.** /careers has an "Open application" email link and the form's Careers option, but no CV upload. Should we add one (PDF, up to 5 MB, attached to the email)? CVs are personal data, so the privacy page will need a line on how long they are kept.
+  - [ ] _(Optional)_ **Stronger spam protection:** a free Cloudflare Turnstile widget for ciylo.com (send the site key; the secret goes in Vercel as `TURNSTILE_SECRET_KEY`).
+- [ ] **Create `info@ciylo.com` and `careers@ciylo.com`** as aliases of noraiz@ciylo.com in GoDaddy's email admin. The site now shows these two addresses; until they exist, mail sent to them bounces. (ImprovMX can't be used for this while the mailboxes are at GoDaddy: it needs ciylo.com's MX records pointed at it, which would cut off the GoDaddy mailboxes.)
 - [ ] **Review every contact option** (after the email setup is live): go through each way to reach Ciylo on the site and decide what stays, what changes and where each one sends. That covers:
   - the contact form on the home page and /contact
   - the email links on /contact, the home page, the footer, /careers, /privacy and /terms, plus the leadership cards on /about
@@ -71,7 +62,7 @@ Also useful:
 - [ ] **Cookie tracking** (later): pick the tracking tools (e.g. GA4, Meta Pixel, LinkedIn Insight). We'll then add a cookie consent banner that loads trackers only after the visitor accepts, and update /privacy with a cookie section. Decide together with Analytics below.
 - [ ] **Check production settings**: ask Hamza to confirm `NEXT_PUBLIC_SITE_URL=https://www.ciylo.com` is set in his Vercel project and `NEXT_PUBLIC_ALLOW_INDEXING` is not.
 - [ ] **Analytics**: say whether you want Vercel Web Analytics, GA4 or neither. The privacy page needs updating if analytics are added.
-- [ ] **Email to show publicly**: confirm whether a general inbox (for example hello@ciylo.com) should replace noraiz@ciylo.com on the site.
+- [x] **Email to show publicly**: info@ciylo.com, and careers@ciylo.com on /careers (decided 2026-12-24).
 
 ## ✅ Received / done
 
