@@ -47,13 +47,23 @@ Also useful:
 
 ## 🔵 Technical / accounts
 
-- [ ] **Book a Meeting feature** (planned): let visitors pick a time for the free consultation directly on the site. To add after the scheduling API is connected. Needs: which calendar/scheduling service (e.g. Google Calendar, Cal.com, Calendly), the API key in Vercel, and who hosts the meetings. Then the "Get a free consultation" buttons can open the booking flow instead of the contact form.
+- [ ] **Book a consultation (Google Calendar)**: visitors pick a free slot on the site; the booking lands in Google Calendar with a Meet link and invites. Needed:
+  1. **The host calendar:** which Google account hosts the calls (Google Workspace or a normal Gmail, since ciylo.com mail is at GoDaddy), and which calendar. Its busy times decide which slots show as free.
+  2. **A Google Cloud project** (console.cloud.google.com) with the **Google Calendar API** enabled, and an **OAuth client** (type "Web application", redirect URI `http://localhost:3000/api/google/callback`). Send the client ID; the client secret goes in Vercel as `GOOGLE_CLIENT_SECRET`, never in chat.
+  3. **OAuth consent screen set to "In production"** (an unverified app is fine for one account). In "Testing" mode Google expires the login every 7 days and bookings stop working.
+  4. **A one-time sign-in** by the host account: we run a local consent page, you click Allow, and the resulting refresh token goes into Vercel as `GOOGLE_REFRESH_TOKEN`.
+  5. **Booking rules:** call length (e.g. 30 min), days and hours (in Asia/Karachi time, or show visitors their own time zone), gap between calls, minimum notice (e.g. 12 h), how far ahead (e.g. 3 weeks), max calls a day, holidays.
+  6. **Who joins:** which team members get added to each booking, and whether to use Google Meet (default) or another link.
+  7. **What to ask:** the questions on the booking form (e.g. name, email, company, what you're building, hardware / software / both).
+  8. **Where the button goes:** replace "Get a free consultation" everywhere, or add "Book a call" next to the contact form.
+
 
 - [x] **Send form emails from the website** (done 2026-12-24): the form posts to `/api/contact`, which uses Resend (ciylo.com is verified there) to email the team at `CONTACT_TO` (default `noraiz@ciylo.com`, reply goes to the visitor) and send the visitor an instant confirmation from `no-reply@ciylo.com`. Templates are EJS files in `src/emails/`: one for project, advisory, partnership and other enquiries, one for careers, one for the team copy. A hidden honeypot field stops simple bots.
-  - [ ] **Hamza:** add `RESEND_API_KEY` in his Vercel project (Settings → Environment Variables), or the live form shows an error and points visitors to the email address. The dev project already has it.
+  - [x] `RESEND_API_KEY` is set in both Vercel projects (production confirmed live 2026-12-24). Without it, the form falls back to opening the visitor's mail app.
+  - Each enquiry type goes to its own inbox: new project and advisory → sales@, partnership → partner@, careers → careers@, other → info@. support@ is listed on /contact for existing clients. `CONTACT_TO` in Vercel overrides all of them (for testing).
   - [ ] **Applications: decide the format.** /careers has an "Open application" email link and the form's Careers option, but no CV upload. Should we add one (PDF, up to 5 MB, attached to the email)? CVs are personal data, so the privacy page will need a line on how long they are kept.
   - [ ] _(Optional)_ **Stronger spam protection:** a free Cloudflare Turnstile widget for ciylo.com (send the site key; the secret goes in Vercel as `TURNSTILE_SECRET_KEY`).
-- [ ] **Create `info@ciylo.com` and `careers@ciylo.com`** as aliases of noraiz@ciylo.com in GoDaddy's email admin. The site now shows these two addresses; until they exist, mail sent to them bounces. (ImprovMX can't be used for this while the mailboxes are at GoDaddy: it needs ciylo.com's MX records pointed at it, which would cut off the GoDaddy mailboxes.)
+- [x] **Role inboxes created** in GoDaddy as aliases of noraiz@ciylo.com: info@, careers@, sales@, partner@, support@ (2026-12-24).
 - [ ] **Review every contact option** (after the email setup is live): go through each way to reach Ciylo on the site and decide what stays, what changes and where each one sends. That covers:
   - the contact form on the home page and /contact
   - the email links on /contact, the home page, the footer, /careers, /privacy and /terms, plus the leadership cards on /about
