@@ -28,7 +28,8 @@ export const site = {
   ],
   phone: "+92 301 6475925",
   phoneHref: "tel:+923016475925",
-  whatsappHref: "https://wa.me/923016475925",
+  whatsapp: "+1 (740) 243-6363",
+  whatsappHref: "https://wa.me/17402436363",
   address: {
     street: "9-A, Aitchison Society",
     city: "Lahore",

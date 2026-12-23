@@ -12,6 +12,7 @@ const shared = {
   legalName: site.legalName,
   address: `${site.address.street}, ${site.address.city}, ${site.address.country}`,
   phone: site.phone,
+  whatsapp: site.whatsapp,
   whatsappHref: site.whatsappHref,
   replyTime: site.replyTime,
 };
