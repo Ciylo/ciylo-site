@@ -37,7 +37,7 @@ export default function TermsPage() {
         or current, and we are not liable for losses arising from its use, to the extent permitted by law.
       </p>
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of [jurisdiction to be confirmed].</p>
+      <p>These terms are governed by the laws of Pakistan.</p>
       <h2>Contact</h2>
       <p>
         Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.
