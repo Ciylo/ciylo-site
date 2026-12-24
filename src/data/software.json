@@ -19,7 +19,7 @@
     "label": "Billing at the doctor's rate"
    }
   ],
-  "outcome": "AI Medik is live. Patients book online consultations with doctors and specialists and are billed at the physician's hourly rate. Every consultation is transcribed, both sides get the key points at the end of the call, and SOAP notes are drafted so doctors don't write them up afterwards. Patients have an AI clinician for general health questions, and doctors have a co-pilot that draws on PubMed and can read DICOM images, so the platform handles much of the clinical work around a consultation, not just the booking.",
+  "outcome": "AI Medik is live. Patients book online consultations with doctors and specialists and are billed at the physician's hourly rate. Every consultation is transcribed, both sides get the key points at the end of the call, and SOAP notes are drafted so doctors don't write them up afterwards. Patients have an AI clinician for general health questions, and doctors have a co-pilot that cites PubMed articles and prepares drafts they approve, with DICOM scans viewable in the browser, so the platform handles much of the clinical work around a consultation, not just the booking.",
   "decisions": [
    {
     "title": "Hourly billing per physician",
@@ -38,12 +38,12 @@
     "desc": "If a patient describes urgent symptoms, the assistant tells them to seek emergency care. It makes clear throughout that it does not replace medical advice, which keeps the product clear of legal complications."
    },
    {
-    "title": "Co-pilot grounded in verified sources",
-    "desc": "A physician attaches a patient profile and the co-pilot helps with diagnosis using verified sources such as PubMed. The doctor never leaves the platform."
+    "title": "Co-pilot that cites its sources",
+    "desc": "The co-pilot reads the case and suggests points to consider, with articles from sources such as PubMed. A prescription it drafts goes out only after the doctor works through each warning and approves it."
    },
    {
     "title": "Imaging beside the profile",
-    "desc": "Doctors open X-rays and scans as DICOM images in the platform. They can attach them to the AI for analysis together with the patient profile."
+    "desc": "X-rays and scans open as DICOM images in the web browser, next to the patient's history. The doctor can zoom in and adjust the picture without special software."
    }
   ],
   "stack": [
@@ -82,7 +82,7 @@
    "Automatic SOAP note drafts",
    "AI clinician for patients with safety guardrails",
    "AI clinical co-pilot for doctors using PubMed",
-   "DICOM image viewing with AI analysis"
+   "DICOM scan viewing in the browser"
   ],
   "faqs": [
    {
@@ -91,7 +91,7 @@
    },
    {
     "q": "Where does the doctor co-pilot get its information?",
-    "a": "It works from the patient profile the physician attaches and from verified sources such as PubMed. Doctors can also attach DICOM images for analysis alongside the profile."
+    "a": "It works from the patient's case and lists the medical articles it used, from sources such as PubMed. The doctor reviews everything it suggests and makes the decision."
    },
    {
     "q": "Do doctors still write notes after each call?",
@@ -192,9 +192,9 @@
      "icon": "camera",
      "layer": "App",
      "detail": [
-      "Opens in the platform",
-      "Attach to the AI",
-      "Next to the profile"
+      "Opens in the browser",
+      "Zoom and adjust",
+      "Next to the history"
      ],
      "d": [
       1,
@@ -1358,7 +1358,7 @@
    },
    {
     "title": "Grades and certificates without manual work",
-    "desc": "Quiz grades are tracked automatically, and a certificate is generated when a student completes a course. Instructors spend their time teaching, not on admin."
+    "desc": "Quiz grades are tracked automatically. A student asks for a certificate, a person approves it, and anyone can check it on a public page. Instructors spend their time teaching, and certificates keep their value."
    },
    {
     "title": "One team from screens to cloud",
@@ -1402,7 +1402,7 @@
    "Cadence EDA tools on cloud machines, opened in the browser",
    "Classrooms, instructors and student enrollment",
    "Ready-made semiconductor course modules",
-   "Quizzes, automatic grades and generated certificates",
+   "Quizzes, automatic grades and certificates that a person approves and anyone can check",
    "LTI integration with Canvas and Moodle",
    "UI/UX design, AWS hosting and ongoing support"
   ],
@@ -1516,7 +1516,7 @@
      "detail": [
       "Quizzes per course",
       "Grades tracked automatically",
-      "Certificates on completion"
+      "Certificates a person approves"
      ],
      "d": [
       2,
@@ -1642,8 +1642,8 @@
     "label": "PMS with no monthly fees"
    },
    {
-    "value": "HIPAA",
-    "label": "Aware AWS infrastructure"
+    "value": "Encrypted",
+    "label": "Patient data on AWS"
    }
   ],
   "outcome": "Fireside now owns its pharmacy management system outright and no longer pays a monthly fee for software that isn't theirs. Inventory, prescriptions, refills, transfers and orders sit in one place, so stock is no longer tracked separately. Customers order online and through the Fireside Rx apps they had been asking for, and sales grew sharply once online ordering went live. The platform has processed over $700k in on-platform sales, and Ciylo remains Fireside's sole development and support partner.",
@@ -1670,11 +1670,11 @@
    },
    {
     "title": "E-commerce built in",
-    "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on HIPAA-aware AWS infrastructure."
+    "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on AWS with patient data encrypted."
    }
   ],
   "stack": [
-   "AWS (HIPAA-aware)",
+   "AWS",
    "OCR",
    "RxNorm",
    "iOS",
@@ -1724,7 +1724,7 @@
    },
    {
     "q": "How did Fireside move off its old system without risking patient data?",
-    "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on HIPAA-aware AWS infrastructure."
+    "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on AWS with patient data encrypted."
    },
    {
     "q": "Who looks after the platform now?",
@@ -1820,7 +1820,7 @@
     },
     {
      "id": "aws",
-     "label": "HIPAA-aware AWS",
+     "label": "Secure AWS",
      "sub": "Encrypted health data",
      "icon": "shield",
      "layer": "Cloud",
@@ -3614,7 +3614,7 @@
     "label": "A login for every school"
    }
   ],
-  "outcome": "Reporting that used to take days of manual work now takes minutes. RTB's small team spends its time scaling the business and onboarding more schools, not compiling spreadsheets. Schools log in whenever they want to check grade performance and predictive analysis, instead of waiting for the next campus visit. RTB sees results across every school as they happen, numbers that used to exist only in spreadsheets and PowerPoint decks.",
+  "outcome": "Reporting that used to take days of manual work now takes minutes. RTB's small team spends its time scaling the business and onboarding more schools, not compiling spreadsheets. Schools log in whenever they want to check grade performance and what they need to reach their target, instead of waiting for the next campus visit. RTB sees results across every school as they happen, numbers that used to exist only in spreadsheets and PowerPoint decks.",
   "decisions": [
    {
     "title": "A plan for the formulas first",
@@ -3645,7 +3645,7 @@
    "Excel data migration",
    "Formula engine",
    "Multi-school dashboards",
-   "Predictive report cards",
+   "Target report cards",
    "Role-based school portal",
    "Email invites"
   ],
@@ -3676,8 +3676,8 @@
    "Working proof of concept",
    "Automated flow from assessment data to finished reports",
    "Multi-school dashboard with at-risk counts and weakest subjects",
-   "Breakdowns by subject, demographics and learning gains, with student drill-down",
-   "Predictive report cards with state-style letter grades",
+   "Breakdowns by subject, grade and learning gains, with student drill-down",
+   "Target report cards with state-style letter grades",
    "School portal with an email invite flow"
   ],
   "faqs": [
@@ -3804,11 +3804,11 @@
     {
      "id": "reports",
      "label": "Breakdowns, reports",
-     "sub": "Predictive report cards",
+     "sub": "Target report cards",
      "icon": "chart",
      "layer": "App",
      "detail": [
-      "Subject and demographics",
+      "Subject and grade",
       "Learning gains, drill-down",
       "State-style letter grades"
      ],
@@ -4130,14 +4130,14 @@
    },
    {
     "value": "3x",
-    "label": "Faster listing creation with AI"
+    "label": "Faster profile setup with the AI bio writer"
    },
    {
     "value": "38%",
     "label": "Fewer no-shows with reminders"
    }
   ],
-  "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI assistant, trainers publish a complete listing in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
+  "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI bio writer, providers finish their profile in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
   "decisions": [
    {
     "title": "PostGIS for nearby search",
@@ -4148,16 +4148,16 @@
     "desc": "Every booking moves through explicit states: requested, confirmed, active, completed or cancelled. Payments, reminders and reviews hang off those transitions, which kept edge cases like late cancellations predictable."
    },
    {
-    "title": "Calendar sync without double booking",
-    "desc": "Trainer Google Calendars sync through push notifications, and a slot is held with a short database lock at checkout. Two clients can never confirm the same hour."
+    "title": "Slot holds without double booking",
+    "desc": "The chosen time, room or piece of equipment is held with a short database lock while the client pays. For spaces, the system finds one that is free, allowing for opening hours, preparation time and maintenance, so two clients can never take the same slot."
    },
    {
     "title": "One codebase for both phones",
     "desc": "The iOS and Android apps share a single React Native codebase with the web app's API contracts. Features shipped to all three platforms in the same release."
    },
    {
-    "title": "AI drafts, trainers approve",
-    "desc": "The listing assistant writes the listing and generates images from a short bio the trainer provides. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."
+    "title": "AI drafts, providers approve",
+    "desc": "The AI bio writer drafts a professional bio from the sources and tone the provider picks. Nothing goes live until the provider edits or accepts it, which kept profiles honest and on brand."
    },
    {
     "title": "Hosted video rooms",
@@ -4190,12 +4190,12 @@
    {
     "phase": "Video and notifications",
     "when": "Weeks 11-13",
-    "desc": "Added video consultations, calendar sync and push, SMS and email reminders."
+    "desc": "Added video sessions, add-to-calendar for bookings, and push, SMS and email reminders."
    },
    {
-    "phase": "AI listing assistant",
+    "phase": "AI bio writer",
     "when": "Weeks 14-15",
-    "desc": "Shipped AI drafting for titles, descriptions, bios and listing images."
+    "desc": "Shipped AI drafting for provider bios."
    },
    {
     "phase": "Store launch",
@@ -4206,10 +4206,10 @@
   "deliverables": [
    "iOS and Android apps from one React Native codebase",
    "Web app for clients and trainers",
-   "Geospatial search and trainer listings with drafts and discounts",
+   "Location search and trainer listings with drafts and discounts",
    "Booking, payment and cancellation flows",
-   "Video consultations and Google Calendar sync",
-   "AI listing assistant for text and images",
+   "Video sessions, with bookings added to Google Calendar",
+   "AI bio writer for providers",
    "Push, SMS and email notification service"
   ],
   "faqs": [
@@ -4223,7 +4223,7 @@
    },
    {
     "q": "What stops two clients booking the same slot?",
-    "a": "Availability comes from the trainer's synced calendar and each slot is locked during checkout. If a payment fails or times out, the lock releases and the slot reappears."
+    "a": "Each slot is held while the client pays at checkout. If a payment fails or times out, the lock releases and the slot reappears."
    }
   ],
   "architecture": {
@@ -4315,14 +4315,14 @@
     },
     {
      "id": "ai",
-     "label": "Listing assistant",
-     "sub": "Text and image drafts",
+     "label": "AI bio writer",
+     "sub": "Drafts provider bios",
      "icon": "brain",
      "layer": "AI",
      "detail": [
-      "Titles and descriptions",
-      "Built from a short bio",
-      "Trainer approves first"
+      "Bio drafts",
+      "Sources and tone chosen",
+      "Provider approves first"
      ],
      "d": [
       2,
@@ -4355,14 +4355,14 @@
     },
     {
      "id": "calendar",
-     "label": "Calendar sync",
-     "sub": "Google Calendar push",
+     "label": "Calendar export",
+     "sub": "Add to Google Calendar",
      "icon": "update",
      "layer": "Connectivity",
      "detail": [
-      "Live availability",
-      "No double booking",
-      "Two-way updates"
+      "Bookings added to calendar",
+      "One tap from a booking",
+      "Works with Google Calendar"
      ],
      "d": [
       3,
@@ -4450,7 +4450,7 @@
    ]
   },
   "seoTitle": "SplitMart: local fitness booking marketplace | Ciylo",
-  "seoDescription": "How Ciylo built SplitMart, a web and mobile marketplace for booking local trainers, with geo search, video sessions and an AI listing assistant."
+  "seoDescription": "How Ciylo built SplitMart, a web and mobile marketplace for booking local trainers, with location search, flexible booking and payouts."
  },
  "tarea": {
   "slug": "tarea",

@@ -3,39 +3,39 @@
   "highlights": [
     {"value": "650+", "label": "Trainers listed in the first year"},
     {"value": "14k", "label": "Sessions booked"},
-    {"value": "3x", "label": "Faster listing creation with AI"},
+    {"value": "3x", "label": "Faster profile setup with the AI bio writer"},
     {"value": "38%", "label": "Fewer no-shows with reminders"}
   ],
-  "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI assistant, trainers publish a complete listing in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
+  "outcome": "SplitMart launched on web, iOS and Android and grew to more than 650 listed trainers and 9,000 registered clients in its first year. Clients booked about 14,000 sessions, roughly a fifth of them as video consultations. With the AI bio writer, providers finish their profile in under 4 minutes instead of about 12. Push, SMS and email reminders cut no-shows by 38%.",
   "decisions": [
     {"title": "PostGIS for nearby search", "desc": "Trainer locations are stored as geography points with a spatial index. A radius search with filters returns in under 80 ms, so the map and list stay responsive while a client pans."},
     {"title": "Booking as a state machine", "desc": "Every booking moves through explicit states: requested, confirmed, active, completed or cancelled. Payments, reminders and reviews hang off those transitions, which kept edge cases like late cancellations predictable."},
-    {"title": "Calendar sync without double booking", "desc": "Trainer Google Calendars sync through push notifications, and a slot is held with a short database lock at checkout. Two clients can never confirm the same hour."},
+    {"title": "Slot holds without double booking", "desc": "The chosen time, room or piece of equipment is held with a short database lock while the client pays. For spaces, the system finds one that is free, allowing for opening hours, preparation time and maintenance, so two clients can never take the same slot."},
     {"title": "One codebase for both phones", "desc": "The iOS and Android apps share a single React Native codebase with the web app's API contracts. Features shipped to all three platforms in the same release."},
-    {"title": "AI drafts, trainers approve", "desc": "The listing assistant writes the listing and generates images from a short bio the trainer provides. Nothing goes live until the trainer edits or accepts it, which kept listings honest and on brand."},
+    {"title": "AI drafts, providers approve", "desc": "The AI bio writer drafts a professional bio from the sources and tone the provider picks. Nothing goes live until the provider edits or accepts it, which kept profiles honest and on brand."},
     {"title": "Hosted video rooms", "desc": "Consultations use a managed WebRTC service with rooms created per booking and expiring after the session. That avoided running media servers while keeping calls private to the two parties."}
   ],
   "stack": ["React Native", "Next.js", "Node.js", "PostgreSQL", "PostGIS", "Stripe Connect", "Twilio Video and SMS", "Firebase Cloud Messaging", "Google Calendar API", "OpenAI API"],
   "timeline": [
     {"phase": "Marketplace design", "when": "Weeks 1-3", "desc": "Mapped client and trainer journeys and defined the booking states and payment rules."},
     {"phase": "Core build", "when": "Weeks 4-10", "desc": "Built geospatial discovery, listings, bookings and payments across web and mobile."},
-    {"phase": "Video and notifications", "when": "Weeks 11-13", "desc": "Added video consultations, calendar sync and push, SMS and email reminders."},
-    {"phase": "AI listing assistant", "when": "Weeks 14-15", "desc": "Shipped AI drafting for titles, descriptions, bios and listing images."},
+    {"phase": "Video and notifications", "when": "Weeks 11-13", "desc": "Added video sessions, add-to-calendar for bookings, and push, SMS and email reminders."},
+    {"phase": "AI bio writer", "when": "Weeks 14-15", "desc": "Shipped AI drafting for provider bios."},
     {"phase": "Store launch", "when": "Weeks 16-17", "desc": "Passed App Store and Play review, with card payments allowed for one-to-one sessions, and onboarded the first trainers in two cities."}
   ],
   "deliverables": [
     "iOS and Android apps from one React Native codebase",
     "Web app for clients and trainers",
-    "Geospatial search and trainer listings with drafts and discounts",
+    "Location search and trainer listings with drafts and discounts",
     "Booking, payment and cancellation flows",
-    "Video consultations and Google Calendar sync",
-    "AI listing assistant for text and images",
+    "Video sessions, with bookings added to Google Calendar",
+    "AI bio writer for providers",
     "Push, SMS and email notification service"
   ],
   "faqs": [
     {"q": "Can this model work for services other than fitness?", "a": "Yes. Listings, bookings and payments are category neutral, so the same platform suits tutors, therapists or home services. Only the listing fields and search filters change."},
     {"q": "How do trainers get paid?", "a": "Clients pay at booking through Stripe Connect, and the platform releases the trainer's share once the session is completed. Payouts reach the trainer's connected account on a schedule, with the platform fee taken automatically."},
-    {"q": "What stops two clients booking the same slot?", "a": "Availability comes from the trainer's synced calendar and each slot is locked during checkout. If a payment fails or times out, the lock releases and the slot reappears."}
+    {"q": "What stops two clients booking the same slot?", "a": "Each slot is held while the client pays at checkout. If a payment fails or times out, the lock releases and the slot reappears."}
   ],
   "architecture": {
     "title": "How SplitMart fits together",
@@ -50,12 +50,12 @@
         "detail": ["Role-based access", "Shared API contracts", "Stripe webhooks"], "d": [1, 1], "m": [0.5, 1]},
       {"id": "search", "label": "Geo search", "sub": "PostGIS radius queries", "icon": "database", "layer": "Cloud",
         "detail": ["Spatial index", "Filters by session type", "Under 80 ms responses"], "d": [2, 0], "m": [0, 2]},
-      {"id": "ai", "label": "Listing assistant", "sub": "Text and image drafts", "icon": "brain", "layer": "AI",
-        "detail": ["Titles and descriptions", "Built from a short bio", "Trainer approves first"], "d": [2, 1], "m": [1, 2]},
+      {"id": "ai", "label": "AI bio writer", "sub": "Drafts provider bios", "icon": "brain", "layer": "AI",
+        "detail": ["Bio drafts", "Sources and tone chosen", "Provider approves first"], "d": [2, 1], "m": [1, 2]},
       {"id": "booking", "label": "Booking engine", "sub": "State machine and holds", "icon": "card", "layer": "Cloud",
         "detail": ["Slot locks at checkout", "Funds held until session", "Cancellation rules"], "d": [2, 2], "m": [1, 3]},
-      {"id": "calendar", "label": "Calendar sync", "sub": "Google Calendar push", "icon": "update", "layer": "Connectivity",
-        "detail": ["Live availability", "No double booking", "Two-way updates"], "d": [3, 0], "m": [0, 3]},
+      {"id": "calendar", "label": "Calendar export", "sub": "Add to Google Calendar", "icon": "update", "layer": "Connectivity",
+        "detail": ["Bookings added to calendar", "One tap from a booking", "Works with Google Calendar"], "d": [3, 0], "m": [0, 3]},
       {"id": "video", "label": "Video rooms", "sub": "One room per booking", "icon": "camera", "layer": "Connectivity",
         "detail": ["Managed WebRTC", "Rooms expire after use", "Private to two parties"], "d": [3, 1], "m": [0, 4]},
       {"id": "notify", "label": "Notifications", "sub": "Push, SMS and email", "icon": "bell", "layer": "Connectivity",
@@ -64,5 +64,5 @@
     "edges": [["client", "api"], ["trainer", "api"], ["api", "search"], ["api", "ai"], ["api", "booking"], ["search", "calendar"], ["booking", "video"], ["booking", "notify"]]
   },
   "seoTitle": "SplitMart: local fitness booking marketplace | Ciylo",
-  "seoDescription": "How Ciylo built SplitMart, a web and mobile marketplace for booking local trainers, with geo search, video sessions and an AI listing assistant."
+  "seoDescription": "How Ciylo built SplitMart, a web and mobile marketplace for booking local trainers, with location search, flexible booking and payouts."
 }

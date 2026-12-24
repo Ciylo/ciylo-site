@@ -376,7 +376,7 @@ export const services: Service[] = [
       { title: "Compliant Infrastructure", desc: "HIPAA-aware AWS with a signed BAA, AI kept inside the covered boundary." },
     ],
     proof: [
-      { slug: "fireside-pharmacy", text: "A HIPAA-aware pharmacy management system on AWS." },
+      { slug: "fireside-pharmacy", text: "A pharmacy management system on AWS, with patient data encrypted." },
       { slug: "ai-medik", text: "Telehealth booking with transcription and a clinical co-pilot." },
       { slug: "medsynciq", text: "Merges EHI exports from Epic and athenahealth into one patient record, on AWS with a signed BAA." },
       { slug: "mangocare", text: "Remote patient monitoring with alerts to physicians, hospital staff and emergency contacts." },
@@ -453,7 +453,7 @@ export const services: Service[] = [
       { title: "Time-Series Data", desc: "Storage and processing for high-frequency sensor data." },
     ],
     proof: [
-      { slug: "rtbdata", text: "A multi-school dashboard with demographic breakdowns, learning gains and predictive report cards." },
+      { slug: "rtbdata", text: "A multi-school dashboard with subject breakdowns, learning gains and target report cards." },
       { slug: "medsynciq", text: "Medication normalization on RxNorm and patient identity matching (EMPI) across EHR systems." },
     ],
     team: "data",

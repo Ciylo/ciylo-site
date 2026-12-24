@@ -12,7 +12,7 @@
     { "title": "Multi-tenant from day one", "desc": "Every institute runs on shared infrastructure on AWS, with its data kept separate. One platform serves many institutes without a separate install for each." },
     { "title": "LTI instead of replacing the campus LMS", "desc": "Institutes already on Canvas or Moodle bring ChipMango into the system they have through LTI. Nobody is asked to switch platforms to teach chip design." },
     { "title": "Ready-made semiconductor modules", "desc": "Chip design course content ships with the platform. Institutes can start teaching without building every module from scratch." },
-    { "title": "Grades and certificates without manual work", "desc": "Quiz grades are tracked automatically, and a certificate is generated when a student completes a course. Instructors spend their time teaching, not on admin." },
+    { "title": "Grades and certificates without manual work", "desc": "Quiz grades are tracked automatically. A student asks for a certificate, a person approves it, and anyone can check it on a public page. Instructors spend their time teaching, and certificates keep their value." },
     { "title": "One team from screens to cloud", "desc": "Ciylo designed the screens, built the platform and runs it end to end on AWS. Design, build and operations sit with the same team that keeps adding features after launch." }
   ],
   "stack": ["AWS", "Cadence EDA tools", "Cadence Innovus", "Cloud machines", "LTI", "Canvas", "Moodle", "Multi-tenant architecture"],
@@ -27,7 +27,7 @@
     "Cadence EDA tools on cloud machines, opened in the browser",
     "Classrooms, instructors and student enrollment",
     "Ready-made semiconductor course modules",
-    "Quizzes, automatic grades and generated certificates",
+    "Quizzes, automatic grades and certificates that a person approves and anyone can check",
     "LTI integration with Canvas and Moodle",
     "UI/UX design, AWS hosting and ongoing support"
   ],
@@ -52,7 +52,7 @@
       { "id": "class", "label": "Classrooms, modules", "sub": "Semiconductor courses", "icon": "boxes", "layer": "App",
         "detail": ["Ready-made chip design modules", "Instructor-run classrooms", "EDA tools inside the class"], "d": [2, 0], "m": [0, 2] },
       { "id": "grades", "label": "Quizzes and grades", "sub": "Plus certificates", "icon": "chart", "layer": "App",
-        "detail": ["Quizzes per course", "Grades tracked automatically", "Certificates on completion"], "d": [2, 2], "m": [1, 2] },
+        "detail": ["Quizzes per course", "Grades tracked automatically", "Certificates a person approves"], "d": [2, 2], "m": [1, 2] },
       { "id": "core", "label": "Multi-tenant core", "sub": "Hosted on AWS", "icon": "cloud", "layer": "Cloud",
         "detail": ["Shared infrastructure", "Institutes kept separate", "Run end to end by Ciylo"], "d": [3, 1], "m": [0.5, 3] },
       { "id": "eda", "label": "Cloud EDA machines", "sub": "Cadence tools, Innovus", "icon": "chip", "layer": "Cloud",

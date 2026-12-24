@@ -4,7 +4,7 @@
     { "value": "$700k+", "label": "In on-platform sales" },
     { "value": "99.6%", "label": "OCR accuracy on 1,300 prescriptions" },
     { "value": "Owned", "label": "PMS with no monthly fees" },
-    { "value": "HIPAA", "label": "Aware AWS infrastructure" }
+    { "value": "Encrypted", "label": "Patient data on AWS" }
   ],
   "outcome": "Fireside now owns its pharmacy management system outright and no longer pays a monthly fee for software that isn't theirs. Inventory, prescriptions, refills, transfers and orders sit in one place, so stock is no longer tracked separately. Customers order online and through the Fireside Rx apps they had been asking for, and sales grew sharply once online ordering went live. The platform has processed over $700k in on-platform sales, and Ciylo remains Fireside's sole development and support partner.",
   "decisions": [
@@ -13,9 +13,9 @@
     { "title": "A safe migration path", "desc": "A written migration plan set out how Fireside would move off its third-party PMS securely. The pharmacy kept running while it switched." },
     { "title": "OCR checked against RxNorm", "desc": "The OCR reads the doctor's handwriting and extracts medicine name, strength and quantity. RxNorm runs in the background to match each result to the correct drug." },
     { "title": "Inventory inside the PMS", "desc": "Stock and quantities live in the same system as prescriptions, refills, transfers and orders. That removed the separate inventory process Fireside used to run." },
-    { "title": "E-commerce built in", "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on HIPAA-aware AWS infrastructure." }
+    { "title": "E-commerce built in", "desc": "Most PMS products stop at pharmacy operations. Here, patient orders and online sales run on the same platform, hosted on AWS with patient data encrypted." }
   ],
-  "stack": ["AWS (HIPAA-aware)", "OCR", "RxNorm", "iOS", "Android", "Figma"],
+  "stack": ["AWS", "OCR", "RxNorm", "iOS", "Android", "Figma"],
   "timeline": [
     { "phase": "Security, system and migration plans", "when": "Before the build", "desc": "Answered the security question and planned the system and the move from the old PMS before writing code." },
     { "phase": "Product design", "when": "Design", "desc": "Designed every screen of the web platform and the Fireside Rx apps in Figma." },
@@ -34,7 +34,7 @@
   ],
   "faqs": [
     { "q": "How accurate is the prescription reading?", "a": "The OCR was tested against 1,300 prescriptions at 99.6% accuracy. It reads the doctor's handwriting, extracts medicine name, strength and quantity, and RxNorm matches each result to the correct drug." },
-    { "q": "How did Fireside move off its old system without risking patient data?", "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on HIPAA-aware AWS infrastructure." },
+    { "q": "How did Fireside move off its old system without risking patient data?", "a": "Before building anything, we gave Fireside a security plan, a full system plan and a migration plan. The build started only once they were confident, and the platform runs on AWS with patient data encrypted." },
     { "q": "Who looks after the platform now?", "a": "Ciylo is Fireside's sole development and support partner. We have stayed on since launch and keep adding to the platform." }
   ],
   "architecture": {
@@ -52,7 +52,7 @@
         "detail": ["Prescriptions and refills", "Transfers in", "Orders and sales"], "d": [1, 1], "m": [0.5, 1] },
       { "id": "ocr", "label": "Prescription OCR", "sub": "Reads handwriting", "icon": "brain", "layer": "AI",
         "detail": ["Medicine name", "Strength", "Quantity"], "d": [2, 0], "m": [0, 2] },
-      { "id": "aws", "label": "HIPAA-aware AWS", "sub": "Encrypted health data", "icon": "shield", "layer": "Cloud",
+      { "id": "aws", "label": "Secure AWS", "sub": "Encrypted health data", "icon": "shield", "layer": "Cloud",
         "detail": ["Patient data encrypted", "Secure hosting", "One platform"], "d": [2, 1], "m": [1, 2] },
       { "id": "rxnorm", "label": "RxNorm matching", "sub": "Maps to the right drug", "icon": "database", "layer": "Cloud",
         "detail": ["Runs in the background", "Checks every result", "Standard drug names"], "d": [3, 0], "m": [0, 3] },

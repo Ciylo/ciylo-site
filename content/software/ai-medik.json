@@ -6,14 +6,14 @@
     { "value": "DICOM", "label": "Imaging inside the platform" },
     { "value": "Hourly", "label": "Billing at the doctor's rate" }
   ],
-  "outcome": "AI Medik is live. Patients book online consultations with doctors and specialists and are billed at the physician's hourly rate. Every consultation is transcribed, both sides get the key points at the end of the call, and SOAP notes are drafted so doctors don't write them up afterwards. Patients have an AI clinician for general health questions, and doctors have a co-pilot that draws on PubMed and can read DICOM images, so the platform handles much of the clinical work around a consultation, not just the booking.",
+  "outcome": "AI Medik is live. Patients book online consultations with doctors and specialists and are billed at the physician's hourly rate. Every consultation is transcribed, both sides get the key points at the end of the call, and SOAP notes are drafted so doctors don't write them up afterwards. Patients have an AI clinician for general health questions, and doctors have a co-pilot that cites PubMed articles and prepares drafts they approve, with DICOM scans viewable in the browser, so the platform handles much of the clinical work around a consultation, not just the booking.",
   "decisions": [
     { "title": "Hourly billing per physician", "desc": "Each session is billed at the physician's own hourly rate. Doctors and specialists set their value, and the platform handles the charge." },
     { "title": "Notes from the transcript", "desc": "The transcript of each consultation feeds two outputs: key points for doctor and patient, and drafted SOAP notes. Doctors no longer write notes after the call." },
     { "title": "Guardrails on the patient AI", "desc": "The AI clinician gives general guidance only and never diagnoses or prescribes. When a patient needs a doctor, it points them to one on the platform." },
     { "title": "Urgent symptoms go to emergency care", "desc": "If a patient describes urgent symptoms, the assistant tells them to seek emergency care. It makes clear throughout that it does not replace medical advice, which keeps the product clear of legal complications." },
-    { "title": "Co-pilot grounded in verified sources", "desc": "A physician attaches a patient profile and the co-pilot helps with diagnosis using verified sources such as PubMed. The doctor never leaves the platform." },
-    { "title": "Imaging beside the profile", "desc": "Doctors open X-rays and scans as DICOM images in the platform. They can attach them to the AI for analysis together with the patient profile." }
+    { "title": "Co-pilot that cites its sources", "desc": "The co-pilot reads the case and suggests points to consider, with articles from sources such as PubMed. A prescription it drafts goes out only after the doctor works through each warning and approves it." },
+    { "title": "Imaging beside the profile", "desc": "X-rays and scans open as DICOM images in the web browser, next to the patient's history. The doctor can zoom in and adjust the picture without special software." }
   ],
   "stack": ["LLM", "Speech-to-text transcription", "PubMed", "DICOM", "Video calls"],
   "timeline": [
@@ -29,11 +29,11 @@
     "Automatic SOAP note drafts",
     "AI clinician for patients with safety guardrails",
     "AI clinical co-pilot for doctors using PubMed",
-    "DICOM image viewing with AI analysis"
+    "DICOM scan viewing in the browser"
   ],
   "faqs": [
     { "q": "Does the AI clinician diagnose patients?", "a": "No. It gives general guidance only and never diagnoses or prescribes. It points patients to a doctor on the platform when they need one, and to emergency care when they describe urgent symptoms." },
-    { "q": "Where does the doctor co-pilot get its information?", "a": "It works from the patient profile the physician attaches and from verified sources such as PubMed. Doctors can also attach DICOM images for analysis alongside the profile." },
+    { "q": "Where does the doctor co-pilot get its information?", "a": "It works from the patient's case and lists the medical articles it used, from sources such as PubMed. The doctor reviews everything it suggests and makes the decision." },
     { "q": "Do doctors still write notes after each call?", "a": "No. Every consultation is transcribed and the platform drafts SOAP notes from it. Both the doctor and the patient also get the key points at the end of the call." }
   ],
   "architecture": {
@@ -52,7 +52,7 @@
       { "id": "booking", "label": "Booking and billing", "sub": "Hourly physician rates", "icon": "card", "layer": "Cloud",
         "detail": ["Doctor availability", "Session booking", "Billed per hour"], "d": [1, 1], "m": [0.5, 1] },
       { "id": "dicom", "label": "DICOM imaging", "sub": "X-rays and scans", "icon": "camera", "layer": "App",
-        "detail": ["Opens in the platform", "Attach to the AI", "Next to the profile"], "d": [1, 2], "m": [1, 2] },
+        "detail": ["Opens in the browser", "Zoom and adjust", "Next to the history"], "d": [1, 2], "m": [1, 2] },
       { "id": "video", "label": "Consultation", "sub": "Online video call", "icon": "users", "layer": "Connectivity",
         "detail": ["Doctor and patient", "Inside the platform", "Every call transcribed"], "d": [2, 1], "m": [0, 3] },
       { "id": "copilot", "label": "Clinical co-pilot", "sub": "Diagnosis support", "icon": "brain", "layer": "AI",
