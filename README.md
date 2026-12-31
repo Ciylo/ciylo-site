@@ -113,13 +113,13 @@ Defined as Tailwind v4 theme tokens in `src/app/globals.css`. The brand teal `#0
 
 **Ink neutrals** (violet-tinted near-blacks from the mockup): `ink-900 #111013` (text, dark sections) · `ink-850 #16151A` · `ink-800 #1E1D23` · `ink-700 #2E2D35` (dark borders) · `ink-500 #55545E` (muted text) · `ink-300 #A9A9B3` · `ink-200 #C9C9D1` · `ink-150 #E2E2E8` (borders) · `ink-75 #F2F2F5` · `ink-50 #F7F7F9`.
 
-**Secondary accents** (from Figma, use sparingly): `cyan-500 #00ABBC`, `lime-400 #A5F31E`, `graphite #434343` (the logo mark grey).
+**Secondary accents** (from Figma, use sparingly): `cyan-500 #00ABBC`, `lime-400 #A5F31E`, `graphite #434343` (the grey of the old logo mark).
 
 **Type:** Mona Sans (GitHub's variable grotesk, 200–900) for everything, chosen as a less common, engineered alternative to Inter in the spirit of SF Pro / NVIDIA Sans (both of which are licence-restricted). IBM Plex Mono only for small numeric labels. Kickers (`.kicker`) are tracked uppercase sans, not monospace. Display headings are 800 weight with tight tracking (−0.03 to −0.045em).
 
 **Shape:** pills for buttons and chips; 22px cards; 28px panels; flat colour blocks, with shadows only on floating UI.
 
-**Logos:** `public/brand/` holds true vector exports from the brand Figma: `ciylo-logo.svg` (light backgrounds), `ciylo-logo-dark.svg` (dark), `ciylo-logo-mono-white.svg`, and `ciylo-mark*.svg`.
+**Logos:** `public/brand/` holds true vector exports from the brand Figma: `ciylo-logo.svg` (light backgrounds), `ciylo-logo-dark.svg` (dark), `ciylo-logo-mono-white.svg`, and `ciylo-mark*.svg`. Since 2026-12-31 the mark is the new teal tile from `Ciylo Branding/ciylo-titleLogo.svg` (white symbol on a rounded `#00C9A7` square); the lockups are that tile plus the CIYLO wordmark. `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `brand/ciylo-mark.png` (structured-data logo) and `brand/ciylo-logo.png` (email header) are rendered from it.
 
 ### Diagrams
 

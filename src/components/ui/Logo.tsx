@@ -9,5 +9,5 @@ export function Logo({ variant = "light", className }: { variant?: "light" | "da
       : variant === "white"
         ? "/brand/ciylo-logo-mono-white.svg"
         : "/brand/ciylo-logo.svg";
-  return <img src={src} alt="Ciylo" width={694} height={239} className={cn("h-8 w-auto", className)} />;
+  return <img src={src} alt="Ciylo" width={744} height={200} className={cn("h-8 w-auto", className)} />;
 }

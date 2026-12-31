@@ -26,7 +26,7 @@ export default async function Image() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} alt="" width={290} height={100} />
+        <img src={logoSrc} alt="" width={372} height={100} />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 800, letterSpacing: -3, lineHeight: 1.02, display: "flex", flexWrap: "wrap" }}>
             One team for the&nbsp;<span style={{ color: "#00c9a7" }}>device</span>, the&nbsp;

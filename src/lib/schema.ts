@@ -22,7 +22,7 @@ export function siteGraph() {
         name: site.name,
         legalName: site.legalName,
         url: site.url,
-        logo: { "@type": "ImageObject", url: abs("/brand/ciylo-logo.png"), width: 1200, height: 413 },
+        logo: { "@type": "ImageObject", url: abs("/brand/ciylo-mark.png"), width: 512, height: 512 },
         image: abs("/opengraph-image"),
         description: site.description,
         email: site.email,
