@@ -52,7 +52,7 @@ export const leadership: Leader[] = [
 
 export const ciylotrons: Ciylotron[] = [
   { slug: "hassan-ijaz", name: "Hassan Ijaz", role: "Embedded Systems Engineer", discipline: "Hardware", honours: ["Performer of the Month · Sep 2026"] },
-  { slug: "suleman-zafar", name: "Suleman Zafar", role: "Hardware & PCB Engineer", discipline: "Hardware", image: "suleman-zafar-v2" },
+  { slug: "suleman-zafar", name: "Suleman Zafar", role: "Hardware & PCB Engineer", discipline: "Hardware", image: "suleman-zafar-v2", honours: ["Performer of the Month · Dec 2026"] },
   { slug: "taimoor-hassan", name: "Taimoor Hassan", role: "Hardware Team Lead", discipline: "Hardware" },
   { slug: "muhammad-kaif", name: "Muhammad Kaif", role: "Embedded Systems Engineer/\nGTM", discipline: "Hardware", also: ["Growth"], image: "muhammad-kaif-portrait-v2" },
   { slug: "asif-shahzad", name: "Asif Shahzad", role: "AI Engineer", discipline: "AI", honours: ["Performer of the Month · Nov 2026", "Performer of the Month · Aug 2026"] },
@@ -66,7 +66,7 @@ export const ciylotrons: Ciylotron[] = [
   { slug: "mohsin-khan", name: "Mohsin Khan", role: "Software Engineer", discipline: "Software", honours: ["Employee of the Month · Jan 2026"] },
   { slug: "muhammad-ahmad", name: "Muhammad Ahmad", role: "MERN Stack Developer", discipline: "Software" },
   { slug: "abubakar-ahmed", name: "Abubakar Ahmed", role: "Full Stack Software Engineer", discipline: "Software", honours: ["Performer of the Month · Apr 2025"] },
-  { slug: "raheel-niaz", name: "Raheel Niaz", role: "QA Software Engineer", discipline: "Software", honours: ["Performer of the Month · Apr 2025"] },
+  { slug: "raheel-niaz", name: "Raheel Niaz", role: "QA Software Engineer", discipline: "Software", honours: ["Performer of the Month · Dec 2026", "Performer of the Month · Apr 2025"] },
   { slug: "ahsan-ghurki", name: "Ahsan Ghurki", role: "UI/UX Designer", discipline: "Design", image: "ahsan-ghurki-v2" },
   { slug: "mubeen-nadeem", name: "Mubeen Nadeem", role: "UI/UX Designer", discipline: "Design" },
   { slug: "abuzar", name: "Abuzar", role: "Business Developer", discipline: "Growth" },
