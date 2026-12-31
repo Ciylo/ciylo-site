@@ -11,6 +11,7 @@ const shared = {
   siteUrl: site.url,
   legalName: site.legalName,
   address: `${site.address.street}, ${site.address.city}, ${site.address.country}`,
+  usAddress: `${site.usAddress.street}, ${site.usAddress.city}, ${site.usAddress.region} ${site.usAddress.postalCode}, ${site.usAddress.country}`,
   phone: site.phone,
   whatsapp: site.whatsapp,
   whatsappHref: site.whatsappHref,

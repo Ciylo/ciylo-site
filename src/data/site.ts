@@ -26,8 +26,12 @@ export const site = {
     { label: "Existing clients", email: "support@ciylo.com" },
     { label: "Careers", email: "careers@ciylo.com" },
   ],
-  phone: "+92 301 6475925",
-  phoneHref: "tel:+923016475925",
+  /** Main contact number (US; also the WhatsApp line). */
+  phone: "+1 (740) 243-6363",
+  phoneHref: "tel:+17402436363",
+  /** Lahore office number: shown only with the Lahore address. */
+  pkPhone: "+92 301 6475925",
+  pkPhoneHref: "tel:+923016475925",
   whatsapp: "+1 (740) 243-6363",
   whatsappHref: "https://wa.me/17402436363",
   address: {
@@ -35,6 +39,14 @@ export const site = {
     city: "Lahore",
     postalCode: "53700",
     country: "Pakistan",
+  },
+  /** US office (Houston). The Lahore address above stays the main/legal one. */
+  usAddress: {
+    street: "1800 St. James Place, Suite 105",
+    city: "Houston",
+    region: "TX",
+    postalCode: "77056",
+    country: "USA",
   },
   replyTime: "one working day",
   teamSize: 35,
@@ -77,7 +89,7 @@ export const clientCountries = [
   { name: "UAE", code: "AE", lat: 24.45, lng: 54.38 },
 ] as const;
 
-/** Offices. Lahore only for now; add more entries here as they open. */
+/** Offices. `hours` = local open hours [from, to) for the live "in office hours" dot; omit to show the time only. */
 export const offices = [
   {
     city: "Lahore",
@@ -86,7 +98,17 @@ export const offices = [
     phone: "+92 301 6475925",
     phoneHref: "tel:+923016475925",
     timezone: "Asia/Karachi",
+    hours: [12, 24],
     hq: true,
+  },
+  {
+    city: "Houston",
+    country: "USA",
+    address: "1800 St. James Place, Suite 105, Houston, TX 77056",
+    phone: "+1 (740) 243-6363",
+    phoneHref: "tel:+17402436363",
+    timezone: "America/Chicago",
+    hq: false,
   },
 ] as const;
 

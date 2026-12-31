@@ -27,14 +27,24 @@ export function siteGraph() {
         description: site.description,
         email: site.email,
         telephone: site.phoneHref.replace("tel:", ""),
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: site.address.street,
-          addressLocality: site.address.city,
-          addressRegion: "Punjab",
-          postalCode: site.address.postalCode,
-          addressCountry: "PK",
-        },
+        address: [
+          {
+            "@type": "PostalAddress",
+            streetAddress: site.address.street,
+            addressLocality: site.address.city,
+            addressRegion: "Punjab",
+            postalCode: site.address.postalCode,
+            addressCountry: "PK",
+          },
+          {
+            "@type": "PostalAddress",
+            streetAddress: site.usAddress.street,
+            addressLocality: site.usAddress.city,
+            addressRegion: site.usAddress.region,
+            postalCode: site.usAddress.postalCode,
+            addressCountry: "US",
+          },
+        ],
         areaServed: "Worldwide",
         knowsAbout: [
           "Embedded systems",

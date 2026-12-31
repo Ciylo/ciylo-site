@@ -5,7 +5,7 @@ import { offices } from "@/data/site";
 import { useHydrated } from "@/lib/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
 
-function LocalTime({ tz }: { tz: string }) {
+function LocalTime({ tz, hours }: { tz: string; hours?: readonly [number, number] }) {
   const hydrated = useHydrated();
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -16,8 +16,8 @@ function LocalTime({ tz }: { tz: string }) {
   const now = new Date();
   const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now);
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(now));
-  // Studio hours: 12:00 to 24:00 PKT
-  const open = hour >= 12;
+  if (!hours) return <span className="tabular-nums">{time}</span>;
+  const open = hour >= hours[0] && hour < hours[1];
   return (
     <span className="inline-flex items-center gap-2 tabular-nums">
       {time}
@@ -45,7 +45,7 @@ export function Offices() {
               <p className="kicker text-teal-700">{o.hq ? "Headquarters" : "Office"}</p>
               {!placeholder && o.timezone && (
                 <span className="text-sm font-semibold text-ink-900">
-                  <LocalTime tz={o.timezone} />
+                  <LocalTime tz={o.timezone} hours={"hours" in o ? o.hours : undefined} />
                 </span>
               )}
             </div>
@@ -54,13 +54,14 @@ export function Offices() {
               <span className="font-semibold text-ink-400">, {o.country}</span>
             </h3>
             <p className="text-[15px]">{o.address}</p>
-            {placeholder ? (
-              <p className="text-sm">{o.phone}</p>
-            ) : (
-              <a href={o.phoneHref} className="text-[15px] font-semibold text-teal-700 hover:underline">
-                {o.phone}
-              </a>
-            )}
+            {"phone" in o &&
+              (placeholder ? (
+                <p className="text-sm">{o.phone}</p>
+              ) : (
+                <a href={o.phoneHref} className="text-[15px] font-semibold text-teal-700 hover:underline">
+                  {o.phone}
+                </a>
+              ))}
           </article>
         );
       })}

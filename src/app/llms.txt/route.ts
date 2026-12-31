@@ -16,6 +16,7 @@ export function GET() {
     `> ${site.name} (${site.legalName}) is an engineering company in ${site.address.city}, Pakistan that designs circuit boards, writes firmware, builds IoT and AI systems, and develops the web, mobile and cloud software on top, delivered by one team.`,
     "",
     `- Headquarters: ${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}`,
+    `- US office: ${site.usAddress.street}, ${site.usAddress.city}, ${site.usAddress.region} ${site.usAddress.postalCode}, ${site.usAddress.country}`,
     `- Team: ${site.teamSize} Ciylotrons across two divisions, Ciylo Software Studio and Ciylo Hardware Lab`,
     `- Leadership: ${leadership.map((l) => `${l.name} (${l.role})`).join(", ")}`,
     `- Clients in: ${clientCountries.map((c) => c.name).join(", ")}`,

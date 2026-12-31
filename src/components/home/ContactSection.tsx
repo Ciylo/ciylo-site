@@ -37,6 +37,9 @@ export function ContactSection({ id = "contact", heading = "Tell us what you're 
             <p className="text-ink-500">
               {site.address.street}, {site.address.city} {site.address.postalCode}
             </p>
+            <p className="text-ink-500">
+              {site.usAddress.street}, {site.usAddress.city}, {site.usAddress.region} {site.usAddress.postalCode}
+            </p>
           </div>
         </div>
         <Reveal>

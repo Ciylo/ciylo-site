@@ -7,6 +7,7 @@ import { problems } from "@/data/problems";
 import { BackToTop } from "./BackToTop";
 import { SocialIcon } from "./SocialIcon";
 import { FooterWordmark } from "./FooterWordmark";
+import { Flag } from "@/components/ui/Flag";
 
 const columns = [
   {
@@ -65,12 +66,31 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="text-base text-teal-500 hover:text-teal-300">
               {site.email}
             </a>
-            <a href={site.phoneHref} className="text-[15px] text-ink-200 hover:text-white">
-              {site.phone}
-            </a>
-            <p className="text-sm text-ink-300">
-              {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
-            </p>
+            <ul className="flex flex-col gap-2 text-sm text-ink-300">
+              <li className="flex items-start gap-2.5">
+                <Flag code="PK" className="mt-1" />
+                <span className="flex flex-col gap-0.5">
+                  <span>
+                    {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
+                  </span>
+                  <a href={site.pkPhoneHref} className="text-ink-200 hover:text-white">
+                    {site.pkPhone}
+                  </a>
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Flag code="US" className="mt-1" />
+                <span className="flex flex-col gap-0.5">
+                  <span>
+                    {site.usAddress.street}, {site.usAddress.city}, {site.usAddress.region} {site.usAddress.postalCode},{" "}
+                    {site.usAddress.country}
+                  </span>
+                  <a href={site.phoneHref} className="text-ink-200 hover:text-white">
+                    {site.phone}
+                  </a>
+                </span>
+              </li>
+            </ul>
           </div>
           <div className="grid flex-[2_1_620px] grid-cols-2 gap-7 text-sm sm:grid-cols-3 lg:grid-cols-5">
             {columns.map((c) => (

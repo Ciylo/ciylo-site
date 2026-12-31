@@ -19,6 +19,9 @@ export const metadata: Metadata = {
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}`,
 )}`;
+const usMapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${site.usAddress.street}, ${site.usAddress.city}, ${site.usAddress.region} ${site.usAddress.postalCode}, ${site.usAddress.country}`,
+)}`;
 
 export default function ContactPage() {
   return (
@@ -52,6 +55,9 @@ export default function ContactPage() {
             </dl>
             <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="text-sm text-ink-300 hover:text-teal-400">
               {site.address.street}, {site.address.city} {site.address.postalCode} ↗
+            </a>
+            <a href={usMapsHref} target="_blank" rel="noopener noreferrer" className="text-sm text-ink-300 hover:text-teal-400">
+              {site.usAddress.street}, {site.usAddress.city}, {site.usAddress.region} {site.usAddress.postalCode} ↗
             </a>
           </div>
         }
